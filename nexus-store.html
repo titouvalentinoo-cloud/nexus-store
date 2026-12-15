@@ -1154,7 +1154,7 @@
       height: 22px;
       border-radius: 999px;
       background: #0a0a0c;
-      z-index: 8;
+      z-index: 20;
     }
 
     .phone-dynamic-island::after {
@@ -2865,21 +2865,31 @@
       const isFullscreen = card && card.classList.contains('real-preview-fullscreen');
       if (isDesktop && studioDeviceMode === 'mobile' && !isFullscreen) {
         const cs = getComputedStyle(wrap);
-        const padX = parseFloat(cs.paddingLeft || 0) + parseFloat(cs.paddingRight || 0);
-        const padY = parseFloat(cs.paddingTop || 0) + parseFloat(cs.paddingBottom || 0);
-        const innerW = wrap.clientWidth - padX;
-        const innerH = wrap.clientHeight - padY;
-        if (innerW > 60 && innerH > 100) {
+        const padLeft = parseFloat(cs.paddingLeft || 0);
+        const padRight = parseFloat(cs.paddingRight || 0);
+        const padTop = parseFloat(cs.paddingTop || 0);
+        const padBottom = parseFloat(cs.paddingBottom || 0);
+        const screenW = wrap.clientWidth - padLeft - padRight;
+        const screenH = wrap.clientHeight - padTop - padBottom;
+        if (screenW > 60 && screenH > 100) {
           const targetW = 390;
-          const scale = innerW / targetW;
+          const scale = screenW / targetW;
+          iframe.style.position = 'absolute';
+          iframe.style.top = padTop + 'px';
+          iframe.style.left = padLeft + 'px';
+          iframe.style.right = 'auto';
           iframe.style.flex = 'none';
           iframe.style.width = targetW + 'px';
-          iframe.style.height = Math.ceil(innerH / scale) + 'px';
-          iframe.style.transform = `scale(${scale.toFixed(4)})`;
+          iframe.style.height = Math.ceil(screenH / scale) + 'px';
+          iframe.style.transform = `scale(${scale.toFixed(6)})`;
           iframe.style.transformOrigin = 'top left';
           return;
         }
       }
+      iframe.style.position = '';
+      iframe.style.top = '';
+      iframe.style.left = '';
+      iframe.style.right = '';
       iframe.style.flex = '';
       iframe.style.width = '';
       iframe.style.height = '';
