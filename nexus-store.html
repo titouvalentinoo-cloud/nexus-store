@@ -49,7 +49,6 @@
       --stage-bg: radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.12), rgba(241, 245, 249, 0.85) 75%);
       --surface-subtle: rgba(248, 250, 252, 0.85);
       --input-bg: rgba(255, 255, 255, 0.9);
-      --modal-backdrop: rgba(15, 23, 42, 0.35);
       --accent-gradient: linear-gradient(135deg, #090D16 0%, #0284C7 70%, #38BDF8 100%);
       --stat-gradient: linear-gradient(135deg, #090D16 0%, #0284C7 100%);
 
@@ -60,6 +59,7 @@
       --font-en-body: 'Inter', system-ui, -apple-system, sans-serif;
       --font-en-head: 'Space Grotesk', 'Inter', system-ui, sans-serif;
       --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-warp: cubic-bezier(0.7, 0, 0.2, 1);
     }
 
     [data-theme="dark"] {
@@ -98,7 +98,6 @@
       --stage-bg: radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.14), rgba(3, 7, 18, 0.9) 70%);
       --surface-subtle: rgba(10, 18, 36, 0.72);
       --input-bg: rgba(3, 7, 18, 0.85);
-      --modal-backdrop: rgba(2, 6, 18, 0.82);
       --accent-gradient: linear-gradient(135deg, #FFFFFF 0%, #BAE6FD 55%, #38BDF8 100%);
       --stat-gradient: linear-gradient(135deg, #FFFFFF 0%, #38BDF8 100%);
     }
@@ -109,8 +108,14 @@
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
+    /* =========================================
+       1. Zero Page Scrolling (100vh Fixed Viewport Lock)
+    ========================================= */
+    html, body {
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      margin: 0;
       background: var(--bg-html);
       color: var(--text-primary);
     }
@@ -121,10 +126,7 @@
       background: transparent !important;
       position: relative;
       z-index: 1;
-      color: var(--text-primary);
-      line-height: 1.65;
-      overflow-x: hidden;
-      min-height: 100vh;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -144,7 +146,7 @@
     }
 
     /* =========================================
-       1. Multi-Layer Light Interactive Cosmic Stage
+       Multi-Layer Interactive Cosmic Stage
     ========================================= */
     #cosmic-stage {
       position: fixed;
@@ -154,6 +156,7 @@
       pointer-events: none;
       background: var(--bg-page);
       transition: background 0.45s ease;
+      view-transition-name: cosmic-stage;
     }
 
     #nebula-parallax {
@@ -223,272 +226,43 @@
       transition: background 0.45s ease;
     }
 
-    main,
-    section,
-    .page-wrapper,
-    .hero,
-    .stats-strip,
-    .section {
-      background: transparent !important;
+    .spa-viewport {
       position: relative;
       z-index: 1;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
     }
 
     .container {
       width: 100%;
       max-width: 1120px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 28px;
     }
 
     /* =========================================
-       Light Frosted Glass & Cursor Spotlight Cards
-    ========================================= */
-    .glass-card {
-      background: var(--glass-bg);
-      backdrop-filter: blur(14px) saturate(160%);
-      -webkit-backdrop-filter: blur(14px) saturate(160%);
-      border: 1px solid var(--glass-border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--glass-shadow);
-      transition: border-color 0.3s ease, box-shadow 0.35s ease, transform 0.35s var(--ease-out-expo), background 0.35s ease;
-      position: relative;
-    }
-
-    .glass-card:hover {
-      border-color: var(--glass-border-hover);
-      box-shadow: var(--glass-shadow), 0 0 24px rgba(56, 189, 248, 0.16);
-    }
-
-    /* Cursor-following cyan border & surface spotlight */
-    .spotlight-card {
-      --mx: 50%;
-      --my: 50%;
-      overflow: hidden;
-    }
-
-    .spotlight-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      padding: 1px;
-      background: radial-gradient(320px circle at var(--mx) var(--my), rgba(56, 189, 248, 0.75), transparent 60%);
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      opacity: 0;
-      transition: opacity 0.3s ease;
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    .spotlight-card::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background: radial-gradient(360px circle at var(--mx) var(--my), rgba(56, 189, 248, 0.08), transparent 65%);
-      opacity: 0;
-      transition: opacity 0.3s ease;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .spotlight-card:hover::before,
-    .spotlight-card:hover::after {
-      opacity: 1;
-    }
-
-    .spotlight-card > * {
-      position: relative;
-      z-index: 1;
-    }
-
-    .tilt-card {
-      transform-style: preserve-3d;
-      will-change: transform;
-    }
-
-    /* =========================================
-       Dark-Obsidian Frosted Glass Buttons & Glossy Sweep
-    ========================================= */
-    .btn {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      font-family: inherit;
-      font-weight: 400;
-      font-size: 0.9rem;
-      padding: 11px 22px;
-      border-radius: 12px;
-      border: 1px solid transparent;
-      cursor: pointer;
-      text-decoration: none;
-      transition: transform 0.22s var(--ease-out-expo), box-shadow 0.25s ease, filter 0.25s ease, background 0.25s ease, border-color 0.25s ease;
-      white-space: nowrap;
-      overflow: hidden;
-      will-change: transform;
-      color: #FFFFFF;
-    }
-
-    html[dir="ltr"] .btn {
-      letter-spacing: 0.04em;
-    }
-
-    /* Diagonal glossy light-streak sweep across glass surface on hover */
-    .btn::before,
-    .device-switch-btn::before,
-    .filter-btn::before,
-    .lang-toggle::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.28) 50%, transparent 80%);
-      transform: translateX(-130%);
-      transition: transform 0.65s var(--ease-out-expo);
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    .btn:hover::before,
-    .device-switch-btn:hover::before,
-    .filter-btn:hover::before,
-    .lang-toggle:hover::before {
-      transform: translateX(130%);
-    }
-
-    .btn-primary {
-      background: var(--cta-primary-bg);
-      backdrop-filter: blur(14px) saturate(160%);
-      -webkit-backdrop-filter: blur(14px) saturate(160%);
-      border: 1px solid var(--cta-primary-border);
-      border-radius: 14px;
-      color: #FFFFFF;
-      text-shadow: var(--text-shadow);
-      box-shadow: var(--cta-primary-shadow);
-    }
-
-    .btn-beam {
-      isolation: isolate;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      border-color: rgba(56, 189, 248, 0.85);
-      box-shadow: 0 12px 32px rgba(2, 132, 199, 0.34);
-    }
-
-    .btn-primary:active,
-    .btn-glass:active,
-    .device-switch-btn:active,
-    .filter-btn:active,
-    .lang-toggle:active,
-    .theme-toggle:active {
-      transform: scale(0.97) !important;
-    }
-
-    .btn-glass {
-      background: var(--cta-secondary-bg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      color: var(--cta-secondary-color);
-      border: 1px solid var(--cta-secondary-border);
-      border-radius: 12px;
-      box-shadow: var(--cta-secondary-shadow);
-    }
-
-    .btn-glass:hover {
-      transform: translateY(-2px);
-      border-color: var(--glass-border-hover);
-      box-shadow: 0 8px 24px rgba(2, 132, 199, 0.16);
-    }
-
-    .btn-sm {
-      padding: 8px 16px;
-      font-size: 0.83rem;
-      border-radius: 12px;
-    }
-
-    /* Tactile Ripple */
-    .btn-ripple {
-      position: absolute;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.45);
-      transform: scale(0);
-      animation: rippleAnim 0.55s ease-out forwards;
-      pointer-events: none;
-    }
-
-    @keyframes rippleAnim {
-      to {
-        transform: scale(3.5);
-        opacity: 0;
-      }
-    }
-
-    /* =========================================
-       Floating Borderless Top Bar (Open Space)
+       2. Floating Borderless Top Bar (Auto-Hides on Live Preview)
     ========================================= */
     .navbar {
-      position: sticky;
+      position: fixed;
       top: 0;
+      left: 0;
+      width: 100%;
       z-index: 50;
       background: transparent !important;
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
       border: none !important;
-      border-bottom: none !important;
       box-shadow: none !important;
+      transition: opacity 0.35s var(--ease-out-expo), transform 0.35s var(--ease-out-expo);
+      view-transition-name: navbar;
     }
 
-    [data-theme="dark"] .navbar {
-      background: transparent !important;
-      backdrop-filter: none !important;
-      -webkit-backdrop-filter: none !important;
-      border: none !important;
-      border-bottom: none !important;
-      box-shadow: none !important;
-    }
-
-    .navbar .nav-link-btn,
-    .navbar .nav-links > li > a,
-    .navbar .nav-contact-link,
-    .navbar .nav-icon-btn {
-      text-shadow: 0 1px 8px rgba(255, 255, 255, 0.75);
-    }
-
-    [data-theme="dark"] .navbar .nav-link-btn,
-    [data-theme="dark"] .navbar .nav-links > li > a,
-    [data-theme="dark"] .navbar .nav-contact-link,
-    [data-theme="dark"] .navbar .nav-icon-btn {
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
-    }
-
-    .scroll-progress-track {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 2px;
-      background: rgba(56, 189, 248, 0.08);
-      z-index: 60;
-      overflow: hidden;
-    }
-
-    .scroll-progress-bar {
-      height: 100%;
-      width: 100%;
-      background: linear-gradient(90deg, var(--cyan-deep), var(--cyan), #BAE6FD);
-      transform-origin: left center;
-      transform: scaleX(0);
-      will-change: transform;
-    }
-
-    html[dir="rtl"] .scroll-progress-bar {
-      transform-origin: right center;
+    .navbar.nav-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-20px);
     }
 
     .nav-inner {
@@ -527,26 +301,6 @@
       transform: translateY(-1px);
     }
 
-    .footer-brand {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .footer-logo-img {
-      height: 60px;
-      width: auto;
-      object-fit: contain;
-      display: block;
-      filter: var(--logo-shadow);
-      transition: filter 0.25s ease;
-    }
-
-    .footer-logo-img:hover {
-      filter: var(--logo-shadow-hover);
-    }
-
     .nav-links {
       display: flex;
       align-items: center;
@@ -573,12 +327,14 @@
       padding: 8px 2px;
       cursor: pointer;
       white-space: nowrap;
+      text-shadow: 0 1px 8px rgba(255, 255, 255, 0.75);
       transition: color 0.2s ease;
     }
 
     [data-theme="dark"] .nav-link-btn,
     [data-theme="dark"] .nav-links > li > a {
       color: #F8FAFC;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
     }
 
     .nav-link-btn:hover,
@@ -605,12 +361,12 @@
       color: currentColor;
     }
 
-    /* Mega / Dropdown Menu */
+    /* Dropdown Menu */
     .nav-dropdown {
       position: absolute;
       top: calc(100% + 8px);
       inset-inline-start: 0;
-      min-width: 280px;
+      min-width: 270px;
       background: var(--glass-bg-strong);
       backdrop-filter: blur(18px) saturate(160%);
       -webkit-backdrop-filter: blur(18px) saturate(160%);
@@ -686,11 +442,13 @@
       font-size: 14px;
       font-weight: 400;
       white-space: nowrap;
+      text-shadow: 0 1px 8px rgba(255, 255, 255, 0.75);
       transition: color 0.2s ease;
     }
 
     [data-theme="dark"] .nav-contact-link {
       color: #F8FAFC;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
     }
 
     .nav-contact-link:hover {
@@ -709,11 +467,13 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      text-shadow: 0 1px 8px rgba(255, 255, 255, 0.75);
       transition: color 0.2s ease, background 0.2s ease, transform 0.2s ease;
     }
 
     [data-theme="dark"] .nav-icon-btn {
       color: #F8FAFC;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
     }
 
     .nav-icon-btn:hover {
@@ -747,20 +507,81 @@
       align-items: center;
       justify-content: center;
       line-height: 1;
-      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.35);
     }
 
     [data-theme="dark"] .cart-badge {
       color: #030712;
     }
 
-    /* Slim Dropdown Search Bar beneath Navbar */
+    .lang-toggle {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--cta-secondary-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--cta-secondary-border);
+      border-radius: 12px;
+      padding: 4px 8px;
+      color: var(--cta-secondary-color);
+      font-family: inherit;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .lang-pill {
+      padding: 2px 7px;
+      border-radius: 7px;
+      color: var(--text-secondary);
+    }
+
+    .lang-pill.active {
+      background: var(--cta-primary-bg);
+      color: #FFFFFF;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      width: 36px;
+      height: 36px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px 28px 20px;
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer a {
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 14px;
+      padding: 6px 0;
+    }
+
+    /* Slim Search Bar */
     .nav-search-bar {
       display: none;
-      border-top: 1px solid var(--glass-border);
       background: var(--glass-bg-strong);
       backdrop-filter: blur(16px);
-      padding: 12px 0;
+      border-bottom: 1px solid var(--glass-border);
+      padding: 10px 0;
     }
 
     .nav-search-bar.open {
@@ -776,8 +597,8 @@
 
     .nav-search-input {
       flex: 1;
-      min-width: 220px;
-      padding: 9px 14px;
+      min-width: 200px;
+      padding: 8px 14px;
       border-radius: 10px;
       border: 1px solid var(--glass-border);
       background: var(--input-bg);
@@ -787,67 +608,52 @@
       outline: none;
     }
 
-    .nav-search-input:focus {
-      border-color: var(--text-accent);
-    }
-
     .nav-search-results {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
 
-    .lang-toggle,
-    .theme-toggle {
+    /* =========================================
+       Glass Cards & Frosted Buttons
+    ========================================= */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--glass-shadow);
+      transition: border-color 0.3s ease, box-shadow 0.35s ease, transform 0.35s var(--ease-out-expo), background 0.35s ease;
       position: relative;
-      overflow: hidden;
+    }
+
+    .glass-card:hover {
+      border-color: var(--glass-border-hover);
+      box-shadow: var(--glass-shadow), 0 0 24px rgba(56, 189, 248, 0.16);
+    }
+
+    .btn {
+      position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      background: var(--cta-secondary-bg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--cta-secondary-border);
-      border-radius: 12px;
-      padding: 5px 10px;
-      color: var(--cta-secondary-color);
+      gap: 10px;
       font-family: inherit;
-      font-size: 0.82rem;
       font-weight: 400;
+      font-size: 0.9rem;
+      padding: 11px 22px;
+      border-radius: 12px;
+      border: 1px solid transparent;
       cursor: pointer;
-      box-shadow: var(--cta-secondary-shadow);
-      transition: all 0.25s ease;
+      text-decoration: none;
+      transition: transform 0.22s var(--ease-out-expo), box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+      white-space: nowrap;
+      overflow: hidden;
+      will-change: transform;
     }
 
-    .theme-toggle {
-      width: 38px;
-      height: 36px;
-      padding: 0;
-    }
-
-    .theme-toggle svg {
-      transition: transform 0.35s var(--ease-out-expo), opacity 0.25s ease;
-    }
-
-    .theme-toggle .icon-sun { display: none; }
-    .theme-toggle .icon-moon { display: block; }
-    [data-theme="dark"] .theme-toggle .icon-sun { display: block; color: #38BDF8; }
-    [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
-
-    .lang-toggle:hover,
-    .theme-toggle:hover {
-      transform: translateY(-2px);
-      border-color: var(--glass-border-hover);
-      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.16);
-    }
-
-    .lang-toggle:hover::before,
-    .theme-toggle:hover::before {
-      transform: translateX(130%);
-    }
-
-    .theme-toggle::before {
+    .btn::before {
       content: "";
       position: absolute;
       inset: 0;
@@ -858,130 +664,122 @@
       z-index: 2;
     }
 
-    .lang-pill {
-      padding: 2px 8px;
-      border-radius: 8px;
-      transition: all 0.2s ease;
-      color: var(--text-secondary);
+    .btn:hover::before {
+      transform: translateX(130%);
     }
 
-    .lang-pill.active {
+    .btn-primary {
       background: var(--cta-primary-bg);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
       border: 1px solid var(--cta-primary-border);
+      border-radius: 14px;
       color: #FFFFFF;
       text-shadow: var(--text-shadow);
+      box-shadow: var(--cta-primary-shadow);
     }
 
-    .mobile-menu-btn {
-      display: none;
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      border-color: rgba(56, 189, 248, 0.85);
+      box-shadow: 0 12px 32px rgba(2, 132, 199, 0.34);
+    }
+
+    .btn-glass {
       background: var(--cta-secondary-bg);
-      border: 1px solid var(--cta-secondary-border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       color: var(--cta-secondary-color);
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
+      border: 1px solid var(--cta-secondary-border);
+      border-radius: 12px;
+      box-shadow: var(--cta-secondary-shadow);
     }
 
-    .mobile-drawer {
-      display: none;
-      flex-direction: column;
-      gap: 12px;
-      padding: 16px 24px 24px;
-      border-top: 1px solid var(--glass-border);
-      background: var(--glass-bg-strong);
-      backdrop-filter: blur(14px);
+    .btn-glass:hover {
+      transform: translateY(-2px);
+      border-color: var(--glass-border-hover);
+      box-shadow: 0 8px 24px rgba(2, 132, 199, 0.16);
     }
 
-    .mobile-drawer.open {
-      display: flex;
+    .btn:active {
+      transform: scale(0.97) !important;
     }
 
-    .mobile-drawer a {
-      color: var(--text-secondary);
-      text-decoration: none;
-      font-weight: 400;
-      padding: 8px 0;
-      border-bottom: 1px solid var(--glass-border);
+    .btn-sm {
+      padding: 8px 16px;
+      font-size: 0.82rem;
     }
 
     /* =========================================
-       2. Hero Entrance Choreography
+       4. Universal Hyper-Speed Radial Zoom-Warp Transitions
     ========================================= */
-    .hero {
-      padding: 130px 0;
+    @keyframes warpOut {
+      0% { transform: scale(1); filter: blur(0px) brightness(1); opacity: 1; }
+      100% { transform: scale(2.4); filter: blur(18px) brightness(1.3); opacity: 0; }
     }
 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 56px;
+    @keyframes warpIn {
+      0% { transform: scale(0.65); filter: blur(14px); opacity: 0; }
+      100% { transform: scale(1); filter: blur(0px); opacity: 1; }
+    }
+
+    ::view-transition-old(page-content) {
+      animation: warpOut 650ms var(--ease-warp) forwards;
+    }
+
+    ::view-transition-new(page-content) {
+      animation: warpIn 650ms var(--ease-warp) forwards;
+    }
+
+    .page-view {
+      position: absolute;
+      inset: 0;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      display: none;
+      opacity: 0;
+      transform: scale(0.65);
+      filter: blur(14px);
+      will-change: opacity, transform, filter;
+      view-transition-name: page-content;
+      padding-top: 76px;
+    }
+
+    .page-view.active {
+      display: flex;
       align-items: center;
+      justify-content: center;
+      opacity: 1;
+      transform: scale(1);
+      filter: blur(0px);
     }
 
-    @keyframes heroSlideDown {
-      from { opacity: 0; transform: translate3d(0, -18px, 0); }
-      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    .page-view.warp-out {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      animation: warpOut 650ms var(--ease-warp) forwards;
     }
 
-    @keyframes heroClipUp {
-      from {
-        opacity: 0;
-        transform: translate3d(0, 34px, 0);
-        clip-path: inset(0 0 100% 0);
-      }
-      to {
-        opacity: 1;
-        transform: translate3d(0, 0, 0);
-        clip-path: inset(0 0 0% 0);
-      }
+    .page-view.warp-in {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: warpIn 650ms var(--ease-warp) forwards;
     }
 
-    @keyframes heroFadeUp {
-      from { opacity: 0; transform: translate3d(0, 20px, 0); }
-      to { opacity: 1; transform: translate3d(0, 0, 0); }
-    }
-
-    @keyframes heroPopIn {
-      from { opacity: 0; transform: scale(0.92) translate3d(0, 14px, 0); }
-      to { opacity: 1; transform: scale(1) translate3d(0, 0, 0); }
-    }
-
-    @keyframes heroDeviceFloatIn {
-      from { opacity: 0; transform: translate3d(0, 36px, 0) scale(0.96); }
-      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-    }
-
-    .hero-anim-badge {
-      opacity: 0;
-      animation: heroSlideDown 0.7s var(--ease-out-expo) 0ms forwards;
-    }
-
-    .hero-anim-title {
-      opacity: 0;
-      animation: heroClipUp 0.85s var(--ease-out-expo) 100ms forwards;
-    }
-
-    .hero-anim-sub {
-      opacity: 0;
-      animation: heroFadeUp 0.8s var(--ease-out-expo) 220ms forwards;
-    }
-
-    .hero-anim-ctas {
-      opacity: 0;
-      animation: heroPopIn 0.75s var(--ease-out-expo) 320ms forwards;
-    }
-
-    .hero-anim-trust {
-      opacity: 0;
-      animation: heroFadeUp 0.75s var(--ease-out-expo) 380ms forwards;
-    }
-
-    .hero-anim-showcase {
-      opacity: 0;
-      animation: heroDeviceFloatIn 0.9s var(--ease-out-expo) 400ms forwards;
+    /* =========================================
+       3. Page 1 (#view-home) — Stacked Hero & Single CTA
+    ========================================= */
+    .hero-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: start;
+      max-width: 640px;
+      gap: 22px;
     }
 
     .hero-badge {
@@ -996,8 +794,6 @@
       color: var(--text-accent);
       font-size: 0.82rem;
       font-weight: 400;
-      text-shadow: var(--text-shadow);
-      margin-bottom: 22px;
       box-shadow: var(--glass-shadow);
     }
 
@@ -1016,16 +812,10 @@
     }
 
     .hero-title {
-      font-size: clamp(1.75rem, 3.2vw, 2.65rem);
+      font-size: clamp(1.85rem, 3.4vw, 2.75rem);
       font-weight: 300;
       line-height: 1.28;
-      max-width: 540px;
-      margin-bottom: 20px;
       color: var(--text-primary);
-    }
-
-    html[dir="ltr"] .hero-title {
-      letter-spacing: 0.04em;
     }
 
     .hero-title .accent {
@@ -1036,1207 +826,50 @@
     }
 
     .hero-subtitle {
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       font-weight: 300;
       color: var(--text-secondary);
-      opacity: 1;
-      margin-bottom: 32px;
-      max-width: 440px;
-    }
-
-    .hero-ctas {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 32px;
-    }
-
-    .hero-trust {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .trust-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 12px;
-      border-radius: 10px;
-      background: var(--glass-bg);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--glass-border);
-      color: var(--text-secondary);
-      font-size: 0.8rem;
-      font-weight: 400;
-      box-shadow: var(--glass-shadow);
-    }
-
-    .trust-pill svg {
-      color: var(--cyan);
-      flex-shrink: 0;
-    }
-
-    /* Interactive 3D Dual-Device Hero Showcase + Levitation + Specular Sheen */
-    .hero-showcase {
-      position: relative;
-      perspective: 1200px;
-    }
-
-    .showcase-frame {
-      padding: 18px;
-      position: relative;
-      overflow: hidden;
-      transform-style: preserve-3d;
-      will-change: transform;
-    }
-
-    /* Specular Light-Sheen Sweep */
-    .showcase-sheen {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        115deg,
-        transparent 20%,
-        rgba(56, 189, 248, 0.08) 42%,
-        rgba(255, 255, 255, 0.16) 50%,
-        rgba(56, 189, 248, 0.08) 58%,
-        transparent 80%
-      );
-      transform: translateX(-120%);
-      transition: transform 0.85s var(--ease-out-expo);
-      pointer-events: none;
-      z-index: 6;
-    }
-
-    .showcase-frame:hover .showcase-sheen {
-      transform: translateX(120%);
-    }
-
-    .showcase-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-    }
-
-    .showcase-label {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--cyan);
-    }
-
-    .device-switch {
-      display: inline-flex;
-      background: var(--cta-secondary-bg);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--cta-secondary-border);
-      border-radius: 12px;
-      padding: 4px;
-      gap: 4px;
-      box-shadow: var(--cta-secondary-shadow);
-    }
-
-    .device-switch-btn {
-      position: relative;
-      overflow: hidden;
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--text-secondary);
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 400;
-      padding: 6px 12px;
-      border-radius: 9px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.25s ease;
-    }
-
-    .device-switch-btn:hover {
-      transform: translateY(-1px);
-      color: var(--text-primary);
-    }
-
-    .device-switch-btn.active {
-      background: var(--cta-primary-bg);
-      border-color: var(--cta-primary-border);
-      color: #FFFFFF;
-      text-shadow: var(--text-shadow);
-      box-shadow: var(--cta-primary-shadow);
-    }
-
-    .hero-stage {
-      position: relative;
-      min-height: 360px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--stage-bg);
-      border-radius: 14px;
-      border: 1px solid var(--glass-border);
-      padding: 20px;
-      overflow: hidden;
-      transform-style: preserve-3d;
-    }
-
-    @keyframes floatDesktop {
-      0%, 100% { transform: translate3d(0, 0, 0) rotateY(4deg); }
-      50% { transform: translate3d(0, -7px, 0) rotateY(2deg); }
-    }
-
-    @keyframes floatPhone {
-      0%, 100% { transform: translate3d(0, 0, 20px) rotateY(-6deg); }
-      50% { transform: translate3d(0, -10px, 24px) rotateY(-3deg); }
-    }
-
-    /* Browser Mockup */
-    .browser-mockup {
-      width: 100%;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      background: #060C1A;
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.7);
-      transition: all 0.45s var(--ease-out-expo);
-      will-change: transform, opacity;
-    }
-
-    .browser-bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 12px;
-      background: rgba(15, 23, 42, 0.95);
-      border-bottom: 1px solid rgba(56, 189, 248, 0.15);
-    }
-
-    .browser-dots {
-      display: flex;
-      gap: 5px;
-    }
-
-    .browser-dots span {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: rgba(148, 163, 184, 0.4);
-    }
-
-    .browser-dots span:first-child { background: #F87171; }
-    .browser-dots span:nth-child(2) { background: #FBBF24; }
-    .browser-dots span:nth-child(3) { background: #34D399; }
-
-    .browser-url {
-      flex: 1;
-      text-align: center;
-      font-family: var(--font-en-body);
-      font-size: 0.72rem;
-      color: var(--text-secondary);
-      background: rgba(3, 7, 18, 0.7);
-      padding: 3px 10px;
-      border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .browser-screen {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      overflow: hidden;
-      background: #030712;
-      position: relative;
-    }
-
-    .browser-screen img,
-    .phone-screen img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      display: block;
-    }
-
-    /* Android Phone Mockup */
-    .phone-mockup {
-      width: 210px;
-      border-radius: 28px;
-      padding: 8px;
-      background: linear-gradient(145deg, #1E293B, #090F1E);
-      border: 2px solid rgba(56, 189, 248, 0.45);
-      box-shadow: 0 25px 55px rgba(0, 0, 0, 0.8), 0 0 30px rgba(56, 189, 248, 0.25);
-      transition: all 0.45s var(--ease-out-expo);
-      position: relative;
-      will-change: transform, opacity;
-    }
-
-    .phone-notch {
-      width: 68px;
-      height: 12px;
-      background: #030712;
-      border-radius: 0 0 10px 10px;
-      margin: 0 auto 6px;
-      position: relative;
-    }
-
-    .phone-screen {
-      width: 100%;
-      aspect-ratio: 9 / 18;
-      border-radius: 18px;
-      overflow: hidden;
-      background: #030712;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    /* Dual mode positioning inside hero stage */
-    .hero-stage.mode-dual .browser-mockup {
-      width: 86%;
-      margin-inline-end: auto;
-      animation: floatDesktop 6s ease-in-out infinite;
-    }
-
-    .hero-stage.mode-dual .phone-mockup {
-      position: absolute;
-      width: 150px;
-      bottom: 14px;
-      inset-inline-end: 16px;
-      z-index: 3;
-      animation: floatPhone 5.2s ease-in-out infinite;
-    }
-
-    .hero-stage.mode-desktop .browser-mockup {
-      width: 100%;
-      transform: rotateY(0);
-    }
-
-    .hero-stage.mode-desktop .phone-mockup {
-      opacity: 0;
-      pointer-events: none;
-      transform: scale(0.8) translateY(20px);
-      position: absolute;
-    }
-
-    .hero-stage.mode-mobile .browser-mockup {
-      opacity: 0;
-      pointer-events: none;
-      transform: scale(0.85);
-      position: absolute;
-    }
-
-    .hero-stage.mode-mobile .phone-mockup {
-      width: 195px;
-      position: relative;
-      inset: auto;
-      opacity: 1;
-      transform: scale(1);
-    }
-
-    .showcase-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 14px;
-      font-size: 0.83rem;
-      color: var(--text-secondary);
-    }
-
-    .apk-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--success);
-      font-weight: 700;
-    }
-
-    /* =========================================
-       3. Live Stats Strip & Scroll Reveal
-    ========================================= */
-    .reveal {
-      opacity: 0;
-      transform: translate3d(0, 28px, 0);
-      transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
-      transition-delay: var(--reveal-delay, 0ms);
-      will-change: opacity, transform;
-    }
-
-    .reveal.is-visible {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-    }
-
-    .stats-strip {
-      padding: 20px 0 48px;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 28px;
-    }
-
-    .stat-card {
-      padding: 24px 18px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .stat-value {
-      font-family: var(--font-en-head);
-      font-size: clamp(1.55rem, 2.5vw, 2.1rem);
-      font-weight: 300;
-      letter-spacing: 0.04em;
-      background: var(--stat-gradient);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      text-shadow: var(--text-shadow);
-      line-height: 1.15;
-    }
-
-    .stat-label {
-      font-size: 0.82rem;
-      font-weight: 300;
-      color: var(--text-secondary);
-    }
-
-    /* =========================================
-       Section Headers & Wide Breathing Room
-    ========================================= */
-    .section {
-      padding: 110px 0;
-    }
-
-    .section-header {
-      text-align: center;
-      max-width: 620px;
-      margin: 0 auto 56px;
-    }
-
-    .section-kicker {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 400;
-      color: var(--text-accent);
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      text-shadow: var(--text-shadow);
-      margin-bottom: 10px;
-    }
-
-    .section-title {
-      font-size: clamp(1.35rem, 2.2vw, 1.85rem);
-      font-weight: 300;
-      line-height: 1.3;
-      margin-bottom: 14px;
-      color: var(--text-primary);
-    }
-
-    .section-desc {
-      color: var(--text-secondary);
-      font-size: 0.88rem;
-      font-weight: 300;
-    }
-
-    /* Filter Bar */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 48px;
-    }
-
-    .filter-btn {
-      position: relative;
-      overflow: hidden;
-      background: var(--cta-secondary-bg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--cta-secondary-border);
-      color: var(--cta-secondary-color);
-      font-family: inherit;
-      font-weight: 400;
-      font-size: 0.84rem;
-      padding: 8px 18px;
-      border-radius: 12px;
-      cursor: pointer;
-      box-shadow: var(--cta-secondary-shadow);
-      transition: all 0.25s ease;
-    }
-
-    .filter-btn:hover {
-      transform: translateY(-2px);
-      border-color: var(--glass-border-hover);
-      color: var(--text-primary);
-    }
-
-    .filter-btn.active {
-      background: var(--cta-primary-bg);
-      backdrop-filter: blur(14px) saturate(160%);
-      color: #FFFFFF;
-      border-color: var(--cta-primary-border);
-      text-shadow: var(--text-shadow);
-      box-shadow: var(--cta-primary-shadow);
-    }
-
-    /* =========================================
-       4. Store Cards & Hover Auto-Scroll Preview
-    ========================================= */
-    .stores-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 48px;
-    }
-
-    .store-card {
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .store-card.hidden-card {
-      display: none;
-    }
-
-    .store-preview-box {
-      position: relative;
-      border-radius: 14px;
-      overflow: hidden;
-      background: #E2E8F0;
-      border: 1px solid rgba(15, 23, 42, 0.08);
-      aspect-ratio: 16 / 10;
-    }
-
-    /* GPU-accelerated auto-scroll container on hover */
-    .store-preview-scroll-track {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .store-preview-desktop {
-      width: 100%;
-      height: auto;
-      min-height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      transform: translate3d(0, 0, 0);
-      transition: transform 3.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-      will-change: transform;
-      display: block;
-    }
-
-    .store-card:hover .store-preview-desktop {
-      transform: translate3d(0, var(--scroll-y, -18%), 0);
-    }
-
-    .store-preview-phone-float {
-      position: absolute;
-      bottom: 12px;
-      inset-inline-end: 12px;
-      width: 78px;
-      aspect-ratio: 9 / 17;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 2px solid rgba(56, 189, 248, 0.65);
-      background: #030712;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.85), 0 0 18px rgba(56, 189, 248, 0.35);
-      transition: transform 0.35s var(--ease-out-expo);
-      z-index: 2;
-    }
-
-    .store-card:hover .store-preview-phone-float {
-      transform: translate3d(0, -6px, 0) scale(1.04);
-    }
-
-    .store-preview-phone-float img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-    }
-
-    .store-niche-tag {
-      position: absolute;
-      top: 12px;
-      inset-inline-start: 12px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: var(--glass-bg-strong);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--glass-border);
-      color: var(--text-accent);
-      font-size: 0.78rem;
-      font-weight: 500;
-      z-index: 2;
-    }
-
-    .store-meta {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .store-name {
-      font-size: 1.15rem;
-      font-weight: 400;
-      color: var(--text-primary);
-      margin-bottom: 4px;
-    }
-
-    .store-desc {
-      font-size: 0.85rem;
-      font-weight: 300;
-      color: var(--text-secondary);
-    }
-
-    .store-features {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px 12px;
-      list-style: none;
-      padding: 12px 0;
-      border-top: 1px solid rgba(15, 23, 42, 0.08);
-      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
-    }
-
-    .store-features li {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-      font-weight: 300;
-    }
-
-    .store-features li svg {
-      color: var(--cyan);
-      flex-shrink: 0;
-    }
-
-    .store-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: auto;
-    }
-
-    /* Why NEXUS Feature Strip */
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 32px;
-    }
-
-    .feature-card {
-      padding: 26px 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .feature-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      color: var(--cyan);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 20px rgba(56, 189, 248, 0.18);
-    }
-
-    .feature-title {
-      font-size: 1.02rem;
-      font-weight: 400;
-    }
-
-    .feature-text {
-      font-size: 0.84rem;
-      font-weight: 300;
-      color: var(--text-secondary);
-    }
-
-    /* Pricing / Launch Bundle */
-    .pricing-card {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 36px;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 32px;
-      align-items: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .pricing-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      inset-inline-start: 0;
-      width: 100%;
-      height: 3px;
-      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
-    }
-
-    .pricing-list {
-      list-style: none;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 20px;
-    }
-
-    .pricing-list li {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.92rem;
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-
-    .pricing-list li svg {
-      color: var(--cyan);
-      flex-shrink: 0;
-    }
-
-    .pricing-box {
-      background: var(--surface-subtle);
-      border: 1px solid var(--glass-border);
-      border-radius: 16px;
-      padding: 26px;
-      text-align: center;
-      box-shadow: var(--glass-shadow);
-    }
-
-    .price-tag {
-      font-family: var(--font-en-head);
-      font-size: 2rem;
-      font-weight: 400;
-      color: var(--text-accent);
-      margin: 8px 0;
-    }
-
-    .price-note {
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-      margin-bottom: 20px;
-    }
-
-    /* Footer & Contact */
-    .footer {
-      border-top: 1px solid var(--glass-border);
-      padding: 48px 0 36px;
-      background: var(--glass-bg);
-      backdrop-filter: blur(14px) saturate(160%);
-      -webkit-backdrop-filter: blur(14px) saturate(160%);
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-      align-items: center;
-    }
-
-    .footer-links a {
-      color: var(--text-secondary);
-      text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 600;
-      transition: color 0.2s;
-    }
-
-    .footer-links a:hover {
-      color: var(--cyan);
-    }
-
-    /* =========================================
-       5. Modals (Spring Scale + Morph + Checkmark)
-    ========================================= */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: var(--modal-backdrop);
-      backdrop-filter: blur(0px);
-      -webkit-backdrop-filter: blur(0px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity 0.3s ease, backdrop-filter 0.35s ease, visibility 0.3s ease;
-    }
-
-    .modal-backdrop.open {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-    }
-
-    .modal-dialog {
-      width: 100%;
-      max-width: 980px;
-      max-height: 92vh;
-      overflow-y: auto;
-      background: var(--glass-bg-strong);
-      backdrop-filter: blur(18px) saturate(160%);
-      border: 1px solid var(--glass-border);
-      border-radius: 22px;
-      box-shadow: var(--glass-shadow);
-      padding: 24px;
-      position: relative;
-      transform: scale(0.92) translate3d(0, 24px, 0);
-      opacity: 0;
-      transition: transform 0.42s var(--ease-out-expo), opacity 0.32s ease;
-      will-change: transform, opacity;
-    }
-
-    .modal-backdrop.open .modal-dialog {
-      transform: scale(1) translate3d(0, 0, 0);
-      opacity: 1;
-    }
-
-    .modal-dialog-sm {
-      max-width: 600px;
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid rgba(56, 189, 248, 0.16);
-      margin-bottom: 20px;
-    }
-
-    .modal-close {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: var(--cta-secondary-bg);
-      border: 1px solid var(--cta-secondary-border);
-      color: var(--text-primary);
-      font-size: 1.25rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.2s;
-    }
-
-    .modal-close:hover {
-      border-color: var(--cyan);
-      color: var(--cyan);
-    }
-
-    /* Preview Modal Controls & Morphing Stage */
-    .preview-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .preview-stage {
-      background: var(--stage-bg);
-      border: 1px solid var(--glass-border);
-      border-radius: 16px;
-      padding: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 430px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    /* Morphing Device Frame inside Preview Modal */
-    .morph-frame {
-      width: 100%;
-      max-width: 780px;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1.5px solid rgba(56, 189, 248, 0.35);
-      background: #060C1A;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 32px rgba(56, 189, 248, 0.16);
-      transition: all 0.52s var(--ease-out-expo);
-      will-change: width, max-width, border-radius, padding;
-    }
-
-    .morph-frame.is-mobile {
-      max-width: 246px;
-      border-radius: 30px;
-      padding: 9px;
-      background: linear-gradient(145deg, #1E293B, #090F1E);
-      border: 2px solid rgba(56, 189, 248, 0.52);
-      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.85), 0 0 36px rgba(56, 189, 248, 0.28);
-    }
-
-    .morph-frame .browser-bar {
-      transition: all 0.35s ease;
-    }
-
-    .morph-frame.is-mobile .browser-bar {
-      display: none;
-    }
-
-    .morph-phone-notch {
-      display: none;
-      width: 72px;
-      height: 12px;
-      background: #030712;
-      border-radius: 0 0 10px 10px;
-      margin: 0 auto 7px;
-    }
-
-    .morph-frame.is-mobile .morph-phone-notch {
-      display: block;
-    }
-
-    .morph-viewport {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      overflow-y: auto;
-      overflow-x: hidden;
-      background: #030712;
-      position: relative;
-      scrollbar-width: thin;
-      scrollbar-color: rgba(56, 189, 248, 0.4) transparent;
-      transition: aspect-ratio 0.45s var(--ease-out-expo), border-radius 0.45s ease;
-    }
-
-    .morph-frame.is-mobile .morph-viewport {
-      aspect-ratio: 9 / 18;
-      border-radius: 20px;
-    }
-
-    .morph-viewport img {
-      width: 100%;
-      height: auto;
-      min-height: 100%;
-      display: block;
-      object-fit: cover;
-      object-position: top center;
-    }
-
-    .interactive-sandbox {
-      margin-top: 18px;
-      padding: 16px;
-      border-radius: 14px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--glass-border);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .sandbox-status {
-      font-size: 0.9rem;
-      color: var(--text-accent);
-      font-weight: 500;
-    }
-
-    /* Order Form & Checkmark Draw-in Animation */
-    .template-selector {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .template-option {
-      padding: 12px;
-      border-radius: 12px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--glass-border);
-      color: var(--text-primary);
-      cursor: pointer;
-      text-align: start;
-      font-family: inherit;
-      transition: all 0.2s ease;
-    }
-
-    .template-option.selected {
-      border-color: var(--cyan);
-      background: rgba(2, 132, 199, 0.12);
-      box-shadow: 0 0 14px rgba(2, 132, 199, 0.18);
-    }
-
-    .template-option strong {
-      display: block;
-      font-size: 0.95rem;
-    }
-
-    .template-option span {
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-    }
-
-    .form-group {
-      margin-bottom: 16px;
-    }
-
-    .form-label {
-      display: block;
-      font-size: 0.88rem;
-      font-weight: 500;
-      margin-bottom: 6px;
-      color: var(--text-secondary);
-    }
-
-    .form-input,
-    .form-select {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: var(--input-bg);
-      border: 1px solid var(--glass-border);
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 0.95rem;
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .form-input:focus,
-    .form-select:focus {
-      border-color: var(--cyan);
-      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16);
-    }
-
-    .order-preview-box {
-      background: var(--input-bg);
-      border: 1px dashed var(--glass-border-hover);
-      border-radius: 12px;
-      padding: 14px;
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-      white-space: pre-line;
-      margin-bottom: 16px;
-    }
-
-    .order-actions {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    /* Checkmark Success Banner */
-    .order-success-banner {
-      display: none;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 16px;
-      border-radius: 12px;
-      background: rgba(52, 211, 153, 0.12);
-      border: 1px solid rgba(52, 211, 153, 0.45);
-      color: var(--success);
-      font-weight: 700;
-      font-size: 0.9rem;
-      margin-bottom: 14px;
-      animation: heroFadeUp 0.4s var(--ease-out-expo) forwards;
-    }
-
-    .order-success-banner.visible {
-      display: flex;
-    }
-
-    .checkmark-svg {
-      width: 26px;
-      height: 26px;
-      flex-shrink: 0;
-    }
-
-    .checkmark-circle {
-      stroke: var(--success);
-      stroke-width: 2.2;
-      fill: none;
-      stroke-dasharray: 66;
-      stroke-dashoffset: 66;
-    }
-
-    .checkmark-path {
-      stroke: var(--success);
-      stroke-width: 2.5;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      fill: none;
-      stroke-dasharray: 24;
-      stroke-dashoffset: 24;
-    }
-
-    .order-success-banner.visible .checkmark-circle {
-      animation: drawStroke 0.45s ease-out forwards;
-    }
-
-    .order-success-banner.visible .checkmark-path {
-      animation: drawStroke 0.35s ease-out 0.25s forwards;
-    }
-
-    @keyframes drawStroke {
-      to { stroke-dashoffset: 0; }
-    }
-
-    /* Image Fallback State */
-    .img-fallback {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      height: 100%;
-      min-height: 180px;
-      background: linear-gradient(135deg, #071024 0%, #030712 100%);
-      color: var(--cyan);
-      font-size: 0.82rem;
-      font-weight: 700;
-      text-align: center;
-      padding: 12px;
-    }
-
-    /* =========================================
-       SPA Page Views & 650ms Hyper-Speed Radial Zoom-Warp
-    ========================================= */
-    #cosmic-stage { view-transition-name: cosmic-stage; }
-    .navbar { view-transition-name: navbar; }
-
-    @keyframes warpOut {
-      0% { transform: scale(1); filter: blur(0px) brightness(1); opacity: 1; }
-      100% { transform: scale(2.4); filter: blur(18px) brightness(1.35); opacity: 0; }
-    }
-
-    @keyframes warpIn {
-      0% { transform: scale(0.65); filter: blur(14px); opacity: 0; }
-      100% { transform: scale(1); filter: blur(0px); opacity: 1; }
-    }
-
-    ::view-transition-old(page-content) {
-      animation: warpOut 650ms cubic-bezier(0.7, 0, 0.2, 1) forwards;
-    }
-
-    ::view-transition-new(page-content) {
-      animation: warpIn 650ms cubic-bezier(0.7, 0, 0.2, 1) forwards;
-    }
-
-    .page-view {
-      display: none;
-      opacity: 0;
-      transform: scale(0.65);
-      filter: blur(14px);
-      will-change: opacity, transform, filter;
-      view-transition-name: page-content;
-    }
-
-    .page-view.active {
-      display: block;
-      opacity: 1;
-      transform: scale(1);
-      filter: blur(0px);
-    }
-
-    .page-view.warp-out {
-      display: block;
-      pointer-events: none;
-      animation: warpOut 650ms cubic-bezier(0.7, 0, 0.2, 1) forwards;
-    }
-
-    .page-view.warp-in {
-      display: block;
-      animation: warpIn 650ms cubic-bezier(0.7, 0, 0.2, 1) forwards;
-    }
-
-    /* Asymmetric Split Hero (Page 1) */
-    .hero-split {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 48px;
-      min-height: 44vh;
-    }
-
-    .hero-copy {
-      flex: 1;
-      max-width: 580px;
-      text-align: start;
-    }
-
-    .hero-cta-slot {
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      max-width: 520px;
     }
 
     .hero-free-btn {
-      padding: 16px 34px;
-      font-size: 1.05rem;
-      border-radius: 16px;
+      padding: 15px 32px;
+      font-size: 1rem;
+      border-radius: 14px;
     }
 
-    @media (max-width: 820px) {
-      .hero-split {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 32px;
-      }
+    /* =========================================
+       5. Immersive Live Preview Studio (#view-preview)
+    ========================================= */
+    #view-preview {
+      padding: 24px 28px;
     }
 
-    /* Page 2: Full-Viewport Preview Studio & Hovering Sidebar */
-    .preview-studio {
-      padding: 18px 0 42px;
-      min-height: calc(100vh - 76px);
+    .preview-back-float {
+      position: fixed;
+      top: 24px;
+      inset-inline-start: 28px;
+      z-index: 60;
     }
 
     .studio-layout {
       display: flex;
-      gap: 36px;
-      height: calc(100vh - 110px);
-      min-height: 540px;
-      align-items: stretch;
+      gap: 32px;
+      width: 100%;
+      max-width: 1260px;
+      height: calc(100vh - 48px);
+      align-items: center;
+      padding-top: 42px;
     }
 
-    /* Floating Scrollable Borderless Template Sidebar */
     .preview-sidebar {
       width: 240px;
       flex-shrink: 0;
+      max-height: calc(100vh - 120px);
+      overflow-y: auto;
       background: transparent;
       border: none;
-      overflow-y: auto;
-      padding: 18px 6px;
+      padding: 16px 4px;
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -2245,11 +878,6 @@
 
     .preview-sidebar::-webkit-scrollbar {
       display: none;
-    }
-
-    .sidebar-back-btn {
-      align-self: flex-start;
-      margin-bottom: 10px;
     }
 
     .sidebar-tpl-item {
@@ -2263,7 +891,6 @@
       color: var(--text-secondary);
       font-family: inherit;
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease, text-shadow 0.25s ease;
-      transform-origin: center;
       will-change: transform;
     }
 
@@ -2312,13 +939,11 @@
       transform: scaleY(1);
     }
 
-    /* Full-Space Preview Stage + Two Floating Controls */
     .preview-stage-wrap {
       flex: 1;
       height: 100%;
       display: flex;
       flex-direction: column;
-      gap: 14px;
       min-width: 0;
     }
 
@@ -2329,158 +954,398 @@
       flex-direction: column;
       justify-content: space-between;
       min-height: 0;
-    }
-
-    .studio-stage-card .hero-stage {
-      flex: 1;
-      min-height: 0;
-      height: 100%;
+      overflow: hidden;
     }
 
     .studio-two-controls {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
+      margin-bottom: 12px;
       flex-wrap: wrap;
     }
 
-    /* Full Interactive Real Preview Mode */
+    .showcase-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 400;
+      color: var(--text-accent);
+    }
+
+    .hero-stage {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--stage-bg);
+      border-radius: 14px;
+      border: 1px solid var(--glass-border);
+      padding: 18px;
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    .browser-mockup {
+      width: 100%;
+      max-width: 780px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--glass-border);
+      background: #060C1A;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+      transition: all 0.45s var(--ease-out-expo);
+    }
+
+    .browser-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: rgba(15, 23, 42, 0.95);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.15);
+    }
+
+    .browser-dots { display: flex; gap: 5px; }
+    .browser-dots span { width: 8px; height: 8px; border-radius: 50%; }
+    .browser-dots span:first-child { background: #F87171; }
+    .browser-dots span:nth-child(2) { background: #FBBF24; }
+    .browser-dots span:nth-child(3) { background: #34D399; }
+
+    .browser-url {
+      flex: 1;
+      text-align: center;
+      font-family: var(--font-en-body);
+      font-size: 0.72rem;
+      color: #94A3B8;
+      background: rgba(3, 7, 18, 0.7);
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    .browser-screen {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: calc(100vh - 220px);
+      overflow: hidden;
+      background: #030712;
+    }
+
+    .browser-screen img,
+    .phone-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .phone-mockup {
+      width: 220px;
+      max-height: calc(100vh - 180px);
+      border-radius: 28px;
+      padding: 8px;
+      background: linear-gradient(145deg, #1E293B, #090F1E);
+      border: 2px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 25px 55px rgba(0, 0, 0, 0.65);
+      transition: all 0.45s var(--ease-out-expo);
+    }
+
+    .phone-notch {
+      width: 64px;
+      height: 10px;
+      background: #030712;
+      border-radius: 0 0 10px 10px;
+      margin: 0 auto 6px;
+    }
+
+    .phone-screen {
+      width: 100%;
+      aspect-ratio: 9 / 17;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #030712;
+    }
+
+    .hero-stage.mode-desktop .phone-mockup { display: none; }
+    .hero-stage.mode-mobile .browser-mockup { display: none; }
+
     .studio-stage-card.real-preview-fullscreen {
       position: fixed;
-      inset: 16px;
+      inset: 14px;
       z-index: 120;
       height: auto;
-      padding: 20px;
       background: var(--glass-bg-strong);
       backdrop-filter: blur(22px) saturate(160%);
     }
 
-    .real-preview-exit {
-      display: none;
+    .real-preview-exit { display: none; }
+    .studio-stage-card.real-preview-fullscreen .real-preview-exit { display: inline-flex; }
+
+    /* =========================================
+       Compact 100vh Sub-Views (#packages, #apps, #features, #workflow, #faq, #contact, #cart)
+    ========================================= */
+    .view-inner {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 28px;
     }
 
-    .studio-stage-card.real-preview-fullscreen .real-preview-exit {
-      display: inline-flex;
+    .view-header {
+      text-align: center;
+      margin-bottom: 28px;
     }
 
-    @media (max-width: 900px) {
-      .studio-layout {
-        flex-direction: column;
-        height: auto;
-      }
-      .preview-sidebar {
-        width: 100%;
-        flex-direction: row;
-        overflow-x: auto;
-        padding: 8px 4px;
-      }
-      .sidebar-tpl-item:hover,
-      .sidebar-tpl-item.active,
-      html[dir="rtl"] .sidebar-tpl-item:hover,
-      html[dir="rtl"] .sidebar-tpl-item.active {
-        transform: scale(1.04) translateY(-2px);
-      }
-      .studio-stage-card .hero-stage {
-        min-height: 360px;
-      }
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 400;
+      color: var(--text-accent);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 6px;
     }
 
-    /* Workflow & FAQ Sections */
-    .workflow-grid {
+    .section-title {
+      font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+      font-weight: 300;
+      color: var(--text-primary);
+    }
+
+    .section-desc {
+      font-size: 0.86rem;
+      font-weight: 300;
+      color: var(--text-secondary);
+      margin-top: 6px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 28px;
+      gap: 24px;
     }
 
-    .workflow-step {
-      padding: 28px 24px;
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .compact-card {
+      padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
-    .step-num {
-      font-family: var(--font-en-head);
+    .pkg-thumb {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      background: #050B18;
+      border: 1px solid var(--glass-border);
+    }
+
+    .pkg-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .pkg-title {
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--text-primary);
+    }
+
+    .pkg-desc {
       font-size: 0.8rem;
-      font-weight: 500;
-      letter-spacing: 0.1em;
+      font-weight: 300;
+      color: var(--text-secondary);
+    }
+
+    .pkg-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid var(--glass-border);
       color: var(--text-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .faq-list {
-      max-width: 780px;
+      max-width: 760px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .faq-item {
-      padding: 18px 22px;
+      padding: 16px 20px;
     }
 
     .faq-item summary {
       cursor: pointer;
       list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       font-weight: 400;
       color: var(--text-primary);
     }
 
-    .faq-item summary::-webkit-details-marker {
-      display: none;
-    }
+    .faq-item summary::-webkit-details-marker { display: none; }
 
     .faq-answer {
-      margin-top: 10px;
-      font-size: 0.86rem;
+      margin-top: 8px;
+      font-size: 0.84rem;
       font-weight: 300;
       color: var(--text-secondary);
-      line-height: 1.7;
+    }
+
+    /* Order / Cart View (#view-cart) */
+    .cart-card {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .template-selector {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .template-option {
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      cursor: pointer;
+      text-align: start;
+      font-family: inherit;
+      font-size: 0.8rem;
+      transition: all 0.2s ease;
+    }
+
+    .template-option.selected {
+      border-color: var(--text-accent);
+      background: rgba(2, 132, 199, 0.12);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .form-input,
+    .form-select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--input-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .order-preview-box {
+      background: var(--input-bg);
+      border: 1px dashed var(--glass-border-hover);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      white-space: pre-line;
+      margin-bottom: 14px;
+    }
+
+    .order-actions {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .order-success-banner {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: var(--success);
+      font-size: 0.84rem;
+      margin-bottom: 12px;
+    }
+
+    .order-success-banner.visible { display: flex; }
+
+    .img-fallback {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #071024 0%, #030712 100%);
+      color: #38BDF8;
+      font-size: 0.8rem;
+      text-align: center;
+      padding: 10px;
     }
 
     /* Responsive */
-    @media (max-width: 1024px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .features-grid, .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .pricing-card { grid-template-columns: 1fr; }
-    }
-
     @media (max-width: 960px) {
       .nav-links, .nav-contact-link { display: none; }
       .mobile-menu-btn { display: inline-flex; }
       .nav-actions { gap: 12px; }
-      .stores-grid, .workflow-grid { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: 1fr; }
+      .studio-layout { flex-direction: column; height: auto; padding-top: 48px; }
+      .preview-sidebar { width: 100%; flex-direction: row; overflow-x: auto; max-height: none; }
+      .template-selector { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
-    @media (max-width: 560px) {
-      .features-grid, .stats-grid, .pricing-list, .store-actions, .template-selector, .order-actions {
-        grid-template-columns: 1fr;
-      }
-      .hero-stage.mode-dual .phone-mockup { width: 112px; }
-      .store-features { grid-template-columns: 1fr; }
+    @media (max-width: 600px) {
+      .grid-4, .grid-2, .form-row, .order-actions { grid-template-columns: 1fr; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      #nebula-bg, #aurora-pulse, .pulse-dot, .hero-stage.mode-dual .browser-mockup, .hero-stage.mode-dual .phone-mockup {
-        animation: none !important;
-      }
-      .hero-anim-badge, .hero-anim-title, .hero-anim-sub, .hero-anim-ctas, .hero-anim-trust, .hero-anim-showcase, .reveal {
-        opacity: 1 !important;
-        transform: none !important;
-        clip-path: none !important;
-        animation: none !important;
-      }
+      #nebula-bg, #aurora-pulse, .pulse-dot { animation: none !important; }
       * { transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
-<body id="top">
+<body>
   <!-- Multi-Layer Interactive Cosmic Background -->
   <div id="cosmic-stage" aria-hidden="true">
     <div id="nebula-parallax">
@@ -2491,440 +1356,402 @@
     <div id="cosmic-vignette"></div>
   </div>
 
-  <div class="page-wrapper">
-    <!-- Sticky Glass Navbar + Scroll Progress Indicator -->
-    <header class="navbar">
-      <div class="scroll-progress-track" aria-hidden="true">
-        <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  <!-- Floating Borderless Top Bar (Auto-Hides on #view-preview) -->
+  <header class="navbar" id="mainNavbar">
+    <div class="container">
+      <div class="nav-inner">
+        <div class="nav-left-cluster">
+          <a href="#home" class="brand" onclick="event.preventDefault(); navigateToView('home');" aria-label="NEXUS Home">
+            <img class="brand-logo-img" src="./assets/nexus-logo.png" alt="NEXUS" />
+          </a>
+
+          <nav aria-label="Primary Navigation">
+            <ul class="nav-links">
+              <li class="nav-item">
+                <button type="button" class="nav-link-btn" onclick="toggleNavDropdown(this)" aria-expanded="false">
+                  <span data-i18n="nav_packages">الباقات الجاهزة</span>
+                  <svg class="nav-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="nav-dropdown">
+                  <button type="button" class="dropdown-item" onclick="closeNavDropdowns(); navigateToView('preview', { store: 'black-code' });">
+                    <strong>Black Code Store</strong>
+                    <span data-i18n="niche_fashion">أزياء & Streetwear</span>
+                  </button>
+                  <button type="button" class="dropdown-item" onclick="closeNavDropdowns(); navigateToView('preview', { store: 'veloura' });">
+                    <strong>Veloura</strong>
+                    <span data-i18n="niche_beauty">تجميل & Skincare</span>
+                  </button>
+                  <button type="button" class="dropdown-item" onclick="closeNavDropdowns(); navigateToView('preview', { store: 'techpulse' });">
+                    <strong>TechPulse Store</strong>
+                    <span data-i18n="niche_tech">إلكترونيات & Gaming</span>
+                  </button>
+                  <button type="button" class="dropdown-item" onclick="closeNavDropdowns(); navigateToView('preview', { store: 'bistro' });">
+                    <strong>Bistro Express</strong>
+                    <span data-i18n="niche_food">مطاعم & Fast Food</span>
+                  </button>
+                  <button type="button" class="dropdown-item" onclick="closeNavDropdowns(); navigateToView('packages');">
+                    <strong data-i18n="nav_view_all_pkg">عرض كل الباقات</strong>
+                  </button>
+                </div>
+              </li>
+
+              <li class="nav-item">
+                <button type="button" class="nav-link-btn" onclick="toggleNavDropdown(this)" aria-expanded="false">
+                  <span data-i18n="nav_apps">تطبيقات أندرويد</span>
+                  <svg class="nav-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="nav-dropdown">
+                  <button type="button" class="dropdown-item" onclick="closeNavDropdowns(); navigateToView('preview', { store: 'black-code', device: 'mobile' });">
+                    <strong data-i18n="apk_storefront_title">تطبيق المتجر للزبائن (Storefront APK)</strong>
+                    <span data-i18n="apk_storefront_sub">تصفح سريع، سلة، وإشعارات العروض</span>
+                  </button>
+                  <button type="button" class="dropdown-item" onclick="closeNavDropdowns(); navigateToView('apps');">
+                    <strong data-i18n="apk_admin_title">تطبيق لوحة التحكم (Admin Panel APK)</strong>
+                    <span data-i18n="apk_admin_sub">إدارة المنتجات والطلبات وتأكيد COD</span>
+                  </button>
+                </div>
+              </li>
+
+              <li><a href="#features" onclick="event.preventDefault(); navigateToView('features');" data-i18n="nav_features">المميزات</a></li>
+              <li><a href="#workflow" onclick="event.preventDefault(); navigateToView('workflow');" data-i18n="nav_workflow">كيف يعمل</a></li>
+              <li><a href="#faq" onclick="event.preventDefault(); navigateToView('faq');" data-i18n="nav_faq">الأسئلة</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="nav-actions">
+          <a href="#contact" class="nav-contact-link" onclick="event.preventDefault(); navigateToView('contact');" data-i18n="nav_contact">تواصل معنا</a>
+
+          <button type="button" class="lang-toggle" id="langToggle" aria-label="Switch Language">
+            <span class="lang-pill active" id="pillAr">AR</span>
+            <span class="lang-pill" id="pillEn">EN</span>
+          </button>
+
+          <button type="button" class="nav-icon-btn" id="themeToggle" aria-label="Toggle Light/Dark Theme" title="Toggle Theme">
+            <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
+
+          <button type="button" class="nav-icon-btn" id="searchToggleBtn" aria-label="Search Packages" title="Search">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+
+          <button type="button" class="nav-icon-btn" id="cartToggleBtn" onclick="navigateToView('cart');" aria-label="Quick Order" title="Order">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            <span class="cart-badge" id="cartBadge">1</span>
+          </button>
+
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
       </div>
+    </div>
 
+    <div class="nav-search-bar" id="navSearchBar">
       <div class="container">
-        <div class="nav-inner">
-          <div class="nav-left-cluster">
-            <a href="#home" class="brand" onclick="event.preventDefault(); navigateToPage('home');" aria-label="NEXUS Home">
-              <img class="brand-logo-img" src="./assets/nexus-logo.png" alt="NEXUS" />
-            </a>
-
-            <nav aria-label="Primary Navigation">
-              <ul class="nav-links">
-                <li class="nav-item">
-                  <button type="button" class="nav-link-btn" onclick="toggleNavDropdown(this)" aria-expanded="false">
-                    <span data-i18n="nav_packages">الباقات الجاهزة</span>
-                    <svg class="nav-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                  </button>
-                  <div class="nav-dropdown">
-                    <a href="#pkg-black-code" class="dropdown-item" onclick="event.preventDefault(); jumpToPackage('pkg-black-code')">
-                      <strong>Black Code Store</strong>
-                      <span data-i18n="niche_fashion">أزياء & Streetwear</span>
-                    </a>
-                    <a href="#pkg-veloura" class="dropdown-item" onclick="event.preventDefault(); jumpToPackage('pkg-veloura')">
-                      <strong>Veloura</strong>
-                      <span data-i18n="niche_beauty">تجميل & Skincare</span>
-                    </a>
-                    <a href="#pkg-techpulse" class="dropdown-item" onclick="event.preventDefault(); jumpToPackage('pkg-techpulse')">
-                      <strong>TechPulse Store</strong>
-                      <span data-i18n="niche_tech">إلكترونيات & Gaming</span>
-                    </a>
-                    <a href="#pkg-bistro" class="dropdown-item" onclick="event.preventDefault(); jumpToPackage('pkg-bistro')">
-                      <strong>Bistro Express</strong>
-                      <span data-i18n="niche_food">مطاعم & Fast Food</span>
-                    </a>
-                  </div>
-                </li>
-
-                <li class="nav-item">
-                  <button type="button" class="nav-link-btn" onclick="toggleNavDropdown(this)" aria-expanded="false">
-                    <span data-i18n="nav_apps">تطبيقات أندرويد</span>
-                    <svg class="nav-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                  </button>
-                  <div class="nav-dropdown">
-                    <button type="button" class="dropdown-item" onclick="closeNavDropdowns(); navigateToPage('preview', 'black-code', true, 'mobile');">
-                      <strong data-i18n="apk_storefront_title">تطبيق المتجر للزبائن (Storefront APK)</strong>
-                      <span data-i18n="apk_storefront_sub">تصفح سريع، سلة، وإشعارات العروض</span>
-                    </button>
-                    <button type="button" class="dropdown-item" onclick="closeNavDropdowns(); scrollToHomeSection('#features');">
-                      <strong data-i18n="apk_admin_title">تطبيق لوحة التحكم (Admin Panel APK)</strong>
-                      <span data-i18n="apk_admin_sub">إدارة المنتجات والطلبات وتأكيد COD</span>
-                    </button>
-                  </div>
-                </li>
-
-                <li><a href="#preview" onclick="event.preventDefault(); navigateToPage('preview');" data-i18n="btn_live_preview">معاينة حية</a></li>
-                <li><a href="#features" onclick="event.preventDefault(); scrollToHomeSection('#features');" data-i18n="nav_features">المميزات</a></li>
-                <li><a href="#workflow" onclick="event.preventDefault(); scrollToHomeSection('#workflow');" data-i18n="nav_workflow">كيف يعمل</a></li>
-                <li><a href="#faq" onclick="event.preventDefault(); scrollToHomeSection('#faq');" data-i18n="nav_faq">الأسئلة</a></li>
-              </ul>
-            </nav>
-          </div>
-
-          <div class="nav-actions">
-            <a href="#contact" class="nav-contact-link" onclick="openOrderModal()" data-i18n="nav_contact">تواصل معنا</a>
-
-            <button type="button" class="lang-toggle" id="langToggle" aria-label="Switch Language">
-              <span class="lang-pill active" id="pillAr">AR</span>
-              <span class="lang-pill" id="pillEn">EN</span>
-            </button>
-
-            <button type="button" class="nav-icon-btn" id="themeToggle" aria-label="Toggle Light/Dark Theme" title="Toggle Theme">
-              <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-              </svg>
-              <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="5"></circle>
-                <line x1="12" y1="1" x2="12" y2="3"></line>
-                <line x1="12" y1="21" x2="12" y2="23"></line>
-                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                <line x1="1" y1="12" x2="3" y2="12"></line>
-                <line x1="21" y1="12" x2="23" y2="12"></line>
-                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-              </svg>
-            </button>
-
-            <button type="button" class="nav-icon-btn" id="searchToggleBtn" aria-label="Search Packages" title="Search">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
-            </button>
-
-            <button type="button" class="nav-icon-btn" id="cartToggleBtn" onclick="openOrderModal()" aria-label="Quick Order" title="Order">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="9" cy="21" r="1"></circle>
-                <circle cx="20" cy="21" r="1"></circle>
-                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-              </svg>
-              <span class="cart-badge" id="cartBadge">1</span>
-            </button>
-
-            <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <line x1="3" y1="6" x2="21" y2="6"></line>
-                <line x1="3" y1="12" x2="21" y2="12"></line>
-                <line x1="3" y1="18" x2="21" y2="18"></line>
-              </svg>
-            </button>
+        <div class="nav-search-inner">
+          <input type="text" class="nav-search-input" id="navSearchInput" data-i18n-placeholder="search_ph" placeholder="ابحث عن باقة: Black Code، Veloura، TechPulse، Bistro..." oninput="filterSearchPackages()" />
+          <div class="nav-search-results" id="navSearchResults">
+            <button type="button" class="btn btn-glass btn-sm" onclick="navigateToView('preview', { store: 'black-code' })">Black Code</button>
+            <button type="button" class="btn btn-glass btn-sm" onclick="navigateToView('preview', { store: 'veloura' })">Veloura</button>
+            <button type="button" class="btn btn-glass btn-sm" onclick="navigateToView('preview', { store: 'techpulse' })">TechPulse</button>
+            <button type="button" class="btn btn-glass btn-sm" onclick="navigateToView('preview', { store: 'bistro' })">Bistro Express</button>
           </div>
         </div>
       </div>
+    </div>
 
-      <!-- Slim Dropdown Search Bar -->
-      <div class="nav-search-bar" id="navSearchBar">
-        <div class="container">
-          <div class="nav-search-inner">
-            <input type="text" class="nav-search-input" id="navSearchInput" data-i18n-placeholder="search_ph" placeholder="ابحث عن باقة: Black Code، Veloura، TechPulse، Bistro..." oninput="filterSearchPackages()" />
-            <div class="nav-search-results" id="navSearchResults">
-              <button type="button" class="btn btn-glass btn-sm" onclick="jumpToPackage('pkg-black-code')">Black Code</button>
-              <button type="button" class="btn btn-glass btn-sm" onclick="jumpToPackage('pkg-veloura')">Veloura</button>
-              <button type="button" class="btn btn-glass btn-sm" onclick="jumpToPackage('pkg-techpulse')">TechPulse</button>
-              <button type="button" class="btn btn-glass btn-sm" onclick="jumpToPackage('pkg-bistro')">Bistro Express</button>
-            </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#packages" data-i18n="nav_packages" onclick="event.preventDefault(); closeMobileMenu(); navigateToView('packages');">الباقات الجاهزة</a>
+      <a href="#apps" data-i18n="nav_apps" onclick="event.preventDefault(); closeMobileMenu(); navigateToView('apps');">تطبيقات أندرويد</a>
+      <a href="#features" data-i18n="nav_features" onclick="event.preventDefault(); closeMobileMenu(); navigateToView('features');">المميزات</a>
+      <a href="#workflow" data-i18n="nav_workflow" onclick="event.preventDefault(); closeMobileMenu(); navigateToView('workflow');">كيف يعمل</a>
+      <a href="#faq" data-i18n="nav_faq" onclick="event.preventDefault(); closeMobileMenu(); navigateToView('faq');">الأسئلة</a>
+      <a href="#contact" data-i18n="nav_contact" onclick="event.preventDefault(); closeMobileMenu(); navigateToView('contact');">تواصل معنا</a>
+    </div>
+  </header>
+
+  <!-- Zero-Scroll 100vh Multi-View SPA Container -->
+  <div class="spa-viewport">
+    <!-- VIEW 1: Home (Stacked Hero + Single Free Live Preview CTA) -->
+    <main id="view-home" class="page-view active" aria-hidden="false">
+      <div class="container">
+        <div class="hero-stack">
+          <div class="hero-badge">
+            <span class="pulse-dot"></span>
+            <span data-i18n="hero_badge">جاهز للإطلاق خلال 48 ساعة • مخصص للسوق الجزائري</span>
           </div>
+
+          <h1 class="hero-title">
+            <span class="accent" data-i18n="hero_title">امتلك متجرك الإلكتروني + تطبيق أندرويد متكامل في 48 ساعة</span>
+          </h1>
+
+          <p class="hero-subtitle" data-i18n="hero_subtitle">
+            مواقع تجارة إلكترونية احترافية مع تطبيق أندرويد أصلي خاص بمتجرك، مجهزة بالكامل للدفع الإلكتروني وبريدي موب / CCP، الدفع عند الاستلام (COD)، والربط المباشر مع شركات التوصيل Yalidine و ZR Express.
+          </p>
+
+          <button type="button" class="btn btn-primary hero-free-btn" onclick="navigateToView('preview', { store: 'black-code' })">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            <span data-i18n="btn_free_preview">المعاينة الحرة</span>
+          </button>
         </div>
       </div>
+    </main>
 
-      <div class="mobile-drawer" id="mobileDrawer">
-        <a href="#stores" data-i18n="nav_packages" onclick="event.preventDefault(); closeMobileMenu(); scrollToHomeSection('#stores');">الباقات الجاهزة</a>
-        <a href="#preview" data-i18n="btn_live_preview" onclick="event.preventDefault(); closeMobileMenu(); navigateToPage('preview');">معاينة حية</a>
-        <a href="#features" data-i18n="nav_features" onclick="event.preventDefault(); closeMobileMenu(); scrollToHomeSection('#features');">المميزات</a>
-        <a href="#workflow" data-i18n="nav_workflow" onclick="event.preventDefault(); closeMobileMenu(); scrollToHomeSection('#workflow');">كيف يعمل</a>
-        <a href="#faq" data-i18n="nav_faq" onclick="event.preventDefault(); closeMobileMenu(); scrollToHomeSection('#faq');">الأسئلة الشائعة</a>
-        <a href="#contact" data-i18n="nav_contact" onclick="closeMobileMenu(); openOrderModal();">تواصل معنا</a>
-      </div>
-    </header>
+    <!-- VIEW 2: Immersive Live Preview Studio (Top Bar Auto-Hidden) -->
+    <section id="view-preview" class="page-view" aria-hidden="true">
+      <button type="button" class="btn btn-glass btn-sm preview-back-float" onclick="navigateToView('home')" data-i18n="btn_back_home">← الرئيسية</button>
 
-    <!-- PAGE 1: Home / Landing Hero & Overview -->
-    <main id="page-home" class="page-view active">
-    <!-- Hero Section (Asymmetric Split, Single Free Live Preview CTA) -->
-    <section class="hero">
-      <div class="container">
-        <div class="hero-split">
-          <div class="hero-copy">
-            <div class="hero-badge hero-anim-badge">
-              <span class="pulse-dot"></span>
-              <span data-i18n="hero_badge">جاهز للإطلاق خلال 48 ساعة • مخصص للسوق الجزائري</span>
+      <div class="studio-layout">
+        <!-- Floating Borderless Scrollable Template Sidebar -->
+        <aside class="preview-sidebar" id="previewSidebar" aria-label="Store Templates">
+          <button type="button" class="sidebar-tpl-item active" data-pkg-key="black-code" onclick="switchPreviewStore('black-code')">
+            <strong>Black Code Store</strong>
+            <span data-i18n="niche_fashion">أزياء & Streetwear</span>
+          </button>
+          <button type="button" class="sidebar-tpl-item" data-pkg-key="veloura" onclick="switchPreviewStore('veloura')">
+            <strong>Veloura</strong>
+            <span data-i18n="niche_beauty">تجميل & Skincare</span>
+          </button>
+          <button type="button" class="sidebar-tpl-item" data-pkg-key="techpulse" onclick="switchPreviewStore('techpulse')">
+            <strong>TechPulse Store</strong>
+            <span data-i18n="niche_tech">إلكترونيات & Gaming</span>
+          </button>
+          <button type="button" class="sidebar-tpl-item" data-pkg-key="bistro" onclick="switchPreviewStore('bistro')">
+            <strong>Bistro Express</strong>
+            <span data-i18n="niche_food">مطاعم & Fast Food</span>
+          </button>
+        </aside>
+
+        <!-- Full-Viewport Preview Stage + Two Floating Controls -->
+        <div class="preview-stage-wrap">
+          <div class="glass-card studio-stage-card" id="studioStageCard">
+            <div class="studio-two-controls">
+              <div class="showcase-label">
+                <span class="pulse-dot"></span>
+                <span id="studioStoreTitle">Black Code Store</span>
+              </div>
+
+              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-glass btn-sm" id="studioAppWebBtn" onclick="toggleStudioAppWeb()">
+                  <span id="studioAppWebLabel">App / Web</span>
+                </button>
+                <button type="button" class="btn btn-primary btn-sm" id="studioRealPreviewBtn" onclick="toggleRealPreview(true)">
+                  <span data-i18n="btn_real_preview">معاينة حقيقية</span>
+                </button>
+                <button type="button" class="btn btn-glass btn-sm real-preview-exit" onclick="toggleRealPreview(false)" aria-label="Exit Full Preview">×</button>
+              </div>
             </div>
 
-            <h1 class="hero-title hero-anim-title">
-              <span class="accent" data-i18n="hero_title">امتلك متجرك الإلكتروني + تطبيق أندرويد متكامل في 48 ساعة</span>
-            </h1>
+            <div class="hero-stage mode-desktop" id="heroStage">
+              <div class="browser-mockup">
+                <div class="browser-bar">
+                  <div class="browser-dots"><span></span><span></span><span></span></div>
+                  <div class="browser-url" id="studioBrowserUrl">https://blackcode.nexus-store.com</div>
+                </div>
+                <div class="browser-screen">
+                  <img id="studioDesktopImg" src="./assets/black-code_app1_Windows.jpg" alt="Desktop Storefront Preview" onerror="handleImgError(this, 'Desktop Preview')" />
+                </div>
+              </div>
 
-            <p class="hero-subtitle hero-anim-sub" data-i18n="hero_subtitle">
-              مواقع تجارة إلكترونية احترافية مع تطبيق أندرويد أصلي خاص بمتجرك، مجهزة بالكامل للدفع الإلكتروني وبريدي موب / CCP، الدفع عند الاستلام (COD)، والربط المباشر مع شركات التوصيل Yalidine و ZR Express.
-            </p>
-          </div>
-
-          <div class="hero-cta-slot hero-anim-ctas">
-            <button type="button" class="btn btn-primary btn-beam magnetic-btn hero-free-btn" onclick="navigateToPage('preview', 'black-code')">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polygon points="5 3 19 12 5 21 5 3"></polygon>
-              </svg>
-              <span data-i18n="btn_free_preview">المعاينة الحرة</span>
-            </button>
+              <div class="phone-mockup">
+                <div class="phone-notch"></div>
+                <div class="phone-screen">
+                  <img id="studioMobileImg" src="./assets/black-code_app1_phone.jpg" alt="Android App Preview" onerror="handleImgError(this, 'Android APK')" />
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Live Animated Stats Strip -->
-    <section class="stats-strip" aria-label="Key Metrics">
-      <div class="container">
-        <div class="stats-grid">
-          <div class="glass-card spotlight-card stat-card reveal" style="--reveal-delay: 0ms;">
-            <div class="stat-value"><span class="count-up" data-target="48" data-suffix="h">0h</span></div>
-            <div class="stat-label" data-i18n="stat_1">تسليم وتشغيل المتجر</div>
-          </div>
-          <div class="glass-card spotlight-card stat-card reveal" style="--reveal-delay: 90ms;">
-            <div class="stat-value"><span class="count-up" data-target="100" data-suffix="%">0%</span></div>
-            <div class="stat-label" data-i18n="stat_2">تطبيق أندرويد خاص بيك</div>
-          </div>
-          <div class="glass-card spotlight-card stat-card reveal" style="--reveal-delay: 180ms;">
-            <div class="stat-value"><span class="count-up" data-target="58" data-suffix="">0</span></div>
-            <div class="stat-label" data-i18n="stat_3">ولاية جاهزة للتوصيل COD</div>
-          </div>
-          <div class="glass-card spotlight-card stat-card reveal" style="--reveal-delay: 270ms;">
-            <div class="stat-value"><span class="count-up" data-target="24" data-suffix="/7">0/7</span></div>
-            <div class="stat-label" data-i18n="stat_4">دعم فني ومرافقة مستمرة</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Ready-Made Stores Showcase -->
-    <section class="section" id="stores">
-      <div class="container">
-        <div class="section-header reveal">
+    <!-- VIEW 3: Store Packages Grid -->
+    <section id="view-packages" class="page-view" aria-hidden="true">
+      <div class="view-inner">
+        <div class="view-header">
           <span class="section-kicker" data-i18n="stores_kicker">4 باقات متكاملة جاهزة للتشغيل</span>
           <h2 class="section-title" data-i18n="stores_title">اختر متجرك الجاهز وانطلق في البيع</h2>
-          <p class="section-desc" data-i18n="stores_desc">
-            كل باقة تشمل متجر إلكتروني سريع، تطبيق أندرويد خاص بعلامتك التجارية، لوحة تحكم سهلة، وإشعارات فورية للطلبات.
-          </p>
         </div>
 
-        <!-- Filter Tabs -->
-        <div class="filter-bar reveal" role="tablist">
-          <button type="button" class="filter-btn active" onclick="filterStores('all', this)" data-i18n="filter_all">الكل (4)</button>
-          <button type="button" class="filter-btn" onclick="filterStores('fashion', this)" data-i18n="filter_fashion">أزياء وملابس</button>
-          <button type="button" class="filter-btn" onclick="filterStores('beauty', this)" data-i18n="filter_beauty">تجميل وعناية</button>
-          <button type="button" class="filter-btn" onclick="filterStores('tech', this)" data-i18n="filter_tech">إلكترونيات</button>
-          <button type="button" class="filter-btn" onclick="filterStores('food', this)" data-i18n="filter_food">مطاعم وتوصيل</button>
-        </div>
-
-        <!-- 4 Store Packages Grid -->
-        <div class="stores-grid" id="storesGrid">
-          <!-- 1. Black Code Store -->
-          <article id="pkg-black-code" class="glass-card spotlight-card tilt-card store-card reveal" style="--reveal-delay: 0ms;" data-category="fashion">
-            <div class="store-preview-box">
-              <div class="store-preview-scroll-track">
-                <img class="store-preview-desktop" src="./assets/black-code_app1_Windows.jpg" alt="Black Code Store Desktop" onerror="handleImgError(this, 'Black Code Store')" />
-              </div>
-              <div class="store-preview-phone-float">
-                <img src="./assets/black-code_app1_phone.jpg" alt="Black Code Mobile App" onerror="handleImgError(this, 'APK')" />
-              </div>
-              <span class="store-niche-tag" data-i18n="niche_fashion">أزياء & Streetwear</span>
+        <div class="grid-4">
+          <article class="glass-card compact-card">
+            <div class="pkg-thumb">
+              <img src="./assets/black-code_app1_Windows.jpg" alt="Black Code Store" onerror="handleImgError(this, 'Black Code')" />
             </div>
-
-            <div class="store-meta">
-              <div>
-                <h3 class="store-name">Black Code Store</h3>
-                <p class="store-desc" data-i18n="desc_blackcode">تصميم عصري داكن ومينيمالي لمتاجر الملابس، الأحذية، وعلامات الـ Streetwear.</p>
-              </div>
-            </div>
-
-            <ul class="store-features">
-              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg><span data-i18n="feat_inc_1">متجر ويب متجاوب</span></li>
-              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg><span data-i18n="feat_inc_2">تطبيق Android APK</span></li>
-              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg><span data-i18n="feat_inc_3">لوحة تحكم كاملة</span></li>
-              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg><span data-i18n="feat_inc_4">إشعارات الطلبات</span></li>
-            </ul>
-
-            <div class="store-actions">
-              <button type="button" class="btn btn-glass btn-sm" onclick="openPreviewModal('black-code')" data-i18n="btn_live_preview">معاينة حية</button>
-              <button type="button" class="btn btn-primary btn-sm" onclick="openOrderModal('Black Code Store')" data-i18n="btn_order_pkg">اطلب الباقة</button>
+            <h3 class="pkg-title">Black Code Store</h3>
+            <p class="pkg-desc" data-i18n="niche_fashion">أزياء & Streetwear</p>
+            <div class="pkg-actions">
+              <button type="button" class="btn btn-glass btn-sm" onclick="navigateToView('preview', { store: 'black-code' })" data-i18n="btn_live_preview">معاينة</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="navigateToView('cart', { template: 'Black Code Store' })" data-i18n="btn_order_pkg">اطلب</button>
             </div>
           </article>
 
-          <!-- 2. Veloura -->
-          <article id="pkg-veloura" class="glass-card spotlight-card tilt-card store-card reveal" style="--reveal-delay: 110ms;" data-category="beauty">
-            <div class="store-preview-box">
-              <div class="store-preview-scroll-track">
-                <img class="store-preview-desktop" src="./assets/veloura-store_app1_Windows.jpg" alt="Veloura Desktop" onerror="handleImgError(this, 'Veloura Store')" />
-              </div>
-              <div class="store-preview-phone-float">
-                <img src="./assets/veloura-store_app1_phone.jpg" alt="Veloura Mobile App" onerror="handleImgError(this, 'APK')" />
-              </div>
-              <span class="store-niche-tag" data-i18n="niche_beauty">تجميل & Skincare</span>
+          <article class="glass-card compact-card">
+            <div class="pkg-thumb">
+              <img src="./assets/veloura-store_app1_Windows.jpg" alt="Veloura" onerror="handleImgError(this, 'Veloura')" />
             </div>
-
-            <div class="store-meta">
-              <div>
-                <h3 class="store-name">Veloura</h3>
-                <p class="store-desc" data-i18n="desc_veloura">واجهة راقية لمتاجر مستحضرات التجميل، العطور، ومنتجات العناية بالبشرة.</p>
-              </div>
-            </div>
-
-            <ul class="store-features">
-              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg><span data-i18n="feat_inc_1">متجر ويب متجاوب</span></li>
-              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg><span data-i18n="feat_inc_2">تطبيق Android APK</span></li>
-              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg><span data-i18n="feat_inc_3">لوحة تحكم كاملة</span></li>
-              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg><span data-i18n="feat_inc_4">إشعارات الطلبات</span></li>
-            </ul>
-
-            <div class="store-actions">
-              <button type="button" class="btn btn-glass btn-sm" onclick="openPreviewModal('veloura')" data-i18n="btn_live_preview">معاينة حية</button>
-              <button type="button" class="btn btn-primary btn-sm" onclick="openOrderModal('Veloura')" data-i18n="btn_order_pkg">اطلب الباقة</button>
+            <h3 class="pkg-title">Veloura</h3>
+            <p class="pkg-desc" data-i18n="niche_beauty">تجميل & Skincare</p>
+            <div class="pkg-actions">
+              <button type="button" class="btn btn-glass btn-sm" onclick="navigateToView('preview', { store: 'veloura' })" data-i18n="btn_live_preview">معاينة</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="navigateToView('cart', { template: 'Veloura' })" data-i18n="btn_order_pkg">اطلب</button>
             </div>
           </article>
 
-          <!-- 3. TechPulse -->
-          <article id="pkg-techpulse" class="glass-card spotlight-card tilt-card store-card reveal" style="--reveal-delay: 220ms;" data-category="tech">
-            <div class="store-preview-box">
-              <div class="store-preview-scroll-track">
-                <img class="store-preview-desktop" src="./assets/techpulse-store_app1_Windows.jpg" alt="TechPulse Desktop" onerror="handleImgError(this, 'TechPulse Store')" />
-              </div>
-              <div class="store-preview-phone-float">
-                <img src="./assets/techpulse-store_app1_phone.jpg" alt="TechPulse Mobile App" onerror="handleImgError(this, 'APK')" />
-              </div>
-              <span class="store-niche-tag" data-i18n="niche_tech">إلكترونيات & Gaming</span>
+          <article class="glass-card compact-card">
+            <div class="pkg-thumb">
+              <img src="./assets/techpulse-store_app1_Windows.jpg" alt="TechPulse Store" onerror="handleImgError(this, 'TechPulse')" />
             </div>
-
-            <div class="store-meta">
-              <div>
-                <h3 class="store-name">TechPulse</h3>
-                <p class="store-desc" data-i18n="desc_techpulse">متجر قوي لبيع الهواتف، الإكسسوارات الذكية، ومعدات الألعاب والـ Gaming.</p>
-              </div>
-            </div>
-
-            <ul class="store-features">
-              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg><span data-i18n="feat_inc_1">متجر ويب متجاوب</span></li>
-              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg><span data-i18n="feat_inc_2">تطبيق Android APK</span></li>
-              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg><span data-i18n="feat_inc_3">لوحة تحكم كاملة</span></li>
-              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg><span data-i18n="feat_inc_4">إشعارات الطلبات</span></li>
-            </ul>
-
-            <div class="store-actions">
-              <button type="button" class="btn btn-glass btn-sm" onclick="openPreviewModal('techpulse')" data-i18n="btn_live_preview">معاينة حية</button>
-              <button type="button" class="btn btn-primary btn-sm" onclick="openOrderModal('TechPulse')" data-i18n="btn_order_pkg">اطلب الباقة</button>
+            <h3 class="pkg-title">TechPulse Store</h3>
+            <p class="pkg-desc" data-i18n="niche_tech">إلكترونيات & Gaming</p>
+            <div class="pkg-actions">
+              <button type="button" class="btn btn-glass btn-sm" onclick="navigateToView('preview', { store: 'techpulse' })" data-i18n="btn_live_preview">معاينة</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="navigateToView('cart', { template: 'TechPulse' })" data-i18n="btn_order_pkg">اطلب</button>
             </div>
           </article>
 
-          <!-- 4. Bistro Express -->
-          <article id="pkg-bistro" class="glass-card spotlight-card tilt-card store-card reveal" style="--reveal-delay: 330ms;" data-category="food">
-            <div class="store-preview-box">
-              <div class="store-preview-scroll-track">
-                <img class="store-preview-desktop" src="./assets/BISTRO-EXPRESS_app1_Windows - Copy.jpg" alt="Bistro Express Desktop" onerror="handleImgError(this, 'Bistro Express')" />
-              </div>
-              <div class="store-preview-phone-float">
-                <img src="./assets/BISTRO-EXPRESS_app1_phone.jpg" alt="Bistro Express Mobile App" onerror="handleImgError(this, 'APK')" />
-              </div>
-              <span class="store-niche-tag" data-i18n="niche_food">مطاعم & Fast Food</span>
+          <article class="glass-card compact-card">
+            <div class="pkg-thumb">
+              <img src="./assets/BISTRO-EXPRESS_app1_Windows - Copy.jpg" alt="Bistro Express" onerror="handleImgError(this, 'Bistro Express')" />
             </div>
-
-            <div class="store-meta">
-              <div>
-                <h3 class="store-name">Bistro Express</h3>
-                <p class="store-desc" data-i18n="desc_bistro">منصة طلبات سريعة للمطاعم، الوجبات السريعة، وخدمات التوصيل الفوري.</p>
-              </div>
-            </div>
-
-            <ul class="store-features">
-              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg><span data-i18n="feat_inc_1">متجر ويب متجاوب</span></li>
-              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg><span data-i18n="feat_inc_2">تطبيق Android APK</span></li>
-              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg><span data-i18n="feat_inc_3">لوحة تحكم كاملة</span></li>
-              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg><span data-i18n="feat_inc_4">إشعارات الطلبات</span></li>
-            </ul>
-
-            <div class="store-actions">
-              <button type="button" class="btn btn-glass btn-sm" onclick="openPreviewModal('bistro')" data-i18n="btn_live_preview">معاينة حية</button>
-              <button type="button" class="btn btn-primary btn-sm" onclick="openOrderModal('Bistro Express')" data-i18n="btn_order_pkg">اطلب الباقة</button>
+            <h3 class="pkg-title">Bistro Express</h3>
+            <p class="pkg-desc" data-i18n="niche_food">مطاعم & Fast Food</p>
+            <div class="pkg-actions">
+              <button type="button" class="btn btn-glass btn-sm" onclick="navigateToView('preview', { store: 'bistro' })" data-i18n="btn_live_preview">معاينة</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="navigateToView('cart', { template: 'Bistro Express' })" data-i18n="btn_order_pkg">اطلب</button>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Why NEXUS (4-Card Feature Strip) -->
-    <section class="section" id="features">
-      <div class="container">
-        <div class="section-header reveal">
+    <!-- VIEW 4: Android Apps -->
+    <section id="view-apps" class="page-view" aria-hidden="true">
+      <div class="view-inner">
+        <div class="view-header">
+          <span class="section-kicker" data-i18n="nav_apps">تطبيقات أندرويد</span>
+          <h2 class="section-title" data-i18n="apps_title">تطبيقان مدمجان مع كل باقة متجر</h2>
+        </div>
+
+        <div class="grid-2" style="max-width: 860px; margin: 0 auto;">
+          <div class="glass-card compact-card">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+            </div>
+            <h3 class="pkg-title" data-i18n="apk_storefront_title">تطبيق المتجر للزبائن (Storefront APK)</h3>
+            <p class="pkg-desc" data-i18n="apk_storefront_sub">تصفح سريع، سلة، وإشعارات العروض</p>
+            <button type="button" class="btn btn-primary btn-sm" onclick="navigateToView('preview', { store: 'black-code', device: 'mobile' })" data-i18n="btn_free_preview">المعاينة الحرة</button>
+          </div>
+
+          <div class="glass-card compact-card">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+            </div>
+            <h3 class="pkg-title" data-i18n="apk_admin_title">تطبيق لوحة التحكم (Admin Panel APK)</h3>
+            <p class="pkg-desc" data-i18n="apk_admin_sub">إدارة المنتجات والطلبات وتأكيد COD</p>
+            <button type="button" class="btn btn-glass btn-sm" onclick="navigateToView('cart')" data-i18n="nav_cta">اطلب متجرك الآن</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: Features -->
+    <section id="view-features" class="page-view" aria-hidden="true">
+      <div class="view-inner">
+        <div class="view-header">
           <span class="section-kicker" data-i18n="why_kicker">لماذا NEXUS؟</span>
           <h2 class="section-title" data-i18n="why_title">كل ما تحتاجه لمضاعفة مبيعاتك في نظام واحد</h2>
         </div>
 
-        <div class="features-grid">
-          <div class="glass-card spotlight-card tilt-card feature-card reveal" style="--reveal-delay: 0ms;">
-            <div class="feature-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-            </div>
-            <h3 class="feature-title" data-i18n="f1_title">سيت ويب سريع</h3>
-            <p class="feature-text" data-i18n="f1_desc">سرعة تحميل فائقة وتجربة شراء سلسة في صفحة واحدة تزيد نسبة تحويل الزوار إلى مشترين.</p>
+        <div class="grid-4">
+          <div class="glass-card compact-card">
+            <div class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></div>
+            <h3 class="pkg-title" data-i18n="f1_title">سيت ويب سريع</h3>
+            <p class="pkg-desc" data-i18n="f1_desc">سرعة تحميل فائقة وتجربة شراء سلسة في صفحة واحدة.</p>
           </div>
-
-          <div class="glass-card spotlight-card tilt-card feature-card reveal" style="--reveal-delay: 90ms;">
-            <div class="feature-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
-            </div>
-            <h3 class="feature-title" data-i18n="f2_title">تطبيق أندرويد خاص بيك</h3>
-            <p class="feature-text" data-i18n="f2_desc">تطبيق Android APK باسم وشعار متجرك مع إشعارات فورية (Push) للعروض والطلبات.</p>
+          <div class="glass-card compact-card">
+            <div class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg></div>
+            <h3 class="pkg-title" data-i18n="f2_title">تطبيق أندرويد خاص بيك</h3>
+            <p class="pkg-desc" data-i18n="f2_desc">تطبيق Android APK باسم وشعار متجرك مع إشعارات فورية.</p>
           </div>
-
-          <div class="glass-card spotlight-card tilt-card feature-card reveal" style="--reveal-delay: 180ms;">
-            <div class="feature-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
-            </div>
-            <h3 class="feature-title" data-i18n="f3_title">لوحة تحكم سهلة</h3>
-            <p class="feature-text" data-i18n="f3_desc">أضف منتجاتك، عدّل الأسعار، وتابع حالة الطلبات والمخزون من هاتفك أو حاسوبك بكل بساطة.</p>
+          <div class="glass-card compact-card">
+            <div class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg></div>
+            <h3 class="pkg-title" data-i18n="f3_title">لوحة تحكم سهلة</h3>
+            <p class="pkg-desc" data-i18n="f3_desc">أضف منتجاتك وتابع الطلبات والمخزون من هاتفك بكل بساطة.</p>
           </div>
-
-          <div class="glass-card spotlight-card tilt-card feature-card reveal" style="--reveal-delay: 270ms;">
-            <div class="feature-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
-            </div>
-            <h3 class="feature-title" data-i18n="f4_title">دعم الدفع عند الاستلام والتوصيل</h3>
-            <p class="feature-text" data-i18n="f4_desc">تغطية شاملة لـ 58 ولاية مع حساب أسعار التوصيل، BaridiMob / CCP، وربط Yalidine & ZR Express.</p>
+          <div class="glass-card compact-card">
+            <div class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg></div>
+            <h3 class="pkg-title" data-i18n="f4_title">الدفع عند الاستلام والتوصيل</h3>
+            <p class="pkg-desc" data-i18n="f4_desc">58 ولاية، BaridiMob / CCP، وربط Yalidine & ZR Express.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- How It Works (Workflow) -->
-    <section class="section" id="workflow">
-      <div class="container">
-        <div class="section-header reveal">
+    <!-- VIEW 6: How It Works -->
+    <section id="view-workflow" class="page-view" aria-hidden="true">
+      <div class="view-inner">
+        <div class="view-header">
           <span class="section-kicker" data-i18n="wf_kicker">كيف يعمل NEXUS</span>
           <h2 class="section-title" data-i18n="wf_title">من اختيار القالب إلى إطلاق متجرك في 3 خطوات</h2>
         </div>
 
-        <div class="workflow-grid">
-          <div class="glass-card spotlight-card workflow-step reveal" style="--reveal-delay: 0ms;">
-            <span class="step-num">01</span>
-            <h3 class="feature-title" data-i18n="wf_1_title">اختر الباقة المناسبة</h3>
-            <p class="feature-text" data-i18n="wf_1_desc">حدد أحد القوالب الأربعة الجاهزة (Black Code، Veloura، TechPulse، أو Bistro Express).</p>
+        <div class="grid-3">
+          <div class="glass-card compact-card">
+            <span class="section-kicker">01</span>
+            <h3 class="pkg-title" data-i18n="wf_1_title">اختر الباقة المناسبة</h3>
+            <p class="pkg-desc" data-i18n="wf_1_desc">حدد أحد القوالب الأربعة الجاهزة (Black Code، Veloura، TechPulse، أو Bistro Express).</p>
           </div>
-          <div class="glass-card spotlight-card workflow-step reveal" style="--reveal-delay: 100ms;">
-            <span class="step-num">02</span>
-            <h3 class="feature-title" data-i18n="wf_2_title">التخصيص والربط</h3>
-            <p class="feature-text" data-i18n="wf_2_desc">نضبط الشعار، الألوان، الدفع (BaridiMob / COD)، والربط مع Yalidine و ZR Express.</p>
+          <div class="glass-card compact-card">
+            <span class="section-kicker">02</span>
+            <h3 class="pkg-title" data-i18n="wf_2_title">التخصيص والربط</h3>
+            <p class="pkg-desc" data-i18n="wf_2_desc">نضبط الشعار، الألوان، الدفع (BaridiMob / COD)، والربط مع Yalidine و ZR Express.</p>
           </div>
-          <div class="glass-card spotlight-card workflow-step reveal" style="--reveal-delay: 200ms;">
-            <span class="step-num">03</span>
-            <h3 class="feature-title" data-i18n="wf_3_title">استلم متجرك + APK</h3>
-            <p class="feature-text" data-i18n="wf_3_desc">تستلم الموقع + تطبيق الأندرويد + لوحة التحكم جاهزة للبيع خلال 48 ساعة.</p>
+          <div class="glass-card compact-card">
+            <span class="section-kicker">03</span>
+            <h3 class="pkg-title" data-i18n="wf_3_title">استلم متجرك + APK</h3>
+            <p class="pkg-desc" data-i18n="wf_3_desc">تستلم الموقع + تطبيق الأندرويد + لوحة التحكم جاهزة للبيع خلال 48 ساعة.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- FAQ Section -->
-    <section class="section" id="faq">
-      <div class="container">
-        <div class="section-header reveal">
+    <!-- VIEW 7: FAQ -->
+    <section id="view-faq" class="page-view" aria-hidden="true">
+      <div class="view-inner">
+        <div class="view-header">
           <span class="section-kicker" data-i18n="faq_kicker">الأسئلة الشائعة</span>
           <h2 class="section-title" data-i18n="faq_title">إجابات سريعة قبل أن تبدأ</h2>
         </div>
 
-        <div class="faq-list reveal">
+        <div class="faq-list">
           <details class="glass-card faq-item" open>
             <summary data-i18n="faq_q1">هل يشمل العرض الموقع الإلكتروني وتطبيق الأندرويد معاً؟</summary>
             <p class="faq-answer" data-i18n="faq_a1">نعم، كل باقة تأتي مع متجر ويب سريع + تطبيق Storefront APK للزبائن + لوحة تحكم سهلة لإدارة الطلبات.</p>
@@ -2941,313 +1768,153 @@
       </div>
     </section>
 
-    <!-- Pricing / All-in-One Launch Package -->
-    <section class="section" id="pricing">
-      <div class="container">
-        <div class="glass-card spotlight-card pricing-card reveal">
-          <div>
-            <span class="section-kicker" data-i18n="pricing_kicker">عرض الإطلاق الشامل</span>
-            <h2 class="section-title" style="margin-bottom:10px;" data-i18n="pricing_title">باقة NEXUS المتكاملة — تسليم خلال 48 ساعة</h2>
-            <p class="section-desc" data-i18n="pricing_desc">بدون تعقيدات تقنية. نجهز لك المتجر والتطبيق بهويتك الكاملة لتبدأ البيع فوراً.</p>
+    <!-- VIEW 8: Contact -->
+    <section id="view-contact" class="page-view" aria-hidden="true">
+      <div class="view-inner">
+        <div class="view-header">
+          <span class="section-kicker" data-i18n="nav_contact">تواصل معنا</span>
+          <h2 class="section-title" data-i18n="contact_title">فريق NEXUS جاهز لإطلاق متجرك خلال 48 ساعة</h2>
+          <p class="section-desc">nexus-store.com • WhatsApp & Telegram</p>
+        </div>
 
-            <ul class="pricing-list">
-              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg><span data-i18n="p_item_1">موقع ويب سريع بهويتك</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg><span data-i18n="p_item_2">تطبيق أندرويد (APK)</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg><span data-i18n="p_item_3">ربط Yalidine / ZR Express</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg><span data-i18n="p_item_4">دعم BaridiMob & COD</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg><span data-i18n="p_item_5">لوحة تحكم وإدارة طلبات</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg><span data-i18n="p_item_6">دعم فني وتدريب كامل</span></li>
-            </ul>
+        <div class="grid-2" style="max-width: 720px; margin: 0 auto;">
+          <div class="glass-card compact-card">
+            <h3 class="pkg-title" data-i18n="order_title">اطلب متجرك + تطبيقك الآن</h3>
+            <p class="pkg-desc" data-i18n="pricing_note">اختر القالب المفضل لديك واحصل على عرض فوري عبر واتساب أو تيليغرام.</p>
+            <button type="button" class="btn btn-primary btn-sm" onclick="navigateToView('cart')" data-i18n="nav_cta">اطلب متجرك الآن</button>
           </div>
-
-          <div class="pricing-box">
-            <span class="section-kicker" style="margin-bottom:4px;" data-i18n="pricing_badge">جاهز في 48 ساعة</span>
-            <div class="price-tag" data-i18n="pricing_value">تواصل للعرض</div>
-            <p class="price-note" data-i18n="pricing_note">اختر القالب المفضل لديك واحصل على عرض فوري عبر واتساب أو تيليغرام.</p>
-            <button type="button" class="btn btn-primary btn-beam magnetic-btn" style="width:100%;" onclick="openOrderModal()" data-i18n="nav_cta">اطلب متجرك الآن</button>
+          <div class="glass-card compact-card">
+            <h3 class="pkg-title" data-i18n="btn_free_preview">المعاينة الحرة</h3>
+            <p class="pkg-desc" data-i18n="stores_desc">جرّب القوالب الأربعة وتطبيقات الأندرويد مباشرة في استوديو المعاينة.</p>
+            <button type="button" class="btn btn-glass btn-sm" onclick="navigateToView('preview', { store: 'black-code' })" data-i18n="btn_free_preview">المعاينة الحرة</button>
           </div>
         </div>
       </div>
     </section>
-    </main>
 
-    <!-- PAGE 2: Full-Viewport Preview Studio & Floating Template Sidebar -->
-    <section id="page-preview" class="page-view preview-studio" aria-hidden="true">
-      <div class="container" style="max-width: 1240px;">
-        <div class="studio-layout">
-          <!-- Floating Borderless Scrollable Template Sidebar -->
-          <aside class="preview-sidebar" id="previewSidebar" aria-label="Store Templates">
-            <button type="button" class="btn btn-glass btn-sm sidebar-back-btn" onclick="navigateToPage('home')" data-i18n="btn_back_home">← الرئيسية</button>
+    <!-- VIEW 9: Cart / Quick Order -->
+    <section id="view-cart" class="page-view" aria-hidden="true">
+      <div class="view-inner">
+        <div class="glass-card cart-card">
+          <div class="view-header" style="margin-bottom: 16px;">
+            <h2 class="section-title" style="font-size: 1.4rem;" data-i18n="order_title">اطلب متجرك + تطبيقك الآن</h2>
+            <p class="section-desc" data-i18n="order_sub">اختر الباقة وأدخل معلوماتك لتوليد رسالة طلب مباشرة.</p>
+          </div>
 
-            <button type="button" class="sidebar-tpl-item active" data-pkg-key="black-code" onclick="switchPreviewStore('black-code')">
-              <strong>Black Code Store</strong>
-              <span data-i18n="niche_fashion">أزياء & Streetwear</span>
+          <div class="template-selector" id="templateSelector">
+            <button type="button" class="template-option selected" data-tpl="Black Code Store" onclick="selectTemplate(this)">
+              <strong>Black Code</strong>
             </button>
-            <button type="button" class="sidebar-tpl-item" data-pkg-key="veloura" onclick="switchPreviewStore('veloura')">
+            <button type="button" class="template-option" data-tpl="Veloura" onclick="selectTemplate(this)">
               <strong>Veloura</strong>
-              <span data-i18n="niche_beauty">تجميل & Skincare</span>
             </button>
-            <button type="button" class="sidebar-tpl-item" data-pkg-key="techpulse" onclick="switchPreviewStore('techpulse')">
-              <strong>TechPulse Store</strong>
-              <span data-i18n="niche_tech">إلكترونيات & Gaming</span>
+            <button type="button" class="template-option" data-tpl="TechPulse" onclick="selectTemplate(this)">
+              <strong>TechPulse</strong>
             </button>
-            <button type="button" class="sidebar-tpl-item" data-pkg-key="bistro" onclick="switchPreviewStore('bistro')">
+            <button type="button" class="template-option" data-tpl="Bistro Express" onclick="selectTemplate(this)">
               <strong>Bistro Express</strong>
-              <span data-i18n="niche_food">مطاعم & Fast Food</span>
             </button>
-          </aside>
+          </div>
 
-          <!-- Full-Space Preview Stage + Two Floating Controls -->
-          <div class="preview-stage-wrap">
-            <div class="glass-card spotlight-card showcase-frame studio-stage-card" id="studioStageCard">
-              <div class="showcase-sheen" aria-hidden="true"></div>
+          <div class="form-row">
+            <input type="text" id="brandNameInput" class="form-input" data-i18n-placeholder="order_brand_ph" placeholder="اسم متجرك / علامتك التجارية" oninput="updateOrderMessage()" />
+            <input type="text" id="contactInput" class="form-input" data-i18n-placeholder="order_contact_ph" placeholder="واتساب أو تيليغرام" oninput="updateOrderMessage()" />
+          </div>
 
-              <div class="studio-two-controls" style="margin-bottom: 12px;">
-                <div class="showcase-label">
-                  <span class="pulse-dot"></span>
-                  <span id="studioStoreTitle">Black Code Store</span>
-                </div>
+          <div style="margin-bottom: 12px;">
+            <select id="deliverySelect" class="form-select" onchange="updateOrderMessage()">
+              <option value="Yalidine + ZR Express">Yalidine + ZR Express</option>
+              <option value="Yalidine">Yalidine</option>
+              <option value="ZR Express">ZR Express</option>
+              <option value="Custom / Own Delivery">توصيل خاص / محلي</option>
+            </select>
+          </div>
 
-                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-                  <button type="button" class="btn btn-glass btn-sm" id="studioAppWebBtn" onclick="toggleStudioAppWeb()">
-                    <span id="studioAppWebLabel" data-i18n="toggle_app_web">App / Web</span>
-                  </button>
-                  <button type="button" class="btn btn-primary btn-sm" id="studioRealPreviewBtn" onclick="toggleRealPreview(true)">
-                    <span data-i18n="btn_real_preview">معاينة حقيقية</span>
-                  </button>
-                  <button type="button" class="btn btn-glass btn-sm real-preview-exit" onclick="toggleRealPreview(false)" aria-label="Exit Full Preview">×</button>
-                </div>
-              </div>
+          <div class="order-preview-box" id="orderPreviewBox"></div>
 
-              <div class="hero-stage mode-desktop" id="heroStage">
-                <div class="browser-mockup">
-                  <div class="browser-bar">
-                    <div class="browser-dots"><span></span><span></span><span></span></div>
-                    <div class="browser-url" id="studioBrowserUrl">https://blackcode.nexus-store.com</div>
-                  </div>
-                  <div class="browser-screen">
-                    <img id="studioDesktopImg" src="./assets/black-code_app1_Windows.jpg" alt="Desktop Storefront Preview" onerror="handleImgError(this, 'Desktop Preview')" />
-                  </div>
-                </div>
+          <div class="order-success-banner" id="orderSuccessBanner">
+            <span data-i18n="order_confirmed">تم تجهيز طلبك بنجاح! أرسله الآن عبر واتساب أو تيليغرام.</span>
+          </div>
 
-                <div class="phone-mockup">
-                  <div class="phone-notch"></div>
-                  <div class="phone-screen">
-                    <img id="studioMobileImg" src="./assets/black-code_app1_phone.jpg" alt="Android App Preview" onerror="handleImgError(this, 'Android APK')" />
-                  </div>
-                </div>
-              </div>
-            </div>
+          <div class="order-actions">
+            <button type="button" class="btn btn-glass btn-sm" onclick="copyOrderMessage()" id="copyMsgBtn" data-i18n="btn_copy">نسخ الرسالة</button>
+            <a href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm" id="whatsappSendBtn" onclick="triggerOrderCheckmark()" data-i18n="btn_whatsapp">إرسال واتساب</a>
+            <a href="#" target="_blank" rel="noopener" class="btn btn-glass btn-sm" id="telegramSendBtn" onclick="triggerOrderCheckmark()" data-i18n="btn_telegram">إرسال تيليغرام</a>
           </div>
         </div>
       </div>
     </section>
-
-    <!-- Footer / Contact -->
-    <footer class="footer" id="contact">
-      <div class="container">
-        <div class="footer-inner">
-          <div class="footer-brand">
-            <a href="#top" aria-label="NEXUS Home">
-              <img class="footer-logo-img" src="./assets/nexus-logo.png" alt="NEXUS" />
-            </a>
-            <span style="color:var(--text-muted); font-size:0.85rem;">© 2026 nexus-store.com</span>
-          </div>
-
-          <div class="footer-links">
-            <a href="#stores" data-i18n="nav_stores">المتاجر الجاهزة</a>
-            <a href="#features" data-i18n="nav_features">المميزات</a>
-            <a href="javascript:void(0)" onclick="openOrderModal()" data-i18n="footer_whatsapp">واتساب / تيليغرام</a>
-          </div>
-        </div>
-      </div>
-    </footer>
-  </div>
-
-  <!-- Live Device Preview Modal -->
-  <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewModalTitle">
-    <div class="modal-dialog">
-      <div class="modal-header">
-        <div>
-          <h3 id="previewModalTitle" style="font-size:1.3rem; font-weight:800;">Black Code Store</h3>
-          <p id="previewModalSub" style="font-size:0.88rem; color:var(--text-secondary);"></p>
-        </div>
-        <button type="button" class="modal-close" onclick="closePreviewModal()" aria-label="Close">×</button>
-      </div>
-
-      <div class="preview-controls">
-        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
-          <div class="device-switch">
-            <button type="button" class="device-switch-btn active" id="modalBtnDesktop" onclick="setModalDevice('desktop')" data-i18n="mode_desktop">سطح المكتب</button>
-            <button type="button" class="device-switch-btn" id="modalBtnMobile" onclick="setModalDevice('mobile')" data-i18n="mode_mobile">تطبيق أندرويد</button>
-          </div>
-
-          <div class="device-switch">
-            <button type="button" class="device-switch-btn active" id="btnAutoScrollOn" onclick="setModalAutoScroll(true)" data-i18n="scroll_auto">تمرير تلقائي</button>
-            <button type="button" class="device-switch-btn" id="btnAutoScrollOff" onclick="setModalAutoScroll(false)" data-i18n="scroll_manual">تمرير يدوي</button>
-          </div>
-        </div>
-
-        <button type="button" class="btn btn-primary btn-beam btn-sm" id="modalOrderBtn" data-i18n="btn_order_this">اطلب هذه الباقة الآن</button>
-      </div>
-
-      <div class="preview-stage" id="previewStage">
-        <!-- Morphing Desktop / Android Phone Frame -->
-        <div class="morph-frame" id="morphFrame">
-          <div class="browser-bar">
-            <div class="browser-dots"><span></span><span></span><span></span></div>
-            <div class="browser-url" id="modalBrowserUrl">https://store.nexus-store.com</div>
-          </div>
-          <div class="morph-phone-notch"></div>
-          <div class="morph-viewport" id="morphViewport">
-            <img id="modalPreviewImg" src="" alt="Live Store Preview" />
-          </div>
-        </div>
-      </div>
-
-      <!-- Interactive Feature Test Strip -->
-      <div class="interactive-sandbox">
-        <div class="sandbox-status" id="sandboxStatus" data-i18n="sandbox_ready">جرّب الميزات التفاعلية للباقة:</div>
-        <div style="display:flex; flex-wrap:wrap; gap:8px;">
-          <button type="button" class="btn btn-glass btn-sm" onclick="testSandboxFeature('cart')" data-i18n="test_cart">اختبار السلة السريعة</button>
-          <button type="button" class="btn btn-glass btn-sm" onclick="testSandboxFeature('push')" data-i18n="test_push">محاكاة إشعار طلب</button>
-          <button type="button" class="btn btn-glass btn-sm" onclick="testSandboxFeature('cod')" data-i18n="test_cod">فحص ربط Yalidine</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Quick Order Drawer / Modal -->
-  <div class="modal-backdrop" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
-    <div class="modal-dialog modal-dialog-sm">
-      <div class="modal-header">
-        <div>
-          <h3 id="orderModalTitle" style="font-size:1.3rem; font-weight:800;" data-i18n="order_title">اطلب متجرك + تطبيقك الآن</h3>
-          <p style="font-size:0.86rem; color:var(--text-secondary);" data-i18n="order_sub">اختر الباقة وأدخل معلوماتك لتوليد رسالة طلب مباشرة.</p>
-        </div>
-        <button type="button" class="modal-close" onclick="closeOrderModal()" aria-label="Close">×</button>
-      </div>
-
-      <form id="orderForm" onsubmit="return false;">
-        <label class="form-label" data-i18n="order_select_pkg">1. اختر القالب المفضل:</label>
-        <div class="template-selector" id="templateSelector">
-          <button type="button" class="template-option selected" data-tpl="Black Code Store" onclick="selectTemplate(this)">
-            <strong>Black Code Store</strong>
-            <span data-i18n="niche_fashion">أزياء & Streetwear</span>
-          </button>
-          <button type="button" class="template-option" data-tpl="Veloura" onclick="selectTemplate(this)">
-            <strong>Veloura</strong>
-            <span data-i18n="niche_beauty">تجميل & Skincare</span>
-          </button>
-          <button type="button" class="template-option" data-tpl="TechPulse" onclick="selectTemplate(this)">
-            <strong>TechPulse</strong>
-            <span data-i18n="niche_tech">إلكترونيات & Gaming</span>
-          </button>
-          <button type="button" class="template-option" data-tpl="Bistro Express" onclick="selectTemplate(this)">
-            <strong>Bistro Express</strong>
-            <span data-i18n="niche_food">مطاعم & Fast Food</span>
-          </button>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="brandNameInput" data-i18n="order_brand_label">2. اسم متجرك / علامتك التجارية:</label>
-          <input type="text" id="brandNameInput" class="form-input" data-i18n-placeholder="order_brand_ph" placeholder="مثال: DZ Style Store" oninput="updateOrderMessage()" />
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="contactInput" data-i18n="order_contact_label">3. رقم الواتساب أو معرف تيليغرام:</label>
-          <input type="text" id="contactInput" class="form-input" data-i18n-placeholder="order_contact_ph" placeholder="مثال: 0550 XX XX XX أو @username" oninput="updateOrderMessage()" />
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="deliverySelect" data-i18n="order_delivery_label">4. شركة التوصيل المفضلة:</label>
-          <select id="deliverySelect" class="form-select" onchange="updateOrderMessage()">
-            <option value="Yalidine + ZR Express">Yalidine + ZR Express</option>
-            <option value="Yalidine">Yalidine</option>
-            <option value="ZR Express">ZR Express</option>
-            <option value="Custom / Own Delivery">توصيل خاص / محلي</option>
-          </select>
-        </div>
-
-        <label class="form-label" data-i18n="order_msg_label">رسالة الطلب الجاهزة:</label>
-        <div class="order-preview-box" id="orderPreviewBox"></div>
-
-        <!-- Checkmark Draw-in Feedback Banner -->
-        <div class="order-success-banner" id="orderSuccessBanner">
-          <svg class="checkmark-svg" viewBox="0 0 24 24">
-            <circle class="checkmark-circle" cx="12" cy="12" r="10"></circle>
-            <path class="checkmark-path" d="M8 12.5l2.8 2.8L16.5 9"></path>
-          </svg>
-          <span id="orderSuccessText" data-i18n="order_confirmed">تم تجهيز طلبك بنجاح! أرسله الآن عبر واتساب أو تيليغرام.</span>
-        </div>
-
-        <div class="order-actions">
-          <button type="button" class="btn btn-glass btn-sm" onclick="copyOrderMessage()" id="copyMsgBtn" data-i18n="btn_copy">نسخ الرسالة</button>
-          <a href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm" id="whatsappSendBtn" onclick="triggerOrderCheckmark()" data-i18n="btn_whatsapp">إرسال واتساب</a>
-          <a href="#" target="_blank" rel="noopener" class="btn btn-glass btn-sm" id="telegramSendBtn" onclick="triggerOrderCheckmark()" data-i18n="btn_telegram">إرسال تيليغرام</a>
-        </div>
-      </form>
-    </div>
   </div>
 
   <script>
-    // ==============================
-    // 1. Store Packages Data
-    // ==============================
     const STORES = {
       'black-code': {
         name: 'Black Code Store',
         url: 'https://blackcode.nexus-store.com',
         desktop: './assets/black-code_app1_Windows.jpg',
-        mobile: './assets/black-code_app1_phone.jpg',
-        subAr: 'متجر أزياء و Streetwear متكامل + تطبيق أندرويد',
-        subEn: 'Minimalist Fashion & Streetwear Store + Android App'
+        mobile: './assets/black-code_app1_phone.jpg'
       },
       'veloura': {
         name: 'Veloura',
         url: 'https://veloura.nexus-store.com',
         desktop: './assets/veloura-store_app1_Windows.jpg',
-        mobile: './assets/veloura-store_app1_phone.jpg',
-        subAr: 'متجر مستحضرات تجميل وعناية بالبشرة + تطبيق أندرويد',
-        subEn: 'Beauty, Cosmetics & Skincare Store + Android App'
+        mobile: './assets/veloura-store_app1_phone.jpg'
       },
       'techpulse': {
-        name: 'TechPulse',
+        name: 'TechPulse Store',
         url: 'https://techpulse.nexus-store.com',
         desktop: './assets/techpulse-store_app1_Windows.jpg',
-        mobile: './assets/techpulse-store_app1_phone.jpg',
-        subAr: 'متجر إلكترونيات و Gaming Gear + تطبيق أندرويد',
-        subEn: 'Electronics, Gadgets & Gaming Store + Android App'
+        mobile: './assets/techpulse-store_app1_phone.jpg'
       },
       'bistro': {
         name: 'Bistro Express',
         url: 'https://bistro.nexus-store.com',
         desktop: './assets/BISTRO-EXPRESS_app1_Windows - Copy.jpg',
-        mobile: './assets/BISTRO-EXPRESS_app1_phone.jpg',
-        subAr: 'منصة مطاعم ووجبات سريعة + تطبيق طلبات أندرويد',
-        subEn: 'Restaurants, Fast Food & Delivery Platform + Android App'
+        mobile: './assets/BISTRO-EXPRESS_app1_phone.jpg'
       }
     };
 
-    // ==============================
-    // 2. Bilingual Dictionary (AR / EN)
-    // ==============================
     const I18N = {
       ar: {
-        nav_stores: 'المتاجر الجاهزة',
         nav_packages: 'الباقات الجاهزة',
+        nav_view_all_pkg: 'عرض كل الباقات',
         nav_apps: 'تطبيقات أندرويد',
         nav_features: 'المميزات',
         nav_workflow: 'كيف يعمل',
         nav_faq: 'الأسئلة',
-        nav_pricing: 'الأسعار',
         nav_contact: 'تواصل معنا',
         nav_cta: 'اطلب متجرك الآن',
         apk_storefront_title: 'تطبيق المتجر للزبائن (Storefront APK)',
         apk_storefront_sub: 'تصفح سريع، سلة، وإشعارات العروض',
         apk_admin_title: 'تطبيق لوحة التحكم (Admin Panel APK)',
         apk_admin_sub: 'إدارة المنتجات والطلبات وتأكيد COD',
+        apps_title: 'تطبيقان مدمجان مع كل باقة متجر',
         search_ph: 'ابحث عن باقة: Black Code، Veloura، TechPulse، Bistro...',
+        hero_badge: 'جاهز للإطلاق خلال 48 ساعة • مخصص للسوق الجزائري',
+        hero_title: 'امتلك متجرك الإلكتروني + تطبيق أندرويد متكامل في 48 ساعة',
+        hero_subtitle: 'مواقع تجارة إلكترونية احترافية مع تطبيق أندرويد أصلي خاص بمتجرك، مجهزة بالكامل للدفع الإلكتروني وبريدي موب / CCP، الدفع عند الاستلام (COD)، والربط المباشر مع شركات التوصيل Yalidine و ZR Express.',
+        btn_free_preview: 'المعاينة الحرة',
+        btn_back_home: '← الرئيسية',
+        btn_real_preview: 'معاينة حقيقية',
+        btn_live_preview: 'معاينة',
+        btn_order_pkg: 'اطلب',
+        stores_kicker: '4 باقات متكاملة جاهزة للتشغيل',
+        stores_title: 'اختر متجرك الجاهز وانطلق في البيع',
+        stores_desc: 'جرّب القوالب الأربعة وتطبيقات الأندرويد مباشرة في استوديو المعاينة.',
+        niche_fashion: 'أزياء & Streetwear',
+        niche_beauty: 'تجميل & Skincare',
+        niche_tech: 'إلكترونيات & Gaming',
+        niche_food: 'مطاعم & Fast Food',
+        why_kicker: 'لماذا NEXUS؟',
+        why_title: 'كل ما تحتاجه لمضاعفة مبيعاتك في نظام واحد',
+        f1_title: 'سيت ويب سريع',
+        f1_desc: 'سرعة تحميل فائقة وتجربة شراء سلسة في صفحة واحدة.',
+        f2_title: 'تطبيق أندرويد خاص بيك',
+        f2_desc: 'تطبيق Android APK باسم وشعار متجرك مع إشعارات فورية.',
+        f3_title: 'لوحة تحكم سهلة',
+        f3_desc: 'أضف منتجاتك وتابع الطلبات والمخزون من هاتفك بكل بساطة.',
+        f4_title: 'الدفع عند الاستلام والتوصيل',
+        f4_desc: '58 ولاية، BaridiMob / CCP، وربط Yalidine & ZR Express.',
         wf_kicker: 'كيف يعمل NEXUS',
         wf_title: 'من اختيار القالب إلى إطلاق متجرك في 3 خطوات',
         wf_1_title: 'اختر الباقة المناسبة',
@@ -3264,89 +1931,12 @@
         faq_a2: 'يتم تسليم المتجر والتطبيق مخصصين بهويتك التجارية خلال 48 ساعة كحد أقصى.',
         faq_q3: 'هل يدعم المتجر الدفع عند الاستلام وشركات التوصيل الجزائرية؟',
         faq_a3: 'بالتأكيد، النظام مهيأ للدفع عند الاستلام (58 ولاية)، BaridiMob / CCP، والربط المباشر مع Yalidine و ZR Express.',
-        hero_badge: 'جاهز للإطلاق خلال 48 ساعة • مخصص للسوق الجزائري',
-        hero_title: 'امتلك متجرك الإلكتروني + تطبيق أندرويد متكامل في 48 ساعة',
-        hero_subtitle: 'مواقع تجارة إلكترونية احترافية مع تطبيق أندرويد أصلي خاص بمتجرك، مجهزة بالكامل للدفع الإلكتروني وبريدي موب / CCP، الدفع عند الاستلام (COD)، والربط المباشر مع شركات التوصيل Yalidine و ZR Express.',
-        hero_cta_primary: 'اطلب متجرك الآن',
-        hero_cta_secondary: 'استكشف المتاجر الجاهزة',
-        trust_1: 'BaridiMob / CCP',
-        trust_2: 'الدفع عند الاستلام (COD)',
-        trust_3: 'Yalidine & ZR Express',
-        hero_preview_label: 'معاينة حية: Black Code Store',
-        mode_dual: 'مزدوج',
-        mode_desktop: 'سطح المكتب',
-        mode_mobile: 'تطبيق أندرويد',
-        scroll_auto: 'تمرير تلقائي',
-        scroll_manual: 'تمرير يدوي',
-        hero_apk_ready: 'موقع ويب + تطبيق Android APK متزامن',
-        btn_live_preview: 'معاينة حية',
-        btn_free_preview: 'المعاينة الحرة',
-        btn_back_home: '← الرئيسية',
-        toggle_app_web: 'App / Web',
-        btn_real_preview: 'معاينة حقيقية',
-        btn_order_pkg: 'اطلب الباقة',
-        btn_order_this: 'اطلب هذه الباقة الآن',
-        stat_1: 'تسليم وتشغيل المتجر',
-        stat_2: 'تطبيق أندرويد خاص بيك',
-        stat_3: 'ولاية جاهزة للتوصيل COD',
-        stat_4: 'دعم فني ومرافقة مستمرة',
-        stores_kicker: '4 باقات متكاملة جاهزة للتشغيل',
-        stores_title: 'اختر متجرك الجاهز وانطلق في البيع',
-        stores_desc: 'كل باقة تشمل متجر إلكتروني سريع، تطبيق أندرويد خاص بعلامتك التجارية، لوحة تحكم سهلة، وإشعارات فورية للطلبات.',
-        filter_all: 'الكل (4)',
-        filter_fashion: 'أزياء وملابس',
-        filter_beauty: 'تجميل وعناية',
-        filter_tech: 'إلكترونيات',
-        filter_food: 'مطاعم وتوصيل',
-        niche_fashion: 'أزياء & Streetwear',
-        niche_beauty: 'تجميل & Skincare',
-        niche_tech: 'إلكترونيات & Gaming',
-        niche_food: 'مطاعم & Fast Food',
-        desc_blackcode: 'تصميم عصري داكن ومينيمالي لمتاجر الملابس، الأحذية، وعلامات الـ Streetwear.',
-        desc_veloura: 'واجهة راقية لمتاجر مستحضرات التجميل، العطور، ومنتجات العناية بالبشرة.',
-        desc_techpulse: 'متجر قوي لبيع الهواتف، الإكسسوارات الذكية، ومعدات الألعاب والـ Gaming.',
-        desc_bistro: 'منصة طلبات سريعة للمطاعم، الوجبات السريعة، وخدمات التوصيل الفوري.',
-        feat_inc_1: 'متجر ويب متجاوب',
-        feat_inc_2: 'تطبيق Android APK',
-        feat_inc_3: 'لوحة تحكم كاملة',
-        feat_inc_4: 'إشعارات الطلبات',
-        why_kicker: 'لماذا NEXUS؟',
-        why_title: 'كل ما تحتاجه لمضاعفة مبيعاتك في نظام واحد',
-        f1_title: 'سيت ويب سريع',
-        f1_desc: 'سرعة تحميل فائقة وتجربة شراء سلسة في صفحة واحدة تزيد نسبة تحويل الزوار إلى مشترين.',
-        f2_title: 'تطبيق أندرويد خاص بيك',
-        f2_desc: 'تطبيق Android APK باسم وشعار متجرك مع إشعارات فورية (Push) للعروض والطلبات.',
-        f3_title: 'لوحة تحكم سهلة',
-        f3_desc: 'أضف منتجاتك، عدّل الأسعار، وتابع حالة الطلبات والمخزون من هاتفك أو حاسوبك بكل بساطة.',
-        f4_title: 'دعم الدفع عند الاستلام والتوصيل',
-        f4_desc: 'تغطية شاملة لـ 58 ولاية مع حساب أسعار التوصيل، BaridiMob / CCP، وربط Yalidine & ZR Express.',
-        pricing_kicker: 'عرض الإطلاق الشامل',
-        pricing_title: 'باقة NEXUS المتكاملة — تسليم خلال 48 ساعة',
-        pricing_desc: 'بدون تعقيدات تقنية. نجهز لك المتجر والتطبيق بهويتك الكاملة لتبدأ البيع فوراً.',
-        p_item_1: 'موقع ويب سريع بهويتك',
-        p_item_2: 'تطبيق أندرويد (APK)',
-        p_item_3: 'ربط Yalidine / ZR Express',
-        p_item_4: 'دعم BaridiMob & COD',
-        p_item_5: 'لوحة تحكم وإدارة طلبات',
-        p_item_6: 'دعم فني وتدريب كامل',
-        pricing_badge: 'جاهز في 48 ساعة',
-        pricing_value: 'تواصل للعرض',
+        contact_title: 'فريق NEXUS جاهز لإطلاق متجرك خلال 48 ساعة',
         pricing_note: 'اختر القالب المفضل لديك واحصل على عرض فوري عبر واتساب أو تيليغرام.',
-        footer_sub: 'حلول التجارة الإلكترونية وتطبيقات الأندرويد',
-        footer_whatsapp: 'واتساب / تيليغرام',
-        sandbox_ready: 'جرّب الميزات التفاعلية للباقة:',
-        test_cart: 'اختبار السلة السريعة',
-        test_push: 'محاكاة إشعار طلب',
-        test_cod: 'فحص ربط Yalidine',
         order_title: 'اطلب متجرك + تطبيقك الآن',
         order_sub: 'اختر الباقة وأدخل معلوماتك لتوليد رسالة طلب مباشرة.',
-        order_select_pkg: '1. اختر القالب المفضل:',
-        order_brand_label: '2. اسم متجرك / علامتك التجارية:',
-        order_brand_ph: 'مثال: DZ Style Store',
-        order_contact_label: '3. رقم الواتساب أو معرف تيليغرام:',
-        order_contact_ph: 'مثال: 0550 XX XX XX أو @username',
-        order_delivery_label: '4. شركة التوصيل المفضلة:',
-        order_msg_label: 'رسالة الطلب الجاهزة:',
+        order_brand_ph: 'اسم متجرك / علامتك التجارية',
+        order_contact_ph: 'رقم الواتساب أو معرف تيليغرام',
         order_confirmed: 'تم تجهيز طلبك بنجاح! أرسله الآن عبر واتساب أو تيليغرام.',
         btn_copy: 'نسخ الرسالة',
         btn_copied: 'تم النسخ ✓',
@@ -3354,20 +1944,45 @@
         btn_telegram: 'إرسال تيليغرام'
       },
       en: {
-        nav_stores: 'Stores',
         nav_packages: 'Store Packages',
+        nav_view_all_pkg: 'View All Packages',
         nav_apps: 'Android Apps',
         nav_features: 'Features',
         nav_workflow: 'How It Works',
         nav_faq: 'FAQ',
-        nav_pricing: 'Pricing',
         nav_contact: 'Contact Us',
         nav_cta: 'Order Now',
         apk_storefront_title: 'Storefront Android App (APK)',
         apk_storefront_sub: 'Fast catalog, 1-tap cart & push promos',
         apk_admin_title: 'Admin Panel App (APK)',
         apk_admin_sub: 'Manage products, orders & COD sync',
+        apps_title: 'Two Companion Apps Included With Every Store',
         search_ph: 'Search packages: Black Code, Veloura, TechPulse, Bistro...',
+        hero_badge: 'Ready to Launch in 48 Hours • Built for Algeria',
+        hero_title: 'Launch Your Complete Online Store + Android App in 48 Hours',
+        hero_subtitle: 'High-converting e-commerce websites paired with a native Android companion app, fully ready for BaridiMob / CCP, Cash on Delivery (COD), and direct Yalidine & ZR Express shipping integration.',
+        btn_free_preview: 'Free Live Preview',
+        btn_back_home: '← Back',
+        btn_real_preview: 'Real Preview',
+        btn_live_preview: 'Preview',
+        btn_order_pkg: 'Order',
+        stores_kicker: '4 Turnkey Store + App Packages',
+        stores_title: 'Pick Your Ready-Made Store & Start Selling',
+        stores_desc: 'Test all 4 store templates and Android apps directly inside our Live Preview Studio.',
+        niche_fashion: 'Fashion & Streetwear',
+        niche_beauty: 'Beauty & Skincare',
+        niche_tech: 'Electronics & Gaming',
+        niche_food: 'Restaurants & Delivery',
+        why_kicker: 'Why NEXUS?',
+        why_title: 'Everything You Need to Scale Sales in One System',
+        f1_title: 'Fast Storefront',
+        f1_desc: 'Instant page loads and frictionless one-page checkout.',
+        f2_title: 'Custom Android App',
+        f2_desc: 'Your own branded Android APK with real-time push alerts.',
+        f3_title: 'Easy Admin Panel',
+        f3_desc: 'Add products and manage orders effortlessly from your phone.',
+        f4_title: 'COD & Local Delivery Ready',
+        f4_desc: '58-wilaya COD, BaridiMob / CCP, and Yalidine & ZR Express sync.',
         wf_kicker: 'How It Works',
         wf_title: 'From Template to Live Store in 3 Steps',
         wf_1_title: 'Choose Your Package',
@@ -3384,89 +1999,12 @@
         faq_a2: 'Your branded website and Android APK are delivered ready to sell within 48 hours.',
         faq_q3: 'Does it support Cash on Delivery and Algerian shipping providers?',
         faq_a3: 'Yes, it supports 58-wilaya COD, BaridiMob / CCP, and direct integration with Yalidine & ZR Express.',
-        hero_badge: 'Ready to Launch in 48 Hours • Built for Algeria',
-        hero_title: 'Launch Your Complete Online Store + Android App in 48 Hours',
-        hero_subtitle: 'High-converting e-commerce websites paired with a native Android companion app, fully ready for BaridiMob / CCP, Cash on Delivery (COD), and direct Yalidine & ZR Express shipping integration.',
-        hero_cta_primary: 'Order Your Store',
-        hero_cta_secondary: 'Explore Ready Stores',
-        trust_1: 'BaridiMob / CCP',
-        trust_2: 'Cash on Delivery (COD)',
-        trust_3: 'Yalidine & ZR Express',
-        hero_preview_label: 'Live Preview: Black Code Store',
-        mode_dual: 'Dual',
-        mode_desktop: 'Desktop',
-        mode_mobile: 'Android App',
-        scroll_auto: 'Auto-Scroll',
-        scroll_manual: 'Manual Scroll',
-        hero_apk_ready: 'Synced Website + Android APK App',
-        btn_live_preview: 'Live Preview',
-        btn_free_preview: 'Free Live Preview',
-        btn_back_home: '← Back',
-        toggle_app_web: 'App / Web',
-        btn_real_preview: 'Real Preview',
-        btn_order_pkg: 'Order Package',
-        btn_order_this: 'Order This Package',
-        stat_1: 'Turnkey Store Delivery',
-        stat_2: 'Custom Branded Android APK',
-        stat_3: 'Wilayas COD Shipping Ready',
-        stat_4: 'Dedicated Tech Support',
-        stores_kicker: '4 Turnkey Store + App Packages',
-        stores_title: 'Pick Your Ready-Made Store & Start Selling',
-        stores_desc: 'Every package includes a blazing-fast responsive storefront, custom-branded Android APK, easy admin dashboard, and instant order notifications.',
-        filter_all: 'All (4)',
-        filter_fashion: 'Fashion',
-        filter_beauty: 'Beauty',
-        filter_tech: 'Electronics',
-        filter_food: 'Food & Delivery',
-        niche_fashion: 'Fashion & Streetwear',
-        niche_beauty: 'Beauty & Skincare',
-        niche_tech: 'Electronics & Gaming',
-        niche_food: 'Restaurants & Delivery',
-        desc_blackcode: 'Sleek dark minimalist storefront built for clothing brands, sneakers, and streetwear.',
-        desc_veloura: 'Refined luxury interface tailored for cosmetics, fragrances, and skincare stores.',
-        desc_techpulse: 'High-tech catalog layout engineered for smartphones, gadgets, and gaming gear.',
-        desc_bistro: 'Fast-ordering storefront and app for restaurants, fast food, and instant delivery.',
-        feat_inc_1: 'Responsive Storefront',
-        feat_inc_2: 'Android APK App',
-        feat_inc_3: 'Admin Dashboard',
-        feat_inc_4: 'Order Notifications',
-        why_kicker: 'Why NEXUS?',
-        why_title: 'Everything You Need to Scale Sales in One System',
-        f1_title: 'Fast Storefront',
-        f1_desc: 'Instant page loads and frictionless one-page checkout engineered to maximize conversion rates.',
-        f2_title: 'Custom Android App',
-        f2_desc: 'Your own branded Android APK with real-time push notifications for promos and order updates.',
-        f3_title: 'Easy Admin Panel',
-        f3_desc: 'Add products, adjust pricing, and manage orders & inventory effortlessly from phone or PC.',
-        f4_title: 'COD & Local Delivery Ready',
-        f4_desc: '58-wilaya shipping rates, BaridiMob / CCP support, and seamless Yalidine & ZR Express sync.',
-        pricing_kicker: 'All-in-One Launch Bundle',
-        pricing_title: 'Complete NEXUS Package — Delivered in 48 Hours',
-        pricing_desc: 'Zero technical headaches. We brand and deploy your website and Android app so you can sell immediately.',
-        p_item_1: 'Branded Fast Website',
-        p_item_2: 'Custom Android APK',
-        p_item_3: 'Yalidine / ZR Express Sync',
-        p_item_4: 'BaridiMob & COD Ready',
-        p_item_5: 'Full Admin Dashboard',
-        p_item_6: 'Tech Support & Training',
-        pricing_badge: '48h Turnaround',
-        pricing_value: 'Get Quote',
+        contact_title: 'NEXUS Team is Ready to Launch Your Store in 48 Hours',
         pricing_note: 'Select your preferred template and get an instant quote via WhatsApp or Telegram.',
-        footer_sub: 'E-Commerce Storefronts & Android Apps',
-        footer_whatsapp: 'WhatsApp / Telegram',
-        sandbox_ready: 'Test interactive package features:',
-        test_cart: 'Test Quick Cart',
-        test_push: 'Simulate Order Alert',
-        test_cod: 'Check Yalidine Sync',
         order_title: 'Order Your Store + App Now',
         order_sub: 'Choose your template and enter your details to generate a direct order message.',
-        order_select_pkg: '1. Select Preferred Template:',
-        order_brand_label: '2. Your Brand / Store Name:',
-        order_brand_ph: 'e.g. DZ Style Store',
-        order_contact_label: '3. WhatsApp Number or Telegram Handle:',
-        order_contact_ph: 'e.g. +213 550 XX XX XX or @username',
-        order_delivery_label: '4. Preferred Delivery Partner:',
-        order_msg_label: 'Pre-filled Order Message:',
+        order_brand_ph: 'Your Brand / Store Name',
+        order_contact_ph: 'WhatsApp Number or Telegram Handle',
         order_confirmed: 'Order ready! Send it now via WhatsApp or Telegram.',
         btn_copy: 'Copy Message',
         btn_copied: 'Copied ✓',
@@ -3475,13 +2013,16 @@
       }
     };
 
+    const VALID_VIEWS = ['home', 'preview', 'packages', 'apps', 'features', 'workflow', 'faq', 'contact', 'cart'];
     let currentLang = 'ar';
-    let selectedTemplate = 'Black Code Store';
+    let currentView = 'home';
     let currentPreviewKey = 'black-code';
-    let currentModalDevice = 'desktop';
-    let modalAutoScrollEnabled = true;
-    let modalScrollRaf = null;
+    let studioDeviceMode = 'desktop';
+    let selectedTemplate = 'Black Code Store';
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.__cosmicWarpBoost = 0;
 
+    // Language Switcher
     function setLanguage(lang) {
       currentLang = lang;
       const html = document.documentElement;
@@ -3496,7 +2037,6 @@
         const key = el.getAttribute('data-i18n');
         if (dict[key]) el.textContent = dict[key];
       });
-
       document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
         const key = el.getAttribute('data-i18n-placeholder');
         if (dict[key]) el.setAttribute('placeholder', dict[key]);
@@ -3509,32 +2049,27 @@
       setLanguage(currentLang === 'ar' ? 'en' : 'ar');
     });
 
-    // Theme Switcher (Light Mode Default + Cosmic Dark Mode) with localStorage persistence
+    // Theme Switcher (Light Mode Default + Cosmic Dark Mode)
     function applyTheme(theme) {
       if (theme === 'dark') {
         document.documentElement.dataset.theme = 'dark';
       } else {
         delete document.documentElement.dataset.theme;
       }
-      try {
-        localStorage.setItem('nexus-theme', theme);
-      } catch (e) {}
+      try { localStorage.setItem('nexus-theme', theme); } catch (e) {}
     }
 
     (function initTheme() {
       let saved = 'light';
-      try {
-        saved = localStorage.getItem('nexus-theme') || 'light';
-      } catch (e) {}
+      try { saved = localStorage.getItem('nexus-theme') || 'light'; } catch (e) {}
       applyTheme(saved);
     })();
 
     document.getElementById('themeToggle').addEventListener('click', () => {
-      const isDark = document.documentElement.dataset.theme === 'dark';
-      applyTheme(isDark ? 'light' : 'dark');
+      applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
     });
 
-    // Mobile Menu & Enterprise Top Bar Dropdowns / Search
+    // Navbar Dropdowns, Mobile Drawer & Search
     const mobileDrawer = document.getElementById('mobileDrawer');
     document.getElementById('mobileMenuBtn').addEventListener('click', () => {
       mobileDrawer.classList.toggle('open');
@@ -3565,38 +2100,29 @@
       if (!e.target.closest('.nav-item')) closeNavDropdowns();
     });
 
-    function jumpToPackage(pkgId) {
-      closeNavDropdowns();
-      document.getElementById('navSearchBar').classList.remove('open');
-      scrollToHomeSection('#' + pkgId, 'center');
-    }
-
-    function scrollToHomeSection(selector, blockPos = 'start') {
-      const doScroll = () => {
-        if (selector === '#stores' || selector.startsWith('#pkg-')) {
-          filterStores('all', document.querySelector('#stores .filter-btn'));
-        }
-        const target = document.querySelector(selector);
-        if (target) {
-          target.scrollIntoView({ behavior: 'smooth', block: blockPos });
-        }
-      };
-      if (currentPage !== 'home') {
-        navigateToPage('home', null, true, null, () => {
-          setTimeout(doScroll, 80);
-        });
-      } else {
-        doScroll();
+    document.getElementById('searchToggleBtn').addEventListener('click', () => {
+      const bar = document.getElementById('navSearchBar');
+      bar.classList.toggle('open');
+      if (bar.classList.contains('open')) {
+        document.getElementById('navSearchInput').focus();
       }
+    });
+
+    function filterSearchPackages() {
+      const q = (document.getElementById('navSearchInput').value || '').toLowerCase().trim();
+      const map = [
+        { key: 'black-code', label: 'Black Code', keys: 'black code fashion streetwear' },
+        { key: 'veloura', label: 'Veloura', keys: 'veloura beauty cosmetics skincare' },
+        { key: 'techpulse', label: 'TechPulse', keys: 'techpulse tech electronics gaming' },
+        { key: 'bistro', label: 'Bistro Express', keys: 'bistro express food restaurant delivery' }
+      ];
+      const matches = map.filter(m => !q || m.label.toLowerCase().includes(q) || m.keys.includes(q));
+      document.getElementById('navSearchResults').innerHTML = matches.map(m =>
+        `<button type="button" class="btn btn-glass btn-sm" onclick="navigateToView('preview', { store: '${m.key}' })">${m.label}</button>`
+      ).join('');
     }
 
-    // ==============================
-    // SPA Page-Transition Engine (#home <-> #preview, 650ms Radial Zoom-Warp)
-    // ==============================
-    let currentPage = 'home';
-    let studioDeviceMode = 'desktop';
-    window.__cosmicWarpBoost = 0;
-
+    // Live Preview Studio Controls
     function switchPreviewStore(storeKey) {
       currentPreviewKey = storeKey;
       const store = STORES[storeKey];
@@ -3629,7 +2155,7 @@
       studioDeviceMode = studioDeviceMode === 'desktop' ? 'mobile' : 'desktop';
       const stage = document.getElementById('heroStage');
       if (stage) {
-        stage.classList.remove('mode-dual', 'mode-desktop', 'mode-mobile');
+        stage.classList.remove('mode-desktop', 'mode-mobile');
         stage.classList.add('mode-' + studioDeviceMode);
       }
       const lbl = document.getElementById('studioAppWebLabel');
@@ -3640,41 +2166,51 @@
 
     function toggleRealPreview(enable) {
       const card = document.getElementById('studioStageCard');
-      if (card) {
-        card.classList.toggle('real-preview-fullscreen', !!enable);
-      }
+      if (card) card.classList.toggle('real-preview-fullscreen', !!enable);
     }
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') toggleRealPreview(false);
     });
 
-    function navigateToPage(page, storeKey = null, pushHistory = true, deviceMode = null, onDone = null) {
-      if (page === 'preview' && storeKey) {
-        switchPreviewStore(storeKey);
+    // Universal Hyper-Speed Radial Zoom-Warp Router
+    function navigateToView(viewId, opts = {}, pushHistory = true) {
+      if (!VALID_VIEWS.includes(viewId)) viewId = 'home';
+
+      closeNavDropdowns();
+      closeMobileMenu();
+      document.getElementById('navSearchBar').classList.remove('open');
+      toggleRealPreview(false);
+
+      if (viewId === 'preview' && opts.store) {
+        switchPreviewStore(opts.store);
       }
-      if (page === 'preview' && deviceMode) {
-        studioDeviceMode = deviceMode === 'mobile' ? 'mobile' : 'desktop';
+      if (viewId === 'preview' && opts.device) {
+        studioDeviceMode = opts.device === 'mobile' ? 'mobile' : 'desktop';
         const stage = document.getElementById('heroStage');
         if (stage) {
-          stage.classList.remove('mode-dual', 'mode-desktop', 'mode-mobile');
+          stage.classList.remove('mode-desktop', 'mode-mobile');
           stage.classList.add('mode-' + studioDeviceMode);
         }
+        const lbl = document.getElementById('studioAppWebLabel');
+        if (lbl) lbl.textContent = studioDeviceMode === 'desktop' ? 'App / Web (Web)' : 'App / Web (App)';
+      }
+      if (viewId === 'cart' && opts.template) {
+        selectTemplateByName(opts.template);
       }
 
-      if (page === currentPage) {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        if (onDone) onDone();
-        return;
+      // Auto-hide top bar on #view-preview
+      const navbar = document.getElementById('mainNavbar');
+      if (navbar) {
+        navbar.classList.toggle('nav-hidden', viewId === 'preview');
       }
 
-      toggleRealPreview(false);
-      const homeEl = document.getElementById('page-home');
-      const previewEl = document.getElementById('page-preview');
-      const outgoing = currentPage === 'home' ? homeEl : previewEl;
-      const incoming = page === 'home' ? homeEl : previewEl;
+      if (viewId === currentView) return;
 
-      // Trigger 650ms radial cosmic particle streak
+      const outgoing = document.getElementById('view-' + currentView);
+      const incoming = document.getElementById('view-' + viewId);
+      if (!outgoing || !incoming) return;
+
       window.__cosmicWarpBoost = 1;
 
       const finishSwap = () => {
@@ -3683,14 +2219,11 @@
         incoming.classList.remove('warp-out');
         incoming.classList.add('active');
         incoming.setAttribute('aria-hidden', 'false');
-        currentPage = page;
-        window.scrollTo({ top: 0, behavior: 'instant' });
-        updateScrollProgress();
-        if (onDone) onDone();
+        currentView = viewId;
       };
 
       if (pushHistory) {
-        history.pushState({ page, storeKey }, '', '#' + page);
+        history.pushState({ viewId, opts }, '', '#' + viewId);
       }
 
       if (reducedMotion) {
@@ -3699,10 +2232,9 @@
       }
 
       if (document.startViewTransition) {
-        const vt = document.startViewTransition(() => {
+        document.startViewTransition(() => {
           finishSwap();
-        });
-        vt.finished.catch(() => {});
+        }).finished.catch(() => {});
       } else {
         outgoing.classList.remove('active');
         outgoing.classList.add('warp-out');
@@ -3711,12 +2243,9 @@
           outgoing.setAttribute('aria-hidden', 'true');
           incoming.classList.add('active', 'warp-in');
           incoming.setAttribute('aria-hidden', 'false');
-          currentPage = page;
-          window.scrollTo({ top: 0, behavior: 'instant' });
-          updateScrollProgress();
+          currentView = viewId;
           setTimeout(() => {
             incoming.classList.remove('warp-in');
-            if (onDone) onDone();
           }, 650);
         }, 320);
       }
@@ -3724,227 +2253,31 @@
 
     window.addEventListener('popstate', (e) => {
       const hash = (window.location.hash || '').replace('#', '');
-      const targetPage = (e.state && e.state.page) || (hash === 'preview' ? 'preview' : 'home');
-      const storeKey = (e.state && e.state.storeKey) || null;
-      navigateToPage(targetPage, storeKey, false);
+      const targetView = (e.state && e.state.viewId) || (VALID_VIEWS.includes(hash) ? hash : 'home');
+      const opts = (e.state && e.state.opts) || {};
+      navigateToView(targetView, opts, false);
     });
 
-    // Respect initial #preview hash on load
-    if (window.location.hash === '#preview') {
-      navigateToPage('preview', 'black-code', false);
-    }
-
-    document.getElementById('searchToggleBtn').addEventListener('click', () => {
-      const bar = document.getElementById('navSearchBar');
-      bar.classList.toggle('open');
-      if (bar.classList.contains('open')) {
-        document.getElementById('navSearchInput').focus();
+    (function initRoute() {
+      const hash = (window.location.hash || '').replace('#', '');
+      if (VALID_VIEWS.includes(hash) && hash !== 'home') {
+        navigateToView(hash, {}, false);
       }
-    });
+    })();
 
-    function filterSearchPackages() {
-      const q = (document.getElementById('navSearchInput').value || '').toLowerCase().trim();
-      const map = [
-        { id: 'pkg-black-code', label: 'Black Code', keys: 'black code fashion streetwear' },
-        { id: 'pkg-veloura', label: 'Veloura', keys: 'veloura beauty cosmetics skincare' },
-        { id: 'pkg-techpulse', label: 'TechPulse', keys: 'techpulse tech electronics gaming' },
-        { id: 'pkg-bistro', label: 'Bistro Express', keys: 'bistro express food restaurant delivery' }
-      ];
-      const container = document.getElementById('navSearchResults');
-      const matches = map.filter(m => !q || m.label.toLowerCase().includes(q) || m.keys.includes(q));
-      container.innerHTML = matches.map(m =>
-        `<button type="button" class="btn btn-glass btn-sm" onclick="jumpToPackage('${m.id}')">${m.label}</button>`
-      ).join('');
-    }
-
-    // ==============================
-    // 3. Scroll Progress Bar (60fps GPU scaleX)
-    // ==============================
-    const scrollBar = document.getElementById('scrollProgressBar');
-    let scrollTicking = false;
-    function updateScrollProgress() {
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
-      scrollBar.style.transform = `scaleX(${progress})`;
-      scrollTicking = false;
-    }
-    window.addEventListener('scroll', () => {
-      if (!scrollTicking) {
-        requestAnimationFrame(updateScrollProgress);
-        scrollTicking = true;
-      }
-    }, { passive: true });
-    updateScrollProgress();
-
-    // ==============================
-    // 4. Hero Dual-Device Switcher
-    // ==============================
-    function setHeroMode(mode, btn) {
-      const stage = document.getElementById('heroStage');
-      stage.classList.remove('mode-dual', 'mode-desktop', 'mode-mobile');
-      stage.classList.add('mode-' + mode);
-
-      document.querySelectorAll('[data-hero-mode]').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-    }
-
-    // ==============================
-    // 5. Store Category Filtering & Hover Auto-Scroll Setup
-    // ==============================
-    function filterStores(category, btn) {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-
-      document.querySelectorAll('.store-card').forEach(card => {
-        const cardCat = card.getAttribute('data-category');
-        if (category === 'all' || cardCat === category) {
-          card.classList.remove('hidden-card');
-          card.classList.add('is-visible');
-        } else {
-          card.classList.add('hidden-card');
-        }
-      });
-    }
-
-    // Compute exact full-length scroll travel on store card thumbnails
-    document.querySelectorAll('.store-preview-desktop').forEach(img => {
-      const updateScrollTravel = () => {
-        const track = img.parentElement;
-        if (!track) return;
-        const diff = img.offsetHeight - track.offsetHeight;
-        const travel = diff > 12 ? `-${diff}px` : '-14%';
-        img.style.setProperty('--scroll-y', travel);
-      };
-      if (img.complete) updateScrollTravel();
-      img.addEventListener('load', updateScrollTravel);
-      window.addEventListener('resize', updateScrollTravel);
-    });
-
-    // ==============================
-    // 6. Live Device Preview Modal (Morph + Auto/Manual Scroll)
-    // ==============================
-    function openPreviewModal(storeKey) {
-      navigateToPage('preview', storeKey);
-    }
-
-    function closePreviewModal() {
-      stopModalAutoScroll();
-      document.getElementById('previewModal').classList.remove('open');
-    }
-
-    function setModalDevice(device) {
-      currentModalDevice = device;
-      const store = STORES[currentPreviewKey];
-      const morphFrame = document.getElementById('morphFrame');
-      const img = document.getElementById('modalPreviewImg');
-      const viewport = document.getElementById('morphViewport');
-      const btnD = document.getElementById('modalBtnDesktop');
-      const btnM = document.getElementById('modalBtnMobile');
-
-      viewport.scrollTop = 0;
-      img.style.display = 'block';
-      const existingFallback = viewport.querySelector('.img-fallback');
-      if (existingFallback) existingFallback.remove();
-
-      if (device === 'desktop') {
-        morphFrame.classList.remove('is-mobile');
-        img.src = store.desktop;
-        btnD.classList.add('active');
-        btnM.classList.remove('active');
-      } else {
-        morphFrame.classList.add('is-mobile');
-        img.src = store.mobile;
-        btnM.classList.add('active');
-        btnD.classList.remove('active');
-      }
-
-      img.onerror = () => handleImgError(img, `${store.name} (${device})`);
-      if (modalAutoScrollEnabled) startModalAutoScroll();
-    }
-
-    function setModalAutoScroll(enabled) {
-      modalAutoScrollEnabled = enabled;
-      document.getElementById('btnAutoScrollOn').classList.toggle('active', enabled);
-      document.getElementById('btnAutoScrollOff').classList.toggle('active', !enabled);
-
-      if (enabled) {
-        startModalAutoScroll();
-      } else {
-        stopModalAutoScroll();
-      }
-    }
-
-    function startModalAutoScroll() {
-      stopModalAutoScroll();
-      const viewport = document.getElementById('morphViewport');
-      let direction = 1;
-      let lastTime = performance.now();
-
-      function step(now) {
-        if (!modalAutoScrollEnabled || !document.getElementById('previewModal').classList.contains('open')) return;
-        const dt = Math.min(40, now - lastTime);
-        lastTime = now;
-
-        const maxScroll = viewport.scrollHeight - viewport.clientHeight;
-        if (maxScroll > 4) {
-          viewport.scrollTop += direction * (dt * 0.055);
-          if (viewport.scrollTop >= maxScroll - 1) direction = -1;
-          else if (viewport.scrollTop <= 1) direction = 1;
-        }
-        modalScrollRaf = requestAnimationFrame(step);
-      }
-      modalScrollRaf = requestAnimationFrame(step);
-    }
-
-    function stopModalAutoScroll() {
-      if (modalScrollRaf) {
-        cancelAnimationFrame(modalScrollRaf);
-        modalScrollRaf = null;
-      }
-    }
-
-    // Pause auto-scroll if user grabs scrollbar manually
-    document.getElementById('morphViewport').addEventListener('wheel', () => {
-      if (modalAutoScrollEnabled) setModalAutoScroll(false);
-    }, { passive: true });
-
-    function testSandboxFeature(type) {
-      const status = document.getElementById('sandboxStatus');
-      const storeName = STORES[currentPreviewKey]?.name || 'NEXUS';
-      if (currentLang === 'ar') {
-        if (type === 'cart') status.textContent = `✓ تمت إضافة منتج تجريبي إلى سلة ${storeName} (الدفع في صفحة واحدة جاهز)`;
-        if (type === 'push') status.textContent = `🔔 إشعار أندرويد: طلب جديد #4821 بقيمة 6,500 دج (COD)`;
-        if (type === 'cod') status.textContent = `🚚 مزامنة Yalidine & ZR Express نشطة — 58 ولاية مفعّلة`;
-      } else {
-        if (type === 'cart') status.textContent = `✓ Sample item added to ${storeName} cart (1-page checkout ready)`;
-        if (type === 'push') status.textContent = `🔔 Android Push: New COD Order #4821 — 6,500 DZD`;
-        if (type === 'cod') status.textContent = `🚚 Yalidine & ZR Express API Sync Active — 58 Wilayas enabled`;
-      }
-    }
-
-    // ==============================
-    // 7. Quick Order Modal & Checkmark Micro-Interaction
-    // ==============================
-    function openOrderModal(templateName) {
-      if (templateName) {
-        selectedTemplate = templateName;
-        document.querySelectorAll('.template-option').forEach(opt => {
-          opt.classList.toggle('selected', opt.getAttribute('data-tpl') === templateName);
-        });
-      }
-      document.getElementById('orderSuccessBanner').classList.remove('visible');
-      updateOrderMessage();
-      document.getElementById('orderModal').classList.add('open');
-    }
-
-    function closeOrderModal() {
-      document.getElementById('orderModal').classList.remove('open');
-    }
-
+    // Quick Order / Cart Logic
     function selectTemplate(btn) {
       selectedTemplate = btn.getAttribute('data-tpl');
       document.querySelectorAll('.template-option').forEach(opt => opt.classList.remove('selected'));
       btn.classList.add('selected');
+      updateOrderMessage();
+    }
+
+    function selectTemplateByName(name) {
+      selectedTemplate = name;
+      document.querySelectorAll('.template-option').forEach(opt => {
+        opt.classList.toggle('selected', opt.getAttribute('data-tpl') === name);
+      });
       updateOrderMessage();
     }
 
@@ -3960,30 +2293,24 @@
               `• القالب المختار: ${selectedTemplate}\n` +
               `• اسم المتجر: ${brand || '[سيتم تحديده]'}\n` +
               `• وسيلة التواصل: ${contact || '[رقمك / حسابك]'}\n` +
-              `• التوصيل المفضل: ${delivery}\n` +
-              `شكراً!`;
+              `• التوصيل المفضل: ${delivery}`;
       } else {
         msg = `Hello NEXUS Team 👋\n` +
               `I would like to order the 48h Online Store + Android App package:\n` +
               `• Selected Template: ${selectedTemplate}\n` +
               `• Brand Name: ${brand || '[To be provided]'}\n` +
               `• Contact: ${contact || '[Phone / Handle]'}\n` +
-              `• Preferred Delivery: ${delivery}\n` +
-              `Thank you!`;
+              `• Preferred Delivery: ${delivery}`;
       }
 
       document.getElementById('orderPreviewBox').textContent = msg;
-
       const encoded = encodeURIComponent(msg);
       document.getElementById('whatsappSendBtn').href = `https://wa.me/?text=${encoded}`;
       document.getElementById('telegramSendBtn').href = `https://t.me/share/url?url=https://nexus-store.com&text=${encoded}`;
     }
 
     function triggerOrderCheckmark() {
-      const banner = document.getElementById('orderSuccessBanner');
-      banner.classList.remove('visible');
-      void banner.offsetWidth; // reflow to replay SVG stroke-dashoffset animation
-      banner.classList.add('visible');
+      document.getElementById('orderSuccessBanner').classList.add('visible');
     }
 
     function copyOrderMessage() {
@@ -3992,27 +2319,9 @@
         const btn = document.getElementById('copyMsgBtn');
         btn.textContent = I18N[currentLang].btn_copied;
         triggerOrderCheckmark();
-        setTimeout(() => {
-          btn.textContent = I18N[currentLang].btn_copy;
-        }, 1800);
+        setTimeout(() => { btn.textContent = I18N[currentLang].btn_copy; }, 1800);
       });
     }
-
-    // Close modals on backdrop click or Escape
-    document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
-      backdrop.addEventListener('click', (e) => {
-        if (e.target === backdrop) {
-          backdrop.classList.remove('open');
-          stopModalAutoScroll();
-        }
-      });
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closePreviewModal();
-        closeOrderModal();
-      }
-    });
 
     function handleImgError(img, label) {
       const parent = img.parentElement;
@@ -4020,121 +2329,15 @@
       img.style.display = 'none';
       const fallback = document.createElement('div');
       fallback.className = 'img-fallback';
-      fallback.innerHTML = `<span style="font-size:1.1rem; margin-bottom:4px;">NEXUS</span><span>${label}</span>`;
+      fallback.innerHTML = `<strong>NEXUS</strong><span>${label}</span>`;
       parent.appendChild(fallback);
     }
 
-    // ==============================
-    // 8. IntersectionObserver: Staggered Scroll Reveals & Stats Count-Up
-    // ==============================
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    function animateCountUp(el) {
-      if (el.dataset.counted) return;
-      el.dataset.counted = '1';
-      const target = parseInt(el.dataset.target, 10) || 0;
-      const suffix = el.dataset.suffix || '';
-      if (reducedMotion) {
-        el.textContent = target + suffix;
-        return;
-      }
-      const duration = 1250;
-      const start = performance.now();
-      function frame(now) {
-        const t = Math.min(1, (now - start) / duration);
-        const eased = 1 - Math.pow(1 - t, 3); // easeOutCubic
-        el.textContent = Math.round(eased * target) + suffix;
-        if (t < 1) requestAnimationFrame(frame);
-      }
-      requestAnimationFrame(frame);
-    }
-
-    if ('IntersectionObserver' in window && !reducedMotion) {
-      const revealObserver = new IntersectionObserver((entries, obs) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            entry.target.querySelectorAll('.count-up').forEach(animateCountUp);
-            obs.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.14, rootMargin: '0px 0px -30px 0px' });
-
-      document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-    } else {
-      document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
-      document.querySelectorAll('.count-up').forEach(animateCountUp);
-    }
-
-    // ==============================
-    // 9. 3D Tilt, Cursor Spotlight, Magnetic Buttons & Ripple
-    // ==============================
-    const canHover = window.matchMedia('(hover: hover)').matches && !reducedMotion;
-
-    if (canHover) {
-      // 3D Tilt + Cursor Spotlight on Cards
-      document.querySelectorAll('.spotlight-card').forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-          const rect = card.getBoundingClientRect();
-          const px = e.clientX - rect.left;
-          const py = e.clientY - rect.top;
-          card.style.setProperty('--mx', `${px}px`);
-          card.style.setProperty('--my', `${py}px`);
-
-          if (card.classList.contains('tilt-card')) {
-            const x = px / rect.width - 0.5;
-            const y = py / rect.height - 0.5;
-            const strength = card.id === 'heroShowcaseCard' ? 7 : 5;
-            card.style.transform = `perspective(1000px) rotateX(${(-y * strength).toFixed(2)}deg) rotateY(${(x * strength).toFixed(2)}deg) translate3d(0, -3px, 0)`;
-          }
-        });
-
-        card.addEventListener('mouseleave', () => {
-          if (card.classList.contains('tilt-card')) {
-            card.style.transform = '';
-          }
-        });
-      });
-
-      // Magnetic Pull on Primary / Hero CTAs
-      document.querySelectorAll('.magnetic-btn').forEach(btn => {
-        btn.addEventListener('mousemove', (e) => {
-          const rect = btn.getBoundingClientRect();
-          const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.22;
-          const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.25;
-          btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
-        });
-        btn.addEventListener('mouseleave', () => {
-          btn.style.transform = '';
-        });
-      });
-    }
-
-    // Tactile Ripple on All Buttons
-    document.querySelectorAll('.btn').forEach(btn => {
-      btn.addEventListener('click', function (e) {
-        if (reducedMotion) return;
-        const rect = this.getBoundingClientRect();
-        const size = Math.max(rect.width, rect.height);
-        const ripple = document.createElement('span');
-        ripple.className = 'btn-ripple';
-        ripple.style.width = ripple.style.height = `${size}px`;
-        ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
-        ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
-        this.appendChild(ripple);
-        ripple.addEventListener('animationend', () => ripple.remove());
-      });
-    });
-
-    // ==============================
-    // 10. Multi-Layer Interactive Cosmic Background (Parallax + Repel + Halo)
-    // ==============================
+    // 60fps Cosmic Canvas (Parallax + Particle Repel + Radial Warp Streaks)
     (function initCosmicStage() {
       const nebulaParallax = document.getElementById('nebula-parallax');
       const canvas = document.getElementById('cosmic-particles');
-      if (!canvas) return;
-
-      if (reducedMotion) return;
+      if (!canvas || reducedMotion) return;
 
       const ctx = canvas.getContext('2d');
       let width = 0, height = 0, particles = [];
@@ -4177,7 +2380,7 @@
 
       function createParticles() {
         particles = Array.from({ length: PARTICLE_COUNT }, () => {
-          const depth = 0.45 + Math.random() * 0.95; // depth layering
+          const depth = 0.45 + Math.random() * 0.95;
           return {
             x: Math.random() * width,
             y: Math.random() * height,
@@ -4185,8 +2388,7 @@
             vx: (Math.random() - 0.5) * 0.28 * depth,
             vy: (Math.random() - 0.5) * 0.28 * depth,
             depth,
-            isIce: Math.random() > 0.65,
-            baseAlpha: Math.random() * 0.45 + 0.28
+            isIce: Math.random() > 0.65
           };
         });
       }
@@ -4194,29 +2396,20 @@
       function draw() {
         ctx.clearRect(0, 0, width, height);
 
-        // Smooth 60fps lerp interpolation
         currentMouse.nx += (targetMouse.nx - currentMouse.nx) * LERP;
         currentMouse.ny += (targetMouse.ny - currentMouse.ny) * LERP;
         currentMouse.x += (targetMouse.x - currentMouse.x) * LERP;
         currentMouse.y += (targetMouse.y - currentMouse.y) * LERP;
 
-        // Layer 1 3D Parallax: shift nebula opposite to mouse (±24px X, ±18px Y)
-        const nebX = -currentMouse.nx * 24;
-        const nebY = -currentMouse.ny * 18;
         if (nebulaParallax) {
-          nebulaParallax.style.transform = `translate3d(${nebX.toFixed(2)}px, ${nebY.toFixed(2)}px, 0)`;
+          nebulaParallax.style.transform = `translate3d(${(-currentMouse.nx * 24).toFixed(2)}px, ${(-currentMouse.ny * 18).toFixed(2)}px, 0)`;
         }
 
         const isDark = document.documentElement.dataset.theme === 'dark';
 
-        // Cursor spotlight (reads active theme)
         if (targetMouse.active) {
-          const halo = ctx.createRadialGradient(
-            currentMouse.x, currentMouse.y, 0,
-            currentMouse.x, currentMouse.y, 180
-          );
+          const halo = ctx.createRadialGradient(currentMouse.x, currentMouse.y, 0, currentMouse.x, currentMouse.y, 180);
           halo.addColorStop(0, isDark ? 'rgba(56, 189, 248, 0.14)' : 'rgba(56, 189, 248, 0.12)');
-          halo.addColorStop(0.55, isDark ? 'rgba(56, 189, 248, 0.05)' : 'rgba(56, 189, 248, 0.045)');
           halo.addColorStop(1, 'transparent');
           ctx.fillStyle = halo;
           ctx.beginPath();
@@ -4224,11 +2417,6 @@
           ctx.fill();
         }
 
-        const maxLinkDist = 128;
-        const repelRadius = 150;
-        const rendered = new Array(particles.length);
-
-        // Radial hyper-speed warp decay
         if (window.__cosmicWarpBoost > 0.01) {
           window.__cosmicWarpBoost *= 0.92;
         } else {
@@ -4238,9 +2426,12 @@
         const cx = width * 0.5;
         const cy = height * 0.5;
 
+        const maxLinkDist = 128;
+        const repelRadius = 150;
+        const rendered = new Array(particles.length);
+
         for (let i = 0; i < particles.length; i++) {
           const p = particles[i];
-
           p.x += p.vx;
           p.y += p.vy;
 
@@ -4257,14 +2448,10 @@
           if (p.y < 0) p.y = height;
           if (p.y > height) p.y = 0;
 
-          // Foreground parallax offset (1.6x depth multiplier)
-          const pxOffset = -currentMouse.nx * 24 * 1.6 * p.depth;
-          const pyOffset = -currentMouse.ny * 18 * 1.6 * p.depth;
-          let rx = p.x + pxOffset;
-          let ry = p.y + pyOffset;
+          let rx = p.x - currentMouse.nx * 24 * 1.6 * p.depth;
+          let ry = p.y - currentMouse.ny * 18 * 1.6 * p.depth;
           let glowBoost = 0;
 
-          // Interactive particle repulsion/swirl within 150px
           if (targetMouse.active) {
             const dx = rx - currentMouse.x;
             const dy = ry - currentMouse.y;
@@ -4272,20 +2459,15 @@
             if (distSq < repelRadius * repelRadius && distSq > 0.1) {
               const dist = Math.sqrt(distSq);
               const t = 1 - dist / repelRadius;
-              const angle = Math.atan2(dy, dx) + t * 0.45; // subtle swirl
-              const push = t * 24 * p.depth;
-              p.x += Math.cos(angle) * (t * 0.85);
-              p.y += Math.sin(angle) * (t * 0.85);
-              rx += Math.cos(angle) * push;
-              ry += Math.sin(angle) * push;
+              const angle = Math.atan2(dy, dx) + t * 0.45;
+              rx += Math.cos(angle) * t * 24 * p.depth;
+              ry += Math.sin(angle) * t * 24 * p.depth;
               glowBoost = t * 0.45;
             }
           }
-
           rendered[i] = { x: rx, y: ry, p, glowBoost };
         }
 
-        // Constellation lines (theme-aware)
         for (let i = 0; i < rendered.length; i++) {
           const a = rendered[i];
           for (let j = i + 1; j < rendered.length; j++) {
@@ -4294,61 +2476,37 @@
             const dy = a.y - b.y;
             const distSq = dx * dx + dy * dy;
             if (distSq < maxLinkDist * maxLinkDist) {
-              const dist = Math.sqrt(distSq);
-              const boost = Math.max(a.glowBoost, b.glowBoost) * 0.25;
-              const lineAlpha = (1 - dist / maxLinkDist) * ((isDark ? 0.22 : 0.16) + boost);
+              const lineAlpha = (1 - Math.sqrt(distSq) / maxLinkDist) * ((isDark ? 0.22 : 0.16) + Math.max(a.glowBoost, b.glowBoost) * 0.2);
               ctx.beginPath();
               ctx.moveTo(a.x, a.y);
               ctx.lineTo(b.x, b.y);
-              ctx.strokeStyle = isDark
-                ? `rgba(56, 189, 248, ${lineAlpha.toFixed(3)})`
-                : `rgba(2, 132, 199, ${lineAlpha.toFixed(3)})`;
-              ctx.lineWidth = isDark ? 0.85 : 0.8;
+              ctx.strokeStyle = isDark ? `rgba(56, 189, 248, ${lineAlpha.toFixed(3)})` : `rgba(2, 132, 199, ${lineAlpha.toFixed(3)})`;
+              ctx.lineWidth = 0.8;
               ctx.stroke();
             }
           }
         }
 
-        // Draw 85 depth-layered particles (theme-aware)
         for (let i = 0; i < rendered.length; i++) {
           const { x, y, p, glowBoost } = rendered[i];
-          let color;
-          if (isDark) {
-            color = p.isIce
-              ? `rgba(186, 230, 253, ${Math.min(1, 0.85 + glowBoost * 0.15).toFixed(3)})`
-              : `rgba(56, 189, 248, ${Math.min(1, 0.75 + glowBoost * 0.25).toFixed(3)})`;
-          } else {
-            color = p.isIce
-              ? `rgba(15, 23, 42, ${Math.min(0.45, 0.18 + glowBoost * 0.35).toFixed(3)})`
-              : `rgba(2, 132, 199, ${Math.min(0.65, 0.35 + glowBoost * 0.45).toFixed(3)})`;
-          }
+          const color = isDark
+            ? (p.isIce ? `rgba(186, 230, 253, ${Math.min(1, 0.85 + glowBoost * 0.15).toFixed(3)})` : `rgba(56, 189, 248, ${Math.min(1, 0.75 + glowBoost * 0.25).toFixed(3)})`)
+            : (p.isIce ? `rgba(15, 23, 42, ${Math.min(0.45, 0.18 + glowBoost * 0.35).toFixed(3)})` : `rgba(2, 132, 199, ${Math.min(0.65, 0.35 + glowBoost * 0.45).toFixed(3)})`);
           ctx.beginPath();
           ctx.arc(x, y, p.r + glowBoost * 1.1, 0, Math.PI * 2);
           ctx.fillStyle = color;
-          if (glowBoost > 0.08) {
-            ctx.shadowBlur = isDark ? 12 : 10;
-            ctx.shadowColor = isDark ? 'rgba(56, 189, 248, 0.85)' : 'rgba(56, 189, 248, 0.45)';
-          } else {
-            ctx.shadowBlur = 0;
-          }
           ctx.fill();
         }
-        ctx.shadowBlur = 0;
 
         requestAnimationFrame(draw);
       }
 
-      window.addEventListener('resize', () => {
-        resize();
-        createParticles();
-      });
-
+      window.addEventListener('resize', () => { resize(); createParticles(); });
       resize();
       createParticles();
       draw();
     })();
 
-    // Initialize default order message
     updateOrderMessage();
   </script>
 </body>
