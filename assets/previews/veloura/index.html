@@ -927,8 +927,8 @@
       if (!raw || /\.svg(\?|$)/i.test(raw) || raw.includes("image_generation_content") || raw.startsWith("data:image/svg")) {
         return fallbackUrl;
       }
-      if (raw.startsWith("./images/") || raw.startsWith("./images/")) {
-        return basePrefix + raw.replace(/^\.\.\/images\//, "").replace(/^\.\/images\//, "");
+      if (/^(?:\.\.?\/|\/)?images\//i.test(raw)) {
+        return basePrefix + raw.replace(/^(?:\.\.?\/|\/)?images\//i, "");
       }
       return raw;
     }

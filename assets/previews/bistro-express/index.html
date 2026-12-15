@@ -761,7 +761,7 @@
       if (!raw || raw.startsWith("image_generation_content/") || raw.includes("unsplash.com") || /\.svg/i.test(raw)) {
         return fallbackUrl || "./images/hero-bistro.jpg";
       }
-      if (raw.startsWith("./images/")) return raw.replace("./images/", "./images/");
+      if (/^(?:\.\.?\/|\/)?images\//i.test(raw)) return "./images/" + raw.replace(/^(?:\.\.?\/|\/)?images\//i, "");
       return raw;
     }
 
