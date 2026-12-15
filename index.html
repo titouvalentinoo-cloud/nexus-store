@@ -182,7 +182,8 @@
       inset: -6%;
       width: 112%;
       height: 112%;
-      z-index: -2;
+      z-index: 0;
+      transform: scale(1.12);
       will-change: transform;
     }
 
@@ -197,7 +198,7 @@
       transition: opacity 0.5s ease;
       animation: nebulaDrift 28s ease-in-out infinite alternate;
       display: block;
-      z-index: -2;
+      z-index: 0;
       pointer-events: none;
     }
 
@@ -223,6 +224,7 @@
     #aurora-pulse {
       position: absolute;
       inset: 0;
+      z-index: 0;
       background: radial-gradient(ellipse 65% 45% at 50% 50%, rgba(56, 189, 248, 0.14), transparent 70%);
       mix-blend-mode: normal;
       will-change: opacity;
@@ -239,12 +241,12 @@
     }
 
     #cosmic-particles {
-      position: absolute;
+      position: fixed;
       inset: 0;
-      width: 100%;
-      height: 100%;
+      width: 100vw;
+      height: 100dvh;
       background: transparent;
-      z-index: -1;
+      z-index: 1;
       mix-blend-mode: normal;
       pointer-events: none;
     }
@@ -256,6 +258,7 @@
     #cosmic-vignette {
       position: absolute;
       inset: 0;
+      z-index: 0;
       background: var(--vignette-bg);
       pointer-events: none;
       transition: background 0.45s ease;
@@ -263,7 +266,7 @@
 
     .spa-viewport {
       position: relative;
-      z-index: 1;
+      z-index: 10;
       height: 100vh;
       width: 100vw;
       overflow: hidden;
@@ -3161,17 +3164,18 @@
     (function initCosmicStage() {
       const nebulaParallax = document.getElementById('nebula-parallax');
       const canvas = document.getElementById('cosmic-particles');
-      if (!canvas || reducedMotion) return;
+      if (!canvas) return;
 
       const ctx = canvas.getContext('2d');
       let width = 0, height = 0, particles = [];
-      const PARTICLE_COUNT = window.innerWidth <= 768 ? 55 : 85;
+      const PARTICLE_COUNT = window.innerWidth <= 768 ? 50 : 85;
       const LERP = 0.06;
 
       const targetMouse = { x: 0, y: 0, nx: 0, ny: 0, active: false };
       const currentMouse = { x: 0, y: 0, nx: 0, ny: 0 };
       const targetGyro = { x: 0, y: 0 };
       const currentGyro = { x: 0, y: 0 };
+      let gyroPermissionAsked = false;
 
       window.addEventListener('mousemove', (e) => {
         targetMouse.x = e.clientX;
@@ -3205,7 +3209,29 @@
         }
       }
 
-      window.addEventListener('touchstart', updateTouch, { passive: true });
+      function attachGyroListener() {
+        window.addEventListener('deviceorientation', (e) => {
+          if (e.gamma === null && e.beta === null) return;
+          const g = Math.max(-35, Math.min(35, Number(e.gamma || 0)));
+          const b = Math.max(-35, Math.min(35, Number(e.beta || 45) - 45));
+          targetGyro.x = Math.max(-20, Math.min(20, (g / 35) * 20));
+          targetGyro.y = Math.max(-20, Math.min(20, (b / 35) * 20));
+        }, { passive: true });
+      }
+
+      if (typeof DeviceOrientationEvent === 'undefined' || typeof DeviceOrientationEvent.requestPermission !== 'function') {
+        attachGyroListener();
+      }
+
+      window.addEventListener('touchstart', (e) => {
+        if (!gyroPermissionAsked && typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+          gyroPermissionAsked = true;
+          DeviceOrientationEvent.requestPermission().then((res) => {
+            if (res === 'granted') attachGyroListener();
+          }).catch(() => {});
+        }
+        updateTouch(e);
+      }, { passive: true });
       window.addEventListener('touchmove', updateTouch, { passive: true });
       window.addEventListener('touchend', () => {
         targetMouse.nx = 0;
@@ -3216,14 +3242,6 @@
         targetMouse.nx = 0;
         targetMouse.ny = 0;
         targetMouse.active = false;
-      }, { passive: true });
-
-      window.addEventListener('deviceorientation', (e) => {
-        if (e.gamma === null && e.beta === null) return;
-        const g = Math.max(-35, Math.min(35, Number(e.gamma || 0)));
-        const b = Math.max(-35, Math.min(35, Number(e.beta || 45) - 45));
-        targetGyro.x = (g / 35) * 18;
-        targetGyro.y = (b / 35) * 18;
       }, { passive: true });
 
       function resize() {
@@ -3265,9 +3283,12 @@
         currentGyro.y += (targetGyro.y - currentGyro.y) * LERP;
 
         if (nebulaParallax) {
-          const px = Math.max(-24, Math.min(24, -currentMouse.nx * 24 + currentGyro.x));
-          const py = Math.max(-18, Math.min(18, -currentMouse.ny * 18 + currentGyro.y));
-          nebulaParallax.style.transform = `translate3d(${px.toFixed(2)}px, ${py.toFixed(2)}px, 0) scale(1.06)`;
+          const tDrift = performance.now() * 0.00045;
+          const driftX = Math.sin(tDrift) * 14;
+          const driftY = Math.cos(tDrift * 0.85) * 10;
+          const px = Math.max(-28, Math.min(28, -currentMouse.nx * 24 + currentGyro.x + driftX));
+          const py = Math.max(-22, Math.min(22, -currentMouse.ny * 18 + currentGyro.y + driftY));
+          nebulaParallax.style.transform = `translate3d(${px.toFixed(2)}px, ${py.toFixed(2)}px, 0) scale(1.12)`;
         }
 
         const isDark = document.documentElement.dataset.theme === 'dark';
