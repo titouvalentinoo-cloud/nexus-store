@@ -14,18 +14,45 @@
 
   <style>
     :root {
-      --bg-obsidian: #030712;
-      --bg-surface: rgba(6, 12, 26, 0.42);
-      --bg-surface-strong: rgba(6, 12, 26, 0.88);
-      --cyan: #38BDF8;
-      --cyan-deep: #0284C7;
-      --cyan-glow: rgba(56, 189, 248, 0.45);
-      --border-glass: rgba(56, 189, 248, 0.25);
-      --border-glass-hover: rgba(56, 189, 248, 0.65);
-      --text-primary: #FFFFFF;
-      --text-secondary: rgba(255, 255, 255, 0.78);
-      --text-muted: rgba(255, 255, 255, 0.52);
-      --success: #34D399;
+      --bg-html: #F8FAFC;
+      --bg-page: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 50%, #EFF6FF 100%);
+      --glass-bg: rgba(255, 255, 255, 0.62);
+      --glass-bg-strong: rgba(255, 255, 255, 0.94);
+      --glass-border: rgba(15, 23, 42, 0.08);
+      --glass-border-hover: rgba(2, 132, 199, 0.38);
+      --glass-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+
+      --cyan: #0284C7;
+      --cyan-deep: #0369A1;
+      --text-primary: #090D16;
+      --text-secondary: #334155;
+      --text-muted: #64748B;
+      --text-accent: #0284C7;
+      --text-shadow: none;
+      --success: #059669;
+
+      --cta-primary-bg: linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(2, 132, 199, 0.90) 100%);
+      --cta-primary-border: rgba(255, 255, 255, 0.35);
+      --cta-primary-shadow: 0 8px 24px rgba(2, 132, 199, 0.22);
+      --cta-secondary-bg: rgba(255, 255, 255, 0.78);
+      --cta-secondary-color: #090D16;
+      --cta-secondary-border: rgba(15, 23, 42, 0.14);
+      --cta-secondary-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+
+      --nebula-opacity: 0.14;
+      --nebula-filter: invert(1) hue-rotate(180deg) contrast(1.08) saturate(1.2);
+      --nebula-blend: multiply;
+      --vignette-bg: radial-gradient(circle at 50% 48%, transparent 38%, rgba(239, 246, 255, 0.65) 100%);
+      --logo-shadow: drop-shadow(0 4px 12px rgba(15, 23, 42, 0.18));
+      --logo-shadow-hover: drop-shadow(0 6px 16px rgba(15, 23, 42, 0.25)) drop-shadow(0 0 12px rgba(2, 132, 199, 0.35));
+
+      --stage-bg: radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.12), rgba(241, 245, 249, 0.85) 75%);
+      --surface-subtle: rgba(248, 250, 252, 0.85);
+      --input-bg: rgba(255, 255, 255, 0.9);
+      --modal-backdrop: rgba(15, 23, 42, 0.35);
+      --accent-gradient: linear-gradient(135deg, #090D16 0%, #0284C7 70%, #38BDF8 100%);
+      --stat-gradient: linear-gradient(135deg, #090D16 0%, #0284C7 100%);
+
       --radius-lg: 20px;
       --radius-md: 14px;
       --radius-sm: 10px;
@@ -33,6 +60,47 @@
       --font-en-body: 'Inter', system-ui, -apple-system, sans-serif;
       --font-en-head: 'Space Grotesk', 'Inter', system-ui, sans-serif;
       --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-html: #030712;
+      --bg-page: #030712;
+      --glass-bg: rgba(6, 12, 26, 0.42);
+      --glass-bg-strong: rgba(6, 12, 26, 0.92);
+      --glass-border: rgba(56, 189, 248, 0.25);
+      --glass-border-hover: rgba(56, 189, 248, 0.65);
+      --glass-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+
+      --cyan: #38BDF8;
+      --cyan-deep: #0284C7;
+      --text-primary: #FFFFFF;
+      --text-secondary: rgba(255, 255, 255, 0.78);
+      --text-muted: rgba(255, 255, 255, 0.52);
+      --text-accent: #38BDF8;
+      --text-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
+      --success: #34D399;
+
+      --cta-primary-bg: linear-gradient(135deg, rgba(56, 189, 248, 0.22) 0%, rgba(14, 116, 144, 0.35) 100%);
+      --cta-primary-border: rgba(56, 189, 248, 0.55);
+      --cta-primary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 24px rgba(2, 132, 199, 0.28);
+      --cta-secondary-bg: rgba(8, 16, 32, 0.55);
+      --cta-secondary-color: #FFFFFF;
+      --cta-secondary-border: rgba(56, 189, 248, 0.28);
+      --cta-secondary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 4px 16px rgba(0, 0, 0, 0.35);
+
+      --nebula-opacity: 0.92;
+      --nebula-filter: contrast(1.08) saturate(1.15);
+      --nebula-blend: normal;
+      --vignette-bg: radial-gradient(circle at 50% 48%, transparent 34%, rgba(3, 7, 18, 0.84) 100%);
+      --logo-shadow: drop-shadow(0 0 14px rgba(56, 189, 248, 0.55));
+      --logo-shadow-hover: drop-shadow(0 0 20px rgba(56, 189, 248, 0.85));
+
+      --stage-bg: radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.14), rgba(3, 7, 18, 0.9) 70%);
+      --surface-subtle: rgba(10, 18, 36, 0.72);
+      --input-bg: rgba(3, 7, 18, 0.85);
+      --modal-backdrop: rgba(2, 6, 18, 0.82);
+      --accent-gradient: linear-gradient(135deg, #FFFFFF 0%, #BAE6FD 55%, #38BDF8 100%);
+      --stat-gradient: linear-gradient(135deg, #FFFFFF 0%, #38BDF8 100%);
     }
 
     *, *::before, *::after {
@@ -43,7 +111,7 @@
 
     html {
       scroll-behavior: smooth;
-      background: #030712;
+      background: var(--bg-html);
       color: var(--text-primary);
     }
 
@@ -76,7 +144,7 @@
     }
 
     /* =========================================
-       1. Multi-Layer Interactive Cosmic Stage
+       1. Multi-Layer Light Interactive Cosmic Stage
     ========================================= */
     #cosmic-stage {
       position: fixed;
@@ -84,7 +152,8 @@
       z-index: 0;
       overflow: hidden;
       pointer-events: none;
-      background: #030712;
+      background: var(--bg-page);
+      transition: background 0.45s ease;
     }
 
     #nebula-parallax {
@@ -101,9 +170,11 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.92;
-      filter: contrast(1.08) saturate(1.15);
-      will-change: transform;
+      opacity: var(--nebula-opacity);
+      filter: var(--nebula-filter);
+      mix-blend-mode: var(--nebula-blend);
+      will-change: transform, opacity, filter;
+      transition: opacity 0.45s ease, filter 0.45s ease;
       animation: nebulaDrift 28s ease-in-out infinite alternate;
       display: block;
     }
@@ -117,9 +188,13 @@
       position: absolute;
       inset: 0;
       background: radial-gradient(ellipse 65% 45% at 50% 50%, rgba(56, 189, 248, 0.14), transparent 70%);
-      mix-blend-mode: screen;
+      mix-blend-mode: normal;
       will-change: opacity;
       animation: auroraPulse 10s ease-in-out infinite alternate;
+    }
+
+    [data-theme="dark"] #aurora-pulse {
+      mix-blend-mode: screen;
     }
 
     @keyframes auroraPulse {
@@ -132,15 +207,20 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      mix-blend-mode: screen;
+      mix-blend-mode: normal;
       pointer-events: none;
+    }
+
+    [data-theme="dark"] #cosmic-particles {
+      mix-blend-mode: screen;
     }
 
     #cosmic-vignette {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 50% 48%, transparent 34%, rgba(3, 7, 18, 0.84) 100%);
+      background: var(--vignette-bg);
       pointer-events: none;
+      transition: background 0.45s ease;
     }
 
     main,
@@ -162,22 +242,22 @@
     }
 
     /* =========================================
-       Glassmorphism & Cursor Spotlight Cards
+       Light Frosted Glass & Cursor Spotlight Cards
     ========================================= */
     .glass-card {
-      background: rgba(6, 12, 26, 0.42);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid var(--border-glass);
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      border: 1px solid var(--glass-border);
       border-radius: var(--radius-lg);
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      transition: border-color 0.3s ease, box-shadow 0.35s ease, transform 0.35s var(--ease-out-expo);
+      box-shadow: var(--glass-shadow);
+      transition: border-color 0.3s ease, box-shadow 0.35s ease, transform 0.35s var(--ease-out-expo), background 0.35s ease;
       position: relative;
     }
 
     .glass-card:hover {
-      border-color: var(--border-glass-hover);
-      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.55), 0 0 28px rgba(56, 189, 248, 0.18), inset 0 1px 0 rgba(56, 189, 248, 0.15);
+      border-color: var(--glass-border-hover);
+      box-shadow: var(--glass-shadow), 0 0 24px rgba(56, 189, 248, 0.16);
     }
 
     /* Cursor-following cyan border & surface spotlight */
@@ -281,14 +361,14 @@
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22) 0%, rgba(14, 116, 144, 0.35) 100%);
+      background: var(--cta-primary-bg);
       backdrop-filter: blur(14px) saturate(160%);
       -webkit-backdrop-filter: blur(14px) saturate(160%);
-      border: 1px solid rgba(56, 189, 248, 0.55);
+      border: 1px solid var(--cta-primary-border);
       border-radius: 14px;
       color: #FFFFFF;
-      text-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 24px rgba(2, 132, 199, 0.28);
+      text-shadow: var(--text-shadow);
+      box-shadow: var(--cta-primary-shadow);
     }
 
     .btn-beam {
@@ -298,32 +378,32 @@
     .btn-primary:hover {
       transform: translateY(-2px);
       border-color: rgba(56, 189, 248, 0.85);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 12px 32px rgba(56, 189, 248, 0.36);
+      box-shadow: 0 12px 32px rgba(2, 132, 199, 0.34);
     }
 
     .btn-primary:active,
     .btn-glass:active,
     .device-switch-btn:active,
     .filter-btn:active,
-    .lang-toggle:active {
+    .lang-toggle:active,
+    .theme-toggle:active {
       transform: scale(0.97) !important;
     }
 
     .btn-glass {
-      background: rgba(8, 16, 32, 0.55);
+      background: var(--cta-secondary-bg);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      color: #FFFFFF;
-      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: var(--cta-secondary-color);
+      border: 1px solid var(--cta-secondary-border);
       border-radius: 12px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 4px 16px rgba(0, 0, 0, 0.35);
+      box-shadow: var(--cta-secondary-shadow);
     }
 
     .btn-glass:hover {
       transform: translateY(-2px);
-      border-color: rgba(56, 189, 248, 0.85);
-      background: rgba(14, 28, 52, 0.68);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 8px 24px rgba(56, 189, 248, 0.22);
+      border-color: var(--glass-border-hover);
+      box-shadow: 0 8px 24px rgba(2, 132, 199, 0.16);
     }
 
     .btn-sm {
@@ -350,16 +430,26 @@
     }
 
     /* =========================================
-       Sticky Navbar & Scroll Progress Bar
+       Sticky Minimalist Enterprise Top Bar
     ========================================= */
     .navbar {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(3, 7, 18, 0.42);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(56, 189, 248, 0.16);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+      transition: background 0.35s ease, border-color 0.35s ease;
+    }
+
+    [data-theme="dark"] .navbar {
+      background: rgba(3, 7, 18, 0.72);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.18);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
     }
 
     .scroll-progress-track {
@@ -367,7 +457,7 @@
       top: 0;
       left: 0;
       width: 100%;
-      height: 2.5px;
+      height: 2px;
       background: rgba(56, 189, 248, 0.08);
       z-index: 60;
       overflow: hidden;
@@ -377,7 +467,6 @@
       height: 100%;
       width: 100%;
       background: linear-gradient(90deg, var(--cyan-deep), var(--cyan), #BAE6FD);
-      box-shadow: 0 0 12px var(--cyan), 0 0 4px #fff;
       transform-origin: left center;
       transform: scaleX(0);
       will-change: transform;
@@ -391,8 +480,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 76px;
+      height: 68px;
       gap: 20px;
+    }
+
+    .nav-left-cluster {
+      display: flex;
+      align-items: center;
+      gap: 32px;
     }
 
     .brand {
@@ -400,19 +495,20 @@
       align-items: center;
       text-decoration: none;
       color: var(--text-primary);
+      flex-shrink: 0;
     }
 
     .brand-logo-img {
-      height: 50px;
+      height: 36px;
       width: auto;
       object-fit: contain;
       display: block;
-      filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.45));
+      filter: var(--logo-shadow);
       transition: filter 0.25s ease, transform 0.25s ease;
     }
 
     .brand:hover .brand-logo-img {
-      filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.75));
+      filter: var(--logo-shadow-hover);
       transform: translateY(-1px);
     }
 
@@ -428,65 +524,323 @@
       width: auto;
       object-fit: contain;
       display: block;
-      filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.45));
+      filter: var(--logo-shadow);
       transition: filter 0.25s ease;
     }
 
     .footer-logo-img:hover {
-      filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.75));
+      filter: var(--logo-shadow-hover);
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 24px;
       list-style: none;
     }
 
-    .nav-links a {
-      color: var(--text-secondary);
+    .nav-item {
+      position: relative;
+    }
+
+    .nav-link-btn,
+    .nav-links > li > a {
+      background: transparent;
+      border: none;
+      color: #1E293B;
       text-decoration: none;
+      font-family: inherit;
       font-weight: 400;
-      font-size: 0.88rem;
-      transition: color 0.2s ease, text-shadow 0.2s ease;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 2px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.2s ease;
     }
 
-    .nav-links a:hover {
-      color: var(--cyan);
-      text-shadow: 0 0 14px rgba(56, 189, 248, 0.5);
+    [data-theme="dark"] .nav-link-btn,
+    [data-theme="dark"] .nav-links > li > a {
+      color: #F8FAFC;
     }
 
+    .nav-link-btn:hover,
+    .nav-links > li > a:hover,
+    .nav-item.open > .nav-link-btn {
+      color: #0284C7;
+    }
+
+    [data-theme="dark"] .nav-link-btn:hover,
+    [data-theme="dark"] .nav-links > li > a:hover,
+    [data-theme="dark"] .nav-item.open > .nav-link-btn {
+      color: #38BDF8;
+    }
+
+    .nav-chevron {
+      color: #64748B;
+      transition: transform 0.22s ease, color 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .nav-item.open .nav-chevron,
+    .nav-item:hover .nav-chevron {
+      transform: rotate(180deg);
+      color: currentColor;
+    }
+
+    /* Mega / Dropdown Menu */
+    .nav-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      inset-inline-start: 0;
+      min-width: 280px;
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      box-shadow: 0 20px 48px rgba(15, 23, 42, 0.14);
+      padding: 10px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: opacity 0.22s ease, transform 0.22s var(--ease-out-expo), visibility 0.22s ease;
+      z-index: 80;
+    }
+
+    [data-theme="dark"] .nav-dropdown {
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65), 0 0 24px rgba(56, 189, 248, 0.12);
+    }
+
+    .nav-item:hover .nav-dropdown,
+    .nav-item.open .nav-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+      border: none;
+      background: transparent;
+      width: 100%;
+      text-align: start;
+      font-family: inherit;
+    }
+
+    .dropdown-item:hover {
+      background: rgba(2, 132, 199, 0.08);
+      color: var(--text-accent);
+    }
+
+    [data-theme="dark"] .dropdown-item:hover {
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    .dropdown-item strong {
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    .dropdown-item span {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 300;
+    }
+
+    /* Right Utility Cluster */
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 20px;
     }
 
-    .lang-toggle {
+    .nav-contact-link {
+      color: #1E293B;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 400;
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+
+    [data-theme="dark"] .nav-contact-link {
+      color: #F8FAFC;
+    }
+
+    .nav-contact-link:hover {
+      color: var(--text-accent);
+    }
+
+    .nav-icon-btn {
+      position: relative;
+      background: transparent;
+      border: none;
+      color: #1E293B;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+
+    [data-theme="dark"] .nav-icon-btn {
+      color: #F8FAFC;
+    }
+
+    .nav-icon-btn:hover {
+      color: var(--text-accent);
+      background: rgba(2, 132, 199, 0.08);
+      transform: translateY(-1px);
+    }
+
+    [data-theme="dark"] .nav-icon-btn:hover {
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    .nav-icon-btn .icon-sun { display: none; }
+    .nav-icon-btn .icon-moon { display: block; }
+    [data-theme="dark"] .nav-icon-btn .icon-sun { display: block; color: #38BDF8; }
+    [data-theme="dark"] .nav-icon-btn .icon-moon { display: none; }
+
+    .cart-badge {
+      position: absolute;
+      top: 1px;
+      inset-inline-end: 0;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--text-accent);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.35);
+    }
+
+    [data-theme="dark"] .cart-badge {
+      color: #030712;
+    }
+
+    /* Slim Dropdown Search Bar beneath Navbar */
+    .nav-search-bar {
+      display: none;
+      border-top: 1px solid var(--glass-border);
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(16px);
+      padding: 12px 0;
+    }
+
+    .nav-search-bar.open {
+      display: block;
+    }
+
+    .nav-search-inner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--glass-border);
+      background: var(--input-bg);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .nav-search-input:focus {
+      border-color: var(--text-accent);
+    }
+
+    .nav-search-results {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .lang-toggle,
+    .theme-toggle {
       position: relative;
       overflow: hidden;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
-      background: rgba(8, 16, 32, 0.55);
+      background: var(--cta-secondary-bg);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(56, 189, 248, 0.28);
+      border: 1px solid var(--cta-secondary-border);
       border-radius: 12px;
       padding: 5px 10px;
-      color: #FFFFFF;
+      color: var(--cta-secondary-color);
       font-family: inherit;
       font-size: 0.82rem;
       font-weight: 400;
       cursor: pointer;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 4px 16px rgba(0, 0, 0, 0.35);
+      box-shadow: var(--cta-secondary-shadow);
       transition: all 0.25s ease;
     }
 
-    .lang-toggle:hover {
+    .theme-toggle {
+      width: 38px;
+      height: 36px;
+      padding: 0;
+    }
+
+    .theme-toggle svg {
+      transition: transform 0.35s var(--ease-out-expo), opacity 0.25s ease;
+    }
+
+    .theme-toggle .icon-sun { display: none; }
+    .theme-toggle .icon-moon { display: block; }
+    [data-theme="dark"] .theme-toggle .icon-sun { display: block; color: #38BDF8; }
+    [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+    .lang-toggle:hover,
+    .theme-toggle:hover {
       transform: translateY(-2px);
-      border-color: rgba(56, 189, 248, 0.85);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 8px 20px rgba(56, 189, 248, 0.22);
+      border-color: var(--glass-border-hover);
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.16);
+    }
+
+    .lang-toggle:hover::before,
+    .theme-toggle:hover::before {
+      transform: translateX(130%);
+    }
+
+    .theme-toggle::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.28) 50%, transparent 80%);
+      transform: translateX(-130%);
+      transition: transform 0.65s var(--ease-out-expo);
+      pointer-events: none;
+      z-index: 2;
     }
 
     .lang-pill {
@@ -497,17 +851,17 @@
     }
 
     .lang-pill.active {
-      background: rgba(56, 189, 248, 0.24);
-      border: 1px solid rgba(56, 189, 248, 0.55);
+      background: var(--cta-primary-bg);
+      border: 1px solid var(--cta-primary-border);
       color: #FFFFFF;
-      text-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
+      text-shadow: var(--text-shadow);
     }
 
     .mobile-menu-btn {
       display: none;
-      background: rgba(10, 18, 36, 0.8);
-      border: 1px solid var(--border-glass);
-      color: var(--text-primary);
+      background: var(--cta-secondary-bg);
+      border: 1px solid var(--cta-secondary-border);
+      color: var(--cta-secondary-color);
       width: 42px;
       height: 42px;
       border-radius: 10px;
@@ -521,8 +875,9 @@
       flex-direction: column;
       gap: 12px;
       padding: 16px 24px 24px;
-      border-top: 1px solid rgba(56, 189, 248, 0.15);
-      background: rgba(3, 7, 18, 0.96);
+      border-top: 1px solid var(--glass-border);
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(14px);
     }
 
     .mobile-drawer.open {
@@ -532,9 +887,9 @@
     .mobile-drawer a {
       color: var(--text-secondary);
       text-decoration: none;
-      font-weight: 600;
+      font-weight: 400;
       padding: 8px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid var(--glass-border);
     }
 
     /* =========================================
@@ -620,15 +975,15 @@
       gap: 8px;
       padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(8, 16, 32, 0.55);
+      background: var(--glass-bg);
       backdrop-filter: blur(12px);
-      border: 1px solid rgba(56, 189, 248, 0.32);
-      color: var(--cyan);
+      border: 1px solid var(--glass-border);
+      color: var(--text-accent);
       font-size: 0.82rem;
       font-weight: 400;
-      text-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
+      text-shadow: var(--text-shadow);
       margin-bottom: 22px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 0 20px rgba(56, 189, 248, 0.15);
+      box-shadow: var(--glass-shadow);
     }
 
     .pulse-dot {
@@ -651,6 +1006,7 @@
       line-height: 1.28;
       max-width: 540px;
       margin-bottom: 20px;
+      color: var(--text-primary);
     }
 
     html[dir="ltr"] .hero-title {
@@ -658,17 +1014,17 @@
     }
 
     .hero-title .accent {
-      background: linear-gradient(135deg, #FFFFFF 0%, #BAE6FD 55%, #38BDF8 100%);
+      background: var(--accent-gradient);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      text-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
+      text-shadow: var(--text-shadow);
     }
 
     .hero-subtitle {
       font-size: 0.95rem;
       font-weight: 300;
-      color: #FFFFFF;
-      opacity: 0.78;
+      color: var(--text-secondary);
+      opacity: 1;
       margin-bottom: 32px;
       max-width: 440px;
     }
@@ -692,12 +1048,13 @@
       gap: 7px;
       padding: 6px 12px;
       border-radius: 10px;
-      background: rgba(6, 12, 26, 0.42);
+      background: var(--glass-bg);
       backdrop-filter: blur(10px);
-      border: 1px solid rgba(56, 189, 248, 0.22);
+      border: 1px solid var(--glass-border);
       color: var(--text-secondary);
       font-size: 0.8rem;
       font-weight: 400;
+      box-shadow: var(--glass-shadow);
     }
 
     .trust-pill svg {
@@ -761,13 +1118,13 @@
 
     .device-switch {
       display: inline-flex;
-      background: rgba(8, 16, 32, 0.55);
+      background: var(--cta-secondary-bg);
       backdrop-filter: blur(12px);
-      border: 1px solid rgba(56, 189, 248, 0.28);
+      border: 1px solid var(--cta-secondary-border);
       border-radius: 12px;
       padding: 4px;
       gap: 4px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 4px 16px rgba(0, 0, 0, 0.35);
+      box-shadow: var(--cta-secondary-shadow);
     }
 
     .device-switch-btn {
@@ -790,15 +1147,15 @@
 
     .device-switch-btn:hover {
       transform: translateY(-1px);
-      color: #FFFFFF;
+      color: var(--text-primary);
     }
 
     .device-switch-btn.active {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22) 0%, rgba(14, 116, 144, 0.35) 100%);
-      border-color: rgba(56, 189, 248, 0.55);
+      background: var(--cta-primary-bg);
+      border-color: var(--cta-primary-border);
       color: #FFFFFF;
-      text-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 4px 14px rgba(2, 132, 199, 0.28);
+      text-shadow: var(--text-shadow);
+      box-shadow: var(--cta-primary-shadow);
     }
 
     .hero-stage {
@@ -807,9 +1164,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.14), rgba(3, 7, 18, 0.9) 70%);
+      background: var(--stage-bg);
       border-radius: 14px;
-      border: 1px solid rgba(56, 189, 248, 0.15);
+      border: 1px solid var(--glass-border);
       padding: 20px;
       overflow: hidden;
       transform-style: preserve-3d;
@@ -1022,10 +1379,10 @@
       font-size: clamp(1.55rem, 2.5vw, 2.1rem);
       font-weight: 300;
       letter-spacing: 0.04em;
-      background: linear-gradient(135deg, #FFFFFF 0%, #38BDF8 100%);
+      background: var(--stat-gradient);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      text-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
+      text-shadow: var(--text-shadow);
       line-height: 1.15;
     }
 
@@ -1052,10 +1409,10 @@
       display: inline-block;
       font-size: 0.78rem;
       font-weight: 400;
-      color: var(--cyan);
+      color: var(--text-accent);
       text-transform: uppercase;
       letter-spacing: 0.12em;
-      text-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
+      text-shadow: var(--text-shadow);
       margin-bottom: 10px;
     }
 
@@ -1064,6 +1421,7 @@
       font-weight: 300;
       line-height: 1.3;
       margin-bottom: 14px;
+      color: var(--text-primary);
     }
 
     .section-desc {
@@ -1084,34 +1442,34 @@
     .filter-btn {
       position: relative;
       overflow: hidden;
-      background: rgba(8, 16, 32, 0.55);
+      background: var(--cta-secondary-bg);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      color: var(--text-secondary);
+      border: 1px solid var(--cta-secondary-border);
+      color: var(--cta-secondary-color);
       font-family: inherit;
       font-weight: 400;
       font-size: 0.84rem;
       padding: 8px 18px;
       border-radius: 12px;
       cursor: pointer;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 4px 16px rgba(0, 0, 0, 0.35);
+      box-shadow: var(--cta-secondary-shadow);
       transition: all 0.25s ease;
     }
 
     .filter-btn:hover {
       transform: translateY(-2px);
-      border-color: rgba(56, 189, 248, 0.85);
-      color: #FFFFFF;
+      border-color: var(--glass-border-hover);
+      color: var(--text-primary);
     }
 
     .filter-btn.active {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22) 0%, rgba(14, 116, 144, 0.35) 100%);
+      background: var(--cta-primary-bg);
       backdrop-filter: blur(14px) saturate(160%);
       color: #FFFFFF;
-      border-color: rgba(56, 189, 248, 0.55);
-      text-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 24px rgba(2, 132, 199, 0.28);
+      border-color: var(--cta-primary-border);
+      text-shadow: var(--text-shadow);
+      box-shadow: var(--cta-primary-shadow);
     }
 
     /* =========================================
@@ -1138,8 +1496,8 @@
       position: relative;
       border-radius: 14px;
       overflow: hidden;
-      background: #050B18;
-      border: 1px solid rgba(56, 189, 248, 0.2);
+      background: #E2E8F0;
+      border: 1px solid rgba(15, 23, 42, 0.08);
       aspect-ratio: 16 / 10;
     }
 
@@ -1199,12 +1557,12 @@
       inset-inline-start: 12px;
       padding: 5px 12px;
       border-radius: 999px;
-      background: rgba(3, 7, 18, 0.84);
+      background: var(--glass-bg-strong);
       backdrop-filter: blur(8px);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      color: var(--cyan);
+      border: 1px solid var(--glass-border);
+      color: var(--text-accent);
       font-size: 0.78rem;
-      font-weight: 700;
+      font-weight: 500;
       z-index: 2;
     }
 
@@ -1234,8 +1592,8 @@
       gap: 8px 12px;
       list-style: none;
       padding: 12px 0;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      border-top: 1px solid rgba(15, 23, 42, 0.08);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
     }
 
     .store-features li {
@@ -1343,34 +1701,35 @@
     }
 
     .pricing-box {
-      background: rgba(3, 7, 18, 0.72);
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      background: var(--surface-subtle);
+      border: 1px solid var(--glass-border);
       border-radius: 16px;
       padding: 26px;
       text-align: center;
+      box-shadow: var(--glass-shadow);
     }
 
     .price-tag {
       font-family: var(--font-en-head);
-      font-size: 2.3rem;
-      font-weight: 800;
-      color: var(--cyan);
+      font-size: 2rem;
+      font-weight: 400;
+      color: var(--text-accent);
       margin: 8px 0;
     }
 
     .price-note {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: var(--text-secondary);
       margin-bottom: 20px;
     }
 
     /* Footer & Contact */
     .footer {
-      border-top: 1px solid rgba(56, 189, 248, 0.16);
+      border-top: 1px solid var(--glass-border);
       padding: 48px 0 36px;
-      background: rgba(3, 7, 18, 0.38);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
     }
 
     .footer-inner {
@@ -1407,7 +1766,7 @@
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(2, 6, 18, 0.82);
+      background: var(--modal-backdrop);
       backdrop-filter: blur(0px);
       -webkit-backdrop-filter: blur(0px);
       display: flex;
@@ -1433,10 +1792,11 @@
       max-width: 980px;
       max-height: 92vh;
       overflow-y: auto;
-      background: var(--bg-surface-strong);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid var(--glass-border);
       border-radius: 22px;
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.85), 0 0 40px rgba(56, 189, 248, 0.2);
+      box-shadow: var(--glass-shadow);
       padding: 24px;
       position: relative;
       transform: scale(0.92) translate3d(0, 24px, 0);
@@ -1468,8 +1828,8 @@
       width: 38px;
       height: 38px;
       border-radius: 10px;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(56, 189, 248, 0.28);
+      background: var(--cta-secondary-bg);
+      border: 1px solid var(--cta-secondary-border);
       color: var(--text-primary);
       font-size: 1.25rem;
       cursor: pointer;
@@ -1495,8 +1855,8 @@
     }
 
     .preview-stage {
-      background: radial-gradient(circle at 50% 40%, rgba(56, 189, 248, 0.12), rgba(3, 7, 18, 0.95) 75%);
-      border: 1px solid rgba(56, 189, 248, 0.2);
+      background: var(--stage-bg);
+      border: 1px solid var(--glass-border);
       border-radius: 16px;
       padding: 24px;
       display: flex;
@@ -1580,8 +1940,8 @@
       margin-top: 18px;
       padding: 16px;
       border-radius: 14px;
-      background: rgba(10, 18, 36, 0.72);
-      border: 1px solid rgba(56, 189, 248, 0.22);
+      background: var(--surface-subtle);
+      border: 1px solid var(--glass-border);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -1591,8 +1951,8 @@
 
     .sandbox-status {
       font-size: 0.9rem;
-      color: var(--cyan);
-      font-weight: 700;
+      color: var(--text-accent);
+      font-weight: 500;
     }
 
     /* Order Form & Checkmark Draw-in Animation */
@@ -1606,8 +1966,8 @@
     .template-option {
       padding: 12px;
       border-radius: 12px;
-      background: rgba(15, 23, 42, 0.65);
-      border: 1px solid rgba(56, 189, 248, 0.2);
+      background: var(--surface-subtle);
+      border: 1px solid var(--glass-border);
       color: var(--text-primary);
       cursor: pointer;
       text-align: start;
@@ -1617,8 +1977,8 @@
 
     .template-option.selected {
       border-color: var(--cyan);
-      background: rgba(56, 189, 248, 0.14);
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.2);
+      background: rgba(2, 132, 199, 0.12);
+      box-shadow: 0 0 14px rgba(2, 132, 199, 0.18);
     }
 
     .template-option strong {
@@ -1638,7 +1998,7 @@
     .form-label {
       display: block;
       font-size: 0.88rem;
-      font-weight: 700;
+      font-weight: 500;
       margin-bottom: 6px;
       color: var(--text-secondary);
     }
@@ -1648,8 +2008,8 @@
       width: 100%;
       padding: 12px 14px;
       border-radius: 10px;
-      background: rgba(3, 7, 18, 0.85);
-      border: 1px solid rgba(56, 189, 248, 0.28);
+      background: var(--input-bg);
+      border: 1px solid var(--glass-border);
       color: var(--text-primary);
       font-family: inherit;
       font-size: 0.95rem;
@@ -1660,12 +2020,12 @@
     .form-input:focus,
     .form-select:focus {
       border-color: var(--cyan);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16);
     }
 
     .order-preview-box {
-      background: rgba(3, 7, 18, 0.9);
-      border: 1px dashed rgba(56, 189, 248, 0.4);
+      background: var(--input-bg);
+      border: 1px dashed var(--glass-border-hover);
       border-radius: 12px;
       padding: 14px;
       font-size: 0.88rem;
@@ -1753,6 +2113,64 @@
       padding: 12px;
     }
 
+    /* Workflow & FAQ Sections */
+    .workflow-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .workflow-step {
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-num {
+      font-family: var(--font-en-head);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      color: var(--text-accent);
+    }
+
+    .faq-list {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .faq-item {
+      padding: 18px 22px;
+    }
+
+    .faq-item summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.96rem;
+      font-weight: 400;
+      color: var(--text-primary);
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-answer {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      font-weight: 300;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
     /* Responsive */
     @media (max-width: 1024px) {
       .hero-grid { grid-template-columns: 1fr; }
@@ -1760,10 +2178,11 @@
       .pricing-card { grid-template-columns: 1fr; }
     }
 
-    @media (max-width: 820px) {
-      .nav-links, .nav-cta-desktop { display: none; }
+    @media (max-width: 960px) {
+      .nav-links, .nav-contact-link { display: none; }
       .mobile-menu-btn { display: inline-flex; }
-      .stores-grid { grid-template-columns: 1fr; }
+      .nav-actions { gap: 12px; }
+      .stores-grid, .workflow-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 560px) {
@@ -1808,31 +2227,105 @@
 
       <div class="container">
         <div class="nav-inner">
-          <a href="#top" class="brand" aria-label="NEXUS Home">
-            <img class="brand-logo-img" src="./assets/nexus-logo.png" alt="NEXUS" />
-          </a>
+          <div class="nav-left-cluster">
+            <a href="#top" class="brand" aria-label="NEXUS Home">
+              <img class="brand-logo-img" src="./assets/nexus-logo.png" alt="NEXUS" />
+            </a>
 
-          <nav aria-label="Primary Navigation">
-            <ul class="nav-links">
-              <li><a href="#stores" data-i18n="nav_stores">المتاجر الجاهزة</a></li>
-              <li><a href="#features" data-i18n="nav_features">المميزات</a></li>
-              <li><a href="#pricing" data-i18n="nav_pricing">الأسعار</a></li>
-              <li><a href="#contact" data-i18n="nav_contact">تواصل معنا</a></li>
-            </ul>
-          </nav>
+            <nav aria-label="Primary Navigation">
+              <ul class="nav-links">
+                <li class="nav-item">
+                  <button type="button" class="nav-link-btn" onclick="toggleNavDropdown(this)" aria-expanded="false">
+                    <span data-i18n="nav_packages">الباقات الجاهزة</span>
+                    <svg class="nav-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                  </button>
+                  <div class="nav-dropdown">
+                    <a href="#pkg-black-code" class="dropdown-item" onclick="jumpToPackage('pkg-black-code')">
+                      <strong>Black Code Store</strong>
+                      <span data-i18n="niche_fashion">أزياء & Streetwear</span>
+                    </a>
+                    <a href="#pkg-veloura" class="dropdown-item" onclick="jumpToPackage('pkg-veloura')">
+                      <strong>Veloura</strong>
+                      <span data-i18n="niche_beauty">تجميل & Skincare</span>
+                    </a>
+                    <a href="#pkg-techpulse" class="dropdown-item" onclick="jumpToPackage('pkg-techpulse')">
+                      <strong>TechPulse Store</strong>
+                      <span data-i18n="niche_tech">إلكترونيات & Gaming</span>
+                    </a>
+                    <a href="#pkg-bistro" class="dropdown-item" onclick="jumpToPackage('pkg-bistro')">
+                      <strong>Bistro Express</strong>
+                      <span data-i18n="niche_food">مطاعم & Fast Food</span>
+                    </a>
+                  </div>
+                </li>
+
+                <li class="nav-item">
+                  <button type="button" class="nav-link-btn" onclick="toggleNavDropdown(this)" aria-expanded="false">
+                    <span data-i18n="nav_apps">تطبيقات أندرويد</span>
+                    <svg class="nav-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                  </button>
+                  <div class="nav-dropdown">
+                    <button type="button" class="dropdown-item" onclick="closeNavDropdowns(); openPreviewModal('black-code'); setModalDevice('mobile');">
+                      <strong data-i18n="apk_storefront_title">تطبيق المتجر للزبائن (Storefront APK)</strong>
+                      <span data-i18n="apk_storefront_sub">تصفح سريع، سلة، وإشعارات العروض</span>
+                    </button>
+                    <button type="button" class="dropdown-item" onclick="closeNavDropdowns(); window.location.hash='#features';">
+                      <strong data-i18n="apk_admin_title">تطبيق لوحة التحكم (Admin Panel APK)</strong>
+                      <span data-i18n="apk_admin_sub">إدارة المنتجات والطلبات وتأكيد COD</span>
+                    </button>
+                  </div>
+                </li>
+
+                <li><a href="#features" data-i18n="nav_features">المميزات</a></li>
+                <li><a href="#workflow" data-i18n="nav_workflow">كيف يعمل</a></li>
+                <li><a href="#faq" data-i18n="nav_faq">الأسعار والأسئلة</a></li>
+              </ul>
+            </nav>
+          </div>
 
           <div class="nav-actions">
+            <a href="#contact" class="nav-contact-link" onclick="openOrderModal()" data-i18n="nav_contact">تواصل معنا</a>
+
             <button type="button" class="lang-toggle" id="langToggle" aria-label="Switch Language">
-              <span class="lang-pill active" id="pillAr">العربية</span>
+              <span class="lang-pill active" id="pillAr">AR</span>
               <span class="lang-pill" id="pillEn">EN</span>
             </button>
 
-            <button type="button" class="btn btn-primary btn-beam btn-sm magnetic-btn nav-cta-desktop" onclick="openOrderModal()">
-              <span data-i18n="nav_cta">اطلب متجرك الآن</span>
+            <button type="button" class="nav-icon-btn" id="themeToggle" aria-label="Toggle Light/Dark Theme" title="Toggle Theme">
+              <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+              <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+              </svg>
+            </button>
+
+            <button type="button" class="nav-icon-btn" id="searchToggleBtn" aria-label="Search Packages" title="Search">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+
+            <button type="button" class="nav-icon-btn" id="cartToggleBtn" onclick="openOrderModal()" aria-label="Quick Order" title="Order">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="9" cy="21" r="1"></circle>
+                <circle cx="20" cy="21" r="1"></circle>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+              </svg>
+              <span class="cart-badge" id="cartBadge">1</span>
             </button>
 
             <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <line x1="3" y1="6" x2="21" y2="6"></line>
                 <line x1="3" y1="12" x2="21" y2="12"></line>
                 <line x1="3" y1="18" x2="21" y2="18"></line>
@@ -1842,12 +2335,27 @@
         </div>
       </div>
 
+      <!-- Slim Dropdown Search Bar -->
+      <div class="nav-search-bar" id="navSearchBar">
+        <div class="container">
+          <div class="nav-search-inner">
+            <input type="text" class="nav-search-input" id="navSearchInput" data-i18n-placeholder="search_ph" placeholder="ابحث عن باقة: Black Code، Veloura، TechPulse، Bistro..." oninput="filterSearchPackages()" />
+            <div class="nav-search-results" id="navSearchResults">
+              <button type="button" class="btn btn-glass btn-sm" onclick="jumpToPackage('pkg-black-code')">Black Code</button>
+              <button type="button" class="btn btn-glass btn-sm" onclick="jumpToPackage('pkg-veloura')">Veloura</button>
+              <button type="button" class="btn btn-glass btn-sm" onclick="jumpToPackage('pkg-techpulse')">TechPulse</button>
+              <button type="button" class="btn btn-glass btn-sm" onclick="jumpToPackage('pkg-bistro')">Bistro Express</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="mobile-drawer" id="mobileDrawer">
-        <a href="#stores" data-i18n="nav_stores" onclick="closeMobileMenu()">المتاجر الجاهزة</a>
+        <a href="#stores" data-i18n="nav_packages" onclick="closeMobileMenu()">الباقات الجاهزة</a>
         <a href="#features" data-i18n="nav_features" onclick="closeMobileMenu()">المميزات</a>
-        <a href="#pricing" data-i18n="nav_pricing" onclick="closeMobileMenu()">الأسعار</a>
-        <a href="#contact" data-i18n="nav_contact" onclick="closeMobileMenu()">تواصل معنا</a>
-        <button type="button" class="btn btn-primary btn-beam" onclick="closeMobileMenu(); openOrderModal();" data-i18n="nav_cta">اطلب متجرك الآن</button>
+        <a href="#workflow" data-i18n="nav_workflow" onclick="closeMobileMenu()">كيف يعمل</a>
+        <a href="#faq" data-i18n="nav_faq" onclick="closeMobileMenu()">الأسئلة الشائعة</a>
+        <a href="#contact" data-i18n="nav_contact" onclick="closeMobileMenu(); openOrderModal();">تواصل معنا</a>
       </div>
     </header>
 
@@ -1999,7 +2507,7 @@
         <!-- 4 Store Packages Grid -->
         <div class="stores-grid" id="storesGrid">
           <!-- 1. Black Code Store -->
-          <article class="glass-card spotlight-card tilt-card store-card reveal" style="--reveal-delay: 0ms;" data-category="fashion">
+          <article id="pkg-black-code" class="glass-card spotlight-card tilt-card store-card reveal" style="--reveal-delay: 0ms;" data-category="fashion">
             <div class="store-preview-box">
               <div class="store-preview-scroll-track">
                 <img class="store-preview-desktop" src="./assets/black-code_app1_Windows.jpg" alt="Black Code Store Desktop" onerror="handleImgError(this, 'Black Code Store')" />
@@ -2031,7 +2539,7 @@
           </article>
 
           <!-- 2. Veloura -->
-          <article class="glass-card spotlight-card tilt-card store-card reveal" style="--reveal-delay: 110ms;" data-category="beauty">
+          <article id="pkg-veloura" class="glass-card spotlight-card tilt-card store-card reveal" style="--reveal-delay: 110ms;" data-category="beauty">
             <div class="store-preview-box">
               <div class="store-preview-scroll-track">
                 <img class="store-preview-desktop" src="./assets/veloura-store_app1_Windows.jpg" alt="Veloura Desktop" onerror="handleImgError(this, 'Veloura Store')" />
@@ -2063,7 +2571,7 @@
           </article>
 
           <!-- 3. TechPulse -->
-          <article class="glass-card spotlight-card tilt-card store-card reveal" style="--reveal-delay: 220ms;" data-category="tech">
+          <article id="pkg-techpulse" class="glass-card spotlight-card tilt-card store-card reveal" style="--reveal-delay: 220ms;" data-category="tech">
             <div class="store-preview-box">
               <div class="store-preview-scroll-track">
                 <img class="store-preview-desktop" src="./assets/techpulse-store_app1_Windows.jpg" alt="TechPulse Desktop" onerror="handleImgError(this, 'TechPulse Store')" />
@@ -2095,7 +2603,7 @@
           </article>
 
           <!-- 4. Bistro Express -->
-          <article class="glass-card spotlight-card tilt-card store-card reveal" style="--reveal-delay: 330ms;" data-category="food">
+          <article id="pkg-bistro" class="glass-card spotlight-card tilt-card store-card reveal" style="--reveal-delay: 330ms;" data-category="food">
             <div class="store-preview-box">
               <div class="store-preview-scroll-track">
                 <img class="store-preview-desktop" src="./assets/BISTRO-EXPRESS_app1_Windows - Copy.jpg" alt="Bistro Express Desktop" onerror="handleImgError(this, 'Bistro Express')" />
@@ -2169,6 +2677,59 @@
             <h3 class="feature-title" data-i18n="f4_title">دعم الدفع عند الاستلام والتوصيل</h3>
             <p class="feature-text" data-i18n="f4_desc">تغطية شاملة لـ 58 ولاية مع حساب أسعار التوصيل، BaridiMob / CCP، وربط Yalidine & ZR Express.</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works (Workflow) -->
+    <section class="section" id="workflow">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker" data-i18n="wf_kicker">كيف يعمل NEXUS</span>
+          <h2 class="section-title" data-i18n="wf_title">من اختيار القالب إلى إطلاق متجرك في 3 خطوات</h2>
+        </div>
+
+        <div class="workflow-grid">
+          <div class="glass-card spotlight-card workflow-step reveal" style="--reveal-delay: 0ms;">
+            <span class="step-num">01</span>
+            <h3 class="feature-title" data-i18n="wf_1_title">اختر الباقة المناسبة</h3>
+            <p class="feature-text" data-i18n="wf_1_desc">حدد أحد القوالب الأربعة الجاهزة (Black Code، Veloura، TechPulse، أو Bistro Express).</p>
+          </div>
+          <div class="glass-card spotlight-card workflow-step reveal" style="--reveal-delay: 100ms;">
+            <span class="step-num">02</span>
+            <h3 class="feature-title" data-i18n="wf_2_title">التخصيص والربط</h3>
+            <p class="feature-text" data-i18n="wf_2_desc">نضبط الشعار، الألوان، الدفع (BaridiMob / COD)، والربط مع Yalidine و ZR Express.</p>
+          </div>
+          <div class="glass-card spotlight-card workflow-step reveal" style="--reveal-delay: 200ms;">
+            <span class="step-num">03</span>
+            <h3 class="feature-title" data-i18n="wf_3_title">استلم متجرك + APK</h3>
+            <p class="feature-text" data-i18n="wf_3_desc">تستلم الموقع + تطبيق الأندرويد + لوحة التحكم جاهزة للبيع خلال 48 ساعة.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker" data-i18n="faq_kicker">الأسئلة الشائعة</span>
+          <h2 class="section-title" data-i18n="faq_title">إجابات سريعة قبل أن تبدأ</h2>
+        </div>
+
+        <div class="faq-list reveal">
+          <details class="glass-card faq-item" open>
+            <summary data-i18n="faq_q1">هل يشمل العرض الموقع الإلكتروني وتطبيق الأندرويد معاً؟</summary>
+            <p class="faq-answer" data-i18n="faq_a1">نعم، كل باقة تأتي مع متجر ويب سريع + تطبيق Storefront APK للزبائن + لوحة تحكم سهلة لإدارة الطلبات.</p>
+          </details>
+          <details class="glass-card faq-item">
+            <summary data-i18n="faq_q2">كم يستغرق تجهيز المتجر وتسليمه؟</summary>
+            <p class="faq-answer" data-i18n="faq_a2">يتم تسليم المتجر والتطبيق مخصصين بهويتك التجارية خلال 48 ساعة كحد أقصى.</p>
+          </details>
+          <details class="glass-card faq-item">
+            <summary data-i18n="faq_q3">هل يدعم المتجر الدفع عند الاستلام وشركات التوصيل الجزائرية؟</summary>
+            <p class="faq-answer" data-i18n="faq_a3">بالتأكيد، النظام مهيأ للدفع عند الاستلام (58 ولاية)، BaridiMob / CCP، والربط المباشر مع Yalidine و ZR Express.</p>
+          </details>
         </div>
       </div>
     </section>
@@ -2394,10 +2955,35 @@
     const I18N = {
       ar: {
         nav_stores: 'المتاجر الجاهزة',
+        nav_packages: 'الباقات الجاهزة',
+        nav_apps: 'تطبيقات أندرويد',
         nav_features: 'المميزات',
+        nav_workflow: 'كيف يعمل',
+        nav_faq: 'الأسئلة',
         nav_pricing: 'الأسعار',
         nav_contact: 'تواصل معنا',
         nav_cta: 'اطلب متجرك الآن',
+        apk_storefront_title: 'تطبيق المتجر للزبائن (Storefront APK)',
+        apk_storefront_sub: 'تصفح سريع، سلة، وإشعارات العروض',
+        apk_admin_title: 'تطبيق لوحة التحكم (Admin Panel APK)',
+        apk_admin_sub: 'إدارة المنتجات والطلبات وتأكيد COD',
+        search_ph: 'ابحث عن باقة: Black Code، Veloura، TechPulse، Bistro...',
+        wf_kicker: 'كيف يعمل NEXUS',
+        wf_title: 'من اختيار القالب إلى إطلاق متجرك في 3 خطوات',
+        wf_1_title: 'اختر الباقة المناسبة',
+        wf_1_desc: 'حدد أحد القوالب الأربعة الجاهزة (Black Code، Veloura، TechPulse، أو Bistro Express).',
+        wf_2_title: 'التخصيص والربط',
+        wf_2_desc: 'نضبط الشعار، الألوان، الدفع (BaridiMob / COD)، والربط مع Yalidine و ZR Express.',
+        wf_3_title: 'استلم متجرك + APK',
+        wf_3_desc: 'تستلم الموقع + تطبيق الأندرويد + لوحة التحكم جاهزة للبيع خلال 48 ساعة.',
+        faq_kicker: 'الأسئلة الشائعة',
+        faq_title: 'إجابات سريعة قبل أن تبدأ',
+        faq_q1: 'هل يشمل العرض الموقع الإلكتروني وتطبيق الأندرويد معاً؟',
+        faq_a1: 'نعم، كل باقة تأتي مع متجر ويب سريع + تطبيق Storefront APK للزبائن + لوحة تحكم سهلة لإدارة الطلبات.',
+        faq_q2: 'كم يستغرق تجهيز المتجر وتسليمه؟',
+        faq_a2: 'يتم تسليم المتجر والتطبيق مخصصين بهويتك التجارية خلال 48 ساعة كحد أقصى.',
+        faq_q3: 'هل يدعم المتجر الدفع عند الاستلام وشركات التوصيل الجزائرية؟',
+        faq_a3: 'بالتأكيد، النظام مهيأ للدفع عند الاستلام (58 ولاية)، BaridiMob / CCP، والربط المباشر مع Yalidine و ZR Express.',
         hero_badge: 'جاهز للإطلاق خلال 48 ساعة • مخصص للسوق الجزائري',
         hero_title: 'امتلك متجرك الإلكتروني + تطبيق أندرويد متكامل في 48 ساعة',
         hero_subtitle: 'مواقع تجارة إلكترونية احترافية مع تطبيق أندرويد أصلي خاص بمتجرك، مجهزة بالكامل للدفع الإلكتروني وبريدي موب / CCP، الدفع عند الاستلام (COD)، والربط المباشر مع شركات التوصيل Yalidine و ZR Express.',
@@ -2485,10 +3071,35 @@
       },
       en: {
         nav_stores: 'Stores',
+        nav_packages: 'Store Packages',
+        nav_apps: 'Android Apps',
         nav_features: 'Features',
+        nav_workflow: 'How It Works',
+        nav_faq: 'FAQ',
         nav_pricing: 'Pricing',
-        nav_contact: 'Contact',
+        nav_contact: 'Contact Us',
         nav_cta: 'Order Now',
+        apk_storefront_title: 'Storefront Android App (APK)',
+        apk_storefront_sub: 'Fast catalog, 1-tap cart & push promos',
+        apk_admin_title: 'Admin Panel App (APK)',
+        apk_admin_sub: 'Manage products, orders & COD sync',
+        search_ph: 'Search packages: Black Code, Veloura, TechPulse, Bistro...',
+        wf_kicker: 'How It Works',
+        wf_title: 'From Template to Live Store in 3 Steps',
+        wf_1_title: 'Choose Your Package',
+        wf_1_desc: 'Pick one of our 4 ready-to-deploy templates (Black Code, Veloura, TechPulse, or Bistro Express).',
+        wf_2_title: 'Brand & API Setup',
+        wf_2_desc: 'We apply your logo, colors, BaridiMob / COD payments, and Yalidine / ZR Express integration.',
+        wf_3_title: 'Launch in 48 Hours',
+        wf_3_desc: 'Receive your live storefront website, branded Android APK, and admin dashboard ready to sell.',
+        faq_kicker: 'FAQ',
+        faq_title: 'Quick Answers Before You Launch',
+        faq_q1: 'Does every package include both the website and Android app?',
+        faq_a1: 'Yes, every package includes a fast responsive storefront website, a branded Storefront APK, and an easy admin dashboard.',
+        faq_q2: 'How long does setup and delivery take?',
+        faq_a2: 'Your branded website and Android APK are delivered ready to sell within 48 hours.',
+        faq_q3: 'Does it support Cash on Delivery and Algerian shipping providers?',
+        faq_a3: 'Yes, it supports 58-wilaya COD, BaridiMob / CCP, and direct integration with Yalidine & ZR Express.',
         hero_badge: 'Ready to Launch in 48 Hours • Built for Algeria',
         hero_title: 'Launch Your Complete Online Store + Android App in 48 Hours',
         hero_subtitle: 'High-converting e-commerce websites paired with a native Android companion app, fully ready for BaridiMob / CCP, Cash on Delivery (COD), and direct Yalidine & ZR Express shipping integration.',
@@ -2610,13 +3221,93 @@
       setLanguage(currentLang === 'ar' ? 'en' : 'ar');
     });
 
-    // Mobile Menu
+    // Theme Switcher (Light Mode Default + Cosmic Dark Mode) with localStorage persistence
+    function applyTheme(theme) {
+      if (theme === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+      } else {
+        delete document.documentElement.dataset.theme;
+      }
+      try {
+        localStorage.setItem('nexus-theme', theme);
+      } catch (e) {}
+    }
+
+    (function initTheme() {
+      let saved = 'light';
+      try {
+        saved = localStorage.getItem('nexus-theme') || 'light';
+      } catch (e) {}
+      applyTheme(saved);
+    })();
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const isDark = document.documentElement.dataset.theme === 'dark';
+      applyTheme(isDark ? 'light' : 'dark');
+    });
+
+    // Mobile Menu & Enterprise Top Bar Dropdowns / Search
     const mobileDrawer = document.getElementById('mobileDrawer');
     document.getElementById('mobileMenuBtn').addEventListener('click', () => {
       mobileDrawer.classList.toggle('open');
     });
     function closeMobileMenu() {
       mobileDrawer.classList.remove('open');
+    }
+
+    function toggleNavDropdown(btn) {
+      const item = btn.closest('.nav-item');
+      const isOpen = item.classList.contains('open');
+      closeNavDropdowns();
+      if (!isOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    }
+
+    function closeNavDropdowns() {
+      document.querySelectorAll('.nav-item.open').forEach(el => {
+        el.classList.remove('open');
+        const b = el.querySelector('.nav-link-btn');
+        if (b) b.setAttribute('aria-expanded', 'false');
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.nav-item')) closeNavDropdowns();
+    });
+
+    function jumpToPackage(pkgId) {
+      closeNavDropdowns();
+      document.getElementById('navSearchBar').classList.remove('open');
+      filterStores('all', document.querySelector('.filter-btn'));
+      const target = document.getElementById(pkgId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    document.getElementById('searchToggleBtn').addEventListener('click', () => {
+      const bar = document.getElementById('navSearchBar');
+      bar.classList.toggle('open');
+      if (bar.classList.contains('open')) {
+        document.getElementById('navSearchInput').focus();
+      }
+    });
+
+    function filterSearchPackages() {
+      const q = (document.getElementById('navSearchInput').value || '').toLowerCase().trim();
+      const map = [
+        { id: 'pkg-black-code', label: 'Black Code', keys: 'black code fashion streetwear' },
+        { id: 'pkg-veloura', label: 'Veloura', keys: 'veloura beauty cosmetics skincare' },
+        { id: 'pkg-techpulse', label: 'TechPulse', keys: 'techpulse tech electronics gaming' },
+        { id: 'pkg-bistro', label: 'Bistro Express', keys: 'bistro express food restaurant delivery' }
+      ];
+      const container = document.getElementById('navSearchResults');
+      const matches = map.filter(m => !q || m.label.toLowerCase().includes(q) || m.keys.includes(q));
+      container.innerHTML = matches.map(m =>
+        `<button type="button" class="btn btn-glass btn-sm" onclick="jumpToPackage('${m.id}')">${m.label}</button>`
+      ).join('');
     }
 
     // ==============================
@@ -3085,14 +3776,16 @@
           nebulaParallax.style.transform = `translate3d(${nebX.toFixed(2)}px, ${nebY.toFixed(2)}px, 0)`;
         }
 
-        // Cursor radial spotlight (180px radius, rgba(56, 189, 248, 0.08))
+        const isDark = document.documentElement.dataset.theme === 'dark';
+
+        // Cursor spotlight (reads active theme)
         if (targetMouse.active) {
           const halo = ctx.createRadialGradient(
             currentMouse.x, currentMouse.y, 0,
             currentMouse.x, currentMouse.y, 180
           );
-          halo.addColorStop(0, 'rgba(56, 189, 248, 0.08)');
-          halo.addColorStop(0.55, 'rgba(56, 189, 248, 0.035)');
+          halo.addColorStop(0, isDark ? 'rgba(56, 189, 248, 0.14)' : 'rgba(56, 189, 248, 0.12)');
+          halo.addColorStop(0.55, isDark ? 'rgba(56, 189, 248, 0.05)' : 'rgba(56, 189, 248, 0.045)');
           halo.addColorStop(1, 'transparent');
           ctx.fillStyle = halo;
           ctx.beginPath();
@@ -3143,7 +3836,7 @@
           rendered[i] = { x: rx, y: ry, p, glowBoost };
         }
 
-        // Subtle neural constellation lines
+        // Constellation lines (theme-aware)
         for (let i = 0; i < rendered.length; i++) {
           const a = rendered[i];
           for (let j = i + 1; j < rendered.length; j++) {
@@ -3154,28 +3847,38 @@
             if (distSq < maxLinkDist * maxLinkDist) {
               const dist = Math.sqrt(distSq);
               const boost = Math.max(a.glowBoost, b.glowBoost) * 0.25;
-              const lineAlpha = (1 - dist / maxLinkDist) * (0.18 + boost);
+              const lineAlpha = (1 - dist / maxLinkDist) * ((isDark ? 0.22 : 0.16) + boost);
               ctx.beginPath();
               ctx.moveTo(a.x, a.y);
               ctx.lineTo(b.x, b.y);
-              ctx.strokeStyle = `rgba(56, 189, 248, ${lineAlpha.toFixed(3)})`;
-              ctx.lineWidth = 0.75;
+              ctx.strokeStyle = isDark
+                ? `rgba(56, 189, 248, ${lineAlpha.toFixed(3)})`
+                : `rgba(2, 132, 199, ${lineAlpha.toFixed(3)})`;
+              ctx.lineWidth = isDark ? 0.85 : 0.8;
               ctx.stroke();
             }
           }
         }
 
-        // Draw 85 depth-layered stardust motes (#38BDF8 & #BAE6FD)
+        // Draw 85 depth-layered particles (theme-aware)
         for (let i = 0; i < rendered.length; i++) {
           const { x, y, p, glowBoost } = rendered[i];
-          const alpha = Math.min(1, p.baseAlpha + glowBoost);
-          const color = p.isIce ? `rgba(186, 230, 253, ${alpha.toFixed(3)})` : `rgba(56, 189, 248, ${alpha.toFixed(3)})`;
+          let color;
+          if (isDark) {
+            color = p.isIce
+              ? `rgba(186, 230, 253, ${Math.min(1, 0.85 + glowBoost * 0.15).toFixed(3)})`
+              : `rgba(56, 189, 248, ${Math.min(1, 0.75 + glowBoost * 0.25).toFixed(3)})`;
+          } else {
+            color = p.isIce
+              ? `rgba(15, 23, 42, ${Math.min(0.45, 0.18 + glowBoost * 0.35).toFixed(3)})`
+              : `rgba(2, 132, 199, ${Math.min(0.65, 0.35 + glowBoost * 0.45).toFixed(3)})`;
+          }
           ctx.beginPath();
-          ctx.arc(x, y, p.r + glowBoost * 1.2, 0, Math.PI * 2);
+          ctx.arc(x, y, p.r + glowBoost * 1.1, 0, Math.PI * 2);
           ctx.fillStyle = color;
           if (glowBoost > 0.08) {
-            ctx.shadowBlur = 12;
-            ctx.shadowColor = 'rgba(56, 189, 248, 0.85)';
+            ctx.shadowBlur = isDark ? 12 : 10;
+            ctx.shadowColor = isDark ? 'rgba(56, 189, 248, 0.85)' : 'rgba(56, 189, 248, 0.45)';
           } else {
             ctx.shadowBlur = 0;
           }
