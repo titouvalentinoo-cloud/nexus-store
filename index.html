@@ -931,7 +931,7 @@
       position: relative;
       background: transparent;
       border: 1px solid transparent;
-      padding: 14px 16px;
+      padding: 10px 12px;
       border-radius: 12px;
       text-align: start;
       cursor: pointer;
@@ -941,6 +941,17 @@
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease, text-shadow 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
       will-change: transform;
       overflow: hidden;
+    }
+
+    .sidebar-tpl-thumb {
+      width: 100%;
+      height: 82px;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      display: block;
+      border: 1px solid var(--glass-border);
     }
 
     .sidebar-tpl-item::after {
@@ -1114,6 +1125,7 @@
       background: #0a0a0c;
       padding: 9px;
       overflow: hidden;
+      direction: ltr;
     }
 
     .phone-hw-btn,
@@ -1205,6 +1217,13 @@
 
     .hero-stage.mode-mobile .studio-iframe {
       border-radius: 38px;
+      position: absolute;
+      top: 9px;
+      left: 9px;
+      width: 390px;
+      height: calc((100% - 18px) / var(--phone-scale, 1));
+      transform: scale(var(--phone-scale, 1));
+      transform-origin: top left;
     }
 
     .studio-stage-card.real-preview-fullscreen .studio-iframe-shell {
@@ -1225,6 +1244,11 @@
     .studio-stage-card.real-preview-fullscreen .studio-iframe {
       border-radius: 0;
       padding: 0;
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      transform: none;
     }
 
     .studio-stage-card.real-preview-fullscreen .phone-hw-btn,
@@ -1764,6 +1788,9 @@
 
       .hero-stage.mode-mobile .studio-iframe {
         border-radius: 28px;
+        top: 7px;
+        left: 7px;
+        height: calc((100% - 14px) / var(--phone-scale, 1));
       }
 
       .hero-stage.mode-mobile .phone-dynamic-island {
@@ -1894,8 +1921,8 @@
 
     .mobile-tpl-option {
       width: 100%;
-      min-height: 52px;
-      padding: 12px 14px;
+      min-height: 56px;
+      padding: 10px 12px;
       border-radius: 14px;
       background: var(--surface-subtle);
       border: 1px solid var(--glass-border);
@@ -1904,9 +1931,28 @@
       text-align: start;
       cursor: pointer;
       display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 12px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .mobile-tpl-thumb {
+      width: 76px;
+      height: 48px;
+      flex-shrink: 0;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 8px;
+      border: 1px solid var(--glass-border);
+      display: block;
+    }
+
+    .mobile-tpl-meta {
+      display: flex;
       flex-direction: column;
       gap: 2px;
-      transition: border-color 0.2s ease, background 0.2s ease;
+      min-width: 0;
     }
 
     .mobile-tpl-option.active {
@@ -2125,18 +2171,22 @@
         <!-- Floating Borderless Scrollable Template Sidebar (Desktop) -->
         <aside class="preview-sidebar" id="previewSidebar" aria-label="Store Templates">
           <button type="button" class="sidebar-tpl-item active" data-pkg-key="black-code" onclick="switchPreviewStore('black-code')">
+            <img class="sidebar-tpl-thumb" src="./assets/thumbnails/black-code.png" alt="Black Code Store preview" loading="lazy" />
             <strong>Black Code Store</strong>
             <span data-i18n="niche_fashion">أزياء & Streetwear</span>
           </button>
           <button type="button" class="sidebar-tpl-item" data-pkg-key="veloura" onclick="switchPreviewStore('veloura')">
+            <img class="sidebar-tpl-thumb" src="./assets/thumbnails/veloura.png" alt="Veloura preview" loading="lazy" />
             <strong>Veloura</strong>
             <span data-i18n="niche_beauty">تجميل & Skincare</span>
           </button>
           <button type="button" class="sidebar-tpl-item" data-pkg-key="techpulse" onclick="switchPreviewStore('techpulse')">
+            <img class="sidebar-tpl-thumb" src="./assets/thumbnails/techpulse.png" alt="TechPulse Store preview" loading="lazy" />
             <strong>TechPulse Store</strong>
             <span data-i18n="niche_tech">إلكترونيات & Gaming</span>
           </button>
           <button type="button" class="sidebar-tpl-item" data-pkg-key="bistro" onclick="switchPreviewStore('bistro')">
+            <img class="sidebar-tpl-thumb" src="./assets/thumbnails/bistro-express.png" alt="Bistro Express preview" loading="lazy" />
             <strong>Bistro Express</strong>
             <span data-i18n="niche_food">مطاعم & Fast Food</span>
           </button>
@@ -2185,20 +2235,32 @@
       <div class="mobile-tpl-modal" id="mobileTplModal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeMobileTplModal()">
         <div class="mobile-tpl-modal-card">
           <button type="button" class="mobile-tpl-option active" data-pkg-key="black-code" onclick="switchPreviewStore('black-code'); closeMobileTplModal();">
-            <strong>Black Code Store</strong>
-            <span data-i18n="niche_fashion">أزياء &amp; Streetwear</span>
+            <img class="mobile-tpl-thumb" src="./assets/thumbnails/black-code.png" alt="Black Code Store preview" loading="lazy" />
+            <div class="mobile-tpl-meta">
+              <strong>Black Code Store</strong>
+              <span data-i18n="niche_fashion">أزياء &amp; Streetwear</span>
+            </div>
           </button>
           <button type="button" class="mobile-tpl-option" data-pkg-key="veloura" onclick="switchPreviewStore('veloura'); closeMobileTplModal();">
-            <strong>Veloura</strong>
-            <span data-i18n="niche_beauty">تجميل &amp; Skincare</span>
+            <img class="mobile-tpl-thumb" src="./assets/thumbnails/veloura.png" alt="Veloura preview" loading="lazy" />
+            <div class="mobile-tpl-meta">
+              <strong>Veloura</strong>
+              <span data-i18n="niche_beauty">تجميل &amp; Skincare</span>
+            </div>
           </button>
           <button type="button" class="mobile-tpl-option" data-pkg-key="techpulse" onclick="switchPreviewStore('techpulse'); closeMobileTplModal();">
-            <strong>TechPulse Store</strong>
-            <span data-i18n="niche_tech">إلكترونيات &amp; Gaming</span>
+            <img class="mobile-tpl-thumb" src="./assets/thumbnails/techpulse.png" alt="TechPulse Store preview" loading="lazy" />
+            <div class="mobile-tpl-meta">
+              <strong>TechPulse Store</strong>
+              <span data-i18n="niche_tech">إلكترونيات &amp; Gaming</span>
+            </div>
           </button>
           <button type="button" class="mobile-tpl-option" data-pkg-key="bistro" onclick="switchPreviewStore('bistro'); closeMobileTplModal();">
-            <strong>Bistro Express</strong>
-            <span data-i18n="niche_food">مطاعم &amp; Fast Food</span>
+            <img class="mobile-tpl-thumb" src="./assets/thumbnails/bistro-express.png" alt="Bistro Express preview" loading="lazy" />
+            <div class="mobile-tpl-meta">
+              <strong>Bistro Express</strong>
+              <span data-i18n="niche_food">مطاعم &amp; Fast Food</span>
+            </div>
           </button>
         </div>
       </div>
@@ -2850,6 +2912,29 @@
       if (trigLbl) trigLbl.textContent = activeLabel;
     }
 
+    function updatePhoneIframeScale() {
+      const stage = document.getElementById('heroStage');
+      const card = document.getElementById('studioStageCard');
+      const wrap = document.querySelector('#heroStage .studio-phone-screen-wrap');
+      if (!wrap || !stage) return;
+      if (stage.classList.contains('mode-mobile') && !(card && card.classList.contains('real-preview-fullscreen'))) {
+        const cs = getComputedStyle(wrap);
+        const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+        const innerW = Math.max(120, wrap.clientWidth - padX);
+        wrap.style.setProperty('--phone-scale', (innerW / 390).toFixed(4));
+      } else {
+        wrap.style.removeProperty('--phone-scale');
+      }
+    }
+
+    (function initPhoneScaleObserver() {
+      const wrap = document.querySelector('#heroStage .studio-phone-screen-wrap');
+      if (wrap && typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(updatePhoneIframeScale).observe(wrap);
+      }
+      window.addEventListener('resize', updatePhoneIframeScale);
+    })();
+
     function toggleStudioAppWeb() {
       studioDeviceMode = studioDeviceMode === 'desktop' ? 'mobile' : 'desktop';
       const stage = document.getElementById('heroStage');
@@ -2861,12 +2946,14 @@
       if (lbl) {
         lbl.textContent = studioDeviceMode === 'desktop' ? 'App / Web (Web)' : 'App / Web (App)';
       }
+      requestAnimationFrame(updatePhoneIframeScale);
     }
 
     function toggleRealPreview(enable) {
       const card = document.getElementById('studioStageCard');
       if (card) card.classList.toggle('real-preview-fullscreen', !!enable);
       document.body.classList.toggle('real-preview-active', !!enable);
+      requestAnimationFrame(updatePhoneIframeScale);
     }
 
     document.addEventListener('keydown', (e) => {
@@ -3134,6 +3221,43 @@
         targetMouse.active = false;
       });
 
+      function updateFromTouch(e) {
+        if (!e.touches || !e.touches.length) return;
+        const t = e.touches[0];
+        targetMouse.x = t.clientX;
+        targetMouse.y = t.clientY;
+        targetMouse.nx = (t.clientX / Math.max(1, width)) * 2 - 1;
+        targetMouse.ny = (t.clientY / Math.max(1, height)) * 2 - 1;
+        if (!targetMouse.active) {
+          currentMouse.x = t.clientX;
+          currentMouse.y = t.clientY;
+          targetMouse.active = true;
+        }
+      }
+
+      window.addEventListener('touchstart', updateFromTouch, { passive: true });
+      window.addEventListener('touchmove', updateFromTouch, { passive: true });
+      window.addEventListener('touchend', () => {
+        targetMouse.active = false;
+        targetMouse.nx = 0;
+        targetMouse.ny = 0;
+      }, { passive: true });
+      window.addEventListener('touchcancel', () => {
+        targetMouse.active = false;
+        targetMouse.nx = 0;
+        targetMouse.ny = 0;
+      }, { passive: true });
+
+      const gyro = { active: false, x: 0, y: 0, cx: 0, cy: 0 };
+      window.addEventListener('deviceorientation', (e) => {
+        if (e.gamma === null && e.beta === null) return;
+        const gx = Math.max(-1, Math.min(1, (e.gamma || 0) / 35));
+        const gy = Math.max(-1, Math.min(1, ((e.beta || 45) - 45) / 35));
+        gyro.x = gx * 18;
+        gyro.y = gy * 18;
+        gyro.active = true;
+      }, { passive: true });
+
       function resize() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         width = window.innerWidth;
@@ -3171,7 +3295,13 @@
         currentMouse.y += (targetMouse.y - currentMouse.y) * LERP;
 
         if (nebulaParallax) {
-          nebulaParallax.style.transform = `translate3d(${(-currentMouse.nx * 24).toFixed(2)}px, ${(-currentMouse.ny * 18).toFixed(2)}px, 0)`;
+          if (gyro.active && !targetMouse.active) {
+            gyro.cx += (gyro.x - gyro.cx) * LERP;
+            gyro.cy += (gyro.y - gyro.cy) * LERP;
+            nebulaParallax.style.transform = `translate3d(${(-gyro.cx).toFixed(2)}px, ${(-gyro.cy).toFixed(2)}px, 0) scale(1.06)`;
+          } else {
+            nebulaParallax.style.transform = `translate3d(${(-currentMouse.nx * 24).toFixed(2)}px, ${(-currentMouse.ny * 18).toFixed(2)}px, 0)`;
+          }
         }
 
         const isDark = document.documentElement.dataset.theme === 'dark';
