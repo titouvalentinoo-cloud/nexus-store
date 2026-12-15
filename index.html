@@ -2864,9 +2864,8 @@
       const card = document.getElementById('studioStageCard');
       if (!iframe || !wrap) return;
 
-      const isDesktop = window.innerWidth > 768;
       const isFullscreen = card && card.classList.contains('real-preview-fullscreen');
-      if (isDesktop && studioDeviceMode === 'mobile' && !isFullscreen) {
+      if (studioDeviceMode === 'mobile' && !isFullscreen) {
         const cs = getComputedStyle(wrap);
         const padLeft = parseFloat(cs.paddingLeft || 0);
         const padRight = parseFloat(cs.paddingRight || 0);
