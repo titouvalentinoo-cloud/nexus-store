@@ -1568,6 +1568,197 @@
       .grid-4, .grid-2, .form-row, .order-actions { grid-template-columns: 1fr; }
     }
 
+    @media (max-width: 768px) {
+      html, body {
+        min-height: 100dvh;
+        height: auto;
+        width: 100%;
+        max-width: 100vw;
+        overflow-x: hidden;
+        overflow-y: auto;
+      }
+
+      .spa-viewport {
+        min-height: 100dvh;
+        height: auto;
+        width: 100%;
+        max-width: 100vw;
+        overflow: visible;
+      }
+
+      .page-view {
+        position: relative;
+        inset: auto;
+        min-height: 100dvh;
+        height: auto;
+        width: 100%;
+        max-width: 100vw;
+        overflow-x: hidden;
+        overflow-y: visible;
+        padding: 84px 0 32px;
+        align-items: flex-start;
+      }
+
+      .page-view#view-home {
+        align-items: center;
+        padding-top: 88px;
+      }
+
+      .page-view#view-preview {
+        padding-top: 64px;
+      }
+
+      .container {
+        padding: 0 16px;
+        max-width: 100%;
+      }
+
+      .nav-inner {
+        height: auto;
+        min-height: 60px;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 10px 0;
+        justify-content: space-between;
+      }
+
+      .nav-left-cluster {
+        gap: 12px;
+      }
+
+      .nav-actions {
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .preview-back-btn {
+        top: 14px;
+        inset-inline-start: 14px;
+        min-height: 40px;
+        padding: 8px 14px;
+      }
+
+      .hero-stack {
+        max-width: 100%;
+        gap: 16px;
+        padding: 0;
+        align-items: center !important;
+        text-align: center !important;
+      }
+
+      .hero-stack h1 {
+        font-size: clamp(1.85rem, 7.5vw, 2.6rem);
+        line-height: 1.2;
+      }
+
+      .hero-stack p {
+        font-size: 0.95rem;
+        max-width: 100%;
+      }
+
+      .faq-ask-bar,
+      .cart-card {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .faq-ask-bar {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .faq-ask-bar input,
+      .faq-ask-bar button,
+      .form-input,
+      .form-select,
+      .btn,
+      .template-option {
+        min-height: 44px;
+      }
+
+      .cart-card {
+        padding: 16px;
+      }
+
+      .template-selector {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .form-row,
+      .order-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .studio-layout {
+        flex-direction: column;
+        align-items: center;
+        height: auto;
+        padding: 0 12px 24px;
+        gap: 16px;
+      }
+
+      .preview-sidebar {
+        width: 100%;
+        max-width: 100%;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 6px 2px;
+        gap: 8px;
+        max-height: none;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .sidebar-tpl-item {
+        flex: 0 0 auto;
+        min-width: 142px;
+        min-height: 44px;
+        padding: 10px 12px;
+        transform: none !important;
+      }
+
+      .studio-stage-card {
+        width: 100%;
+        flex-direction: column-reverse;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .studio-two-controls {
+        flex-direction: row;
+        justify-content: center;
+        width: 100%;
+        gap: 10px;
+      }
+
+      .studio-two-controls .btn {
+        flex: 1;
+        max-width: 180px;
+        min-height: 44px;
+        justify-content: center;
+      }
+
+      .hero-stage {
+        width: 100%;
+        justify-content: center;
+        margin: 0 !important;
+      }
+
+      .hero-stage.mode-mobile .studio-iframe-shell {
+        width: min(328px, 88vw);
+        height: 68dvh;
+        max-height: 620px;
+      }
+
+      .hero-stage:not(.mode-mobile) .studio-iframe-shell {
+        width: 100%;
+        max-width: 100%;
+        height: 68dvh;
+        max-height: 620px;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       #nebula-bg, #aurora-pulse, .pulse-dot { animation: none !important; }
       * { transition-duration: 0.01ms !important; }
