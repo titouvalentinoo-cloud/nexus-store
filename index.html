@@ -1070,6 +1070,16 @@
       flex-direction: column;
       pointer-events: auto;
       position: relative;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .studio-iframe-shell::-webkit-scrollbar,
+    .studio-phone-screen-wrap::-webkit-scrollbar,
+    .studio-iframe::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
     }
 
     .studio-phone-screen-wrap {
@@ -1081,9 +1091,11 @@
       position: relative;
       overflow: hidden;
       border-radius: 16px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
     }
 
-    /* Flagship Smartphone Hardware Mockup (App Mode) */
+    /* Exact Thin-Bezel Flagship Phone Mockup (App Mode) */
     .hero-stage.mode-mobile {
       justify-content: center;
     }
@@ -1094,25 +1106,23 @@
       max-height: 780px;
       width: auto;
       max-width: 92vw;
-      border-radius: 52px;
-      padding: 12px;
+      border-radius: 50px;
+      padding: 3px;
       overflow: visible;
-      background: linear-gradient(145deg, #64748B 0%, #1E293B 22%, #0F172A 50%, #334155 78%, #0F172A 100%);
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55), inset 0 0 0 1.5px rgba(255, 255, 255, 0.22);
+      background: linear-gradient(145deg, #524354, #2b232d, #483b4a);
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.28);
     }
 
     .hero-stage.mode-mobile .studio-phone-screen-wrap {
-      border-radius: 41px;
-      background: #05070c;
-      padding-top: 38px;
-      padding-bottom: 14px;
+      border-radius: 47px;
+      background: #0a0a0c;
+      padding: 9px;
       overflow: hidden;
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
     }
 
     .phone-hw-btn,
     .phone-dynamic-island,
-    .phone-home-indicator,
+    .phone-ground-shadow,
     .phone-glass-sheen {
       display: none;
       pointer-events: none;
@@ -1120,70 +1130,68 @@
 
     .hero-stage.mode-mobile .phone-hw-btn,
     .hero-stage.mode-mobile .phone-dynamic-island,
-    .hero-stage.mode-mobile .phone-home-indicator,
+    .hero-stage.mode-mobile .phone-ground-shadow,
     .hero-stage.mode-mobile .phone-glass-sheen {
       display: block;
     }
 
-    /* 3D Side Hardware Buttons */
+    /* Precision Side Hardware Buttons */
     .phone-hw-btn {
       position: absolute;
-      width: 4px;
-      background: linear-gradient(180deg, #94A3B8 0%, #334155 50%, #1E293B 100%);
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+      width: 3px;
+      background: linear-gradient(180deg, #6E5C70 0%, #372D39 50%, #241D26 100%);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
     }
 
-    .phone-btn-mute { left: -4px; top: 96px; height: 26px; border-radius: 3px 0 0 3px; }
-    .phone-btn-vol-up { left: -4px; top: 138px; height: 44px; border-radius: 3px 0 0 3px; }
-    .phone-btn-vol-down { left: -4px; top: 192px; height: 44px; border-radius: 3px 0 0 3px; }
-    .phone-btn-power { right: -4px; top: 150px; height: 64px; border-radius: 0 3px 3px 0; }
+    .phone-btn-mute { left: -3px; top: 96px; height: 22px; border-radius: 2px 0 0 2px; }
+    .phone-btn-vol-up { left: -3px; top: 134px; height: 42px; border-radius: 2px 0 0 2px; }
+    .phone-btn-vol-down { left: -3px; top: 186px; height: 42px; border-radius: 2px 0 0 2px; }
+    .phone-btn-power { right: -3px; top: 146px; height: 58px; border-radius: 0 2px 2px 0; }
 
-    /* Dynamic Island / Front Camera Lens */
+    /* Minimal Floating Dynamic Island */
     .phone-dynamic-island {
       position: absolute;
-      top: 10px;
+      top: 16px;
       left: 50%;
       transform: translateX(-50%);
-      width: 96px;
-      height: 26px;
+      width: 82px;
+      height: 22px;
       border-radius: 999px;
-      background: #000000;
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+      background: #0a0a0c;
       z-index: 8;
     }
 
     .phone-dynamic-island::after {
       content: "";
       position: absolute;
-      right: 12px;
+      right: 10px;
       top: 50%;
       transform: translateY(-50%);
-      width: 10px;
-      height: 10px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #38BDF8 0%, #1E3A8A 40%, #020617 80%);
-      opacity: 0.75;
+      background: radial-gradient(circle at 35% 35%, #38BDF8 0%, #1E3A8A 45%, #020617 85%);
+      opacity: 0.7;
     }
 
-    /* Gesture Home Indicator Bar */
-    .phone-home-indicator {
+    /* Soft Ground Contact Shadow */
+    .phone-ground-shadow {
       position: absolute;
-      bottom: 6px;
+      bottom: -18px;
       left: 50%;
       transform: translateX(-50%);
-      width: 120px;
-      height: 4px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.42);
-      z-index: 8;
+      width: 78%;
+      height: 22px;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.35) 0%, transparent 72%);
+      z-index: -1;
     }
 
     /* Subtle Diagonal Glass Sheen Overlay */
     .phone-glass-sheen {
       position: absolute;
       inset: 0;
-      border-radius: 41px;
-      background: linear-gradient(125deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 22%, transparent 45%);
+      border-radius: 47px;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 22%, transparent 45%);
       z-index: 7;
     }
 
@@ -1195,10 +1203,12 @@
       border-radius: 14px;
       background: #09090B;
       pointer-events: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
     }
 
     .hero-stage.mode-mobile .studio-iframe {
-      border-radius: 0 0 36px 36px;
+      border-radius: 38px;
     }
 
     .studio-stage-card.real-preview-fullscreen .studio-iframe-shell {
@@ -1223,7 +1233,7 @@
 
     .studio-stage-card.real-preview-fullscreen .phone-hw-btn,
     .studio-stage-card.real-preview-fullscreen .phone-dynamic-island,
-    .studio-stage-card.real-preview-fullscreen .phone-home-indicator,
+    .studio-stage-card.real-preview-fullscreen .phone-ground-shadow,
     .studio-stage-card.real-preview-fullscreen .phone-glass-sheen {
       display: none !important;
     }
@@ -1796,8 +1806,8 @@
                     title="Interactive Store Preview"
                     loading="eager"
                   ></iframe>
-                  <div class="phone-home-indicator" aria-hidden="true"></div>
                 </div>
+                <div class="phone-ground-shadow" aria-hidden="true"></div>
               </div>
             </div>
 
@@ -2393,6 +2403,30 @@
     }
 
     // Live Preview Studio Controls (Real Interactive Store Iframe)
+    const studioIframe = document.getElementById('studioPreviewIframe');
+    if (studioIframe) {
+      studioIframe.addEventListener('load', () => {
+        try {
+          const doc = studioIframe.contentDocument || studioIframe.contentWindow.document;
+          if (!doc) return;
+          const style = doc.createElement('style');
+          style.textContent = `
+            html, body, * {
+              scrollbar-width: none !important;
+              -ms-overflow-style: none !important;
+            }
+            html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar {
+              display: none !important;
+              width: 0 !important;
+              height: 0 !important;
+              background: transparent !important;
+            }
+          `;
+          doc.head.appendChild(style);
+        } catch (e) {}
+      });
+    }
+
     function switchPreviewStore(storeKey) {
       currentPreviewKey = storeKey;
       const store = STORES[storeKey];
