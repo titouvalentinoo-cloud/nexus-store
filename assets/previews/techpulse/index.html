@@ -500,7 +500,7 @@
       const fbNode = KEY_TO_FIREBASE_NODE[key];
       const rtdb = fbNode ? getFirebaseDb() : null;
       if (rtdb) {
-        rtdb.ref(fbNode).set(value).catch((err) => console.warn("Firebase offline write:", err));
+        try { rtdb.ref(fbNode).set(value).catch((err) => console.warn("Firebase offline write:", err)); } catch (e) {}
       }
     }
 
@@ -1196,7 +1196,7 @@
           syncHeaderUI();
           renderCurrentView();
         } else if (val === null) {
-          rtdb.ref("stores/techpulse/products").set(appState.products);
+          try { rtdb.ref("stores/techpulse/products").set(appState.products); } catch (e) {}
         }
       });
 
