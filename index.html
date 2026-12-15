@@ -883,15 +883,32 @@
     .sidebar-tpl-item {
       position: relative;
       background: transparent;
-      border: none;
+      border: 1px solid transparent;
       padding: 14px 16px;
       border-radius: 12px;
       text-align: start;
       cursor: pointer;
       color: var(--text-secondary);
       font-family: inherit;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease, text-shadow 0.25s ease;
+      transform-style: preserve-3d;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease, text-shadow 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
       will-change: transform;
+      overflow: hidden;
+    }
+
+    .sidebar-tpl-item::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.22) 50%, transparent 80%);
+      transform: translateX(-120%);
+      transition: transform 0.6s var(--ease-out-expo);
+      pointer-events: none;
+    }
+
+    .sidebar-tpl-item:hover::after {
+      transform: translateX(120%);
     }
 
     .sidebar-tpl-item::before {
@@ -926,12 +943,12 @@
     .sidebar-tpl-item.active {
       color: var(--text-accent);
       text-shadow: 0 0 16px rgba(56, 189, 248, 0.42);
-      transform: scale(1.08) translateX(8px);
+      border-color: var(--glass-border);
+      box-shadow: 0 8px 22px rgba(2, 132, 199, 0.12);
     }
 
-    html[dir="rtl"] .sidebar-tpl-item:hover,
-    html[dir="rtl"] .sidebar-tpl-item.active {
-      transform: scale(1.08) translateX(-8px);
+    .sidebar-tpl-item.active {
+      transform: perspective(800px) translateY(-3px) scale(1.06);
     }
 
     .sidebar-tpl-item.active::before {
@@ -1503,15 +1520,15 @@
         <div class="hero-stack">
           <div class="hero-badge">
             <span class="pulse-dot"></span>
-            <span data-i18n="hero_badge">جاهز للإطلاق خلال 48 ساعة • مخصص للسوق الجزائري</span>
+            <span data-i18n="hero_badge">NEXUS • التجارة الذكية</span>
           </div>
 
           <h1 class="hero-title">
-            <span class="accent" data-i18n="hero_title">امتلك متجرك الإلكتروني + تطبيق أندرويد متكامل في 48 ساعة</span>
+            <span class="accent" data-i18n="hero_title">متجرك وتطبيقك. في مكان واحد.</span>
           </h1>
 
           <p class="hero-subtitle" data-i18n="hero_subtitle">
-            مواقع تجارة إلكترونية احترافية مع تطبيق أندرويد أصلي خاص بمتجرك، مجهزة بالكامل للدفع الإلكتروني وبريدي موب / CCP، الدفع عند الاستلام (COD)، والربط المباشر مع شركات التوصيل Yalidine و ZR Express.
+            أطلق علامتك التجارية بتجربة تسوق فائقة السرعة على الويب والأندرويد، جاهزة للبيع والدفع الفوري.
           </p>
 
           <button type="button" class="btn btn-primary hero-free-btn" onclick="navigateToView('preview', { store: 'black-code' })">
@@ -1890,9 +1907,9 @@
         apk_admin_sub: 'إدارة المنتجات والطلبات وتأكيد COD',
         apps_title: 'تطبيقان مدمجان مع كل باقة متجر',
         search_ph: 'ابحث عن باقة: Black Code، Veloura، TechPulse، Bistro...',
-        hero_badge: 'جاهز للإطلاق خلال 48 ساعة • مخصص للسوق الجزائري',
-        hero_title: 'امتلك متجرك الإلكتروني + تطبيق أندرويد متكامل في 48 ساعة',
-        hero_subtitle: 'مواقع تجارة إلكترونية احترافية مع تطبيق أندرويد أصلي خاص بمتجرك، مجهزة بالكامل للدفع الإلكتروني وبريدي موب / CCP، الدفع عند الاستلام (COD)، والربط المباشر مع شركات التوصيل Yalidine و ZR Express.',
+        hero_badge: 'NEXUS • التجارة الذكية',
+        hero_title: 'متجرك وتطبيقك. في مكان واحد.',
+        hero_subtitle: 'أطلق علامتك التجارية بتجربة تسوق فائقة السرعة على الويب والأندرويد، جاهزة للبيع والدفع الفوري.',
         btn_free_preview: 'المعاينة الحرة',
         btn_back_home: '← الرئيسية',
         btn_real_preview: 'معاينة حقيقية',
@@ -1958,9 +1975,9 @@
         apk_admin_sub: 'Manage products, orders & COD sync',
         apps_title: 'Two Companion Apps Included With Every Store',
         search_ph: 'Search packages: Black Code, Veloura, TechPulse, Bistro...',
-        hero_badge: 'Ready to Launch in 48 Hours • Built for Algeria',
-        hero_title: 'Launch Your Complete Online Store + Android App in 48 Hours',
-        hero_subtitle: 'High-converting e-commerce websites paired with a native Android companion app, fully ready for BaridiMob / CCP, Cash on Delivery (COD), and direct Yalidine & ZR Express shipping integration.',
+        hero_badge: 'NEXUS • Smart Commerce',
+        hero_title: 'Your Store & App. Unified.',
+        hero_subtitle: 'Launch your brand with a lightning-fast web storefront and native Android app, ready for instant sales.',
         btn_free_preview: 'Free Live Preview',
         btn_back_home: '← Back',
         btn_real_preview: 'Real Preview',
@@ -2042,7 +2059,39 @@
         if (dict[key]) el.setAttribute('placeholder', dict[key]);
       });
 
-      updateOrderMessage();
+      // 3D Tilt-Hover & Scroll-Linked Motion on Preview Sidebar Items
+    if (!reducedMotion) {
+      document.querySelectorAll('#previewSidebar .sidebar-tpl-item').forEach(item => {
+        item.addEventListener('mousemove', (e) => {
+          const rect = item.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          const rx = (-y * 12).toFixed(2);
+          const ry = (x * 12).toFixed(2);
+          item.style.transform = `perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px) scale(1.06)`;
+        });
+        item.addEventListener('mouseleave', () => {
+          item.style.transform = '';
+        });
+      });
+
+      const sidebar = document.getElementById('previewSidebar');
+      if (sidebar) {
+        sidebar.addEventListener('scroll', () => {
+          const sRect = sidebar.getBoundingClientRect();
+          const sCenter = sRect.top + sRect.height * 0.5;
+          sidebar.querySelectorAll('.sidebar-tpl-item').forEach(item => {
+            if (item.matches(':hover')) return;
+            const iRect = item.getBoundingClientRect();
+            const dist = Math.abs((iRect.top + iRect.height * 0.5) - sCenter);
+            const focus = Math.max(0, 1 - dist / (sRect.height * 0.6));
+            item.style.opacity = (0.68 + focus * 0.32).toFixed(2);
+          });
+        }, { passive: true });
+      }
+    }
+
+    updateOrderMessage();
     }
 
     document.getElementById('langToggle').addEventListener('click', () => {
@@ -2270,7 +2319,39 @@
       selectedTemplate = btn.getAttribute('data-tpl');
       document.querySelectorAll('.template-option').forEach(opt => opt.classList.remove('selected'));
       btn.classList.add('selected');
-      updateOrderMessage();
+      // 3D Tilt-Hover & Scroll-Linked Motion on Preview Sidebar Items
+    if (!reducedMotion) {
+      document.querySelectorAll('#previewSidebar .sidebar-tpl-item').forEach(item => {
+        item.addEventListener('mousemove', (e) => {
+          const rect = item.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          const rx = (-y * 12).toFixed(2);
+          const ry = (x * 12).toFixed(2);
+          item.style.transform = `perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px) scale(1.06)`;
+        });
+        item.addEventListener('mouseleave', () => {
+          item.style.transform = '';
+        });
+      });
+
+      const sidebar = document.getElementById('previewSidebar');
+      if (sidebar) {
+        sidebar.addEventListener('scroll', () => {
+          const sRect = sidebar.getBoundingClientRect();
+          const sCenter = sRect.top + sRect.height * 0.5;
+          sidebar.querySelectorAll('.sidebar-tpl-item').forEach(item => {
+            if (item.matches(':hover')) return;
+            const iRect = item.getBoundingClientRect();
+            const dist = Math.abs((iRect.top + iRect.height * 0.5) - sCenter);
+            const focus = Math.max(0, 1 - dist / (sRect.height * 0.6));
+            item.style.opacity = (0.68 + focus * 0.32).toFixed(2);
+          });
+        }, { passive: true });
+      }
+    }
+
+    updateOrderMessage();
     }
 
     function selectTemplateByName(name) {
@@ -2278,7 +2359,39 @@
       document.querySelectorAll('.template-option').forEach(opt => {
         opt.classList.toggle('selected', opt.getAttribute('data-tpl') === name);
       });
-      updateOrderMessage();
+      // 3D Tilt-Hover & Scroll-Linked Motion on Preview Sidebar Items
+    if (!reducedMotion) {
+      document.querySelectorAll('#previewSidebar .sidebar-tpl-item').forEach(item => {
+        item.addEventListener('mousemove', (e) => {
+          const rect = item.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          const rx = (-y * 12).toFixed(2);
+          const ry = (x * 12).toFixed(2);
+          item.style.transform = `perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px) scale(1.06)`;
+        });
+        item.addEventListener('mouseleave', () => {
+          item.style.transform = '';
+        });
+      });
+
+      const sidebar = document.getElementById('previewSidebar');
+      if (sidebar) {
+        sidebar.addEventListener('scroll', () => {
+          const sRect = sidebar.getBoundingClientRect();
+          const sCenter = sRect.top + sRect.height * 0.5;
+          sidebar.querySelectorAll('.sidebar-tpl-item').forEach(item => {
+            if (item.matches(':hover')) return;
+            const iRect = item.getBoundingClientRect();
+            const dist = Math.abs((iRect.top + iRect.height * 0.5) - sCenter);
+            const focus = Math.max(0, 1 - dist / (sRect.height * 0.6));
+            item.style.opacity = (0.68 + focus * 0.32).toFixed(2);
+          });
+        }, { passive: true });
+      }
+    }
+
+    updateOrderMessage();
     }
 
     function updateOrderMessage() {
@@ -2506,6 +2619,38 @@
       createParticles();
       draw();
     })();
+
+    // 3D Tilt-Hover & Scroll-Linked Motion on Preview Sidebar Items
+    if (!reducedMotion) {
+      document.querySelectorAll('#previewSidebar .sidebar-tpl-item').forEach(item => {
+        item.addEventListener('mousemove', (e) => {
+          const rect = item.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          const rx = (-y * 12).toFixed(2);
+          const ry = (x * 12).toFixed(2);
+          item.style.transform = `perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px) scale(1.06)`;
+        });
+        item.addEventListener('mouseleave', () => {
+          item.style.transform = '';
+        });
+      });
+
+      const sidebar = document.getElementById('previewSidebar');
+      if (sidebar) {
+        sidebar.addEventListener('scroll', () => {
+          const sRect = sidebar.getBoundingClientRect();
+          const sCenter = sRect.top + sRect.height * 0.5;
+          sidebar.querySelectorAll('.sidebar-tpl-item').forEach(item => {
+            if (item.matches(':hover')) return;
+            const iRect = item.getBoundingClientRect();
+            const dist = Math.abs((iRect.top + iRect.height * 0.5) - sCenter);
+            const focus = Math.max(0, 1 - dist / (sRect.height * 0.6));
+            item.style.opacity = (0.68 + focus * 0.32).toFixed(2);
+          });
+        }, { passive: true });
+      }
+    }
 
     updateOrderMessage();
   </script>
