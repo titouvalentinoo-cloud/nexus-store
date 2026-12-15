@@ -852,7 +852,7 @@
        5. Immersive Live Preview Studio (#view-preview)
     ========================================= */
     #view-preview {
-      padding: 24px 28px;
+      padding: 20px 24px;
     }
 
     .preview-back-float {
@@ -866,20 +866,21 @@
       display: flex;
       gap: 32px;
       width: 100%;
-      max-width: 1260px;
-      height: calc(100vh - 48px);
+      max-width: 100%;
+      height: calc(100vh - 40px);
       align-items: center;
-      padding-top: 42px;
+      padding-top: 36px;
+      padding-inline: 16px;
     }
 
     .preview-sidebar {
-      width: 240px;
+      width: 260px;
       flex-shrink: 0;
-      max-height: calc(100vh - 120px);
+      max-height: calc(100vh - 110px);
       overflow-y: auto;
       background: transparent;
       border: none;
-      padding: 16px 4px;
+      padding: 18px 20px;
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -969,8 +970,11 @@
     .preview-stage-wrap {
       flex: 1;
       height: 100%;
+      margin-left: 28px;
+      margin-right: auto;
       display: flex;
       flex-direction: column;
+      justify-content: center;
       min-width: 0;
     }
 
@@ -985,7 +989,7 @@
       display: flex;
       flex-direction: row;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       gap: 20px;
       min-height: 0;
       overflow: visible;
@@ -1005,7 +1009,7 @@
       position: relative;
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       background: transparent !important;
       border: none !important;
       padding: 0;
@@ -1013,76 +1017,96 @@
       min-height: 0;
     }
 
-    .browser-mockup {
+    .studio-iframe-shell {
       width: 100%;
       max-width: 960px;
+      height: calc(100vh - 110px);
       border-radius: 16px;
       overflow: hidden;
-      border: none;
-      background: transparent;
+      background: #09090B;
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.28);
       transition: all 0.45s var(--ease-out-expo);
+      display: flex;
+      flex-direction: column;
+      pointer-events: auto;
     }
 
-    .browser-screen {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      max-height: calc(100vh - 108px);
-      overflow: hidden;
-      background: #030712;
-      border-radius: 16px;
+    .hero-stage.mode-mobile {
+      justify-content: center;
     }
 
-    .browser-screen img,
-    .phone-screen img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      display: block;
-    }
-
-    .phone-mockup {
-      width: 220px;
-      max-height: calc(100vh - 180px);
-      border-radius: 28px;
-      padding: 8px;
+    .hero-stage.mode-mobile .studio-iframe-shell {
+      width: 380px;
+      max-width: 92vw;
+      height: calc(100vh - 110px);
+      max-height: 760px;
+      border-radius: 34px;
+      padding: 10px;
       background: linear-gradient(145deg, #1E293B, #090F1E);
       border: 2px solid rgba(56, 189, 248, 0.45);
       box-shadow: 0 25px 55px rgba(0, 0, 0, 0.65);
-      transition: all 0.45s var(--ease-out-expo);
     }
 
-    .phone-notch {
-      width: 64px;
+    .studio-phone-notch {
+      display: none;
+      width: 68px;
       height: 10px;
       background: #030712;
       border-radius: 0 0 10px 10px;
       margin: 0 auto 6px;
+      flex-shrink: 0;
     }
 
-    .phone-screen {
+    .hero-stage.mode-mobile .studio-phone-notch {
+      display: block;
+    }
+
+    .studio-iframe {
       width: 100%;
-      aspect-ratio: 9 / 17;
-      border-radius: 18px;
-      overflow: hidden;
-      background: #030712;
+      height: 100%;
+      flex: 1;
+      border: none;
+      border-radius: 14px;
+      background: #09090B;
+      pointer-events: auto;
     }
 
-    .hero-stage.mode-desktop .phone-mockup { display: none; }
-    .hero-stage.mode-mobile .browser-mockup { display: none; }
+    .hero-stage.mode-mobile .studio-iframe {
+      border-radius: 22px;
+    }
 
-    .studio-stage-card.real-preview-fullscreen {
+    .studio-stage-card.real-preview-fullscreen .studio-iframe-shell {
       position: fixed;
-      inset: 14px;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      max-width: none;
+      max-height: none;
+      border-radius: 0;
+      padding: 0;
+      border: none;
       z-index: 120;
-      height: auto;
-      background: var(--glass-bg-strong);
-      backdrop-filter: blur(22px) saturate(160%);
     }
 
-    .real-preview-exit { display: none; }
-    .studio-stage-card.real-preview-fullscreen .real-preview-exit { display: inline-flex; }
+    .studio-stage-card.real-preview-fullscreen .studio-iframe {
+      border-radius: 0;
+    }
+
+    .studio-stage-card.real-preview-fullscreen .studio-phone-notch {
+      display: none;
+    }
+
+    .exit-real-preview-pill {
+      display: none;
+      position: fixed;
+      top: 20px;
+      inset-inline-start: 24px;
+      z-index: 130;
+    }
+
+    .studio-stage-card.real-preview-fullscreen .exit-real-preview-pill {
+      display: inline-flex;
+    }
 
     /* =========================================
        Compact 100vh Sub-Views (#packages, #apps, #features, #workflow, #faq, #contact, #cart)
@@ -1617,21 +1641,19 @@
           </button>
         </aside>
 
-        <!-- Completely Edgeless Preview Stage + Hovering Controls Beside Mockup -->
+        <!-- Completely Edgeless Interactive Store Iframe Stage + Two Hovering Controls -->
         <div class="preview-stage-wrap">
           <div class="studio-stage-card" id="studioStageCard">
             <div class="hero-stage mode-desktop" id="heroStage">
-              <div class="browser-mockup">
-                <div class="browser-screen">
-                  <img id="studioDesktopImg" src="./assets/black-code_app1_Windows.jpg" alt="Desktop Storefront Preview" onerror="handleImgError(this, 'Desktop Preview')" />
-                </div>
-              </div>
-
-              <div class="phone-mockup">
-                <div class="phone-notch"></div>
-                <div class="phone-screen">
-                  <img id="studioMobileImg" src="./assets/black-code_app1_phone.jpg" alt="Android App Preview" onerror="handleImgError(this, 'Android APK')" />
-                </div>
+              <div class="studio-iframe-shell">
+                <div class="studio-phone-notch"></div>
+                <iframe
+                  id="studioPreviewIframe"
+                  class="studio-iframe"
+                  src="./templates/black-code.html"
+                  title="Interactive Store Preview"
+                  loading="eager"
+                ></iframe>
               </div>
             </div>
 
@@ -1642,8 +1664,9 @@
               <button type="button" class="btn btn-primary btn-sm" id="studioRealPreviewBtn" onclick="toggleRealPreview(true)">
                 <span data-i18n="btn_real_preview">معاينة حقيقية</span>
               </button>
-              <button type="button" class="btn btn-glass btn-sm real-preview-exit" onclick="toggleRealPreview(false)" aria-label="Exit Full Preview">×</button>
             </div>
+
+            <button type="button" class="btn btn-glass btn-sm exit-real-preview-pill" onclick="toggleRealPreview(false)" data-i18n="btn_exit_preview">← العودة للاستوديو</button>
           </div>
         </div>
       </div>
@@ -1914,26 +1937,22 @@
       'black-code': {
         name: 'Black Code Store',
         url: 'https://blackcode.nexus-store.com',
-        desktop: './assets/black-code_app1_Windows.jpg',
-        mobile: './assets/black-code_app1_phone.jpg'
+        template: './templates/black-code.html'
       },
       'veloura': {
         name: 'Veloura',
         url: 'https://veloura.nexus-store.com',
-        desktop: './assets/veloura-store_app1_Windows.jpg',
-        mobile: './assets/veloura-store_app1_phone.jpg'
+        template: './templates/veloura.html'
       },
       'techpulse': {
         name: 'TechPulse Store',
         url: 'https://techpulse.nexus-store.com',
-        desktop: './assets/techpulse-store_app1_Windows.jpg',
-        mobile: './assets/techpulse-store_app1_phone.jpg'
+        template: './templates/techpulse.html'
       },
       'bistro': {
         name: 'Bistro Express',
         url: 'https://bistro.nexus-store.com',
-        desktop: './assets/BISTRO-EXPRESS_app1_Windows - Copy.jpg',
-        mobile: './assets/BISTRO-EXPRESS_app1_phone.jpg'
+        template: './templates/bistro.html'
       }
     };
 
@@ -1959,6 +1978,7 @@
         btn_free_preview: 'المعاينة الحرة',
         btn_back_home: '← الرئيسية',
         btn_real_preview: 'معاينة حقيقية',
+        btn_exit_preview: '← العودة للاستوديو',
         btn_live_preview: 'معاينة',
         btn_order_pkg: 'اطلب',
         stores_kicker: '4 باقات متكاملة جاهزة للتشغيل',
@@ -2032,6 +2052,7 @@
         btn_free_preview: 'Free Live Preview',
         btn_back_home: '← Back',
         btn_real_preview: 'Real Preview',
+        btn_exit_preview: '← Exit Preview',
         btn_live_preview: 'Preview',
         btn_order_pkg: 'Order',
         stores_kicker: '4 Turnkey Store + App Packages',
@@ -2227,25 +2248,15 @@
       ).join('');
     }
 
-    // Live Preview Studio Controls
+    // Live Preview Studio Controls (Real Interactive Store Iframe)
     function switchPreviewStore(storeKey) {
       currentPreviewKey = storeKey;
       const store = STORES[storeKey];
       if (!store) return;
 
-      const dImg = document.getElementById('studioDesktopImg');
-      const mImg = document.getElementById('studioMobileImg');
-      if (dImg) {
-        dImg.style.display = 'block';
-        const fb = dImg.parentElement.querySelector('.img-fallback');
-        if (fb) fb.remove();
-        dImg.src = store.desktop;
-      }
-      if (mImg) {
-        mImg.style.display = 'block';
-        const fb = mImg.parentElement.querySelector('.img-fallback');
-        if (fb) fb.remove();
-        mImg.src = store.mobile;
+      const iframe = document.getElementById('studioPreviewIframe');
+      if (iframe && iframe.getAttribute('src') !== store.template) {
+        iframe.src = store.template;
       }
 
       document.querySelectorAll('#previewSidebar .sidebar-tpl-item').forEach(btn => {

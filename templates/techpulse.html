@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechPulse Store — Electronics & Gaming</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'IBM Plex Sans Arabic', sans-serif; background: #030712; color: #F8FAFC; line-height: 1.6; }
+    header {
+      position: sticky; top: 0; z-index: 30; background: rgba(3, 7, 18, 0.88); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.22); padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; color: #38BDF8; letter-spacing: 0.1em; }
+    .cart-btn { background: #38BDF8; color: #030712; border: none; padding: 7px 14px; border-radius: 10px; font-weight: 700; font-size: 0.82rem; cursor: pointer; }
+    .hero { padding: 48px 20px 32px; text-align: center; background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.16), transparent 70%); }
+    .hero h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); margin-bottom: 10px; }
+    .hero p { color: #94A3B8; font-size: 0.92rem; max-width: 480px; margin: 0 auto; }
+    .container { max-width: 980px; margin: 0 auto; padding: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+    .card { background: #0F172A; border: 1px solid rgba(56, 189, 248, 0.2); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .thumb { height: 150px; border-radius: 12px; background: linear-gradient(135deg, #0F172A, #1E293B); border: 1px solid rgba(56, 189, 248, 0.15); display: flex; align-items: center; justify-content: center; color: #38BDF8; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 0.85rem; }
+    .price { color: #38BDF8; font-weight: 700; }
+    .editions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .ed-btn { background: #1E293B; color: #CBD5E1; border: 1px solid rgba(56, 189, 248, 0.2); padding: 4px 10px; border-radius: 6px; font-size: 0.74rem; cursor: pointer; }
+    .ed-btn.active { background: #38BDF8; color: #030712; border-color: #38BDF8; font-weight: 700; }
+    .add-btn { margin-top: auto; background: rgba(56, 189, 248, 0.16); color: #38BDF8; border: 1px solid rgba(56, 189, 248, 0.45); padding: 9px; border-radius: 10px; font-weight: 700; cursor: pointer; }
+    .add-btn:hover { background: #38BDF8; color: #030712; }
+    .drawer { position: fixed; inset-block: 0; inset-inline-end: 0; width: 320px; max-width: 92vw; background: #0F172A; border-inline-start: 1px solid rgba(56,189,248,0.28); padding: 20px; z-index: 50; display: none; flex-direction: column; gap: 12px; }
+    .drawer.open { display: flex; }
+    .drawer-items { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+    .drawer-item { display: flex; justify-content: space-between; font-size: 0.85rem; padding: 8px; background: #1E293B; border-radius: 8px; }
+    input { width: 100%; padding: 9px 12px; border-radius: 8px; background: #030712; border: 1px solid rgba(56,189,248,0.3); color: #fff; font-family: inherit; }
+    .order-confirm { background: #38BDF8; color: #030712; border: none; padding: 11px; border-radius: 10px; font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">TECHPULSE</div>
+    <button class="cart-btn" onclick="toggleCart()">السلة (<span id="cartCount">0</span>)</button>
+  </header>
+  <section class="hero">
+    <h1>أقوى تجهيزات الألعاب والتقنية</h1>
+    <p>لوحات مفاتيح ميكانيكية، سماعات احترافية، وساعات ذكية بضمان حقيقي وتوصيل 58 ولاية.</p>
+  </section>
+  <main class="container"><div class="grid" id="productGrid"></div></main>
+  <aside class="drawer" id="cartDrawer">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <strong>سلة الطلب</strong>
+      <button onclick="toggleCart()" style="background:none;border:none;color:#fff;font-size:1.2rem;cursor:pointer;">×</button>
+    </div>
+    <div class="drawer-items" id="cartItems"></div>
+    <div style="font-weight:700;">المجموع: <span id="cartTotal">0</span> دج</div>
+    <input type="text" placeholder="الاسم الكامل" />
+    <input type="text" placeholder="رقم الهاتف" />
+    <button class="order-confirm" onclick="submitOrder()">تأكيد الطلب الآن</button>
+    <div id="orderToast" style="color:#34D399;font-size:0.82rem;"></div>
+  </aside>
+  <script>
+    const PRODUCTS = [
+      { id: 1, name: 'كيبورد ميكانيكي RGB 75%', price: 11500, tag: 'PRO KEYBOARD' },
+      { id: 2, name: 'سماعة Gaming لاسلكية', price: 8900, tag: '7.1 SURROUND' },
+      { id: 3, name: 'ماوس ألعاب خفيف 58g', price: 6200, tag: '26K DPI SENSOR' },
+      { id: 4, name: 'ساعة ذكية AMOLED', price: 9400, tag: 'SMARTWATCH' }
+    ];
+    const picked = { 1: 'Black', 2: 'Black', 3: 'Cyan', 4: 'Black' };
+    const cart = [];
+    function render() {
+      document.getElementById('productGrid').innerHTML = PRODUCTS.map(p => `
+        <div class="card">
+          <div class="thumb">${p.tag}</div>
+          <strong>${p.name}</strong>
+          <div class="price">${p.price.toLocaleString()} دج</div>
+          <div class="editions">
+            ${['Black','White','Cyan'].map(e => `<button class="ed-btn ${picked[p.id]===e?'active':''}" onclick="pick(${p.id},'${e}')">${e}</button>`).join('')}
+          </div>
+          <button class="add-btn" onclick="add(${p.id})">أضف للسلة</button>
+        </div>
+      `).join('');
+    }
+    function pick(id,e){ picked[id]=e; render(); }
+    function add(id){ const p=PRODUCTS.find(x=>x.id===id); cart.push({name:`${p.name} (${picked[id]})`,price:p.price}); update(); toggleCart(true); }
+    function update(){
+      document.getElementById('cartCount').textContent=cart.length;
+      document.getElementById('cartTotal').textContent=cart.reduce((a,b)=>a+b.price,0).toLocaleString();
+      document.getElementById('cartItems').innerHTML=cart.map(c=>`<div class="drawer-item"><span>${c.name}</span><span>${c.price.toLocaleString()} دج</span></div>`).join('');
+    }
+    function toggleCart(force){ const d=document.getElementById('cartDrawer'); if(force===true) d.classList.add('open'); else d.classList.toggle('open'); }
+    function submitOrder(){ if(!cart.length)return; document.getElementById('orderToast').textContent='✓ تم تسجيل طلبك بنجاح!'; cart.length=0; update(); }
+    render();
+  </script>
+</body>
+</html>

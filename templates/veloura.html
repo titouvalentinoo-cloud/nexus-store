@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veloura — Beauty & Skincare</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'IBM Plex Sans Arabic', sans-serif; background: #FFFBF7; color: #2D1E22; line-height: 1.6; }
+    header {
+      position: sticky; top: 0; z-index: 30; background: rgba(255, 251, 247, 0.9); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(190, 24, 93, 0.12); padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; letter-spacing: 0.16em; color: #9D174D; font-size: 1.1rem; }
+    .cart-btn { background: #9D174D; color: #fff; border: none; padding: 7px 14px; border-radius: 999px; font-weight: 600; font-size: 0.82rem; cursor: pointer; }
+    .hero { padding: 48px 20px 32px; text-align: center; background: radial-gradient(circle at 50% 0%, rgba(244, 114, 182, 0.16), transparent 70%); }
+    .hero h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); color: #4C0519; margin-bottom: 10px; }
+    .hero p { color: #6B4C57; font-size: 0.92rem; max-width: 460px; margin: 0 auto; }
+    .container { max-width: 980px; margin: 0 auto; padding: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+    .card { background: #FFFFFF; border: 1px solid rgba(157, 23, 77, 0.12); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 8px 24px rgba(157, 23, 77, 0.05); }
+    .thumb { height: 150px; border-radius: 12px; background: linear-gradient(135deg, #FCE7F3, #FDF2F8); display: flex; align-items: center; justify-content: center; color: #9D174D; font-weight: 700; font-size: 0.85rem; }
+    .price { color: #9D174D; font-weight: 700; }
+    .variants { display: flex; gap: 6px; flex-wrap: wrap; }
+    .var-btn { background: #FDF2F8; color: #831843; border: 1px solid rgba(157, 23, 77, 0.2); padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; cursor: pointer; }
+    .var-btn.active { background: #9D174D; color: #fff; border-color: #9D174D; }
+    .add-btn { margin-top: auto; background: #4C0519; color: #fff; border: none; padding: 9px; border-radius: 10px; font-weight: 600; cursor: pointer; }
+    .drawer { position: fixed; inset-block: 0; inset-inline-end: 0; width: 320px; max-width: 92vw; background: #fff; border-inline-start: 1px solid rgba(157,23,77,0.15); padding: 20px; z-index: 50; display: none; flex-direction: column; gap: 12px; }
+    .drawer.open { display: flex; }
+    .drawer-items { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+    .drawer-item { display: flex; justify-content: space-between; font-size: 0.85rem; padding: 8px; background: #FDF2F8; border-radius: 8px; }
+    input { width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid rgba(157,23,77,0.25); font-family: inherit; }
+    .order-confirm { background: #9D174D; color: #fff; border: none; padding: 11px; border-radius: 10px; font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">VELOURA</div>
+    <button class="cart-btn" onclick="toggleCart()">الحقيبة (<span id="cartCount">0</span>)</button>
+  </header>
+  <section class="hero">
+    <h1>جمالك الطبيعي بإشراقة فاخرة</h1>
+    <p>منتجات عناية بالبشرة ومستحضرات تجميل أصلية مع توصيل سريع لكل الولايات.</p>
+  </section>
+  <main class="container"><div class="grid" id="productGrid"></div></main>
+  <aside class="drawer" id="cartDrawer">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <strong>حقيبة التسوق</strong>
+      <button onclick="toggleCart()" style="background:none;border:none;font-size:1.2rem;cursor:pointer;">×</button>
+    </div>
+    <div class="drawer-items" id="cartItems"></div>
+    <div style="font-weight:700;">المجموع: <span id="cartTotal">0</span> دج</div>
+    <input type="text" placeholder="الاسم الكامل" />
+    <input type="text" placeholder="رقم الهاتف" />
+    <button class="order-confirm" onclick="submitOrder()">إتمام الطلب</button>
+    <div id="orderToast" style="color:#059669;font-size:0.82rem;"></div>
+  </aside>
+  <script>
+    const PRODUCTS = [
+      { id: 1, name: 'سيروم فيتامين C المضيء', price: 3600, tag: 'GLOW SERUM' },
+      { id: 2, name: 'عطر Veloura Rose', price: 6400, tag: 'EAU DE PARFUM' },
+      { id: 3, name: 'مجموعة العناية الليلية', price: 5900, tag: 'NIGHT RITUAL' },
+      { id: 4, name: 'زيت الأركان النقي', price: 2800, tag: 'PURE ARGAN' }
+    ];
+    const picked = { 1: '30ml', 2: '50ml', 3: 'Full Set', 4: '50ml' };
+    const cart = [];
+    function render() {
+      document.getElementById('productGrid').innerHTML = PRODUCTS.map(p => `
+        <div class="card">
+          <div class="thumb">${p.tag}</div>
+          <strong>${p.name}</strong>
+          <div class="price">${p.price.toLocaleString()} دج</div>
+          <div class="variants">
+            ${['30ml','50ml','100ml'].map(v => `<button class="var-btn ${picked[p.id]===v?'active':''}" onclick="pick(${p.id},'${v}')">${v}</button>`).join('')}
+          </div>
+          <button class="add-btn" onclick="add(${p.id})">أضف للحقيبة</button>
+        </div>
+      `).join('');
+    }
+    function pick(id,v){ picked[id]=v; render(); }
+    function add(id){ const p=PRODUCTS.find(x=>x.id===id); cart.push({name:`${p.name} (${picked[id]})`,price:p.price}); update(); toggleCart(true); }
+    function update(){
+      document.getElementById('cartCount').textContent=cart.length;
+      document.getElementById('cartTotal').textContent=cart.reduce((a,b)=>a+b.price,0).toLocaleString();
+      document.getElementById('cartItems').innerHTML=cart.map(c=>`<div class="drawer-item"><span>${c.name}</span><span>${c.price.toLocaleString()} دج</span></div>`).join('');
+    }
+    function toggleCart(force){ const d=document.getElementById('cartDrawer'); if(force===true) d.classList.add('open'); else d.classList.toggle('open'); }
+    function submitOrder(){ if(!cart.length)return; document.getElementById('orderToast').textContent='✓ تم استلام طلبك بنجاح!'; cart.length=0; update(); }
+    render();
+  </script>
+</body>
+</html>
