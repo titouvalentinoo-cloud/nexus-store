@@ -1746,17 +1746,182 @@
       }
 
       .hero-stage.mode-mobile .studio-iframe-shell {
-        width: min(328px, 88vw);
-        height: 68dvh;
-        max-height: 620px;
+        width: 248px;
+        max-width: 72vw;
+        aspect-ratio: 9 / 19.5;
+        height: auto;
+        max-height: 64dvh;
+        margin: 0 auto;
+        border-radius: 38px;
+        padding: 3px;
+      }
+
+      .hero-stage.mode-mobile .studio-phone-screen-wrap {
+        border-radius: 35px;
+        padding: 7px;
+      }
+
+      .hero-stage.mode-mobile .studio-iframe {
+        border-radius: 28px;
+      }
+
+      .hero-stage.mode-mobile .phone-dynamic-island {
+        width: 64px;
+        height: 17px;
+        top: 12px;
       }
 
       .hero-stage:not(.mode-mobile) .studio-iframe-shell {
         width: 100%;
         max-width: 100%;
-        height: 68dvh;
-        max-height: 620px;
+        height: 62dvh;
+        max-height: 62dvh;
       }
+
+      /* Mobile Template Selector Popup Trigger & Modal */
+      .preview-sidebar {
+        display: none !important;
+      }
+
+      .mobile-tpl-trigger {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        max-width: 340px;
+        min-height: 44px;
+        padding: 10px 16px;
+        border-radius: 14px;
+        font-size: 0.88rem;
+        font-weight: 500;
+        text-align: center;
+      }
+
+      /* True Edge-to-Edge Fullscreen Real Preview on Mobile */
+      body.real-preview-active .page-view#view-preview {
+        transform: none !important;
+        filter: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      body.real-preview-active .studio-layout,
+      body.real-preview-active .preview-stage-wrap {
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100vw !important;
+        max-width: 100vw !important;
+      }
+
+      body.real-preview-active .preview-back-float,
+      body.real-preview-active .mobile-tpl-trigger,
+      .studio-stage-card.real-preview-fullscreen .studio-two-controls {
+        display: none !important;
+      }
+
+      .studio-stage-card.real-preview-fullscreen .studio-iframe-shell,
+      .studio-stage-card.real-preview-fullscreen .studio-phone-screen-wrap,
+      .studio-stage-card.real-preview-fullscreen .studio-iframe {
+        position: fixed !important;
+        inset: 0 !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        width: 100vw !important;
+        height: 100dvh !important;
+        max-width: 100vw !important;
+        max-height: 100dvh !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border-radius: 0 !important;
+        transform: none !important;
+        z-index: 9998 !important;
+        aspect-ratio: auto !important;
+      }
+
+      .studio-stage-card.real-preview-fullscreen .exit-real-preview-pill {
+        position: fixed !important;
+        top: 14px !important;
+        right: 14px !important;
+        left: auto !important;
+        inset-inline-start: auto !important;
+        z-index: 9999 !important;
+      }
+    }
+
+    /* Desktop hides mobile template popup */
+    @media (min-width: 769px) {
+      .mobile-tpl-trigger,
+      .mobile-tpl-modal {
+        display: none !important;
+      }
+    }
+
+    .mobile-tpl-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(3, 7, 18, 0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .mobile-tpl-modal.open {
+      display: flex;
+    }
+
+    .mobile-tpl-modal-card {
+      width: 100%;
+      max-width: 340px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(170%);
+      -webkit-backdrop-filter: blur(22px) saturate(170%);
+      border: 1px solid var(--glass-border-hover);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--glass-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mobile-tpl-option {
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      font-family: inherit;
+      text-align: start;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .mobile-tpl-option.active {
+      border-color: var(--text-accent);
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .mobile-tpl-option strong {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .mobile-tpl-option span {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1950,7 +2115,13 @@
       <button type="button" class="btn btn-glass btn-sm preview-back-float" onclick="navigateToView('home')" data-i18n="btn_back_home">← الرئيسية</button>
 
       <div class="studio-layout">
-        <!-- Floating Borderless Scrollable Template Sidebar -->
+        <!-- Mobile-Only Active Template Popup Trigger -->
+        <button type="button" class="btn btn-glass mobile-tpl-trigger" id="mobileTplTrigger" onclick="openMobileTplModal()" aria-haspopup="dialog" aria-expanded="false">
+          <span id="mobileTplTriggerLabel">Black Code Store • أزياء &amp; Streetwear</span>
+          <span aria-hidden="true">▾</span>
+        </button>
+
+        <!-- Floating Borderless Scrollable Template Sidebar (Desktop) -->
         <aside class="preview-sidebar" id="previewSidebar" aria-label="Store Templates">
           <button type="button" class="sidebar-tpl-item active" data-pkg-key="black-code" onclick="switchPreviewStore('black-code')">
             <strong>Black Code Store</strong>
@@ -2006,6 +2177,28 @@
 
             <button type="button" class="btn btn-glass btn-sm exit-real-preview-pill" onclick="toggleRealPreview(false)" data-i18n="btn_exit_preview">← العودة للاستوديو</button>
           </div>
+        </div>
+      </div>
+
+      <!-- Mobile-Only Template Switcher Popup Modal -->
+      <div class="mobile-tpl-modal" id="mobileTplModal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeMobileTplModal()">
+        <div class="mobile-tpl-modal-card">
+          <button type="button" class="mobile-tpl-option active" data-pkg-key="black-code" onclick="switchPreviewStore('black-code'); closeMobileTplModal();">
+            <strong>Black Code Store</strong>
+            <span data-i18n="niche_fashion">أزياء &amp; Streetwear</span>
+          </button>
+          <button type="button" class="mobile-tpl-option" data-pkg-key="veloura" onclick="switchPreviewStore('veloura'); closeMobileTplModal();">
+            <strong>Veloura</strong>
+            <span data-i18n="niche_beauty">تجميل &amp; Skincare</span>
+          </button>
+          <button type="button" class="mobile-tpl-option" data-pkg-key="techpulse" onclick="switchPreviewStore('techpulse'); closeMobileTplModal();">
+            <strong>TechPulse Store</strong>
+            <span data-i18n="niche_tech">إلكترونيات &amp; Gaming</span>
+          </button>
+          <button type="button" class="mobile-tpl-option" data-pkg-key="bistro" onclick="switchPreviewStore('bistro'); closeMobileTplModal();">
+            <strong>Bistro Express</strong>
+            <span data-i18n="niche_food">مطاعم &amp; Fast Food</span>
+          </button>
         </div>
       </div>
     </section>
@@ -2611,6 +2804,20 @@
       });
     }
 
+    function openMobileTplModal() {
+      const modal = document.getElementById('mobileTplModal');
+      const trig = document.getElementById('mobileTplTrigger');
+      if (modal) modal.classList.add('open');
+      if (trig) trig.setAttribute('aria-expanded', 'true');
+    }
+
+    function closeMobileTplModal() {
+      const modal = document.getElementById('mobileTplModal');
+      const trig = document.getElementById('mobileTplTrigger');
+      if (modal) modal.classList.remove('open');
+      if (trig) trig.setAttribute('aria-expanded', 'false');
+    }
+
     function switchPreviewStore(storeKey) {
       currentPreviewKey = storeKey;
       const store = STORES[storeKey];
@@ -2621,9 +2828,25 @@
         iframe.src = store.template;
       }
 
+      let activeLabel = store.name;
       document.querySelectorAll('#previewSidebar .sidebar-tpl-item').forEach(btn => {
+        const isActive = btn.getAttribute('data-pkg-key') === storeKey;
+        btn.classList.toggle('active', isActive);
+        if (isActive) {
+          const titleEl = btn.querySelector('strong');
+          const subEl = btn.querySelector('span');
+          if (titleEl && subEl) {
+            activeLabel = titleEl.textContent.trim() + ' • ' + subEl.textContent.trim();
+          }
+        }
+      });
+
+      document.querySelectorAll('#mobileTplModal .mobile-tpl-option').forEach(btn => {
         btn.classList.toggle('active', btn.getAttribute('data-pkg-key') === storeKey);
       });
+
+      const trigLbl = document.getElementById('mobileTplTriggerLabel');
+      if (trigLbl) trigLbl.textContent = activeLabel;
     }
 
     function toggleStudioAppWeb() {
@@ -2642,6 +2865,7 @@
     function toggleRealPreview(enable) {
       const card = document.getElementById('studioStageCard');
       if (card) card.classList.toggle('real-preview-fullscreen', !!enable);
+      document.body.classList.toggle('real-preview-active', !!enable);
     }
 
     document.addEventListener('keydown', (e) => {
