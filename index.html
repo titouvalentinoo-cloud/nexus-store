@@ -15,40 +15,40 @@
   <style>
     :root {
       --bg-html: #F4F8FF;
-      --bg-page: radial-gradient(circle at 25% 20%, #ffffff 0%, #f4f8ff 48%, #e8f1ff 100%);
-      --glass-bg: rgba(255, 255, 255, 0.72);
+      --bg-page: #F4F8FF;
+      --glass-bg: rgba(255, 255, 255, 0.78);
       --glass-bg-strong: rgba(255, 255, 255, 0.94);
-      --glass-border: rgba(2, 132, 199, 0.18);
-      --glass-border-hover: rgba(2, 132, 199, 0.42);
-      --glass-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+      --glass-border: rgba(2, 132, 199, 0.24);
+      --glass-border-hover: rgba(2, 132, 199, 0.48);
+      --glass-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
 
       --cyan: #0284C7;
       --cyan-deep: #0369A1;
-      --text-primary: #0f172a;
-      --text-secondary: #334155;
-      --text-muted: #64748B;
+      --text-primary: #090d16;
+      --text-secondary: #1e293b;
+      --text-muted: #475569;
       --text-accent: #0284C7;
-      --text-shadow: none;
+      --text-shadow: 0 2px 18px rgba(255, 255, 255, 0.92), 0 0 6px rgba(255, 255, 255, 0.85);
       --success: #059669;
 
       --cta-primary-bg: linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(2, 132, 199, 0.90) 100%);
       --cta-primary-border: rgba(255, 255, 255, 0.35);
-      --cta-primary-shadow: 0 8px 24px rgba(2, 132, 199, 0.22);
-      --cta-secondary-bg: rgba(255, 255, 255, 0.72);
-      --cta-secondary-color: #0f172a;
-      --cta-secondary-border: rgba(2, 132, 199, 0.22);
-      --cta-secondary-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      --cta-primary-shadow: 0 10px 30px rgba(2, 132, 199, 0.24);
+      --cta-secondary-bg: rgba(255, 255, 255, 0.78);
+      --cta-secondary-color: #090d16;
+      --cta-secondary-border: rgba(2, 132, 199, 0.24);
+      --cta-secondary-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
 
-      --nebula-opacity: 0.14;
-      --nebula-filter: invert(1) hue-rotate(180deg) contrast(1.08) saturate(1.2);
-      --nebula-blend: multiply;
-      --vignette-bg: radial-gradient(circle at 50% 48%, transparent 38%, rgba(239, 246, 255, 0.65) 100%);
+      --nebula-opacity: 0;
+      --nebula-filter: contrast(1.08) saturate(1.15);
+      --nebula-blend: normal;
+      --vignette-bg: radial-gradient(circle at 50% 48%, transparent 45%, rgba(255, 255, 255, 0.22) 100%);
       --logo-shadow: drop-shadow(0 4px 12px rgba(15, 23, 42, 0.18));
       --logo-shadow-hover: drop-shadow(0 6px 16px rgba(15, 23, 42, 0.25)) drop-shadow(0 0 12px rgba(2, 132, 199, 0.35));
 
       --stage-bg: radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.12), rgba(241, 245, 249, 0.85) 75%);
-      --surface-subtle: rgba(248, 250, 252, 0.85);
-      --input-bg: rgba(255, 255, 255, 0.9);
+      --surface-subtle: rgba(255, 255, 255, 0.78);
+      --input-bg: rgba(255, 255, 255, 0.88);
       --accent-gradient: linear-gradient(135deg, #090D16 0%, #0284C7 70%, #38BDF8 100%);
       --stat-gradient: linear-gradient(135deg, #090D16 0%, #0284C7 100%);
 
@@ -137,6 +137,15 @@
       font-weight: 700;
     }
 
+    h1, h2 {
+      text-shadow: 0 2px 18px rgba(255, 255, 255, 0.92), 0 0 6px rgba(255, 255, 255, 0.85);
+    }
+
+    [data-theme="dark"] h1,
+    [data-theme="dark"] h2 {
+      text-shadow: none;
+    }
+
     html[dir="ltr"] body {
       font-family: var(--font-en-body);
       font-weight: 400;
@@ -173,67 +182,42 @@
       inset: -6%;
       width: 112%;
       height: 112%;
+      z-index: -2;
       will-change: transform;
     }
 
-    #nebula-bg {
+    #nebula-bg,
+    #light-nebula-bg {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
+      will-change: transform, opacity;
+      transition: opacity 0.5s ease;
+      animation: nebulaDrift 28s ease-in-out infinite alternate;
+      display: block;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    #nebula-bg {
       opacity: var(--nebula-opacity);
       filter: var(--nebula-filter);
       mix-blend-mode: var(--nebula-blend);
-      will-change: transform, opacity, filter;
-      transition: opacity 0.45s ease, filter 0.45s ease;
-      animation: nebulaDrift 28s ease-in-out infinite alternate;
-      display: block;
+    }
+
+    #light-nebula-bg {
+      opacity: 1;
+    }
+
+    [data-theme="dark"] #light-nebula-bg {
+      opacity: 0;
     }
 
     @keyframes nebulaDrift {
       0% { transform: scale(1.02) translate3d(0, 0, 0); }
       100% { transform: scale(1.07) translate3d(-1.2%, 0.8%, 0); }
-    }
-
-    /* Inverted Luminous Nebula Clouds (Light Mode) */
-    .light-nebula {
-      position: absolute;
-      border-radius: 9999px;
-      filter: blur(90px);
-      pointer-events: none;
-      will-change: transform, opacity;
-      animation: auroraPulse 12s ease-in-out infinite alternate;
-    }
-
-    [data-theme="dark"] .light-nebula {
-      display: none;
-    }
-
-    .light-nebula-1 {
-      width: 580px;
-      height: 420px;
-      top: -8%;
-      inset-inline-start: 10%;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.16) 0%, transparent 70%);
-    }
-
-    .light-nebula-2 {
-      width: 520px;
-      height: 460px;
-      bottom: -6%;
-      inset-inline-end: 8%;
-      background: radial-gradient(circle, rgba(14, 165, 233, 0.12) 0%, transparent 72%);
-      animation-delay: -4s;
-    }
-
-    .light-nebula-3 {
-      width: 480px;
-      height: 360px;
-      top: 38%;
-      left: 42%;
-      background: radial-gradient(circle, rgba(99, 102, 241, 0.08) 0%, transparent 72%);
-      animation-delay: -8s;
     }
 
     #aurora-pulse {
@@ -259,6 +243,8 @@
       inset: 0;
       width: 100%;
       height: 100%;
+      background: transparent;
+      z-index: -1;
       mix-blend-mode: normal;
       pointer-events: none;
     }
@@ -869,6 +855,11 @@
     }
 
     .hero-title .accent {
+      color: #090d16;
+      text-shadow: 0 2px 18px rgba(255, 255, 255, 0.92), 0 0 6px rgba(255, 255, 255, 0.85);
+    }
+
+    [data-theme="dark"] .hero-title .accent {
       background: var(--accent-gradient);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -877,9 +868,14 @@
 
     .hero-subtitle {
       font-size: 0.96rem;
-      font-weight: 300;
+      font-weight: 400;
       color: var(--text-secondary);
       max-width: 520px;
+      text-shadow: 0 1px 12px rgba(255, 255, 255, 0.9);
+    }
+
+    [data-theme="dark"] .hero-subtitle {
+      text-shadow: none;
     }
 
     .hero-free-btn {
@@ -1583,10 +1579,8 @@
   <!-- Multi-Layer Interactive Cosmic Background -->
   <div id="cosmic-stage" aria-hidden="true">
     <div id="nebula-parallax">
+      <img id="light-nebula-bg" src="./assets/white-cosmic-bg.jpeg" alt="" />
       <img id="nebula-bg" src="./assets/cosmic-bg.jpeg" alt="" onerror="this.onerror=null; this.src='./assets/cosmic-bg.jpg';" />
-      <div class="light-nebula light-nebula-1"></div>
-      <div class="light-nebula light-nebula-2"></div>
-      <div class="light-nebula light-nebula-3"></div>
     </div>
     <div id="aurora-pulse"></div>
     <canvas id="cosmic-particles"></canvas>
@@ -2838,14 +2832,14 @@
             if (distSq < maxLinkDist * maxLinkDist) {
               const distRatio = 1 - Math.sqrt(distSq) / maxLinkDist;
               const boost = Math.max(a.glowBoost, b.glowBoost) * 0.22;
-              const lineAlpha = distRatio * ((isDark ? 0.24 : 0.22) + boost);
+              const lineAlpha = distRatio * ((isDark ? 0.24 : 0.18) + boost);
               ctx.beginPath();
               ctx.moveTo(a.x, a.y);
               ctx.lineTo(b.x, b.y);
               ctx.strokeStyle = isDark
                 ? `rgba(56, 189, 248, ${lineAlpha.toFixed(3)})`
                 : `rgba(14, 165, 233, ${lineAlpha.toFixed(3)})`;
-              ctx.lineWidth = isDark ? 0.85 : 0.85;
+              ctx.lineWidth = 0.85;
               ctx.stroke();
             }
           }
@@ -2855,7 +2849,7 @@
           const { x, y, p, glowBoost } = rendered[i];
           const color = isDark
             ? (p.isIce ? `rgba(255, 255, 255, ${Math.min(1, 0.85 + glowBoost * 0.15).toFixed(3)})` : `rgba(56, 189, 248, ${Math.min(1, 0.78 + glowBoost * 0.22).toFixed(3)})`)
-            : (p.isIce ? `rgba(15, 23, 42, ${Math.min(0.65, 0.35 + glowBoost * 0.35).toFixed(3)})` : `rgba(2, 132, 199, ${Math.min(0.85, 0.55 + glowBoost * 0.35).toFixed(3)})`);
+            : (p.isIce ? `rgba(15, 23, 42, ${Math.min(0.65, 0.32 + glowBoost * 0.35).toFixed(3)})` : `rgba(2, 132, 199, ${Math.min(0.85, 0.5 + glowBoost * 0.35).toFixed(3)})`);
 
           // Subtle light-prism bokeh flare in Light Mode / star glow in Dark Mode
           if (!isDark && (glowBoost > 0.05 || p.r > 2.2)) {
