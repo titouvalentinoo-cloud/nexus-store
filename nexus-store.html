@@ -1029,36 +1029,122 @@
       display: flex;
       flex-direction: column;
       pointer-events: auto;
+      position: relative;
     }
 
+    .studio-phone-screen-wrap {
+      width: 100%;
+      height: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+    }
+
+    /* Flagship Smartphone Hardware Mockup (App Mode) */
     .hero-stage.mode-mobile {
       justify-content: center;
     }
 
     .hero-stage.mode-mobile .studio-iframe-shell {
-      width: 380px;
+      aspect-ratio: 9 / 19.5;
+      height: 82vh;
+      max-height: 780px;
+      width: auto;
       max-width: 92vw;
-      height: calc(100vh - 110px);
-      max-height: 760px;
-      border-radius: 34px;
-      padding: 10px;
-      background: linear-gradient(145deg, #1E293B, #090F1E);
-      border: 2px solid rgba(56, 189, 248, 0.45);
-      box-shadow: 0 25px 55px rgba(0, 0, 0, 0.65);
+      border-radius: 52px;
+      padding: 12px;
+      overflow: visible;
+      background: linear-gradient(145deg, #64748B 0%, #1E293B 22%, #0F172A 50%, #334155 78%, #0F172A 100%);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55), inset 0 0 0 1.5px rgba(255, 255, 255, 0.22);
     }
 
-    .studio-phone-notch {
+    .hero-stage.mode-mobile .studio-phone-screen-wrap {
+      border-radius: 41px;
+      background: #05070c;
+      padding-top: 38px;
+      padding-bottom: 14px;
+      overflow: hidden;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    .phone-hw-btn,
+    .phone-dynamic-island,
+    .phone-home-indicator,
+    .phone-glass-sheen {
       display: none;
-      width: 68px;
-      height: 10px;
-      background: #030712;
-      border-radius: 0 0 10px 10px;
-      margin: 0 auto 6px;
-      flex-shrink: 0;
+      pointer-events: none;
     }
 
-    .hero-stage.mode-mobile .studio-phone-notch {
+    .hero-stage.mode-mobile .phone-hw-btn,
+    .hero-stage.mode-mobile .phone-dynamic-island,
+    .hero-stage.mode-mobile .phone-home-indicator,
+    .hero-stage.mode-mobile .phone-glass-sheen {
       display: block;
+    }
+
+    /* 3D Side Hardware Buttons */
+    .phone-hw-btn {
+      position: absolute;
+      width: 4px;
+      background: linear-gradient(180deg, #94A3B8 0%, #334155 50%, #1E293B 100%);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+    }
+
+    .phone-btn-mute { left: -4px; top: 96px; height: 26px; border-radius: 3px 0 0 3px; }
+    .phone-btn-vol-up { left: -4px; top: 138px; height: 44px; border-radius: 3px 0 0 3px; }
+    .phone-btn-vol-down { left: -4px; top: 192px; height: 44px; border-radius: 3px 0 0 3px; }
+    .phone-btn-power { right: -4px; top: 150px; height: 64px; border-radius: 0 3px 3px 0; }
+
+    /* Dynamic Island / Front Camera Lens */
+    .phone-dynamic-island {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 96px;
+      height: 26px;
+      border-radius: 999px;
+      background: #000000;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+      z-index: 8;
+    }
+
+    .phone-dynamic-island::after {
+      content: "";
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #38BDF8 0%, #1E3A8A 40%, #020617 80%);
+      opacity: 0.75;
+    }
+
+    /* Gesture Home Indicator Bar */
+    .phone-home-indicator {
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.42);
+      z-index: 8;
+    }
+
+    /* Subtle Diagonal Glass Sheen Overlay */
+    .phone-glass-sheen {
+      position: absolute;
+      inset: 0;
+      border-radius: 41px;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 22%, transparent 45%);
+      z-index: 7;
     }
 
     .studio-iframe {
@@ -1072,7 +1158,7 @@
     }
 
     .hero-stage.mode-mobile .studio-iframe {
-      border-radius: 22px;
+      border-radius: 0 0 36px 36px;
     }
 
     .studio-stage-card.real-preview-fullscreen .studio-iframe-shell {
@@ -1086,14 +1172,20 @@
       padding: 0;
       border: none;
       z-index: 120;
+      aspect-ratio: auto;
     }
 
+    .studio-stage-card.real-preview-fullscreen .studio-phone-screen-wrap,
     .studio-stage-card.real-preview-fullscreen .studio-iframe {
       border-radius: 0;
+      padding: 0;
     }
 
-    .studio-stage-card.real-preview-fullscreen .studio-phone-notch {
-      display: none;
+    .studio-stage-card.real-preview-fullscreen .phone-hw-btn,
+    .studio-stage-card.real-preview-fullscreen .phone-dynamic-island,
+    .studio-stage-card.real-preview-fullscreen .phone-home-indicator,
+    .studio-stage-card.real-preview-fullscreen .phone-glass-sheen {
+      display: none !important;
     }
 
     .exit-real-preview-pill {
@@ -1646,14 +1738,23 @@
           <div class="studio-stage-card" id="studioStageCard">
             <div class="hero-stage mode-desktop" id="heroStage">
               <div class="studio-iframe-shell">
-                <div class="studio-phone-notch"></div>
-                <iframe
-                  id="studioPreviewIframe"
-                  class="studio-iframe"
-                  src="./templates/black-code.html"
-                  title="Interactive Store Preview"
-                  loading="eager"
-                ></iframe>
+                <span class="phone-hw-btn phone-btn-mute" aria-hidden="true"></span>
+                <span class="phone-hw-btn phone-btn-vol-up" aria-hidden="true"></span>
+                <span class="phone-hw-btn phone-btn-vol-down" aria-hidden="true"></span>
+                <span class="phone-hw-btn phone-btn-power" aria-hidden="true"></span>
+
+                <div class="studio-phone-screen-wrap">
+                  <div class="phone-dynamic-island" aria-hidden="true"></div>
+                  <div class="phone-glass-sheen" aria-hidden="true"></div>
+                  <iframe
+                    id="studioPreviewIframe"
+                    class="studio-iframe"
+                    src="./templates/black-code.html"
+                    title="Interactive Store Preview"
+                    loading="eager"
+                  ></iframe>
+                  <div class="phone-home-indicator" aria-hidden="true"></div>
+                </div>
               </div>
             </div>
 
