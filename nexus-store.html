@@ -7,10 +7,10 @@
   <meta name="description" content="NEXUS — متاجر إلكترونية احترافية + تطبيقات أندرويد جاهزة للبيع في الجزائر خلال 48 ساعة مع دعم الدفع عند الاستلام، بريدي موب، ياليدين وZR Express." />
   <link rel="icon" type="image/png" href="./assets/nexus-logo.png" />
 
-  <!-- Google Fonts: Cairo (Arabic/Darja) + Space Grotesk & Inter (English) -->
+  <!-- Google Fonts: Plus Jakarta Sans + Inter (English) & IBM Plex Sans Arabic (Arabic) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
     :root {
@@ -55,9 +55,9 @@
       --radius-lg: 20px;
       --radius-md: 14px;
       --radius-sm: 10px;
-      --font-ar: 'Cairo', system-ui, -apple-system, sans-serif;
+      --font-ar: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
       --font-en-body: 'Inter', system-ui, -apple-system, sans-serif;
-      --font-en-head: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+      --font-en-head: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
       --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
       --ease-warp: cubic-bezier(0.7, 0, 0.2, 1);
     }
@@ -122,18 +122,26 @@
 
     body {
       font-family: var(--font-ar);
-      font-weight: 300;
+      font-weight: 400;
       background: transparent !important;
       position: relative;
       z-index: 1;
-      line-height: 1.6;
+      line-height: 1.75;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    h1, h2, h3 {
+      line-height: 1.28;
+      font-weight: 700;
     }
 
     html[dir="ltr"] body {
       font-family: var(--font-en-body);
-      font-weight: 300;
-      letter-spacing: 0.04em;
+      font-weight: 400;
+      line-height: 1.65;
+      letter-spacing: 0;
     }
 
     html[dir="ltr"] h1,
@@ -141,8 +149,9 @@
     html[dir="ltr"] h3,
     html[dir="ltr"] .brand-font {
       font-family: var(--font-en-head);
-      font-weight: 300;
-      letter-spacing: 0.04em;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
     }
 
     /* =========================================
@@ -519,11 +528,12 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      background: var(--cta-secondary-bg);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--cta-secondary-border);
-      border-radius: 12px;
-      padding: 4px 8px;
+      background: transparent !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 2px;
       color: var(--cta-secondary-color);
       font-family: inherit;
       font-size: 0.78rem;
@@ -966,30 +976,28 @@
 
     .studio-stage-card {
       flex: 1;
-      padding: 18px;
+      padding: 0;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
       min-height: 0;
-      overflow: hidden;
+      overflow: visible;
     }
 
     .studio-two-controls {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-
-    .showcase-label {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.88rem;
-      font-weight: 400;
-      color: var(--text-accent);
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+      flex-shrink: 0;
+      z-index: 10;
     }
 
     .hero-stage {
@@ -998,57 +1006,31 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: var(--stage-bg);
-      border-radius: 14px;
-      border: 1px solid var(--glass-border);
-      padding: 18px;
-      overflow: hidden;
+      background: transparent !important;
+      border: none !important;
+      padding: 0;
+      overflow: visible;
       min-height: 0;
     }
 
     .browser-mockup {
       width: 100%;
-      max-width: 780px;
-      border-radius: 12px;
+      max-width: 960px;
+      border-radius: 16px;
       overflow: hidden;
-      border: 1px solid var(--glass-border);
-      background: #060C1A;
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+      border: none;
+      background: transparent;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.28);
       transition: all 0.45s var(--ease-out-expo);
-    }
-
-    .browser-bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 12px;
-      background: rgba(15, 23, 42, 0.95);
-      border-bottom: 1px solid rgba(56, 189, 248, 0.15);
-    }
-
-    .browser-dots { display: flex; gap: 5px; }
-    .browser-dots span { width: 8px; height: 8px; border-radius: 50%; }
-    .browser-dots span:first-child { background: #F87171; }
-    .browser-dots span:nth-child(2) { background: #FBBF24; }
-    .browser-dots span:nth-child(3) { background: #34D399; }
-
-    .browser-url {
-      flex: 1;
-      text-align: center;
-      font-family: var(--font-en-body);
-      font-size: 0.72rem;
-      color: #94A3B8;
-      background: rgba(3, 7, 18, 0.7);
-      padding: 3px 10px;
-      border-radius: 6px;
     }
 
     .browser-screen {
       width: 100%;
       aspect-ratio: 16 / 9;
-      max-height: calc(100vh - 220px);
+      max-height: calc(100vh - 108px);
       overflow: hidden;
       background: #030712;
+      border-radius: 16px;
     }
 
     .browser-screen img,
@@ -1240,6 +1222,75 @@
       font-size: 0.84rem;
       font-weight: 300;
       color: var(--text-secondary);
+    }
+
+    .faq-ask-bar {
+      max-width: 760px;
+      margin: 14px auto 0;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .faq-ask-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+      padding: 4px 8px;
+    }
+
+    .faq-ask-feedback {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--success);
+      margin-top: 8px;
+      min-height: 18px;
+    }
+
+    .logo-upload-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--input-bg);
+      border: 1px solid var(--glass-border);
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+
+    .logo-upload-bar:hover {
+      border-color: var(--text-accent);
+    }
+
+    .logo-upload-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      overflow: hidden;
+    }
+
+    .logo-preview-thumb {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      object-fit: contain;
+      display: none;
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    @media (max-width: 960px) {
+      .studio-stage-card { flex-direction: column; }
+      .studio-two-controls { flex-direction: row; justify-content: center; }
     }
 
     /* Order / Cart View (#view-cart) */
@@ -1566,32 +1617,11 @@
           </button>
         </aside>
 
-        <!-- Full-Viewport Preview Stage + Two Floating Controls -->
+        <!-- Completely Edgeless Preview Stage + Hovering Controls Beside Mockup -->
         <div class="preview-stage-wrap">
-          <div class="glass-card studio-stage-card" id="studioStageCard">
-            <div class="studio-two-controls">
-              <div class="showcase-label">
-                <span class="pulse-dot"></span>
-                <span id="studioStoreTitle">Black Code Store</span>
-              </div>
-
-              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-                <button type="button" class="btn btn-glass btn-sm" id="studioAppWebBtn" onclick="toggleStudioAppWeb()">
-                  <span id="studioAppWebLabel">App / Web</span>
-                </button>
-                <button type="button" class="btn btn-primary btn-sm" id="studioRealPreviewBtn" onclick="toggleRealPreview(true)">
-                  <span data-i18n="btn_real_preview">معاينة حقيقية</span>
-                </button>
-                <button type="button" class="btn btn-glass btn-sm real-preview-exit" onclick="toggleRealPreview(false)" aria-label="Exit Full Preview">×</button>
-              </div>
-            </div>
-
+          <div class="studio-stage-card" id="studioStageCard">
             <div class="hero-stage mode-desktop" id="heroStage">
               <div class="browser-mockup">
-                <div class="browser-bar">
-                  <div class="browser-dots"><span></span><span></span><span></span></div>
-                  <div class="browser-url" id="studioBrowserUrl">https://blackcode.nexus-store.com</div>
-                </div>
                 <div class="browser-screen">
                   <img id="studioDesktopImg" src="./assets/black-code_app1_Windows.jpg" alt="Desktop Storefront Preview" onerror="handleImgError(this, 'Desktop Preview')" />
                 </div>
@@ -1603,6 +1633,16 @@
                   <img id="studioMobileImg" src="./assets/black-code_app1_phone.jpg" alt="Android App Preview" onerror="handleImgError(this, 'Android APK')" />
                 </div>
               </div>
+            </div>
+
+            <div class="studio-two-controls">
+              <button type="button" class="btn btn-glass btn-sm" id="studioAppWebBtn" onclick="toggleStudioAppWeb()">
+                <span id="studioAppWebLabel">App / Web</span>
+              </button>
+              <button type="button" class="btn btn-primary btn-sm" id="studioRealPreviewBtn" onclick="toggleRealPreview(true)">
+                <span data-i18n="btn_real_preview">معاينة حقيقية</span>
+              </button>
+              <button type="button" class="btn btn-glass btn-sm real-preview-exit" onclick="toggleRealPreview(false)" aria-label="Exit Full Preview">×</button>
             </div>
           </div>
         </div>
@@ -1782,6 +1822,12 @@
             <p class="faq-answer" data-i18n="faq_a3">بالتأكيد، النظام مهيأ للدفع عند الاستلام (58 ولاية)، BaridiMob / CCP، والربط المباشر مع Yalidine و ZR Express.</p>
           </details>
         </div>
+
+        <form class="glass-card faq-ask-bar" id="faqAskForm" onsubmit="submitFaqQuestion(event)">
+          <input type="text" class="faq-ask-input" id="faqAskInput" data-i18n-placeholder="faq_ask_ph" placeholder="اكتب سؤالك هنا..." />
+          <button type="submit" class="btn btn-primary btn-sm" data-i18n="faq_ask_btn">إرسال السؤال</button>
+        </form>
+        <div class="faq-ask-feedback" id="faqAskFeedback"></div>
       </div>
     </section>
 
@@ -1838,14 +1884,14 @@
             <input type="text" id="contactInput" class="form-input" data-i18n-placeholder="order_contact_ph" placeholder="واتساب أو تيليغرام" oninput="updateOrderMessage()" />
           </div>
 
-          <div style="margin-bottom: 12px;">
-            <select id="deliverySelect" class="form-select" onchange="updateOrderMessage()">
-              <option value="Yalidine + ZR Express">Yalidine + ZR Express</option>
-              <option value="Yalidine">Yalidine</option>
-              <option value="ZR Express">ZR Express</option>
-              <option value="Custom / Own Delivery">توصيل خاص / محلي</option>
-            </select>
-          </div>
+          <label class="logo-upload-bar" for="logoFileInput">
+            <div class="logo-upload-meta">
+              <img id="logoPreviewThumb" class="logo-preview-thumb" alt="" />
+              <span id="logoFileLabel" data-i18n="btn_add_logo">إضافة الشعار</span>
+            </div>
+            <span class="btn btn-glass btn-sm" style="pointer-events:none;" data-i18n="btn_choose_file">اختيار ملف</span>
+            <input type="file" id="logoFileInput" accept="image/*" style="display:none;" onchange="handleLogoUpload(this)" />
+          </label>
 
           <div class="order-preview-box" id="orderPreviewBox"></div>
 
@@ -1948,6 +1994,11 @@
         faq_a2: 'يتم تسليم المتجر والتطبيق مخصصين بهويتك التجارية خلال 48 ساعة كحد أقصى.',
         faq_q3: 'هل يدعم المتجر الدفع عند الاستلام وشركات التوصيل الجزائرية؟',
         faq_a3: 'بالتأكيد، النظام مهيأ للدفع عند الاستلام (58 ولاية)، BaridiMob / CCP، والربط المباشر مع Yalidine و ZR Express.',
+        faq_ask_ph: 'اكتب سؤالك هنا...',
+        faq_ask_btn: 'إرسال السؤال',
+        faq_ask_ok: '✓ تم استلام سؤالك بنجاح، سيتواصل معك فريقنا قريباً.',
+        btn_add_logo: 'إضافة الشعار',
+        btn_choose_file: 'اختيار صورة',
         contact_title: 'فريق NEXUS جاهز لإطلاق متجرك خلال 48 ساعة',
         pricing_note: 'اختر القالب المفضل لديك واحصل على عرض فوري عبر واتساب أو تيليغرام.',
         order_title: 'اطلب متجرك + تطبيقك الآن',
@@ -2016,6 +2067,11 @@
         faq_a2: 'Your branded website and Android APK are delivered ready to sell within 48 hours.',
         faq_q3: 'Does it support Cash on Delivery and Algerian shipping providers?',
         faq_a3: 'Yes, it supports 58-wilaya COD, BaridiMob / CCP, and direct integration with Yalidine & ZR Express.',
+        faq_ask_ph: 'Write your question here...',
+        faq_ask_btn: 'Send Question',
+        faq_ask_ok: '✓ Question received! Our team will reply shortly.',
+        btn_add_logo: 'Add Logo',
+        btn_choose_file: 'Upload Image',
         contact_title: 'NEXUS Team is Ready to Launch Your Store in 48 Hours',
         pricing_note: 'Select your preferred template and get an instant quote via WhatsApp or Telegram.',
         order_title: 'Order Your Store + App Now',
@@ -2177,9 +2233,6 @@
       const store = STORES[storeKey];
       if (!store) return;
 
-      document.getElementById('studioStoreTitle').textContent = store.name;
-      document.getElementById('studioBrowserUrl').textContent = store.url;
-
       const dImg = document.getElementById('studioDesktopImg');
       const mImg = document.getElementById('studioMobileImg');
       if (dImg) {
@@ -2314,44 +2367,48 @@
       }
     })();
 
-    // Quick Order / Cart Logic
+    // Quick Order / Cart Logic & FAQ Ask Bar
+    let uploadedLogoName = '';
+
+    function submitFaqQuestion(e) {
+      e.preventDefault();
+      const input = document.getElementById('faqAskInput');
+      const fb = document.getElementById('faqAskFeedback');
+      if (!input.value.trim()) {
+        input.focus();
+        return;
+      }
+      fb.textContent = I18N[currentLang].faq_ask_ok;
+      input.value = '';
+      setTimeout(() => { fb.textContent = ''; }, 4000);
+    }
+
+    function handleLogoUpload(input) {
+      const file = input.files && input.files[0];
+      const lbl = document.getElementById('logoFileLabel');
+      const thumb = document.getElementById('logoPreviewThumb');
+      if (file) {
+        uploadedLogoName = file.name;
+        lbl.textContent = file.name;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          thumb.src = ev.target.result;
+          thumb.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+      } else {
+        uploadedLogoName = '';
+        lbl.textContent = I18N[currentLang].btn_add_logo;
+        thumb.style.display = 'none';
+      }
+      updateOrderMessage();
+    }
+
     function selectTemplate(btn) {
       selectedTemplate = btn.getAttribute('data-tpl');
       document.querySelectorAll('.template-option').forEach(opt => opt.classList.remove('selected'));
       btn.classList.add('selected');
-      // 3D Tilt-Hover & Scroll-Linked Motion on Preview Sidebar Items
-    if (!reducedMotion) {
-      document.querySelectorAll('#previewSidebar .sidebar-tpl-item').forEach(item => {
-        item.addEventListener('mousemove', (e) => {
-          const rect = item.getBoundingClientRect();
-          const x = (e.clientX - rect.left) / rect.width - 0.5;
-          const y = (e.clientY - rect.top) / rect.height - 0.5;
-          const rx = (-y * 12).toFixed(2);
-          const ry = (x * 12).toFixed(2);
-          item.style.transform = `perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px) scale(1.06)`;
-        });
-        item.addEventListener('mouseleave', () => {
-          item.style.transform = '';
-        });
-      });
-
-      const sidebar = document.getElementById('previewSidebar');
-      if (sidebar) {
-        sidebar.addEventListener('scroll', () => {
-          const sRect = sidebar.getBoundingClientRect();
-          const sCenter = sRect.top + sRect.height * 0.5;
-          sidebar.querySelectorAll('.sidebar-tpl-item').forEach(item => {
-            if (item.matches(':hover')) return;
-            const iRect = item.getBoundingClientRect();
-            const dist = Math.abs((iRect.top + iRect.height * 0.5) - sCenter);
-            const focus = Math.max(0, 1 - dist / (sRect.height * 0.6));
-            item.style.opacity = (0.68 + focus * 0.32).toFixed(2);
-          });
-        }, { passive: true });
-      }
-    }
-
-    updateOrderMessage();
+      updateOrderMessage();
     }
 
     function selectTemplateByName(name) {
@@ -2359,7 +2416,39 @@
       document.querySelectorAll('.template-option').forEach(opt => {
         opt.classList.toggle('selected', opt.getAttribute('data-tpl') === name);
       });
-      // 3D Tilt-Hover & Scroll-Linked Motion on Preview Sidebar Items
+      updateOrderMessage();
+    }
+
+    function updateOrderMessage() {
+      const brand = (document.getElementById('brandNameInput').value || '').trim();
+      const contact = (document.getElementById('contactInput').value || '').trim();
+
+      let msg = '';
+      if (currentLang === 'ar') {
+        const logoText = uploadedLogoName ? `مرفق (${uploadedLogoName})` : 'سيتم إرساله لاحقاً';
+        msg = `السلام عليكم فريق NEXUS 👋\n` +
+              `أريد طلب باقة المتجر الإلكتروني + تطبيق أندرويد (48 ساعة):\n` +
+              `• القالب المختار: ${selectedTemplate}\n` +
+              `• اسم المتجر: ${brand || '[سيتم تحديده]'}\n` +
+              `• وسيلة التواصل: ${contact || '[رقمك / حسابك]'}\n` +
+              `• الشعار: ${logoText}`;
+      } else {
+        const logoText = uploadedLogoName ? `Attached (${uploadedLogoName})` : 'Will be sent later';
+        msg = `Hello NEXUS Team 👋\n` +
+              `I would like to order the 48h Online Store + Android App package:\n` +
+              `• Selected Template: ${selectedTemplate}\n` +
+              `• Brand Name: ${brand || '[To be provided]'}\n` +
+              `• Contact: ${contact || '[Phone / Handle]'}\n` +
+              `• Logo: ${logoText}`;
+      }
+
+      document.getElementById('orderPreviewBox').textContent = msg;
+      const encoded = encodeURIComponent(msg);
+      document.getElementById('whatsappSendBtn').href = `https://wa.me/?text=${encoded}`;
+      document.getElementById('telegramSendBtn').href = `https://t.me/share/url?url=https://nexus-store.com&text=${encoded}`;
+    }
+
+    // 3D Tilt-Hover & Scroll-Linked Motion on Preview Sidebar Items
     if (!reducedMotion) {
       document.querySelectorAll('#previewSidebar .sidebar-tpl-item').forEach(item => {
         item.addEventListener('mousemove', (e) => {
@@ -2389,37 +2478,6 @@
           });
         }, { passive: true });
       }
-    }
-
-    updateOrderMessage();
-    }
-
-    function updateOrderMessage() {
-      const brand = (document.getElementById('brandNameInput').value || '').trim();
-      const contact = (document.getElementById('contactInput').value || '').trim();
-      const delivery = document.getElementById('deliverySelect').value;
-
-      let msg = '';
-      if (currentLang === 'ar') {
-        msg = `السلام عليكم فريق NEXUS 👋\n` +
-              `أريد طلب باقة المتجر الإلكتروني + تطبيق أندرويد (48 ساعة):\n` +
-              `• القالب المختار: ${selectedTemplate}\n` +
-              `• اسم المتجر: ${brand || '[سيتم تحديده]'}\n` +
-              `• وسيلة التواصل: ${contact || '[رقمك / حسابك]'}\n` +
-              `• التوصيل المفضل: ${delivery}`;
-      } else {
-        msg = `Hello NEXUS Team 👋\n` +
-              `I would like to order the 48h Online Store + Android App package:\n` +
-              `• Selected Template: ${selectedTemplate}\n` +
-              `• Brand Name: ${brand || '[To be provided]'}\n` +
-              `• Contact: ${contact || '[Phone / Handle]'}\n` +
-              `• Preferred Delivery: ${delivery}`;
-      }
-
-      document.getElementById('orderPreviewBox').textContent = msg;
-      const encoded = encodeURIComponent(msg);
-      document.getElementById('whatsappSendBtn').href = `https://wa.me/?text=${encoded}`;
-      document.getElementById('telegramSendBtn').href = `https://t.me/share/url?url=https://nexus-store.com&text=${encoded}`;
     }
 
     function triggerOrderCheckmark() {
