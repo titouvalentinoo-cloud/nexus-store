@@ -2318,44 +2318,33 @@
       position: fixed;
       inset: 0;
       width: 100vw;
-      height: 100vh;
       height: 100dvh;
-      z-index: 99999;
-      overflow: hidden;
+      z-index: 100000;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: #030712;
+      background: #020614 url('./assets/page-0_bg.gif') no-repeat center center;
+      background-size: cover;
       opacity: 1;
       visibility: visible;
-      transition: opacity 0.5s ease, visibility 0.5s ease;
+      transition: opacity 0.6s cubic-bezier(0.25, 1, 0.5, 1), visibility 0.6s;
+      overflow: hidden;
+    }
+
+    #page-0::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, rgba(2, 4, 12, 0.25) 0%, rgba(2, 4, 12, 0.85) 100%);
+      z-index: 1;
+      pointer-events: none;
     }
 
     #page-0.entered {
       opacity: 0;
       pointer-events: none;
       visibility: hidden;
-    }
-
-    #page0-video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    #page-0-vignette {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      background: radial-gradient(circle at 50% 45%, rgba(3, 7, 18, 0.38) 0%, rgba(3, 7, 18, 0.84) 100%);
-      backdrop-filter: blur(2px);
-      -webkit-backdrop-filter: blur(2px);
-      pointer-events: none;
     }
 
     .page0-content {
@@ -2475,10 +2464,8 @@
   </style>
 </head>
 <body>
-  <!-- PAGE 0: Fullscreen Video Language Entry Gate -->
+  <!-- PAGE 0: Fullscreen Looping Cosmic GIF Language Entry Gate -->
   <div id="page-0" role="dialog" aria-modal="true" aria-label="Language Selection">
-    <video id="page0-video" src="./assets/page-0_bg.mp4" autoplay muted loop playsinline preload="auto" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; pointer-events:none;"></video>
-    <div id="page-0-vignette" aria-hidden="true"></div>
     <div class="page0-content">
       <img class="page0-logo" src="./assets/nexus-logo.png" alt="NEXUS" />
       <p class="page0-prompt">اختر لغتك للمتابعة • Choose Your Language</p>
@@ -3274,14 +3261,10 @@
         p0.classList.add('entered');
         setTimeout(() => {
           p0.style.display = 'none';
-        }, 500);
+        }, 600);
       }
       requestAnimationFrame(syncAppsPhoneScale);
     }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('page0-video')?.play().catch(() => {});
-    });
 
     if (window.matchMedia('(hover: hover)').matches) {
       document.querySelectorAll('.page0-lang-btn').forEach(btn => {
