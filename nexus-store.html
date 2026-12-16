@@ -1940,7 +1940,8 @@
        6-Box Template Hub (#view-preview) + Fullscreen Real Preview
     ========================================= */
     .page-view#view-preview {
-      padding-top: 24px;
+      top: 0;
+      padding-top: 24px !important;
       padding-bottom: 20px;
     }
 
@@ -2315,7 +2316,8 @@
       }
 
       .page-view#view-preview {
-        padding: 58px 0 12px;
+        top: 0;
+        padding: 24px 0 12px !important;
         align-items: center;
         min-height: 100dvh;
         height: 100dvh;
@@ -2323,7 +2325,7 @@
       }
 
       .hub-wrap {
-        padding: 8px 12px 0;
+        padding: 36px 12px 0;
         gap: 10px;
       }
 
@@ -2531,6 +2533,14 @@
       .page0-logo { height: 52px; }
       .page0-lang-btn { min-width: 145px; min-height: 48px; padding: 12px 20px; font-size: 0.94rem; }
       .admin-frame { max-height: 44dvh; aspect-ratio: 16 / 10; }
+    }
+
+    /* Hide main navbar on ALL views except Page 1 (#view-home) */
+    body:not(.view-home-active) header#mainNavbar,
+    body:not(.view-home-active) .navbar {
+      display: none !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -3522,7 +3532,10 @@
       }
       currentView = 'home';
       const navbar = document.getElementById('mainNavbar');
-      if (navbar) navbar.classList.remove('nav-hidden');
+      if (navbar) {
+        navbar.style.removeProperty('display');
+        navbar.classList.remove('nav-hidden');
+      }
       try { history.replaceState({ viewId: 'home', opts: {} }, '', '#home'); } catch (e) {}
 
       document.body.classList.add('site-entered', 'view-home-active');
@@ -3861,9 +3874,15 @@
 
       // Show main top navbar ONLY when Page 1 (#view-home) is active
       document.body.classList.toggle('view-home-active', viewId === 'home');
-      const navbar = document.getElementById('mainNavbar');
-      if (navbar) {
-        navbar.classList.toggle('nav-hidden', viewId !== 'home');
+      const navEl = document.getElementById('mainNavbar');
+      if (navEl) {
+        if (viewId === 'home') {
+          navEl.style.removeProperty('display');
+          navEl.classList.remove('nav-hidden');
+        } else {
+          navEl.style.setProperty('display', 'none', 'important');
+          navEl.classList.add('nav-hidden');
+        }
       }
 
       const handlePostView = () => {
