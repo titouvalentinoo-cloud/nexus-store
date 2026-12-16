@@ -2324,12 +2324,20 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: #020614 url('./assets/page-0_bg.gif') no-repeat center center;
-      background-size: cover;
+      background: radial-gradient(ellipse 80% 70% at 55% 45%, #0a1936 0%, #050c1d 45%, #030712 100%);
       opacity: 1;
       visibility: visible;
       transition: opacity 0.6s cubic-bezier(0.25, 1, 0.5, 1), visibility 0.6s;
       overflow: hidden;
+    }
+
+    #page0-plexus-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
     }
 
     #page-0::after {
@@ -2464,8 +2472,9 @@
   </style>
 </head>
 <body>
-  <!-- PAGE 0: Fullscreen Looping Cosmic GIF Language Entry Gate -->
+  <!-- PAGE 0: Ultra-Lightweight Envato-Style Plexus Language Entry Gate -->
   <div id="page-0" role="dialog" aria-modal="true" aria-label="Language Selection">
+    <canvas id="page0-plexus-canvas" aria-hidden="true"></canvas>
     <div class="page0-content">
       <img class="page0-logo" src="./assets/nexus-logo.png" alt="NEXUS" />
       <p class="page0-prompt">اختر لغتك للمتابعة • Choose Your Language</p>
@@ -3253,7 +3262,146 @@
     let currentPreviewKey = 'black-code';
     let studioDeviceMode = 'desktop';
 
+    let page0RafId = null;
+    let page0ResizeHandler = null;
+
+    (function initPage0Plexus() {
+      const p0 = document.getElementById('page-0');
+      const canvas = document.getElementById('page0-plexus-canvas');
+      if (!p0 || !canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      let w = 0, h = 0;
+      const isMob = window.innerWidth <= 768;
+      const NODE_COUNT = isMob ? 26 : 42;
+      const BOKEH_COUNT = 25;
+      const MAX_DIST = 165;
+      const COLORS = ['#38bdf8', '#2563eb', '#7dd3fc'];
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      resize();
+      page0ResizeHandler = resize;
+      window.addEventListener('resize', page0ResizeHandler, { passive: true });
+
+      const nodes = Array.from({ length: NODE_COUNT }, (_, i) => {
+        const nx = i / Math.max(1, NODE_COUNT - 1);
+        return {
+          nx,
+          bandOffset: (Math.random() - 0.5) * 0.24,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.00045 + Math.random() * 0.00035,
+          drift: (Math.random() - 0.5) * 0.00018,
+          z: 0.45 + Math.random() * 0.7,
+          color: COLORS[i % COLORS.length]
+        };
+      });
+
+      const bokeh = Array.from({ length: BOKEH_COUNT }, (_, i) => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: 2 + Math.random() * 4.5,
+        vx: (Math.random() - 0.5) * 0.22,
+        vy: -0.08 - Math.random() * 0.18,
+        alpha: 0.08 + Math.random() * 0.16,
+        color: i % 2 === 0 ? '56, 189, 248' : '37, 99, 235'
+      }));
+
+      function frame(now) {
+        ctx.clearRect(0, 0, w, h);
+        const t = now * 0.001;
+
+        // Ambient soft bokeh particles
+        for (let i = 0; i < bokeh.length; i++) {
+          const b = bokeh[i];
+          b.x += b.vx;
+          b.y += b.vy;
+          if (b.y < -10) b.y = h + 10;
+          if (b.x < -10) b.x = w + 10;
+          if (b.x > w + 10) b.x = -10;
+          ctx.fillStyle = `rgba(${b.color}, ${b.alpha})`;
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Compute diagonal undulating 3D wave ribbon positions
+        const pts = new Array(nodes.length);
+        const amp = Math.min(h * 0.13, 95);
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.nx += n.drift;
+          if (n.nx > 1.08) n.nx = -0.08;
+          if (n.nx < -0.08) n.nx = 1.08;
+          const x = n.nx * w;
+          const diagY = (0.78 - n.nx * 0.56 + n.bandOffset) * h;
+          const wave = Math.sin(n.nx * 4.4 + t * 0.95 + n.phase * 0.3) * amp * n.z
+                     + Math.cos(n.nx * 2.6 - t * 0.65) * (amp * 0.42);
+          const y = diagY + wave;
+          pts[i] = { x, y, z: n.z, color: n.color };
+        }
+
+        // Luminous polygonal mesh lines
+        ctx.lineWidth = 1;
+        for (let i = 0; i < pts.length; i++) {
+          const a = pts[i];
+          for (let j = i + 1; j < pts.length; j++) {
+            const b = pts[j];
+            const dx = a.x - b.x;
+            const dy = a.y - b.y;
+            const distSq = dx * dx + dy * dy;
+            if (distSq < MAX_DIST * MAX_DIST) {
+              const alpha = (1 - Math.sqrt(distSq) / MAX_DIST) * 0.42;
+              ctx.strokeStyle = (i + j) % 3 === 0
+                ? `rgba(37, 99, 235, ${alpha.toFixed(3)})`
+                : `rgba(56, 189, 248, ${alpha.toFixed(3)})`;
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.stroke();
+            }
+          }
+        }
+
+        // Glowing nodes
+        for (let i = 0; i < pts.length; i++) {
+          const p = pts[i];
+          const r = 1.6 + p.z * 1.5;
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = 0.22;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, r * 2.6, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.globalAlpha = 0.9;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        page0RafId = requestAnimationFrame(frame);
+      }
+
+      page0RafId = requestAnimationFrame(frame);
+    })();
+
     function enterSiteWithLang(lang) {
+      if (page0RafId !== null) {
+        cancelAnimationFrame(page0RafId);
+        page0RafId = null;
+      }
+      if (page0ResizeHandler) {
+        window.removeEventListener('resize', page0ResizeHandler);
+        page0ResizeHandler = null;
+      }
       setLanguage(lang === 'en' ? 'en' : 'ar');
       try { sessionStorage.setItem('nexus-lang', lang); } catch (e) {}
       const p0 = document.getElementById('page-0');
