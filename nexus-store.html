@@ -1978,13 +1978,44 @@
       text-align: start;
       color: var(--text-primary);
       font-family: inherit;
-      transition: transform 0.3s var(--ease-out-expo), border-color 0.25s ease, box-shadow 0.25s ease;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .hub-card.tilting {
+      transition: transform 0.08s ease-out, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .hub-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: radial-gradient(280px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(56, 189, 248, 0.22), rgba(255, 255, 255, 0.14) 35%, transparent 72%);
+      z-index: 2;
     }
 
     .hub-card:hover {
-      transform: translateY(-4px);
       border-color: var(--glass-border-hover);
-      box-shadow: 0 18px 42px rgba(2, 132, 199, 0.16);
+      box-shadow: 0 18px 42px rgba(2, 132, 199, 0.18);
+    }
+
+    .hub-card:hover::after {
+      opacity: 1;
+    }
+
+    @media (hover: none) {
+      .hub-card:hover {
+        transform: none !important;
+      }
+      .hub-card::after {
+        display: none !important;
+      }
     }
 
     .hub-card-thumb {
@@ -3054,7 +3085,29 @@
         if (dict[key]) el.setAttribute('placeholder', dict[key]);
       });
 
-      // 3D Tilt-Hover & Scroll-Linked Motion on Preview Sidebar Items
+      // 3D Glass Tilt & Specular Glare on All 6 Hub Cards (Hover-capable devices only)
+    if (window.matchMedia('(hover: hover)').matches) {
+      document.querySelectorAll('#view-preview .hub-card').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const nx = (e.clientX - rect.left) / rect.width - 0.5;
+          const ny = (e.clientY - rect.top) / rect.height - 0.5;
+          const rx = (-ny * 10).toFixed(2);
+          const ry = (nx * 10).toFixed(2);
+          card.style.setProperty('--mouse-x', `${((nx + 0.5) * 100).toFixed(1)}%`);
+          card.style.setProperty('--mouse-y', `${((ny + 0.5) * 100).toFixed(1)}%`);
+          card.classList.add('tilting');
+          card.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) scale3d(1.02, 1.02, 1.02)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.classList.remove('tilting');
+          card.style.transform = '';
+        });
+      });
+    }
+
+    // 3D Tilt-Hover & Scroll-Linked Motion on Preview Sidebar Items
     if (!reducedMotion) {
       document.querySelectorAll('#previewSidebar .sidebar-tpl-item').forEach(item => {
         item.addEventListener('mousemove', (e) => {
@@ -3459,6 +3512,28 @@
       document.getElementById('telegramSendBtn').href = `https://t.me/share/url?url=https://nexus-store.com&text=${encoded}`;
     }
 
+    // 3D Glass Tilt & Specular Glare on All 6 Hub Cards (Hover-capable devices only)
+    if (window.matchMedia('(hover: hover)').matches) {
+      document.querySelectorAll('#view-preview .hub-card').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const nx = (e.clientX - rect.left) / rect.width - 0.5;
+          const ny = (e.clientY - rect.top) / rect.height - 0.5;
+          const rx = (-ny * 10).toFixed(2);
+          const ry = (nx * 10).toFixed(2);
+          card.style.setProperty('--mouse-x', `${((nx + 0.5) * 100).toFixed(1)}%`);
+          card.style.setProperty('--mouse-y', `${((ny + 0.5) * 100).toFixed(1)}%`);
+          card.classList.add('tilting');
+          card.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) scale3d(1.02, 1.02, 1.02)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.classList.remove('tilting');
+          card.style.transform = '';
+        });
+      });
+    }
+
     // 3D Tilt-Hover & Scroll-Linked Motion on Preview Sidebar Items
     if (!reducedMotion) {
       document.querySelectorAll('#previewSidebar .sidebar-tpl-item').forEach(item => {
@@ -3760,6 +3835,28 @@
       createParticles();
       draw();
     })();
+
+    // 3D Glass Tilt & Specular Glare on All 6 Hub Cards (Hover-capable devices only)
+    if (window.matchMedia('(hover: hover)').matches) {
+      document.querySelectorAll('#view-preview .hub-card').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const nx = (e.clientX - rect.left) / rect.width - 0.5;
+          const ny = (e.clientY - rect.top) / rect.height - 0.5;
+          const rx = (-ny * 10).toFixed(2);
+          const ry = (nx * 10).toFixed(2);
+          card.style.setProperty('--mouse-x', `${((nx + 0.5) * 100).toFixed(1)}%`);
+          card.style.setProperty('--mouse-y', `${((ny + 0.5) * 100).toFixed(1)}%`);
+          card.classList.add('tilting');
+          card.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) scale3d(1.02, 1.02, 1.02)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.classList.remove('tilting');
+          card.style.transform = '';
+        });
+      });
+    }
 
     // 3D Tilt-Hover & Scroll-Linked Motion on Preview Sidebar Items
     if (!reducedMotion) {
