@@ -3274,10 +3274,15 @@
 
       let w = 0, h = 0;
       const isMob = window.innerWidth <= 768;
-      const NODE_COUNT = isMob ? 26 : 42;
-      const BOKEH_COUNT = 25;
-      const MAX_DIST = 165;
-      const COLORS = ['#38bdf8', '#2563eb', '#7dd3fc'];
+      const PARTICLE_COUNT = isMob ? 38 : 65;
+      const FOV = 480;
+      const DEPTH_SPAN = 960;
+      const LINK_DIST_3D = 175;
+      const COLORS = [
+        { hex: '#38bdf8', rgb: '56, 189, 248' },
+        { hex: '#60a5fa', rgb: '96, 165, 250' },
+        { hex: '#818cf8', rgb: '129, 140, 248' }
+      ];
 
       function resize() {
         const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
@@ -3292,100 +3297,131 @@
       page0ResizeHandler = resize;
       window.addEventListener('resize', page0ResizeHandler, { passive: true });
 
-      const nodes = Array.from({ length: NODE_COUNT }, (_, i) => {
-        const nx = i / Math.max(1, NODE_COUNT - 1);
-        return {
-          nx,
-          bandOffset: (Math.random() - 0.5) * 0.24,
-          phase: Math.random() * Math.PI * 2,
-          speed: 0.00045 + Math.random() * 0.00035,
-          drift: (Math.random() - 0.5) * 0.00018,
-          z: 0.45 + Math.random() * 0.7,
-          color: COLORS[i % COLORS.length]
-        };
-      });
-
-      const bokeh = Array.from({ length: BOKEH_COUNT }, (_, i) => ({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        r: 2 + Math.random() * 4.5,
-        vx: (Math.random() - 0.5) * 0.22,
-        vy: -0.08 - Math.random() * 0.18,
-        alpha: 0.08 + Math.random() * 0.16,
-        color: i % 2 === 0 ? '56, 189, 248' : '37, 99, 235'
+      const stream = Array.from({ length: PARTICLE_COUNT }, (_, i) => ({
+        z: (i / PARTICLE_COUNT) * DEPTH_SPAN,
+        speed: 1.55 + Math.random() * 0.9,
+        bandX: (Math.random() - 0.5) * 260,
+        bandY: (Math.random() - 0.5) * 140,
+        phase: Math.random() * Math.PI * 2,
+        size: 1.4 + Math.random() * 2.2,
+        col: COLORS[i % COLORS.length]
       }));
+
+      let camX = 0, camY = 0;
+
+      function waveCenterX(z, t) {
+        return Math.sin(z * 0.0046 + t * 0.78) * 260 + Math.cos(z * 0.0023 - t * 0.42) * 130;
+      }
+
+      function waveCenterY(z, t) {
+        return Math.cos(z * 0.0039 + t * 0.62) * 125 + Math.sin(z * 0.0056 + t * 0.88) * 65;
+      }
 
       function frame(now) {
         ctx.clearRect(0, 0, w, h);
         const t = now * 0.001;
+        const cx = w * 0.5;
+        const cy = h * 0.5;
 
-        // Ambient soft bokeh particles
-        for (let i = 0; i < bokeh.length; i++) {
-          const b = bokeh[i];
-          b.x += b.vx;
-          b.y += b.vy;
-          if (b.y < -10) b.y = h + 10;
-          if (b.x < -10) b.x = w + 10;
-          if (b.x > w + 10) b.x = -10;
-          ctx.fillStyle = `rgba(${b.color}, ${b.alpha})`;
-          ctx.beginPath();
-          ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-          ctx.fill();
+        // Virtual 3D camera smoothly tracks the turning wave tangent
+        const targetCamX = waveCenterX(260, t) * 0.62;
+        const targetCamY = waveCenterY(260, t) * 0.62;
+        camX += (targetCamX - camX) * 0.04;
+        camY += (targetCamY - camY) * 0.04;
+
+        const yaw = Math.sin(t * 0.35) * 0.24;
+        const roll = Math.cos(t * 0.25) * 0.14;
+        const cosYaw = Math.cos(yaw), sinYaw = Math.sin(yaw);
+        const cosRoll = Math.cos(roll), sinRoll = Math.sin(roll);
+
+        // Subtle nebula backdrop drift synced with camera turn
+        const nebX = cx - camX * 0.35 + Math.sin(t * 0.35) * 45;
+        const nebY = cy - camY * 0.35 + Math.cos(t * 0.25) * 30;
+        const neb = ctx.createRadialGradient(nebX, nebY, 10, nebX, nebY, Math.max(w, h) * 0.65);
+        neb.addColorStop(0, 'rgba(56, 189, 248, 0.16)');
+        neb.addColorStop(0.45, 'rgba(37, 99, 235, 0.08)');
+        neb.addColorStop(1, 'transparent');
+        ctx.fillStyle = neb;
+        ctx.fillRect(0, 0, w, h);
+
+        // Advance stream & project 3D particles to 2D
+        const projected = new Array(stream.length);
+        for (let i = 0; i < stream.length; i++) {
+          const p = stream[i];
+          p.z -= p.speed;
+          if (p.z < -120) p.z += DEPTH_SPAN;
+
+          const wx = waveCenterX(p.z, t) + p.bandX + Math.sin(t * 1.1 + p.phase) * 22;
+          const wy = waveCenterY(p.z, t) + p.bandY + Math.cos(t * 0.9 + p.phase) * 18;
+          const wz = p.z;
+
+          // Camera translation
+          const dx = wx - camX;
+          const dy = wy - camY;
+          const dz = wz;
+
+          // Camera yaw rotation (Y axis)
+          const rx = dx * cosYaw - dz * sinYaw;
+          const rz = dx * sinYaw + dz * cosYaw;
+
+          // Camera roll rotation (Z axis)
+          const fx = rx * cosRoll - dy * sinRoll;
+          const fy = rx * sinRoll + dy * cosRoll;
+
+          const depth = FOV + rz;
+          if (depth <= 20) {
+            projected[i] = null;
+            continue;
+          }
+          const scale = FOV / depth;
+          const sx = cx + fx * scale;
+          const sy = cy + fy * scale;
+          const depthAlpha = Math.max(0.08, Math.min(1, 1 - rz / DEPTH_SPAN));
+
+          projected[i] = { sx, sy, wx, wy, wz, scale, depthAlpha, size: p.size, col: p.col };
         }
 
-        // Compute diagonal undulating 3D wave ribbon positions
-        const pts = new Array(nodes.length);
-        const amp = Math.min(h * 0.13, 95);
-        for (let i = 0; i < nodes.length; i++) {
-          const n = nodes[i];
-          n.nx += n.drift;
-          if (n.nx > 1.08) n.nx = -0.08;
-          if (n.nx < -0.08) n.nx = 1.08;
-          const x = n.nx * w;
-          const diagY = (0.78 - n.nx * 0.56 + n.bandOffset) * h;
-          const wave = Math.sin(n.nx * 4.4 + t * 0.95 + n.phase * 0.3) * amp * n.z
-                     + Math.cos(n.nx * 2.6 - t * 0.65) * (amp * 0.42);
-          const y = diagY + wave;
-          pts[i] = { x, y, z: n.z, color: n.color };
-        }
-
-        // Luminous polygonal mesh lines
+        // 3D neighbor constellation links
         ctx.lineWidth = 1;
-        for (let i = 0; i < pts.length; i++) {
-          const a = pts[i];
-          for (let j = i + 1; j < pts.length; j++) {
-            const b = pts[j];
-            const dx = a.x - b.x;
-            const dy = a.y - b.y;
-            const distSq = dx * dx + dy * dy;
-            if (distSq < MAX_DIST * MAX_DIST) {
-              const alpha = (1 - Math.sqrt(distSq) / MAX_DIST) * 0.42;
-              ctx.strokeStyle = (i + j) % 3 === 0
-                ? `rgba(37, 99, 235, ${alpha.toFixed(3)})`
-                : `rgba(56, 189, 248, ${alpha.toFixed(3)})`;
-              ctx.beginPath();
-              ctx.moveTo(a.x, a.y);
-              ctx.lineTo(b.x, b.y);
-              ctx.stroke();
+        for (let i = 0; i < projected.length; i++) {
+          const a = projected[i];
+          if (!a) continue;
+          for (let j = i + 1; j < projected.length; j++) {
+            const b = projected[j];
+            if (!b) continue;
+            const d3x = a.wx - b.wx;
+            const d3y = a.wy - b.wy;
+            const d3z = a.wz - b.wz;
+            const dSq = d3x * d3x + d3y * d3y + d3z * d3z;
+            if (dSq < LINK_DIST_3D * LINK_DIST_3D) {
+              const distRatio = 1 - Math.sqrt(dSq) / LINK_DIST_3D;
+              const alpha = distRatio * Math.min(a.depthAlpha, b.depthAlpha) * 0.45;
+              if (alpha > 0.02) {
+                ctx.strokeStyle = `rgba(${a.col.rgb}, ${alpha.toFixed(3)})`;
+                ctx.beginPath();
+                ctx.moveTo(a.sx, a.sy);
+                ctx.lineTo(b.sx, b.sy);
+                ctx.stroke();
+              }
             }
           }
         }
 
-        // Glowing nodes
-        for (let i = 0; i < pts.length; i++) {
-          const p = pts[i];
-          const r = 1.6 + p.z * 1.5;
-          ctx.fillStyle = p.color;
-          ctx.globalAlpha = 0.22;
+        // Depth-scaled bokeh & glowing nodes
+        for (let i = 0; i < projected.length; i++) {
+          const p = projected[i];
+          if (!p) continue;
+          const r = Math.max(0.8, p.size * p.scale * 1.15);
+          ctx.fillStyle = `rgba(${p.col.rgb}, ${(p.depthAlpha * 0.24).toFixed(3)})`;
           ctx.beginPath();
-          ctx.arc(p.x, p.y, r * 2.6, 0, Math.PI * 2);
+          ctx.arc(p.sx, p.sy, r * 2.8, 0, Math.PI * 2);
           ctx.fill();
-          ctx.globalAlpha = 0.9;
+
+          ctx.fillStyle = `rgba(${p.col.rgb}, ${(p.depthAlpha * 0.92).toFixed(3)})`;
           ctx.beginPath();
-          ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+          ctx.arc(p.sx, p.sy, r, 0, Math.PI * 2);
           ctx.fill();
         }
-        ctx.globalAlpha = 1;
 
         page0RafId = requestAnimationFrame(frame);
       }
