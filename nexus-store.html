@@ -1933,6 +1933,353 @@
       color: var(--text-secondary);
     }
 
+    /* =========================================
+       6-Box Template Hub (#view-preview) + Fullscreen Real Preview
+    ========================================= */
+    .hub-wrap {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .hub-header {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      width: 100%;
+    }
+
+    .hub-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 18px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      cursor: pointer;
+      text-align: start;
+      color: var(--text-primary);
+      font-family: inherit;
+      transition: transform 0.3s var(--ease-out-expo), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .hub-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--glass-border-hover);
+      box-shadow: 0 18px 42px rgba(2, 132, 199, 0.16);
+    }
+
+    .hub-card-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #050B18;
+      border: 1px solid var(--glass-border);
+    }
+
+    .hub-card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.4s var(--ease-out-expo);
+    }
+
+    .hub-card:hover .hub-card-thumb img {
+      transform: scale(1.04);
+    }
+
+    .hub-card-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .hub-card-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    .hub-card-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      color: var(--text-accent);
+      font-weight: 500;
+    }
+
+    .hub-card-cue {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+
+    .hub-card-soon {
+      border-style: dashed;
+      opacity: 0.78;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      min-height: 215px;
+    }
+
+    .hub-card-soon:hover {
+      opacity: 0.95;
+    }
+
+    .hub-soon-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-subtle);
+      border: 1px solid var(--glass-border);
+      color: var(--text-accent);
+      margin-bottom: 4px;
+    }
+
+    /* Direct Edge-to-Edge Fullscreen Real Preview Overlay */
+    #fullscreenPreviewOverlay {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      z-index: 9998;
+      display: none;
+      background: #09090B;
+      overflow: hidden;
+    }
+
+    #fullscreenPreviewOverlay.open {
+      display: block;
+    }
+
+    #fullscreenPreviewIframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+      transform: none;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    #fullscreenPreviewIframe::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+
+    #exitFullscreenPreviewBtn {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 9999;
+    }
+
+    /* Coming Soon Bilingual Toast */
+    #hubToast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 10001;
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid var(--glass-border-hover);
+      box-shadow: var(--glass-shadow);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    #hubToast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Desktop-Only Phone Mockup Inside #view-apps */
+    .apps-desktop-split {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 36px;
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .apps-cards-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .apps-phone-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .apps-phone-pill {
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--glass-border);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .apps-phone-pill.active {
+      border-color: var(--text-accent);
+      color: var(--text-primary);
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .apps-phone-showcase {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .apps-phone-showcase .studio-iframe-shell {
+      aspect-ratio: 9.72 / 19.5;
+      height: 72vh;
+      max-height: 680px;
+      width: auto;
+      border-radius: 46px;
+      padding: 3px;
+      overflow: visible;
+      background: linear-gradient(145deg, #524354, #2b232d, #483b4a);
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.28);
+      position: relative;
+      display: flex;
+    }
+
+    .apps-phone-showcase .studio-phone-screen-wrap {
+      border-radius: 43px;
+      background: #0a0a0c;
+      padding: 9px;
+      overflow: hidden;
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .apps-phone-showcase .phone-hw-btn,
+    .apps-phone-showcase .phone-dynamic-island,
+    .apps-phone-showcase .phone-ground-shadow,
+    .apps-phone-showcase .phone-glass-sheen {
+      display: block;
+      pointer-events: none;
+    }
+
+    .apps-phone-showcase .studio-iframe {
+      border-radius: 34px;
+    }
+
+    @media (max-width: 768px) {
+      .apps-phone-showcase,
+      .apps-phone-pills {
+        display: none !important;
+      }
+
+      .apps-desktop-split {
+        flex-direction: column;
+      }
+
+      .page-view#view-preview {
+        padding: 58px 0 12px;
+        align-items: center;
+        min-height: 100dvh;
+        height: 100dvh;
+        overflow: hidden;
+      }
+
+      .hub-wrap {
+        padding: 0 12px;
+        gap: 10px;
+      }
+
+      .hub-header .section-title {
+        font-size: 1.15rem;
+      }
+
+      .hub-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .hub-card {
+        padding: 8px;
+        gap: 6px;
+        border-radius: 14px;
+      }
+
+      .hub-card-thumb {
+        aspect-ratio: 16 / 10;
+        border-radius: 9px;
+      }
+
+      .hub-card-title {
+        font-size: 0.82rem;
+      }
+
+      .hub-card-badge {
+        font-size: 0.68rem;
+      }
+
+      .hub-card-cue {
+        display: none;
+      }
+
+      .hub-card-soon {
+        min-height: 122px;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       #nebula-bg, #aurora-pulse, .pulse-dot { animation: none !important; }
       * { transition-duration: 0.01ms !important; }
@@ -2123,94 +2470,82 @@
     <section id="view-preview" class="page-view" aria-hidden="true">
       <button type="button" class="btn btn-glass btn-sm preview-back-float" onclick="navigateToView('home')" data-i18n="btn_back_home">← الرئيسية</button>
 
-      <div class="studio-layout">
-        <!-- Mobile-Only Active Template Popup Trigger -->
-        <button type="button" class="btn btn-glass mobile-tpl-trigger" id="mobileTplTrigger" onclick="openMobileTplModal()" aria-haspopup="dialog" aria-expanded="false">
-          <span id="mobileTplTriggerLabel">Black Code Store • أزياء &amp; Streetwear</span>
-          <span aria-hidden="true">▾</span>
-        </button>
-
-        <!-- Floating Borderless Scrollable Template Sidebar (Desktop) -->
-        <aside class="preview-sidebar" id="previewSidebar" aria-label="Store Templates">
-          <button type="button" class="sidebar-tpl-item active" data-pkg-key="black-code" onclick="switchPreviewStore('black-code')">
-            <strong>Black Code Store</strong>
-            <span data-i18n="niche_fashion">أزياء & Streetwear</span>
-          </button>
-          <button type="button" class="sidebar-tpl-item" data-pkg-key="veloura" onclick="switchPreviewStore('veloura')">
-            <strong>Veloura</strong>
-            <span data-i18n="niche_beauty">تجميل & Skincare</span>
-          </button>
-          <button type="button" class="sidebar-tpl-item" data-pkg-key="techpulse" onclick="switchPreviewStore('techpulse')">
-            <strong>TechPulse Store</strong>
-            <span data-i18n="niche_tech">إلكترونيات & Gaming</span>
-          </button>
-          <button type="button" class="sidebar-tpl-item" data-pkg-key="bistro" onclick="switchPreviewStore('bistro')">
-            <strong>Bistro Express</strong>
-            <span data-i18n="niche_food">مطاعم & Fast Food</span>
-          </button>
-        </aside>
-
-        <!-- Completely Edgeless Interactive Store Iframe Stage + Two Hovering Controls -->
-        <div class="preview-stage-wrap">
-          <div class="studio-stage-card" id="studioStageCard">
-            <div class="hero-stage mode-desktop" id="heroStage">
-              <div class="studio-iframe-shell">
-                <span class="phone-hw-btn phone-btn-mute" aria-hidden="true"></span>
-                <span class="phone-hw-btn phone-btn-vol-up" aria-hidden="true"></span>
-                <span class="phone-hw-btn phone-btn-vol-down" aria-hidden="true"></span>
-                <span class="phone-hw-btn phone-btn-power" aria-hidden="true"></span>
-
-                <div class="studio-phone-screen-wrap">
-                  <div class="phone-dynamic-island" aria-hidden="true"></div>
-                  <div class="phone-glass-sheen" aria-hidden="true"></div>
-                  <iframe
-                    id="studioPreviewIframe"
-                    class="studio-iframe"
-                    src="./assets/previews/black-code/index.html"
-                    title="Interactive Store Preview"
-                    loading="eager"
-                  ></iframe>
-                </div>
-                <div class="phone-ground-shadow" aria-hidden="true"></div>
-              </div>
-            </div>
-
-            <div class="studio-two-controls">
-              <button type="button" class="btn btn-glass btn-sm" id="studioAppWebBtn" onclick="toggleStudioAppWeb()">
-                <span id="studioAppWebLabel">App / Web</span>
-              </button>
-              <button type="button" class="btn btn-primary btn-sm" id="studioRealPreviewBtn" onclick="toggleRealPreview(true)">
-                <span data-i18n="btn_real_preview">معاينة حقيقية</span>
-              </button>
-            </div>
-
-            <button type="button" class="btn btn-glass btn-sm exit-real-preview-pill" onclick="toggleRealPreview(false)" data-i18n="btn_exit_preview">← العودة للاستوديو</button>
-          </div>
+      <div class="hub-wrap">
+        <div class="hub-header">
+          <span class="section-kicker" data-i18n="hub_kicker">معاينة حية مجانية • 6 قوالب</span>
+          <h2 class="section-title" data-i18n="hub_title">اختر قالباً للمعاينة المباشرة</h2>
         </div>
-      </div>
 
-      <!-- Mobile-Only Template Switcher Popup Modal -->
-      <div class="mobile-tpl-modal" id="mobileTplModal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeMobileTplModal()">
-        <div class="mobile-tpl-modal-card">
-          <button type="button" class="mobile-tpl-option active" data-pkg-key="black-code" onclick="switchPreviewStore('black-code'); closeMobileTplModal();">
-            <strong>Black Code Store</strong>
-            <span data-i18n="niche_fashion">أزياء &amp; Streetwear</span>
+        <div class="hub-grid">
+          <button type="button" class="hub-card" data-pkg-key="black-code" onclick="openFullscreenPreview('black-code')">
+            <div class="hub-card-thumb">
+              <img src="./assets/thumbnails/black-code.jpg" alt="Black Code Store" loading="eager" />
+            </div>
+            <div class="hub-card-meta">
+              <h3 class="hub-card-title">Black Code Store</h3>
+              <span class="hub-card-badge" data-i18n="niche_fashion">أزياء & Streetwear</span>
+              <span class="hub-card-cue" data-i18n="click_live_preview">اضغط للمعاينة المباشرة ↗</span>
+            </div>
           </button>
-          <button type="button" class="mobile-tpl-option" data-pkg-key="veloura" onclick="switchPreviewStore('veloura'); closeMobileTplModal();">
-            <strong>Veloura</strong>
-            <span data-i18n="niche_beauty">تجميل &amp; Skincare</span>
+
+          <button type="button" class="hub-card" data-pkg-key="veloura" onclick="openFullscreenPreview('veloura')">
+            <div class="hub-card-thumb">
+              <img src="./assets/thumbnails/veloura.jpg" alt="Veloura" loading="eager" />
+            </div>
+            <div class="hub-card-meta">
+              <h3 class="hub-card-title">Veloura</h3>
+              <span class="hub-card-badge" data-i18n="niche_beauty">تجميل & Skincare</span>
+              <span class="hub-card-cue" data-i18n="click_live_preview">اضغط للمعاينة المباشرة ↗</span>
+            </div>
           </button>
-          <button type="button" class="mobile-tpl-option" data-pkg-key="techpulse" onclick="switchPreviewStore('techpulse'); closeMobileTplModal();">
-            <strong>TechPulse Store</strong>
-            <span data-i18n="niche_tech">إلكترونيات &amp; Gaming</span>
+
+          <button type="button" class="hub-card" data-pkg-key="techpulse" onclick="openFullscreenPreview('techpulse')">
+            <div class="hub-card-thumb">
+              <img src="./assets/thumbnails/techpulse.jpg" alt="TechPulse Store" loading="eager" />
+            </div>
+            <div class="hub-card-meta">
+              <h3 class="hub-card-title">TechPulse Store</h3>
+              <span class="hub-card-badge" data-i18n="niche_tech">إلكترونيات & Gaming</span>
+              <span class="hub-card-cue" data-i18n="click_live_preview">اضغط للمعاينة المباشرة ↗</span>
+            </div>
           </button>
-          <button type="button" class="mobile-tpl-option" data-pkg-key="bistro" onclick="switchPreviewStore('bistro'); closeMobileTplModal();">
-            <strong>Bistro Express</strong>
-            <span data-i18n="niche_food">مطاعم &amp; Fast Food</span>
+
+          <button type="button" class="hub-card" data-pkg-key="bistro" onclick="openFullscreenPreview('bistro')">
+            <div class="hub-card-thumb">
+              <img src="./assets/thumbnails/bistro-express.jpg" alt="Bistro Express" loading="eager" />
+            </div>
+            <div class="hub-card-meta">
+              <h3 class="hub-card-title">Bistro Express</h3>
+              <span class="hub-card-badge" data-i18n="niche_food">مطاعم & Fast Food</span>
+              <span class="hub-card-cue" data-i18n="click_live_preview">اضغط للمعاينة المباشرة ↗</span>
+            </div>
+          </button>
+
+          <button type="button" class="hub-card hub-card-soon" onclick="showComingSoonToast()">
+            <span class="hub-soon-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 14"></polyline></svg>
+            </span>
+            <h3 class="hub-card-title" data-i18n="coming_soon_title">قالب قريباً</h3>
+            <span class="hub-card-badge" data-i18n="coming_soon_desc">قالب جديد قيد التجهيز</span>
+          </button>
+
+          <button type="button" class="hub-card hub-card-soon" onclick="showComingSoonToast()">
+            <span class="hub-soon-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 14"></polyline></svg>
+            </span>
+            <h3 class="hub-card-title" data-i18n="coming_soon_title">قالب قريباً</h3>
+            <span class="hub-card-badge" data-i18n="coming_soon_desc">قالب جديد قيد التجهيز</span>
           </button>
         </div>
       </div>
     </section>
+
+    <!-- Direct Device-Native Fullscreen Real Preview Overlay -->
+    <div id="fullscreenPreviewOverlay" aria-hidden="true">
+      <button type="button" class="btn btn-glass btn-sm" id="exitFullscreenPreviewBtn" onclick="closeFullscreenPreview()" data-i18n="btn_exit_preview">← العودة للقوالب</button>
+      <iframe id="fullscreenPreviewIframe" src="about:blank" title="Real Storefront Preview"></iframe>
+    </div>
+    <div id="hubToast" role="status" aria-live="polite"></div>
 
     <!-- VIEW 3: Store Packages Grid -->
     <section id="view-packages" class="page-view" aria-hidden="true">
@@ -2272,7 +2607,7 @@
       </div>
     </section>
 
-    <!-- VIEW 4: Android Apps -->
+    <!-- VIEW 4: Android Apps (Desktop Phone Mockup Strictly on PC Desktop) -->
     <section id="view-apps" class="page-view" aria-hidden="true">
       <div class="view-inner">
         <div class="view-header">
@@ -2280,23 +2615,54 @@
           <h2 class="section-title" data-i18n="apps_title">تطبيقان مدمجان مع كل باقة متجر</h2>
         </div>
 
-        <div class="grid-2" style="max-width: 860px; margin: 0 auto;">
-          <div class="glass-card compact-card">
-            <div class="feature-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+        <div class="apps-desktop-split">
+          <div class="apps-cards-col">
+            <div class="glass-card compact-card">
+              <div class="feature-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+              </div>
+              <h3 class="pkg-title" data-i18n="apk_storefront_title">تطبيق المتجر للزبائن (Storefront APK)</h3>
+              <p class="pkg-desc" data-i18n="apk_storefront_sub">تصفح سريع، سلة، وإشعارات العروض</p>
+              <button type="button" class="btn btn-primary btn-sm" onclick="navigateToView('preview')" data-i18n="btn_free_preview">المعاينة الحرة</button>
             </div>
-            <h3 class="pkg-title" data-i18n="apk_storefront_title">تطبيق المتجر للزبائن (Storefront APK)</h3>
-            <p class="pkg-desc" data-i18n="apk_storefront_sub">تصفح سريع، سلة، وإشعارات العروض</p>
-            <button type="button" class="btn btn-primary btn-sm" onclick="navigateToView('preview', { store: 'black-code', device: 'mobile' })" data-i18n="btn_free_preview">المعاينة الحرة</button>
+
+            <div class="glass-card compact-card">
+              <div class="feature-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+              </div>
+              <h3 class="pkg-title" data-i18n="apk_admin_title">تطبيق لوحة التحكم (Admin Panel APK)</h3>
+              <p class="pkg-desc" data-i18n="apk_admin_sub">إدارة المنتجات والطلبات وتأكيد COD</p>
+              <button type="button" class="btn btn-glass btn-sm" onclick="navigateToView('cart')" data-i18n="nav_cta">اطلب متجرك الآن</button>
+            </div>
+
+            <div class="apps-phone-pills" aria-label="Android App Store Switcher">
+              <button type="button" class="apps-phone-pill active" data-app-pkg="black-code" onclick="switchAppsPhoneStore('black-code')">Black Code</button>
+              <button type="button" class="apps-phone-pill" data-app-pkg="veloura" onclick="switchAppsPhoneStore('veloura')">Veloura</button>
+              <button type="button" class="apps-phone-pill" data-app-pkg="techpulse" onclick="switchAppsPhoneStore('techpulse')">TechPulse</button>
+              <button type="button" class="apps-phone-pill" data-app-pkg="bistro" onclick="switchAppsPhoneStore('bistro')">Bistro Express</button>
+            </div>
           </div>
 
-          <div class="glass-card compact-card">
-            <div class="feature-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+          <div class="apps-phone-showcase" aria-label="PC Desktop Android App Phone Mockup">
+            <div class="studio-iframe-shell">
+              <span class="phone-hw-btn phone-btn-mute" aria-hidden="true"></span>
+              <span class="phone-hw-btn phone-btn-vol-up" aria-hidden="true"></span>
+              <span class="phone-hw-btn phone-btn-vol-down" aria-hidden="true"></span>
+              <span class="phone-hw-btn phone-btn-power" aria-hidden="true"></span>
+
+              <div class="studio-phone-screen-wrap">
+                <div class="phone-dynamic-island" aria-hidden="true"></div>
+                <div class="phone-glass-sheen" aria-hidden="true"></div>
+                <iframe
+                  id="appsPhoneIframe"
+                  class="studio-iframe"
+                  src="./assets/previews/black-code/index.html"
+                  title="Android App Preview"
+                  loading="lazy"
+                ></iframe>
+              </div>
+              <div class="phone-ground-shadow" aria-hidden="true"></div>
             </div>
-            <h3 class="pkg-title" data-i18n="apk_admin_title">تطبيق لوحة التحكم (Admin Panel APK)</h3>
-            <p class="pkg-desc" data-i18n="apk_admin_sub">إدارة المنتجات والطلبات وتأكيد COD</p>
-            <button type="button" class="btn btn-glass btn-sm" onclick="navigateToView('cart')" data-i18n="nav_cta">اطلب متجرك الآن</button>
           </div>
         </div>
       </div>
@@ -2518,7 +2884,13 @@
         btn_free_preview: 'المعاينة الحرة',
         btn_back_home: '← الرئيسية',
         btn_real_preview: 'معاينة حقيقية',
-        btn_exit_preview: '← العودة للاستوديو',
+        btn_exit_preview: '← العودة للقوالب',
+        hub_kicker: 'معاينة حية مجانية • 6 قوالب',
+        hub_title: 'اختر قالباً للمعاينة المباشرة',
+        click_live_preview: 'اضغط للمعاينة المباشرة ↗',
+        coming_soon_title: 'قالب قريباً',
+        coming_soon_desc: 'قالب جديد قيد التجهيز',
+        coming_soon_toast: 'هذا القالب قيد التجهيز وسيُضاف قريباً',
         btn_live_preview: 'معاينة',
         btn_order_pkg: 'اطلب',
         stores_kicker: '4 باقات متكاملة جاهزة للتشغيل',
@@ -2592,7 +2964,13 @@
         btn_free_preview: 'Free Live Preview',
         btn_back_home: '← Back',
         btn_real_preview: 'Real Preview',
-        btn_exit_preview: '← Exit Preview',
+        btn_exit_preview: '← Back to Templates',
+        hub_kicker: 'Free Live Preview • 6 Templates',
+        hub_title: 'Choose a Template for Live Preview',
+        click_live_preview: 'Click for Live Preview ↗',
+        coming_soon_title: 'Coming Soon',
+        coming_soon_desc: 'New Template in Progress',
+        coming_soon_toast: 'This template is coming soon',
         btn_live_preview: 'Preview',
         btn_order_pkg: 'Order',
         stores_kicker: '4 Turnkey Store + App Packages',
@@ -2788,12 +3166,13 @@
       ).join('');
     }
 
-    // Live Preview Studio Controls (Real Interactive Store Iframe)
-    const studioIframe = document.getElementById('studioPreviewIframe');
-    if (studioIframe) {
-      studioIframe.addEventListener('load', () => {
+    // Inject hidden-scrollbar CSS into embedded store iframes
+    ['fullscreenPreviewIframe', 'appsPhoneIframe'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('load', () => {
         try {
-          const doc = studioIframe.contentDocument || studioIframe.contentWindow.document;
+          const doc = el.contentDocument || el.contentWindow.document;
           if (!doc) return;
           const style = doc.createElement('style');
           style.textContent = `
@@ -2811,61 +3190,62 @@
           doc.head.appendChild(style);
         } catch (e) {}
       });
+    });
+
+    let hubToastTimer = null;
+    function showComingSoonToast() {
+      const toast = document.getElementById('hubToast');
+      if (!toast) return;
+      const msg = (I18N[currentLang] && I18N[currentLang].coming_soon_toast) || 'هذا القالب قيد التجهيز وسيُضاف قريباً';
+      toast.textContent = msg;
+      toast.classList.add('visible');
+      clearTimeout(hubToastTimer);
+      hubToastTimer = setTimeout(() => toast.classList.remove('visible'), 2600);
     }
 
-    function openMobileTplModal() {
-      const modal = document.getElementById('mobileTplModal');
-      const trig = document.getElementById('mobileTplTrigger');
-      if (modal) modal.classList.add('open');
-      if (trig) trig.setAttribute('aria-expanded', 'true');
-    }
-
-    function closeMobileTplModal() {
-      const modal = document.getElementById('mobileTplModal');
-      const trig = document.getElementById('mobileTplTrigger');
-      if (modal) modal.classList.remove('open');
-      if (trig) trig.setAttribute('aria-expanded', 'false');
-    }
-
-    function switchPreviewStore(storeKey) {
-      currentPreviewKey = storeKey;
+    function openFullscreenPreview(storeKey) {
       const store = STORES[storeKey];
       if (!store) return;
-
-      const iframe = document.getElementById('studioPreviewIframe');
+      currentPreviewKey = storeKey;
+      const overlay = document.getElementById('fullscreenPreviewOverlay');
+      const iframe = document.getElementById('fullscreenPreviewIframe');
       if (iframe && iframe.getAttribute('src') !== store.template) {
         iframe.src = store.template;
       }
-
-      let activeLabel = store.name;
-      document.querySelectorAll('#previewSidebar .sidebar-tpl-item').forEach(btn => {
-        const isActive = btn.getAttribute('data-pkg-key') === storeKey;
-        btn.classList.toggle('active', isActive);
-        if (isActive) {
-          const titleEl = btn.querySelector('strong');
-          const subEl = btn.querySelector('span');
-          if (titleEl && subEl) {
-            activeLabel = titleEl.textContent.trim() + ' • ' + subEl.textContent.trim();
-          }
-        }
-      });
-
-      document.querySelectorAll('#mobileTplModal .mobile-tpl-option').forEach(btn => {
-        btn.classList.toggle('active', btn.getAttribute('data-pkg-key') === storeKey);
-      });
-
-      const trigLbl = document.getElementById('mobileTplTriggerLabel');
-      if (trigLbl) trigLbl.textContent = activeLabel;
+      if (overlay) {
+        overlay.classList.add('open');
+        overlay.setAttribute('aria-hidden', 'false');
+      }
+      document.body.classList.add('real-preview-active');
     }
 
-    function syncPhoneIframeScale() {
-      const iframe = document.getElementById('studioPreviewIframe');
-      const wrap = iframe ? iframe.closest('.studio-phone-screen-wrap') : null;
-      const card = document.getElementById('studioStageCard');
-      if (!iframe || !wrap) return;
+    function closeFullscreenPreview() {
+      const overlay = document.getElementById('fullscreenPreviewOverlay');
+      if (overlay) {
+        overlay.classList.remove('open');
+        overlay.setAttribute('aria-hidden', 'true');
+      }
+      document.body.classList.remove('real-preview-active');
+    }
 
-      const isFullscreen = card && card.classList.contains('real-preview-fullscreen');
-      if (studioDeviceMode === 'mobile' && !isFullscreen) {
+    function switchAppsPhoneStore(storeKey) {
+      const store = STORES[storeKey];
+      if (!store) return;
+      const iframe = document.getElementById('appsPhoneIframe');
+      if (iframe && iframe.getAttribute('src') !== store.template) {
+        iframe.src = store.template;
+      }
+      document.querySelectorAll('.apps-phone-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-app-pkg') === storeKey);
+      });
+      requestAnimationFrame(syncAppsPhoneScale);
+    }
+
+    function syncAppsPhoneScale() {
+      const iframe = document.getElementById('appsPhoneIframe');
+      const wrap = iframe ? iframe.closest('.studio-phone-screen-wrap') : null;
+      if (!iframe || !wrap) return;
+      if (window.innerWidth > 768) {
         const cs = getComputedStyle(wrap);
         const padLeft = parseFloat(cs.paddingLeft || 0);
         const padRight = parseFloat(cs.paddingRight || 0);
@@ -2899,31 +3279,10 @@
       iframe.style.transformOrigin = '';
     }
 
-    window.addEventListener('resize', () => requestAnimationFrame(syncPhoneIframeScale), { passive: true });
-
-    function toggleStudioAppWeb() {
-      studioDeviceMode = studioDeviceMode === 'desktop' ? 'mobile' : 'desktop';
-      const stage = document.getElementById('heroStage');
-      if (stage) {
-        stage.classList.remove('mode-desktop', 'mode-mobile');
-        stage.classList.add('mode-' + studioDeviceMode);
-      }
-      const lbl = document.getElementById('studioAppWebLabel');
-      if (lbl) {
-        lbl.textContent = studioDeviceMode === 'desktop' ? 'App / Web (Web)' : 'App / Web (App)';
-      }
-      requestAnimationFrame(syncPhoneIframeScale);
-    }
-
-    function toggleRealPreview(enable) {
-      const card = document.getElementById('studioStageCard');
-      if (card) card.classList.toggle('real-preview-fullscreen', !!enable);
-      document.body.classList.toggle('real-preview-active', !!enable);
-      requestAnimationFrame(syncPhoneIframeScale);
-    }
+    window.addEventListener('resize', () => requestAnimationFrame(syncAppsPhoneScale), { passive: true });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') toggleRealPreview(false);
+      if (e.key === 'Escape') closeFullscreenPreview();
     });
 
     // Universal Hyper-Speed Radial Zoom-Warp Router
@@ -2933,21 +3292,8 @@
       closeNavDropdowns();
       closeMobileMenu();
       document.getElementById('navSearchBar').classList.remove('open');
-      toggleRealPreview(false);
+      closeFullscreenPreview();
 
-      if (viewId === 'preview' && opts.store) {
-        switchPreviewStore(opts.store);
-      }
-      if (viewId === 'preview' && opts.device) {
-        studioDeviceMode = opts.device === 'mobile' ? 'mobile' : 'desktop';
-        const stage = document.getElementById('heroStage');
-        if (stage) {
-          stage.classList.remove('mode-desktop', 'mode-mobile');
-          stage.classList.add('mode-' + studioDeviceMode);
-        }
-        const lbl = document.getElementById('studioAppWebLabel');
-        if (lbl) lbl.textContent = studioDeviceMode === 'desktop' ? 'App / Web (Web)' : 'App / Web (App)';
-      }
       if (viewId === 'cart' && opts.template) {
         selectTemplateByName(opts.template);
       }
@@ -2957,12 +3303,21 @@
       if (navbar) {
         navbar.classList.toggle('nav-hidden', viewId === 'preview');
       }
-      if (viewId === 'preview') {
-        requestAnimationFrame(syncPhoneIframeScale);
-        setTimeout(syncPhoneIframeScale, 80);
-      }
 
-      if (viewId === currentView) return;
+      const handlePostView = () => {
+        if (viewId === 'preview' && opts.store) {
+          openFullscreenPreview(opts.store);
+        }
+        if (viewId === 'apps') {
+          requestAnimationFrame(syncAppsPhoneScale);
+          setTimeout(syncAppsPhoneScale, 80);
+        }
+      };
+
+      if (viewId === currentView) {
+        handlePostView();
+        return;
+      }
 
       const outgoing = document.getElementById('view-' + currentView);
       const incoming = document.getElementById('view-' + viewId);
@@ -2977,6 +3332,7 @@
         incoming.classList.add('active');
         incoming.setAttribute('aria-hidden', 'false');
         currentView = viewId;
+        handlePostView();
       };
 
       if (pushHistory) {
