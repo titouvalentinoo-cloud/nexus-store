@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -2094,7 +2094,7 @@
       margin-bottom: 4px;
     }
 
-    /* Direct Edge-to-Edge Fullscreen Real Preview Overlay */
+    /* Direct Edge-to-Edge Fullscreen Real Preview Overlay (Glass Portal Expand/Dissolve) */
     #fullscreenPreviewOverlay {
       position: fixed;
       inset: 0;
@@ -2102,14 +2102,46 @@
       height: 100vh;
       height: 100dvh;
       z-index: 9998;
-      display: none;
-      background: #09090B;
+      display: block;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: scale(0.96);
+      background: rgba(3, 7, 18, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       overflow: hidden;
+      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.45s;
     }
 
     #fullscreenPreviewOverlay.open {
-      display: block;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: scale(1);
     }
+
+    @keyframes hubCardCascade {
+      0% {
+        opacity: 0;
+        transform: translateY(28px) scale(0.94);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    #view-preview.active .hub-card {
+      animation: hubCardCascade 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    #view-preview.active .hub-card:nth-child(1) { animation-delay: 0ms; }
+    #view-preview.active .hub-card:nth-child(2) { animation-delay: 55ms; }
+    #view-preview.active .hub-card:nth-child(3) { animation-delay: 110ms; }
+    #view-preview.active .hub-card:nth-child(4) { animation-delay: 165ms; }
+    #view-preview.active .hub-card:nth-child(5) { animation-delay: 220ms; }
+    #view-preview.active .hub-card:nth-child(6) { animation-delay: 275ms; }
 
     #fullscreenPreviewIframe {
       width: 100%;
@@ -2233,10 +2265,21 @@
       border-radius: 43px;
       background: #0a0a0c;
       padding: 9px;
-      overflow: hidden;
+      overflow-y: auto;
+      overflow-x: hidden;
+      pointer-events: auto;
+      touch-action: pan-y;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
       position: relative;
       width: 100%;
       height: 100%;
+    }
+
+    .apps-phone-showcase .studio-phone-screen-wrap::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
     }
 
     .apps-phone-showcase .phone-hw-btn,
@@ -2244,11 +2287,13 @@
     .apps-phone-showcase .phone-ground-shadow,
     .apps-phone-showcase .phone-glass-sheen {
       display: block;
-      pointer-events: none;
+      pointer-events: none !important;
     }
 
     .apps-phone-showcase .studio-iframe {
       border-radius: 34px;
+      pointer-events: auto;
+      touch-action: pan-y;
     }
 
     @media (max-width: 768px) {
@@ -2311,8 +2356,23 @@
       }
     }
 
+    /* Hide main shell until Page 0 language gate is dismissed (prevents 0.5s flash) */
+    body:not(.site-entered) #mainNavbar,
+    body:not(.site-entered) .spa-viewport {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    body.site-entered #mainNavbar,
+    body.site-entered .spa-viewport {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.5s ease;
+    }
+
     /* =========================================
-       PAGE 0 — Fullscreen Video Language Entry Gate
+       PAGE 0 — Fullscreen Video/Canvas Language Entry Gate
     ========================================= */
     #page-0 {
       position: fixed;
@@ -2472,8 +2532,8 @@
   </style>
 </head>
 <body>
-  <!-- PAGE 0: Ultra-Lightweight Envato-Style Plexus Language Entry Gate -->
-  <div id="page-0" role="dialog" aria-modal="true" aria-label="Language Selection">
+  <!-- PAGE 0: Ultra-Lightweight Envato-Style Plexus Language Entry Gate (Inline Critical CSS prevents flash) -->
+  <div id="page-0" role="dialog" aria-modal="true" aria-label="Language Selection" style="position:fixed; inset:0; width:100vw; height:100dvh; z-index:999999; background:#030712; opacity:1; visibility:visible; display:flex;">
     <canvas id="page0-plexus-canvas" aria-hidden="true"></canvas>
     <div class="page0-content">
       <img class="page0-logo" src="./assets/nexus-logo.png" alt="NEXUS" />
@@ -3438,16 +3498,37 @@
         window.removeEventListener('resize', page0ResizeHandler);
         page0ResizeHandler = null;
       }
+
       setLanguage(lang === 'en' ? 'en' : 'ar');
       try { sessionStorage.setItem('nexus-lang', lang); } catch (e) {}
+
+      // Always land explicitly on Page 1 (#view-home), never Companion Apps
+      document.querySelectorAll('.page-view').forEach(v => {
+        v.classList.remove('active', 'warp-out', 'warp-in');
+        v.setAttribute('aria-hidden', 'true');
+      });
+      const homeView = document.getElementById('view-home');
+      if (homeView) {
+        homeView.classList.add('active');
+        homeView.setAttribute('aria-hidden', 'false');
+      }
+      currentView = 'home';
+      const navbar = document.getElementById('mainNavbar');
+      if (navbar) navbar.classList.remove('nav-hidden');
+      try { history.replaceState({ viewId: 'home', opts: {} }, '', '#home'); } catch (e) {}
+
+      document.body.classList.add('site-entered');
+
       const p0 = document.getElementById('page-0');
       if (p0) {
         p0.classList.add('entered');
+        p0.style.transition = 'opacity 0.55s ease';
+        p0.style.opacity = '0';
+        p0.style.pointerEvents = 'none';
         setTimeout(() => {
           p0.style.display = 'none';
-        }, 600);
+        }, 550);
       }
-      requestAnimationFrame(syncAppsPhoneScale);
     }
 
     if (window.matchMedia('(hover: hover)').matches) {
@@ -3548,20 +3629,17 @@
       setLanguage(currentLang === 'ar' ? 'en' : 'ar');
     });
 
-    // Theme Switcher (Light Mode Default + Cosmic Dark Mode)
+    // Theme Switcher (Cosmic Dark Mode Default on Initial Load)
     function applyTheme(theme) {
       if (theme === 'dark') {
         document.documentElement.dataset.theme = 'dark';
       } else {
         delete document.documentElement.dataset.theme;
       }
-      try { localStorage.setItem('nexus-theme', theme); } catch (e) {}
     }
 
     (function initTheme() {
-      let saved = 'light';
-      try { saved = localStorage.getItem('nexus-theme') || 'light'; } catch (e) {}
-      applyTheme(saved);
+      applyTheme('dark');
     })();
 
     document.getElementById('themeToggle').addEventListener('click', () => {
@@ -3847,10 +3925,8 @@
     });
 
     (function initRoute() {
-      const hash = (window.location.hash || '').replace('#', '');
-      if (VALID_VIEWS.includes(hash) && hash !== 'home') {
-        navigateToView(hash, {}, false);
-      }
+      // Keep Page 1 (#view-home) as the initial landing view after Page 0
+      currentView = 'home';
     })();
 
     // Quick Order / Cart Logic & FAQ Ask Bar
