@@ -297,9 +297,12 @@
       view-transition-name: navbar;
     }
 
-    .navbar.nav-hidden {
-      opacity: 0;
-      pointer-events: none;
+    .navbar.nav-hidden,
+    body:not(.view-home-active) #mainNavbar {
+      display: none !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+      visibility: hidden !important;
       transform: translateY(-20px);
     }
 
@@ -1936,15 +1939,20 @@
     /* =========================================
        6-Box Template Hub (#view-preview) + Fullscreen Real Preview
     ========================================= */
+    .page-view#view-preview {
+      padding-top: 24px;
+      padding-bottom: 20px;
+    }
+
     .hub-wrap {
       width: 100%;
       max-width: 1080px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 48px 24px 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 20px;
+      gap: 18px;
     }
 
     .hub-header {
@@ -2315,7 +2323,7 @@
       }
 
       .hub-wrap {
-        padding: 0 12px;
+        padding: 8px 12px 0;
         gap: 10px;
       }
 
@@ -3517,7 +3525,7 @@
       if (navbar) navbar.classList.remove('nav-hidden');
       try { history.replaceState({ viewId: 'home', opts: {} }, '', '#home'); } catch (e) {}
 
-      document.body.classList.add('site-entered');
+      document.body.classList.add('site-entered', 'view-home-active');
 
       const p0 = document.getElementById('page-0');
       if (p0) {
@@ -3851,10 +3859,11 @@
         selectTemplateByName(opts.template);
       }
 
-      // Auto-hide top bar on #view-preview
+      // Show main top navbar ONLY when Page 1 (#view-home) is active
+      document.body.classList.toggle('view-home-active', viewId === 'home');
       const navbar = document.getElementById('mainNavbar');
       if (navbar) {
-        navbar.classList.toggle('nav-hidden', viewId === 'preview');
+        navbar.classList.toggle('nav-hidden', viewId !== 'home');
       }
 
       const handlePostView = () => {
