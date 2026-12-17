@@ -298,7 +298,8 @@
     }
 
     .navbar.nav-hidden,
-    body:not(.view-home-active) #mainNavbar {
+    body.hide-main-nav header#mainNavbar,
+    body.real-preview-active header#mainNavbar {
       display: none !important;
       opacity: 0 !important;
       pointer-events: none !important;
@@ -2535,12 +2536,21 @@
       .admin-frame { max-height: 44dvh; aspect-ratio: 16 / 10; }
     }
 
-    /* Hide main navbar on ALL views except Page 1 (#view-home) */
-    body:not(.view-home-active) header#mainNavbar,
-    body:not(.view-home-active) .navbar {
+    /* Hide main navbar ONLY on Free Live Preview, Store Packages, and Android Apps */
+    body.hide-main-nav header#mainNavbar,
+    body.hide-main-nav .navbar,
+    body.real-preview-active header#mainNavbar {
       display: none !important;
       visibility: hidden !important;
       pointer-events: none !important;
+    }
+
+    #view-packages,
+    #view-apps,
+    #view-admin-apps {
+      top: 0;
+      padding-top: 24px !important;
+      padding-bottom: 20px;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -2827,7 +2837,10 @@
     <section id="view-packages" class="page-view" aria-hidden="true">
       <div class="view-inner">
         <div class="view-header">
-          <span class="section-kicker" data-i18n="stores_kicker">4 باقات متكاملة جاهزة للتشغيل</span>
+          <div style="display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 6px;">
+            <button type="button" class="btn btn-glass btn-sm" onclick="navigateToView('home')" data-i18n="btn_back_home">← الرئيسية</button>
+            <span class="section-kicker" data-i18n="stores_kicker" style="margin-bottom: 0;">4 باقات متكاملة جاهزة للتشغيل</span>
+          </div>
           <h2 class="section-title" data-i18n="stores_title">اختر متجرك الجاهز وانطلق في البيع</h2>
         </div>
 
@@ -3533,12 +3546,13 @@
       currentView = 'home';
       const navbar = document.getElementById('mainNavbar');
       if (navbar) {
-        navbar.style.removeProperty('display');
+        navbar.style.setProperty('display', 'block', 'important');
         navbar.classList.remove('nav-hidden');
       }
       try { history.replaceState({ viewId: 'home', opts: {} }, '', '#home'); } catch (e) {}
 
-      document.body.classList.add('site-entered', 'view-home-active');
+      document.body.classList.remove('hide-main-nav');
+      document.body.classList.add('site-entered');
 
       const p0 = document.getElementById('page-0');
       if (p0) {
@@ -3872,17 +3886,14 @@
         selectTemplateByName(opts.template);
       }
 
-      // Show main top navbar ONLY when Page 1 (#view-home) is active
-      document.body.classList.toggle('view-home-active', viewId === 'home');
+      // Hide main top navbar ONLY on Free Live Preview, Store Packages, and Android Apps
+      const HIDE_NAV_VIEWS = ['preview', 'packages', 'apps', 'admin-apps'];
+      const shouldHideNav = HIDE_NAV_VIEWS.includes(viewId);
+      document.body.classList.toggle('hide-main-nav', shouldHideNav);
       const navEl = document.getElementById('mainNavbar');
       if (navEl) {
-        if (viewId === 'home') {
-          navEl.style.removeProperty('display');
-          navEl.classList.remove('nav-hidden');
-        } else {
-          navEl.style.setProperty('display', 'none', 'important');
-          navEl.classList.add('nav-hidden');
-        }
+        navEl.style.setProperty('display', shouldHideNav ? 'none' : 'block', 'important');
+        navEl.classList.toggle('nav-hidden', shouldHideNav);
       }
 
       const handlePostView = () => {
