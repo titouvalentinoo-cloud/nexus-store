@@ -9,7 +9,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="VELOURA — Mode Féminine &amp; Maquillage de Luxe • Algérie" />
   <meta property="og:description" content="VELOURA Boutique — Prêt-à-porter féminin &amp; maquillage de luxe. Livraison 58 Wilayas • Paiement à la Livraison (COD)." />
-  <meta property="og:image" content="https://blackcode-store.web.app/images/veloura-hero-1.jpg" />
+  <meta property="og:image" content="https://blackcode-store.web.app/images/veloura-hero-1.webp" />
   <link rel="icon" type="image/png" href="./images/favicon.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./images/apple-touch-icon.png" />
@@ -517,8 +517,9 @@
   <div id="welcome-gateway" class="fixed inset-0 z-[60] hidden bg-[#E11D74] hover:bg-[#BE185D] text-white overflow-y-auto">
     <!-- Animated Ken Burns Moving Editorial Background -->
     <div class="fixed inset-0 overflow-hidden pointer-events-none">
-      <img src="./images/veloura-hero-1.jpg" alt="" class="kb-slide" />
+      <img src="./images/veloura-hero-1.webp" alt="" class="kb-slide" />
       <img src="./images/veloura-hero-2.jpg" alt="" class="kb-slide" />
+      <img src="./images/veloura-hero-3.jpg" alt="" class="kb-slide" />
       <img src="./images/cat-levres.jpg" alt="" class="kb-slide" />
       <img src="./images/cat-yeux.jpg" alt="" class="kb-slide" />
       <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(17,17,17,0.72) 0%, rgba(17,17,17,0.58) 48%, rgba(17,17,17,0.90) 100%);"></div>
@@ -875,10 +876,10 @@
     /*************************************************************************
      * 2. MALE MODEL AI STUDIO LOOKBOOK PHOTOGRAPHY & CATALOG DATA
      *************************************************************************/
-    const HERO_CAMPAIGN_IMAGE = "./images/veloura-hero-1.jpg";
+    const HERO_CAMPAIGN_IMAGE = "./images/veloura-hero-1.webp";
     const HERO_SLIDES = [
       {
-        image: "./images/veloura-hero-1.jpg",
+        image: "./images/veloura-hero-1.webp",
         eyebrowFr: "COLLECTION BEAUTÉ &amp; ÉCLAT",
         eyebrowAr: "تشكيلة الجمال والإشراقة",
         titleFr: "L'Art du Maquillage Haute Pigmentation",
@@ -894,14 +895,23 @@
         titleAr: "إشراقة حريرية وشفاه مخملية",
         subtitleFr: "Fonds de teint seconde peau, rouges à lèvres mats et palettes rose quartz pour chaque instant.",
         subtitleAr: "كريمات أساس حريرية، أحمر شفاه مطفي وباليت روز كوارتز لكل إطلالة."
+      },
+      {
+        image: "./images/veloura-hero-3.jpg",
+        eyebrowFr: "SIGNATURE ÉDITORIALE",
+        eyebrowAr: "توقيع فيلورا الفاخر",
+        titleFr: "Beauté Naturelle &amp; Teint Radieux",
+        titleAr: "جمال طبيعي وبشرة مشرقة",
+        subtitleFr: "Sublimez votre éclat avec nos essentiels iconiques pensés pour durer toute la journée.",
+        subtitleAr: "أبرزي إشراقتكِ مع مستحضراتنا الأيقونية المصممة لثبات يدوم طوال اليوم."
       }
     ];
 
     function handleVelouraImgError(imgEl, label) {
       if (!imgEl) return;
-      if (!imgEl.dataset.fallbackTried && !String(imgEl.src || "").includes("veloura-hero-1.jpg") && imgEl.dataset.allowHeroFallback === "1") {
+      if (!imgEl.dataset.fallbackTried && !String(imgEl.src || "").includes("veloura-hero-1.webp") && imgEl.dataset.allowHeroFallback === "1") {
         imgEl.dataset.fallbackTried = "1";
-        imgEl.src = "./images/veloura-hero-1.jpg";
+        imgEl.src = "./images/veloura-hero-1.webp";
         return;
       }
       imgEl.style.display = "none";
@@ -1581,7 +1591,7 @@
 
     function ensureProductPhotos(prod, idx = 0) {
       const defMatch = DEFAULT_PRODUCTS.find((d) => d.id === prod.id) || DEFAULT_PRODUCTS[idx % DEFAULT_PRODUCTS.length];
-      const defImg = (defMatch && defMatch.images && defMatch.images[0]) || "./images/veloura-hero-1.jpg";
+      const defImg = (defMatch && defMatch.images && defMatch.images[0]) || "./images/veloura-hero-1.webp";
       if (!Array.isArray(prod.images) || prod.images.length === 0) {
         prod.images = [...defMatch.images];
       } else {
@@ -1644,11 +1654,11 @@
      * 10. SCREEN 6: OWNER SETTINGS (WhatsApp, Phone, 6-Digit PIN, Delivery Fees)
      *************************************************************************/
     function getColorImage(prod, colorNameFr) {
-      if (!prod) return "./images/veloura-hero-1.jpg";
+      if (!prod) return "./images/veloura-hero-1.webp";
       if (prod.colorImages && prod.colorImages[colorNameFr]) return prod.colorImages[colorNameFr];
       const match = (prod.colors || []).find((c) => c.nameFr === colorNameFr);
       if (match && match.image) return match.image;
-      return (prod.images && prod.images[0]) || "./images/veloura-hero-1.jpg";
+      return (prod.images && prod.images[0]) || "./images/veloura-hero-1.webp";
     }
 
     function bootstrapSharedStorage() {
