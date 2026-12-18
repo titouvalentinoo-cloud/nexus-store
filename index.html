@@ -2801,13 +2801,19 @@
             </div>
           </button>
 
-          <button type="button" class="hub-card hub-card-soon" onclick="showComingSoonToast()">
+          <button type="button" class="hub-card" data-pkg-key="sora-rubi" onclick="openFullscreenPreview('sora-rubi')">
             <div class="glass-glare" aria-hidden="true"></div>
-            <span class="hub-soon-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 14"></polyline></svg>
-            </span>
-            <h3 class="hub-card-title" data-i18n="coming_soon_title">قالب قريباً</h3>
-            <span class="hub-card-badge" data-i18n="coming_soon_desc">قالب جديد قيد التجهيز</span>
+            <div class="hub-card-thumb">
+              <img src="./assets/thumbnails/sora-rubi.jpg" alt="Sora Rubi" loading="eager" />
+            </div>
+            <div class="hub-card-meta">
+              <h3 class="hub-card-title" style="display: flex; align-items: center; gap: 6px;">
+                <img src="./assets/previews/sora-rubi/logo/sora-rubi-mark.png" alt="SR" style="width: 18px; height: 18px; object-fit: contain; border-radius: 4px; background: #9B2C20; padding: 2px;" />
+                <span>Sora Rubi</span>
+              </h3>
+              <span class="hub-card-badge" data-i18n="niche_home" style="color: #FBF7F2; background: #9B2C20; padding: 2px 8px; border-radius: 999px; width: fit-content;">أثاث وديكور منزلي</span>
+              <span class="hub-card-cue" data-i18n="click_live_preview">اضغط للمعاينة المباشرة ↗</span>
+            </div>
           </button>
 
           <button type="button" class="hub-card hub-card-soon" onclick="showComingSoonToast()">
@@ -3173,6 +3179,11 @@
         name: 'Bistro Express',
         url: 'https://bistro.nexus-store.com',
         template: './assets/previews/bistro-express/index.html'
+      },
+      'sora-rubi': {
+        name: 'Sora Rubi',
+        url: 'https://sorarubi.nexus-store.com',
+        template: './assets/previews/sora-rubi/index.html'
       }
     };
 
@@ -3216,6 +3227,7 @@
         niche_beauty: 'تجميل & Skincare',
         niche_tech: 'إلكترونيات & Gaming',
         niche_food: 'مطاعم & Fast Food',
+        niche_home: 'أثاث وديكور منزلي',
         why_kicker: 'لماذا NEXUS؟',
         why_title: 'كل ما تحتاجه لمضاعفة مبيعاتك في نظام واحد',
         f1_title: 'سيت ويب سريع',
@@ -3298,6 +3310,7 @@
         niche_beauty: 'Beauty & Skincare',
         niche_tech: 'Electronics & Gaming',
         niche_food: 'Restaurants & Delivery',
+        niche_home: 'Home, Furniture & Décor',
         why_kicker: 'Why NEXUS?',
         why_title: 'Everything You Need to Scale Sales in One System',
         f1_title: 'Fast Storefront',
