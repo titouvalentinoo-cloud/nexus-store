@@ -2361,6 +2361,7 @@
     body:not(.site-entered) #mainNavbar,
     body:not(.site-entered) .spa-viewport {
       opacity: 0;
+      transform: translateY(18px);
       visibility: hidden;
       pointer-events: none;
     }
@@ -2368,8 +2369,9 @@
     body.site-entered #mainNavbar,
     body.site-entered .spa-viewport {
       opacity: 1;
+      transform: translateY(0);
       visibility: visible;
-      transition: opacity 0.5s ease;
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.1s, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
     }
 
     /* =========================================
@@ -2388,8 +2390,17 @@
       background: radial-gradient(ellipse 80% 70% at 55% 45%, #0a1936 0%, #050c1d 45%, #030712 100%);
       opacity: 1;
       visibility: visible;
-      transition: opacity 0.6s cubic-bezier(0.25, 1, 0.5, 1), visibility 0.6s;
+      transform: scale(1);
+      filter: blur(0px);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
       overflow: hidden;
+    }
+
+    #page-0.lang-exit {
+      opacity: 0 !important;
+      transform: scale(1.04) !important;
+      filter: blur(6px) !important;
+      pointer-events: none !important;
     }
 
     #page0-plexus-canvas {
@@ -2551,7 +2562,7 @@
 </head>
 <body>
   <!-- PAGE 0: Ultra-Lightweight Envato-Style Plexus Language Entry Gate (Inline Critical CSS prevents flash) -->
-  <div id="page-0" role="dialog" aria-modal="true" aria-label="Language Selection" style="position:fixed; inset:0; width:100vw; height:100dvh; z-index:999999; background:#030712; opacity:1; visibility:visible; display:flex;">
+  <div id="page-0" role="dialog" aria-modal="true" aria-label="Language Selection" style="position:fixed; inset:0; width:100vw; height:100dvh; z-index:999999; background:#030712; visibility:visible; display:flex;">
     <canvas id="page0-plexus-canvas" aria-hidden="true"></canvas>
     <div class="page0-content">
       <img class="page0-logo" src="./assets/nexus-logo.png" alt="NEXUS" />
@@ -3530,6 +3541,9 @@
     })();
 
     function enterSiteWithLang(lang) {
+      const p0 = document.getElementById('page-0');
+      if (p0 && p0.classList.contains('lang-exit')) return;
+
       if (page0RafId !== null) {
         cancelAnimationFrame(page0RafId);
         page0RafId = null;
@@ -3539,8 +3553,12 @@
         page0ResizeHandler = null;
       }
 
+      // Apply language & RTL/LTR before revealing Page 1 so layout never jumps mid-fade
       setLanguage(lang === 'en' ? 'en' : 'ar');
-      try { sessionStorage.setItem('nexus-lang', lang); } catch (e) {}
+      try {
+        sessionStorage.setItem('nexus-lang', lang);
+        localStorage.setItem('nexus-lang', lang);
+      } catch (e) {}
 
       // Always land explicitly on Page 1 (#view-home), never Companion Apps
       document.querySelectorAll('.page-view').forEach(v => {
@@ -3561,17 +3579,18 @@
       try { history.replaceState({ viewId: 'home', opts: {} }, '', '#home'); } catch (e) {}
 
       document.body.classList.remove('hide-main-nav');
-      document.body.classList.add('site-entered');
 
-      const p0 = document.getElementById('page-0');
       if (p0) {
-        p0.classList.add('entered');
-        p0.style.transition = 'opacity 0.55s ease';
-        p0.style.opacity = '0';
         p0.style.pointerEvents = 'none';
+        requestAnimationFrame(() => {
+          p0.classList.add('lang-exit');
+          document.body.classList.add('site-entered');
+        });
         setTimeout(() => {
           p0.style.display = 'none';
-        }, 550);
+        }, 480);
+      } else {
+        document.body.classList.add('site-entered');
       }
     }
 
