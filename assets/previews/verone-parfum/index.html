@@ -26,34 +26,127 @@
       font-family: 'Inter', 'IBM Plex Sans Arabic', sans-serif;
       line-height: 1.6;
     }
+    .announce-bar {
+      background: var(--espresso);
+      color: var(--ivoire);
+      text-align: center;
+      font-size: 0.74rem;
+      letter-spacing: 0.06em;
+      padding: 7px 16px;
+    }
     header {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(248, 244, 239, 0.92);
+      background: rgba(248, 244, 239, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
+    }
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
       padding: 12px 24px;
-      max-width: 100%;
-      box-sizing: border-box;
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      justify-content: space-between;
       gap: 16px;
     }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--espresso);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover { color: var(--amber); }
     .brand {
       display: flex;
       align-items: center;
+      justify-content: center;
       gap: 10px;
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.45rem;
+      font-size: 1.5rem;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       flex-shrink: 0;
     }
     .brand img { height: 34px; width: auto; object-fit: contain; }
-    .nav-controls { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .search-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFF;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      width: 170px;
+    }
+    .search-pill input {
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--espresso);
+      font-size: 0.76rem;
+      width: 100%;
+      font-family: inherit;
+    }
+    .icon-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #FFF;
+      color: var(--espresso);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--espresso);
+      color: var(--ivoire);
+      font-size: 0.65rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lang-pill {
+      border: 1px solid var(--border);
+      background: #FFF;
+      color: var(--espresso);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
     .pill-btn {
       border: 1px solid var(--border);
       background: #FFF;
@@ -67,24 +160,36 @@
       flex-shrink: 0;
     }
     .pill-btn.primary { background: var(--espresso); color: var(--ivoire); border-color: var(--espresso); }
-    .hero {
-      position: relative;
-      width: 100%;
-      background: var(--ivoire);
-      overflow: hidden;
+    .hero-wrap {
+      max-width: 1280px;
+      margin: 24px auto;
+      padding: 0 24px;
     }
-    .hero img.bg {
+    .hero-card {
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 18px 46px rgba(59, 36, 23, 0.14);
+      background: var(--sand);
+    }
+    .hero-card img {
       display: block;
       width: 100%;
       height: auto;
-      max-height: 540px;
+      max-height: 520px;
       object-fit: cover;
       object-position: center;
     }
-    main { max-width: 1120px; margin: 0 auto; padding: 36px 24px 64px; }
-    .filters { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 8px; margin: 0 0 24px; padding: 0; }
+    main { max-width: 1280px; margin: 0 auto; padding: 12px 24px 64px; }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 8px 0 28px;
+      padding: 0;
+    }
     .filter-btn {
-      padding: 8px 16px;
+      padding: 9px 18px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: #FFF;
@@ -92,11 +197,20 @@
       font-size: 0.8rem;
       font-weight: 500;
       cursor: pointer;
+      transition: all 0.2s ease;
     }
     .filter-btn.active { background: var(--espresso); color: var(--ivoire); border-color: var(--espresso); }
     .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
-    @media (max-width: 960px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+    @media (max-width: 1024px) {
+      .nav-links { display: none; }
+      .nav-container { grid-template-columns: auto 1fr; }
+      .brand { justify-content: flex-start; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .search-pill { display: none; }
+      .grid { grid-template-columns: 1fr; }
+    }
     .card {
       background: #FFF;
       border: 1px solid var(--border);
@@ -108,7 +222,7 @@
       box-shadow: 0 10px 26px rgba(59, 36, 23, 0.06);
     }
     .bottle-swatch {
-      height: 140px;
+      height: 150px;
       border-radius: 12px;
       padding: 16px;
       text-align: center;
@@ -159,27 +273,54 @@
   </style>
 </head>
 <body>
+  <div class="announce-bar">
+    Livraison 58 Wilayas • Paiement à la livraison • Échantillon offert avec chaque commande
+  </div>
+
   <header>
-    <div class="brand">
-      <img src="../../verone-logo.png" alt="Vérone" />
-      <span>VÉRONE</span>
-    </div>
-    <div class="nav-controls">
-      <button type="button" class="pill-btn" id="langBtn" onclick="toggleLang()">FR / AR</button>
-      <button type="button" class="pill-btn primary" onclick="showToast()">Panier (<span id="cartCount">0</span>)</button>
+    <div class="nav-container">
+      <nav class="nav-links" aria-label="Navigation Vérone">
+        <a href="#catalog" onclick="filterPerfumes('all', document.querySelector('.filter-btn'));">Les Parfums</a>
+        <a href="#catalog" onclick="filterPerfumes('oud', document.querySelectorAll('.filter-btn')[1]);">Oud &amp; Ambre</a>
+        <a href="#catalog" onclick="filterPerfumes('coffrets', document.querySelectorAll('.filter-btn')[4]);">Bougies &amp; Maison</a>
+        <a href="#catalog">L'Atelier</a>
+      </nav>
+
+      <div class="brand">
+        <img src="../../verone-logo.png" alt="Vérone" />
+        <span>VÉRONE</span>
+      </div>
+
+      <div class="nav-controls">
+        <label class="search-pill" aria-label="Rechercher">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" id="searchInput" placeholder="Rechercher..." oninput="renderGrid()" />
+        </label>
+        <button type="button" class="icon-btn" onclick="showToast('Ajouté aux favoris ♡')" aria-label="Favoris">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+        </button>
+        <button type="button" class="icon-btn" onclick="showToast('Panier • ' + cart + ' article(s)')" aria-label="Panier">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+          <span class="badge" id="cartCount">0</span>
+        </button>
+        <button type="button" class="lang-pill" id="langBtn" onclick="cycleLang()">FR | AR | EN</button>
+      </div>
     </div>
   </header>
 
-  <section class="hero">
-    <img class="bg" src="../../verone-hero.jpeg" alt="Vérone Haute Parfumerie" />
-  </section>
+  <div class="hero-wrap">
+    <div class="hero-card">
+      <img src="../../verone-hero.jpeg" alt="Vérone Haute Parfumerie" />
+    </div>
+  </div>
 
   <main id="catalog">
     <div class="filters">
-      <button type="button" class="filter-btn active" onclick="filterPerfumes('all', this)">Tous</button>
-      <button type="button" class="filter-btn" onclick="filterPerfumes('oud', this)">Oud</button>
-      <button type="button" class="filter-btn" onclick="filterPerfumes('ambre', this)">Ambre</button>
-      <button type="button" class="filter-btn" onclick="filterPerfumes('floral', this)">Floral</button>
+      <button type="button" class="filter-btn active" onclick="filterPerfumes('all', this)">Tous les parfums</button>
+      <button type="button" class="filter-btn" onclick="filterPerfumes('oud', this)">Oud &amp; Bois</button>
+      <button type="button" class="filter-btn" onclick="filterPerfumes('ambre', this)">Ambre &amp; Épices</button>
+      <button type="button" class="filter-btn" onclick="filterPerfumes('floral', this)">Floraux &amp; Violette</button>
+      <button type="button" class="filter-btn" onclick="filterPerfumes('coffrets', this)">Coffrets Cadeaux</button>
     </div>
     <div class="grid" id="perfumeGrid"></div>
   </main>
@@ -191,13 +332,17 @@
       { id: 'oud', cat: 'oud', name: 'Oud Impérial', notes: 'Tête: Safran • Cœur: Oud Assafi • Fond: Bois de Santal', p50: '14,500 DA', p100: '22,000 DA' },
       { id: 'ambre', cat: 'ambre', name: 'Ambre Solaire', notes: 'Tête: Bergamote • Cœur: Ambre Gris • Fond: Vanille Bourbon', p50: '12,800 DA', p100: '19,500 DA' },
       { id: 'violette', cat: 'floral', name: 'Violette Mystique', notes: 'Tête: Iris • Cœur: Violette Noire • Fond: Musc Blanc', p50: '11,900 DA', p100: '18,200 DA' },
-      { id: 'rose', cat: 'floral', name: 'Rose de Constantine', notes: 'Tête: Poivre Rose • Cœur: Rose Damascena • Fond: Cèdre', p50: '13,200 DA', p100: '20,400 DA' }
+      { id: 'rose', cat: 'floral', name: 'Rose de Constantine', notes: 'Tête: Poivre Rose • Cœur: Rose Damascena • Fond: Cèdre', p50: '13,200 DA', p100: '20,400 DA' },
+      { id: 'coffret', cat: 'coffrets', name: 'Coffret Découverte', notes: '4 Extraits 15ml • Écrin Ivoire & Espresso', p50: '16,900 DA', p100: '26,000 DA' }
     ];
     let cart = 0;
-    let lang = 'fr';
+    let activeCat = 'all';
+    const LANGS = ['fr', 'ar', 'en'];
+    let langIdx = 0;
 
-    function renderGrid(cat = 'all') {
-      const list = cat === 'all' ? PERFUMES : PERFUMES.filter(p => p.cat === cat);
+    function renderGrid() {
+      const q = (document.getElementById('searchInput')?.value || '').toLowerCase().trim();
+      const list = PERFUMES.filter(p => (activeCat === 'all' || p.cat === activeCat) && (!q || p.name.toLowerCase().includes(q) || p.notes.toLowerCase().includes(q)));
       document.getElementById('perfumeGrid').innerHTML = list.map(p => `
         <article class="card">
           <div class="bottle-swatch">VÉRONE • ${p.name.toUpperCase()}</div>
@@ -222,26 +367,31 @@
     }
 
     function filterPerfumes(cat, btn) {
+      activeCat = cat;
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      renderGrid(cat);
+      if (btn) btn.classList.add('active');
+      renderGrid();
     }
 
     function addCart() {
       cart++;
       document.getElementById('cartCount').textContent = cart;
-      showToast();
+      showToast('Extrait ajouté au panier • Livraison 58 Wilayas');
     }
 
-    function showToast() {
+    function showToast(msg) {
       const t = document.getElementById('toast');
+      if (msg) t.textContent = msg;
       t.classList.add('show');
       setTimeout(() => t.classList.remove('show'), 2200);
     }
 
-    function toggleLang() {
-      lang = lang === 'fr' ? 'ar' : 'fr';
-      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    function cycleLang() {
+      langIdx = (langIdx + 1) % LANGS.length;
+      const cur = LANGS[langIdx];
+      document.documentElement.lang = cur;
+      document.documentElement.dir = cur === 'ar' ? 'rtl' : 'ltr';
+      showToast(cur === 'ar' ? 'تم التبديل إلى العربية' : cur === 'en' ? 'Switched to English' : 'Passé en Français');
     }
 
     renderGrid();
