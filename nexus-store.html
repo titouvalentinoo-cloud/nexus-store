@@ -1947,7 +1947,7 @@
 
     .hub-wrap {
       width: 100%;
-      max-width: 1060px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 28px 24px 8px;
       display: flex;
@@ -1966,7 +1966,7 @@
 
     .hub-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 14px;
       width: 100%;
       perspective: 1100px;
@@ -2308,11 +2308,11 @@
 
       .page-view#view-preview {
         top: 0;
-        padding: 24px 0 12px !important;
-        align-items: center;
+        padding: 24px 0 20px !important;
+        align-items: flex-start;
         min-height: 100dvh;
-        height: 100dvh;
-        overflow: hidden;
+        height: auto;
+        overflow-y: auto;
       }
 
       .hub-wrap {
@@ -2846,6 +2846,21 @@
               <span class="hub-card-cue" data-i18n="click_live_preview">اضغط للمعاينة المباشرة ↗</span>
             </div>
           </button>
+
+          <button type="button" class="hub-card" data-pkg-key="verone-parfum" onclick="openFullscreenPreview('verone-parfum')">
+            <div class="glass-glare" aria-hidden="true"></div>
+            <div class="hub-card-thumb">
+              <img src="./assets/verone-hero.jpeg" alt="Vérone" loading="eager" />
+            </div>
+            <div class="hub-card-meta">
+              <h3 class="hub-card-title" style="display: flex; align-items: center; gap: 6px;">
+                <img src="./assets/verone-logo.png" alt="V" style="width: 18px; height: 18px; object-fit: contain; border-radius: 4px; background: #3B2417; border: 1px solid rgba(248, 244, 239, 0.35); padding: 1px;" />
+                <span>Vérone</span>
+              </h3>
+              <span data-i18n="niche_perfume" style="display: inline-block; padding: 2px 10px; border-radius: 999px; background: #3B2417; color: #F8F4EF; border: 1px solid rgba(248, 244, 239, 0.25); font-size: 0.75rem; font-weight: 600; width: fit-content;">Haute Parfumerie &amp; Oud</span>
+              <span class="hub-card-cue" data-i18n="click_live_preview">اضغط للمعاينة المباشرة ↗</span>
+            </div>
+          </button>
         </div>
       </div>
     </section>
@@ -2957,6 +2972,7 @@
               <button type="button" class="apps-phone-pill" data-app-pkg="techpulse" onclick="switchAppsPhoneStore('techpulse')">TechPulse Store</button>
               <button type="button" class="apps-phone-pill" data-app-pkg="bistro" onclick="switchAppsPhoneStore('bistro')">Bistro Express</button>
               <button type="button" class="apps-phone-pill" data-app-pkg="vespera-lab" onclick="switchAppsPhoneStore('vespera-lab')">Vespera Lab</button>
+              <button type="button" class="apps-phone-pill" data-app-pkg="verone-parfum" onclick="switchAppsPhoneStore('verone-parfum')">Vérone</button>
             </div>
           </div>
 
@@ -3153,6 +3169,9 @@
             <button type="button" class="template-option" data-tpl="Vespera Lab" onclick="selectTemplate(this)">
               <strong>Vespera Lab</strong>
             </button>
+            <button type="button" class="template-option" data-tpl="Vérone" onclick="selectTemplate(this)">
+              <strong>Vérone</strong>
+            </button>
           </div>
 
           <div class="form-row">
@@ -3228,6 +3247,25 @@
         logo: './assets/vespera-logo.png',
         url: 'https://vesperalab.nexus-store.com',
         template: './assets/previews/vespera-lab/index.html'
+      },
+      'verone-parfum': {
+        id: 'verone-parfum',
+        name: 'Vérone',
+        category: 'Haute Parfumerie & Oud',
+        palette: ['Espresso & Ivoire', '#3B2417', '#F8F4EF'],
+        tagline: "L'art du sillage, éternel & rare.",
+        description: "Boutique de haute parfumerie artisanale (Extraits de Parfum, Oud, Ambre, Rose & Coffrets) au design chaleureux et sophistiqué. Filtres olfactifs, gestion des contenances, support FR/EN/AR (RTL) et panneau d'administration synchronisé.",
+        features: [
+          'Catalogue d’extraits précieux (Oud Impérial, Ambre Solaire, Violette Mystique, Rose de Constantine)',
+          'Sélection de contenances (50ml / 100ml) avec notes de tête, cœur et fond',
+          "Panneau d'administration complet (app2) synchronisé en temps réel",
+          'Intégration Yalidine (58 Wilayas) + Livraison Stop-Desk ou Domicile',
+          'Prêt pour le multilingue FR / EN / AR avec interface RTL automatique'
+        ],
+        image: './assets/verone-hero.jpeg',
+        logo: './assets/verone-logo.png',
+        previewUrl: './assets/previews/verone-parfum/index.html',
+        template: './assets/previews/verone-parfum/index.html'
       }
     };
 
@@ -3273,6 +3311,7 @@
         niche_food: 'مطاعم & Fast Food',
         niche_home: 'أثاث وديكور منزلي',
         niche_luxury: 'ساعات ومجوهرات فاخرة',
+        niche_perfume: 'عطور فاخرة وعود',
         why_kicker: 'لماذا NEXUS؟',
         why_title: 'كل ما تحتاجه لمضاعفة مبيعاتك في نظام واحد',
         f1_title: 'سيت ويب سريع',
@@ -3357,6 +3396,7 @@
         niche_food: 'Restaurants & Delivery',
         niche_home: 'Home, Furniture & Décor',
         niche_luxury: 'Luxe • Horlogerie & Joaillerie',
+        niche_perfume: 'Haute Parfumerie & Oud',
         why_kicker: 'Why NEXUS?',
         why_title: 'Everything You Need to Scale Sales in One System',
         f1_title: 'Fast Storefront',
@@ -3805,7 +3845,8 @@
         { key: 'techpulse', label: 'TechPulse', keys: 'techpulse tech electronics gaming' },
         { key: 'bistro', label: 'Bistro Express', keys: 'bistro express food restaurant delivery' },
         { key: 'sora-rubi', label: 'Sora Rubi', keys: 'sora rubi home furniture decor' },
-        { key: 'vespera-lab', label: 'Vespera Lab', keys: 'vespera lab luxury watches horlogerie joaillerie gold obsidian' }
+        { key: 'vespera-lab', label: 'Vespera Lab', keys: 'vespera lab luxury watches horlogerie joaillerie gold obsidian' },
+        { key: 'verone-parfum', label: 'Vérone', keys: 'verone vérone haute parfumerie parfums luxe oud ambre espresso ivoire' }
       ];
       const matches = map.filter(m => !q || m.label.toLowerCase().includes(q) || m.keys.includes(q));
       document.getElementById('navSearchResults').innerHTML = matches.map(m =>

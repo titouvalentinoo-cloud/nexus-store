@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VÉRONE | Haute Parfumerie &amp; Oud</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    html, body, * { scrollbar-width: none !important; -ms-overflow-style: none !important; box-sizing: border-box; }
+    *::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
+    :root {
+      --espresso: #3B2417;
+      --espresso-deep: #24140B;
+      --ivoire: #F8F4EF;
+      --sand: #EFE7DC;
+      --amber: #B47B44;
+      --muted: #6E5646;
+      --border: rgba(59, 36, 23, 0.14);
+    }
+    body {
+      margin: 0;
+      background: var(--ivoire);
+      color: var(--espresso);
+      font-family: 'Inter', 'IBM Plex Sans Arabic', sans-serif;
+      line-height: 1.6;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(248, 244, 239, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .brand img { height: 34px; width: auto; object-fit: contain; }
+    .nav-controls { display: flex; align-items: center; gap: 10px; }
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: #FFF;
+      color: var(--espresso);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill-btn.primary { background: var(--espresso); color: var(--ivoire); border-color: var(--espresso); }
+    .hero {
+      position: relative;
+      min-height: 440px;
+      display: flex;
+      align-items: center;
+      padding: 48px 24px;
+      background: var(--espresso-deep);
+      color: var(--ivoire);
+      overflow: hidden;
+    }
+    .hero img.bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.52;
+    }
+    .hero-inner { position: relative; z-index: 2; max-width: 620px; }
+    .kicker {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #E8C59B;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', 'IBM Plex Sans Arabic', serif;
+      font-size: clamp(2rem, 4.2vw, 3.2rem);
+      line-height: 1.1;
+      margin: 0 0 12px;
+      font-weight: 600;
+    }
+    .hero p { margin: 0 0 20px; color: rgba(248, 244, 239, 0.88); font-size: 0.95rem; }
+    main { max-width: 1120px; margin: 0 auto; padding: 36px 20px 64px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #FFF;
+      color: var(--espresso);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .filter-btn.active { background: var(--espresso); color: var(--ivoire); border-color: var(--espresso); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
+    .card {
+      background: #FFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 10px 26px rgba(59, 36, 23, 0.06);
+    }
+    .bottle-swatch {
+      height: 140px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, var(--espresso) 0%, #5B3823 55%, var(--amber) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ivoire);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      letter-spacing: 0.14em;
+    }
+    .card h3 { margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; }
+    .notes { font-size: 0.78rem; color: var(--muted); margin: 0; }
+    .vols { display: flex; gap: 8px; }
+    .vol-btn {
+      flex: 1;
+      padding: 6px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--ivoire);
+      color: var(--espresso);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .vol-btn.active { background: var(--espresso); color: var(--ivoire); border-color: var(--espresso); }
+    .price-row { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 6px; }
+    .price { font-weight: 700; font-size: 0.98rem; color: var(--espresso); }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--espresso);
+      color: var(--ivoire);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 40;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="../../verone-logo.png" alt="Vérone" />
+      <span>VÉRONE</span>
+    </div>
+    <div class="nav-controls">
+      <button type="button" class="pill-btn" id="langBtn" onclick="toggleLang()">FR / AR</button>
+      <button type="button" class="pill-btn primary" onclick="showToast()">Panier (<span id="cartCount">0</span>)</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <img class="bg" src="../../verone-hero.jpeg" alt="Vérone Haute Parfumerie" />
+    <div class="hero-inner">
+      <span class="kicker">HAUTE PARFUMERIE &amp; OUD • 58 WILAYAS</span>
+      <h1 id="heroTitle">L'art du sillage, éternel &amp; rare.</h1>
+      <p id="heroSub">Extraits de Parfum artisanaux, Oud Impérial, Ambre Solaire et Rose de Constantine. Paiement à la livraison (COD) via Yalidine.</p>
+      <button type="button" class="pill-btn primary" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Découvrir les Extraits →</button>
+    </div>
+  </section>
+
+  <main id="catalog">
+    <div class="filters">
+      <button type="button" class="filter-btn active" onclick="filterPerfumes('all', this)">Tous</button>
+      <button type="button" class="filter-btn" onclick="filterPerfumes('oud', this)">Oud</button>
+      <button type="button" class="filter-btn" onclick="filterPerfumes('ambre', this)">Ambre</button>
+      <button type="button" class="filter-btn" onclick="filterPerfumes('floral', this)">Floral</button>
+    </div>
+    <div class="grid" id="perfumeGrid"></div>
+  </main>
+
+  <div class="toast" id="toast">Extrait ajouté au panier • Livraison 58 Wilayas</div>
+
+  <script>
+    const PERFUMES = [
+      { id: 'oud', cat: 'oud', name: 'Oud Impérial', notes: 'Tête: Safran • Cœur: Oud Assafi • Fond: Bois de Santal', p50: '14,500 DA', p100: '22,000 DA' },
+      { id: 'ambre', cat: 'ambre', name: 'Ambre Solaire', notes: 'Tête: Bergamote • Cœur: Ambre Gris • Fond: Vanille Bourbon', p50: '12,800 DA', p100: '19,500 DA' },
+      { id: 'violette', cat: 'floral', name: 'Violette Mystique', notes: 'Tête: Iris • Cœur: Violette Noire • Fond: Musc Blanc', p50: '11,900 DA', p100: '18,200 DA' },
+      { id: 'rose', cat: 'floral', name: 'Rose de Constantine', notes: 'Tête: Poivre Rose • Cœur: Rose Damascena • Fond: Cèdre', p50: '13,200 DA', p100: '20,400 DA' }
+    ];
+    let cart = 0;
+    let lang = 'fr';
+
+    function renderGrid(cat = 'all') {
+      const list = cat === 'all' ? PERFUMES : PERFUMES.filter(p => p.cat === cat);
+      document.getElementById('perfumeGrid').innerHTML = list.map(p => `
+        <article class="card">
+          <div class="bottle-swatch">VÉRONE • ${p.name.toUpperCase()}</div>
+          <h3>${p.name}</h3>
+          <p class="notes">${p.notes}</p>
+          <div class="vols">
+            <button type="button" class="vol-btn active" onclick="setVol(this, '${p.id}', '${p.p50}')">50 ml</button>
+            <button type="button" class="vol-btn" onclick="setVol(this, '${p.id}', '${p.p100}')">100 ml</button>
+          </div>
+          <div class="price-row">
+            <span class="price" id="price-${p.id}">${p.p50}</span>
+            <button type="button" class="pill-btn primary" onclick="addCart()">Commander</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function setVol(btn, id, price) {
+      btn.parentElement.querySelectorAll('.vol-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('price-' + id).textContent = price;
+    }
+
+    function filterPerfumes(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderGrid(cat);
+    }
+
+    function addCart() {
+      cart++;
+      document.getElementById('cartCount').textContent = cart;
+      showToast();
+    }
+
+    function showToast() {
+      const t = document.getElementById('toast');
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function toggleLang() {
+      lang = lang === 'fr' ? 'ar' : 'fr';
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('heroTitle').textContent = lang === 'ar' ? 'فن العطر الفاخر، خالد ونادر.' : "L'art du sillage, éternel & rare.";
+      document.getElementById('heroSub').textContent = lang === 'ar'
+        ? 'خلاصات عطرية فاخرة: العود الملكي، العنبر الشمسي، وورد قسنطينة مع التوصيل لـ 58 ولاية.'
+        : 'Extraits de Parfum artisanaux, Oud Impérial, Ambre Solaire et Rose de Constantine. Paiement à la livraison (COD) via Yalidine.';
+    }
+
+    renderGrid();
+  </script>
+</body>
+</html>
