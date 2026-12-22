@@ -2832,13 +2832,19 @@
             </div>
           </button>
 
-          <button type="button" class="hub-card hub-card-soon" onclick="showComingSoonToast()">
+          <button type="button" class="hub-card" data-pkg-key="vespera-lab" onclick="openFullscreenPreview('vespera-lab')">
             <div class="glass-glare" aria-hidden="true"></div>
-            <span class="hub-soon-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 14"></polyline></svg>
-            </span>
-            <h3 class="hub-card-title" data-i18n="coming_soon_title">قالب قريباً</h3>
-            <span class="hub-card-badge" data-i18n="coming_soon_desc">قالب جديد قيد التجهيز</span>
+            <div class="hub-card-thumb">
+              <img src="./assets/thumbnails/vespera-lab.jpg" alt="Vespera Lab" loading="eager" />
+            </div>
+            <div class="hub-card-meta">
+              <h3 class="hub-card-title" style="display: flex; align-items: center; gap: 6px;">
+                <img src="./assets/vespera-logo.png" alt="VL" style="width: 18px; height: 18px; object-fit: contain; border-radius: 4px; background: #0D0C0F; border: 1px solid rgba(212, 175, 55, 0.45); padding: 1px;" />
+                <span>Vespera Lab</span>
+              </h3>
+              <span data-i18n="niche_luxury" style="display: inline-block; padding: 2px 10px; border-radius: 999px; background: #0D0C0F; color: #D4AF37; border: 1px solid rgba(212, 175, 55, 0.45); font-size: 0.75rem; font-weight: 600; width: fit-content;">Luxe • Horlogerie &amp; Joaillerie</span>
+              <span class="hub-card-cue" data-i18n="click_live_preview">اضغط للمعاينة المباشرة ↗</span>
+            </div>
           </button>
         </div>
       </div>
@@ -2950,6 +2956,7 @@
               <button type="button" class="apps-phone-pill" data-app-pkg="veloura" onclick="switchAppsPhoneStore('veloura')">Veloura</button>
               <button type="button" class="apps-phone-pill" data-app-pkg="techpulse" onclick="switchAppsPhoneStore('techpulse')">TechPulse Store</button>
               <button type="button" class="apps-phone-pill" data-app-pkg="bistro" onclick="switchAppsPhoneStore('bistro')">Bistro Express</button>
+              <button type="button" class="apps-phone-pill" data-app-pkg="vespera-lab" onclick="switchAppsPhoneStore('vespera-lab')">Vespera Lab</button>
             </div>
           </div>
 
@@ -2995,6 +3002,7 @@
             <button type="button" class="apps-phone-pill" data-admin-pkg="veloura" onclick="switchAdminShowcaseStore('veloura')">Veloura</button>
             <button type="button" class="apps-phone-pill" data-admin-pkg="techpulse" onclick="switchAdminShowcaseStore('techpulse')">TechPulse Store</button>
             <button type="button" class="apps-phone-pill" data-admin-pkg="bistro" onclick="switchAdminShowcaseStore('bistro')">Bistro Express</button>
+            <button type="button" class="apps-phone-pill" data-admin-pkg="vespera-lab" onclick="switchAdminShowcaseStore('vespera-lab')">Vespera Lab</button>
           </div>
 
           <div class="admin-frame">
@@ -3142,6 +3150,9 @@
             <button type="button" class="template-option" data-tpl="Bistro Express" onclick="selectTemplate(this)">
               <strong>Bistro Express</strong>
             </button>
+            <button type="button" class="template-option" data-tpl="Vespera Lab" onclick="selectTemplate(this)">
+              <strong>Vespera Lab</strong>
+            </button>
           </div>
 
           <div class="form-row">
@@ -3200,6 +3211,23 @@
         name: 'Sora Rubi',
         url: 'https://sorarubi.nexus-store.com',
         template: './assets/previews/sora-rubi/index.html'
+      },
+      'vespera-lab': {
+        id: 'vespera-lab',
+        name: 'Vespera Lab',
+        category: 'Luxe • Horlogerie & Joaillerie',
+        palette: ['Dark Luxury', 'Obsidian & Gold', 'RTL Ready'],
+        description: "Boutique de luxe sombre (Montres, Bijoux, Lunettes, Maroquinerie) avec filtre par catégorie, support FR/EN/AR (RTL) et panneau d'administration synchronisé.",
+        features: [
+          '12 produits de luxe pré-configurés (Montres, Bijoux, Lunettes, Maroquinerie)',
+          'Double application synchronisée (app1 boutique + app2 admin)',
+          'Livraison 58 wilayas (Stop-Desk & Domicile) + Paiement à la livraison',
+          'Trilingue FR / EN / AR avec miroir RTL automatique'
+        ],
+        image: './assets/vespera-hero.jpeg',
+        logo: './assets/vespera-logo.png',
+        url: 'https://vesperalab.nexus-store.com',
+        template: './assets/previews/vespera-lab/index.html'
       }
     };
 
@@ -3244,6 +3272,7 @@
         niche_tech: 'إلكترونيات & Gaming',
         niche_food: 'مطاعم & Fast Food',
         niche_home: 'أثاث وديكور منزلي',
+        niche_luxury: 'ساعات ومجوهرات فاخرة',
         why_kicker: 'لماذا NEXUS؟',
         why_title: 'كل ما تحتاجه لمضاعفة مبيعاتك في نظام واحد',
         f1_title: 'سيت ويب سريع',
@@ -3327,6 +3356,7 @@
         niche_tech: 'Electronics & Gaming',
         niche_food: 'Restaurants & Delivery',
         niche_home: 'Home, Furniture & Décor',
+        niche_luxury: 'Luxe • Horlogerie & Joaillerie',
         why_kicker: 'Why NEXUS?',
         why_title: 'Everything You Need to Scale Sales in One System',
         f1_title: 'Fast Storefront',
@@ -3773,7 +3803,9 @@
         { key: 'black-code', label: 'Black Code', keys: 'black code fashion streetwear' },
         { key: 'veloura', label: 'Veloura', keys: 'veloura beauty cosmetics skincare' },
         { key: 'techpulse', label: 'TechPulse', keys: 'techpulse tech electronics gaming' },
-        { key: 'bistro', label: 'Bistro Express', keys: 'bistro express food restaurant delivery' }
+        { key: 'bistro', label: 'Bistro Express', keys: 'bistro express food restaurant delivery' },
+        { key: 'sora-rubi', label: 'Sora Rubi', keys: 'sora rubi home furniture decor' },
+        { key: 'vespera-lab', label: 'Vespera Lab', keys: 'vespera lab luxury watches horlogerie joaillerie gold obsidian' }
       ];
       const matches = map.filter(m => !q || m.label.toLowerCase().includes(q) || m.keys.includes(q));
       document.getElementById('navSearchResults').innerHTML = matches.map(m =>
@@ -3847,7 +3879,8 @@
       'black-code': { src: './assets/thumbnails/admin-black-code.jpg', alt: 'Black Code Admin Panel' },
       'veloura': { src: './assets/thumbnails/admin-veloura.jpg', alt: 'Veloura Admin Panel' },
       'techpulse': { src: './assets/thumbnails/admin-techpulse.jpg', alt: 'TechPulse Admin Panel' },
-      'bistro': { src: './assets/thumbnails/admin-bistro-express.jpg', alt: 'Bistro Express Admin Panel' }
+      'bistro': { src: './assets/thumbnails/admin-bistro-express.jpg', alt: 'Bistro Express Admin Panel' },
+      'vespera-lab': { src: './assets/thumbnails/admin-vespera-lab.jpg', alt: 'Vespera Lab Admin Panel' }
     };
 
     function switchAdminShowcaseStore(storeKey) {
