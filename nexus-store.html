@@ -1468,17 +1468,92 @@
     }
 
     /* Order / Cart View (#view-cart) */
+    #view-cart.page-view {
+      align-items: flex-start;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding-top: 88px;
+      padding-bottom: 48px;
+    }
+
     .cart-card {
-      max-width: 680px;
+      width: 100%;
+      max-width: 740px;
       margin: 0 auto;
       padding: 24px;
+      overflow-x: hidden;
+      box-sizing: border-box;
+    }
+
+    .cart-card *,
+    .cart-card *::before,
+    .cart-card *::after {
+      box-sizing: border-box;
+    }
+
+    .selected-tpl-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.34);
+      margin-bottom: 14px;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .selected-tpl-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .selected-tpl-thumb {
+      width: 64px;
+      height: 44px;
+      border-radius: 9px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: #071024;
+      flex-shrink: 0;
+    }
+
+    .selected-tpl-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .selected-tpl-kicker {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .selected-tpl-name {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .template-selector {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
+      width: 100%;
     }
 
     .template-option {
@@ -1492,11 +1567,199 @@
       font-family: inherit;
       font-size: 0.8rem;
       transition: all 0.2s ease;
+      min-width: 0;
     }
 
     .template-option.selected {
       border-color: var(--text-accent);
-      background: rgba(2, 132, 199, 0.12);
+      background: rgba(2, 132, 199, 0.14);
+    }
+
+    .order-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      width: 100%;
+      max-width: 100%;
+      margin-bottom: 14px;
+    }
+
+    .order-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .order-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .order-field-label {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 4px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .order-field-hint {
+      font-size: 0.72rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .order-chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      width: 100%;
+    }
+
+    .order-chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .order-chip.active {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: var(--cyan);
+      color: var(--text-primary);
+    }
+
+    .order-check-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--input-bg);
+      border: 1px solid var(--glass-border);
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .order-check-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .order-check-item input[type="checkbox"],
+    .order-check-item input[type="radio"] {
+      accent-color: var(--cyan);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .order-colors-reveal {
+      display: none;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 6px;
+      width: 100%;
+    }
+
+    .order-colors-reveal.visible {
+      display: grid;
+    }
+
+    .order-color-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--input-bg);
+      border: 1px solid var(--glass-border);
+      min-width: 0;
+    }
+
+    .order-color-box input[type="color"] {
+      width: 36px;
+      height: 30px;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 6px;
+      background: transparent;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .order-compact-summary {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      margin-bottom: 12px;
+      width: 100%;
+    }
+
+    .order-summary-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .order-summary-k {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .order-summary-v {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn-confirm-order {
+      width: 100%;
+      padding: 13px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(16, 185, 129, 0.7);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.28) 0%, rgba(5, 150, 105, 0.48) 100%);
+      color: #ECFDF5;
+      font-size: 0.95rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.22);
+      margin-bottom: 10px;
+    }
+
+    .btn-confirm-order:hover {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.42) 0%, rgba(5, 150, 105, 0.65) 100%);
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.42);
+      transform: translateY(-1px);
     }
 
     .form-row {
@@ -1507,8 +1770,11 @@
     }
 
     .form-input,
-    .form-select {
+    .form-select,
+    .form-textarea {
       width: 100%;
+      max-width: 100%;
+      min-width: 0;
       padding: 10px 12px;
       border-radius: 10px;
       background: var(--input-bg);
@@ -1517,6 +1783,11 @@
       font-family: inherit;
       font-size: 0.88rem;
       outline: none;
+    }
+
+    .form-textarea {
+      min-height: 76px;
+      resize: vertical;
     }
 
     .order-preview-box {
@@ -1578,7 +1849,16 @@
     }
 
     @media (max-width: 600px) {
-      .grid-4, .grid-2, .form-row, .order-actions { grid-template-columns: 1fr; }
+      .grid-4, .grid-2, .form-row, .order-actions, .order-form-grid, .order-colors-reveal, .order-compact-summary { grid-template-columns: 1fr; }
+      .selected-tpl-banner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .selected-tpl-banner .btn {
+        width: 100%;
+        justify-content: center;
+      }
     }
 
     @media (max-width: 768px) {
@@ -3456,6 +3736,18 @@
             <p class="section-desc" data-i18n="order_sub">اختر الباقة وأدخل معلوماتك لتوليد رسالة طلب مباشرة.</p>
           </div>
 
+          <!-- 1. Pre-Selected Template Banner -->
+          <div class="selected-tpl-banner" id="selectedTemplateBanner">
+            <div class="selected-tpl-left">
+              <img id="selectedTemplateThumb" class="selected-tpl-thumb" src="./assets/thumbnails/black-code.jpg" alt="Selected Template" />
+              <div class="selected-tpl-meta">
+                <span class="selected-tpl-kicker" data-i18n="order_selected_tpl_lbl">Selected Template</span>
+                <span class="selected-tpl-name" id="selectedTemplateName">Black Code Store</span>
+              </div>
+            </div>
+            <button type="button" class="btn btn-glass btn-sm" onclick="navigateToView('preview')" data-i18n="btn_change_tpl">Change Template</button>
+          </div>
+
           <div class="template-selector" id="templateSelector">
             <button type="button" class="template-option selected" data-tpl="Black Code Store" onclick="selectTemplate(this)">
               <strong>Black Code</strong>
@@ -3480,31 +3772,192 @@
             </button>
           </div>
 
-          <div class="form-row">
-            <input type="text" id="brandNameInput" class="form-input" data-i18n-placeholder="order_brand_ph" placeholder="اسم متجرك / علامتك التجارية" oninput="updateOrderMessage()" />
-            <input type="text" id="contactInput" class="form-input" data-i18n-placeholder="order_contact_ph" placeholder="واتساب أو تيليغرام" oninput="updateOrderMessage()" />
-          </div>
+          <form id="orderStoreForm" onsubmit="submitOrderStoreForm(event)">
+            <div class="order-form-grid">
+              <!-- 1. Store / Brand Name -->
+              <div class="order-field">
+                <label class="order-field-label" for="brandNameInput">
+                  <span data-i18n="ord_lbl_brand">1. Store / Brand Name *</span>
+                </label>
+                <input type="text" id="brandNameInput" class="form-input" required data-i18n-placeholder="order_brand_ph" placeholder="اسم متجرك / علامتك التجارية" oninput="updateOrderMessage()" />
+              </div>
 
-          <label class="logo-upload-bar" for="logoFileInput">
-            <div class="logo-upload-meta">
-              <img id="logoPreviewThumb" class="logo-preview-thumb" alt="" />
-              <span id="logoFileLabel" data-i18n="btn_add_logo">إضافة الشعار</span>
+              <!-- 2. Type of Product -->
+              <div class="order-field">
+                <label class="order-field-label" for="orderProductTypeSelect">
+                  <span data-i18n="ord_lbl_type">2. Type of Product</span>
+                </label>
+                <select id="orderProductTypeSelect" class="form-select" onchange="toggleOrderOtherProduct(); updateOrderMessage();">
+                  <option value="Fashion">Fashion</option>
+                  <option value="Perfumes">Perfumes</option>
+                  <option value="Beauty & Skincare">Beauty & Skincare</option>
+                  <option value="Electronics">Electronics</option>
+                  <option value="Food & Restaurant">Food & Restaurant</option>
+                  <option value="Home & Décor">Home & Décor</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div class="order-field full" id="orderOtherProductWrap" style="display: none;">
+                <input type="text" id="orderOtherProductInput" class="form-input" data-i18n-placeholder="ord_ph_other_type" placeholder="Specify your product category..." oninput="updateOrderMessage()" />
+              </div>
+
+              <!-- 3. Product Preferences / Variants -->
+              <div class="order-field full">
+                <div class="order-field-label">
+                  <span data-i18n="ord_lbl_variants">3. Product Preferences / Variants</span>
+                  <span class="order-field-hint" data-i18n="ord_hint_variants">Select all that apply</span>
+                </div>
+                <div class="order-chips-row" id="orderVariantChips">
+                  <button type="button" class="order-chip active" data-var="Colors" onclick="toggleOrderVariant(this)">Colors</button>
+                  <button type="button" class="order-chip active" data-var="Size" onclick="toggleOrderVariant(this)">Size</button>
+                  <button type="button" class="order-chip" data-var="Weight" onclick="toggleOrderVariant(this)">Weight</button>
+                  <button type="button" class="order-chip" data-var="Volume/ml" onclick="toggleOrderVariant(this)">Volume/ml</button>
+                  <button type="button" class="order-chip" data-var="Flavor" onclick="toggleOrderVariant(this)">Flavor</button>
+                  <button type="button" class="order-chip" data-var="Material" onclick="toggleOrderVariant(this)">Material</button>
+                  <button type="button" class="order-chip" data-var="None" onclick="toggleOrderVariant(this)">None</button>
+                </div>
+                <input type="text" id="orderCustomVariantInput" class="form-input" data-i18n-placeholder="ord_ph_custom_var" placeholder="Optional custom variant (e.g. Storage, Scent Notes...)" oninput="updateOrderMessage()" />
+              </div>
+
+              <!-- 4. Contact Name -->
+              <div class="order-field">
+                <label class="order-field-label" for="orderContactNameInput">
+                  <span data-i18n="ord_lbl_cname">4. Contact Name *</span>
+                </label>
+                <input type="text" id="orderContactNameInput" class="form-input" required data-i18n-placeholder="ord_ph_cname" placeholder="Your full name" oninput="updateOrderMessage()" />
+              </div>
+
+              <!-- 5. WhatsApp / Phone Number -->
+              <div class="order-field">
+                <label class="order-field-label" for="contactInput">
+                  <span data-i18n="ord_lbl_phone">5. WhatsApp / Phone *</span>
+                </label>
+                <input type="tel" id="contactInput" class="form-input" required data-i18n-placeholder="order_contact_ph" placeholder="واتساب أو رقم الهاتف" oninput="updateOrderMessage()" />
+              </div>
+
+              <!-- 6. Store Languages -->
+              <div class="order-field full">
+                <span class="order-field-label" data-i18n="ord_lbl_langs">6. Store Languages</span>
+                <div class="order-check-group" id="orderLangChecks">
+                  <label class="order-check-item"><input type="checkbox" value="Arabic" checked onchange="updateOrderMessage()" /> <span>Arabic (AR)</span></label>
+                  <label class="order-check-item"><input type="checkbox" value="French" checked onchange="updateOrderMessage()" /> <span>French (FR)</span></label>
+                  <label class="order-check-item"><input type="checkbox" value="English" onchange="updateOrderMessage()" /> <span>English (EN)</span></label>
+                </div>
+              </div>
+
+              <!-- 7. Logo Upload -->
+              <div class="order-field full">
+                <div class="order-field-label">
+                  <span data-i18n="ord_lbl_logo">7. Logo Upload</span>
+                  <label class="order-check-item" style="font-weight: 400;">
+                    <input type="checkbox" id="noLogoYetCheck" onchange="toggleNoLogoYet()" />
+                    <span data-i18n="ord_no_logo">I don't have a logo yet</span>
+                  </label>
+                </div>
+                <label class="logo-upload-bar" id="orderLogoUploadBar" for="logoFileInput" style="margin-bottom: 0;">
+                  <div class="logo-upload-meta">
+                    <img id="logoPreviewThumb" class="logo-preview-thumb" alt="" />
+                    <span id="logoFileLabel" data-i18n="btn_add_logo">إضافة الشعار</span>
+                  </div>
+                  <span class="btn btn-glass btn-sm" style="pointer-events:none; flex-shrink:0;" data-i18n="btn_choose_file">اختيار ملف</span>
+                  <input type="file" id="logoFileInput" accept="image/*" style="display:none;" onchange="handleLogoUpload(this)" />
+                </label>
+              </div>
+
+              <!-- 8. Brand Color Preference -->
+              <div class="order-field full">
+                <span class="order-field-label" data-i18n="ord_lbl_colors">8. Brand Color Preference</span>
+                <div class="order-check-group">
+                  <label class="order-check-item">
+                    <input type="radio" name="orderColorPref" value="Keep Template Colors" checked onchange="toggleOrderColorPickers()" />
+                    <span data-i18n="ord_keep_colors">Keep Template Colors</span>
+                  </label>
+                  <label class="order-check-item">
+                    <input type="radio" name="orderColorPref" value="Use My Brand Colors" onchange="toggleOrderColorPickers()" />
+                    <span data-i18n="ord_custom_colors">Use My Brand Colors</span>
+                  </label>
+                </div>
+                <div class="order-colors-reveal" id="orderColorsReveal">
+                  <label class="order-color-box" for="orderPrimaryColor">
+                    <span style="font-size: 0.78rem;" data-i18n="ord_primary_col">Primary</span>
+                    <input type="color" id="orderPrimaryColor" value="#0F172A" oninput="updateOrderMessage()" />
+                  </label>
+                  <label class="order-color-box" for="orderAccentColor">
+                    <span style="font-size: 0.78rem;" data-i18n="ord_accent_col">Accent</span>
+                    <input type="color" id="orderAccentColor" value="#38BDF8" oninput="updateOrderMessage()" />
+                  </label>
+                </div>
+              </div>
+
+              <!-- 9. Social Media / Current Page Link -->
+              <div class="order-field">
+                <label class="order-field-label" for="orderSocialInput">
+                  <span data-i18n="ord_lbl_social">9. Social Media / Page Link</span>
+                  <span class="order-field-hint" data-i18n="ord_optional">Optional</span>
+                </label>
+                <input type="text" id="orderSocialInput" class="form-input" data-i18n-placeholder="ord_ph_social" placeholder="Instagram, Facebook, or TikTok link" oninput="updateOrderMessage()" />
+              </div>
+
+              <!-- 10. Delivery & Package Options -->
+              <div class="order-field">
+                <label class="order-field-label" for="orderPackageSelect">
+                  <span data-i18n="ord_lbl_package">10. Package Option</span>
+                </label>
+                <select id="orderPackageSelect" class="form-select" onchange="updateOrderMessage()">
+                  <option value="Web Storefront Only">Web Storefront Only</option>
+                  <option value="Storefront + Admin Panel">Storefront + Admin Panel</option>
+                  <option value="Web + Admin + Android APK" selected>Web + Admin + Android APK</option>
+                </select>
+              </div>
+
+              <div class="order-field full">
+                <div class="order-check-group" id="orderDeliveryChecks">
+                  <label class="order-check-item"><input type="checkbox" value="58-Wilaya COD Checkout" checked onchange="updateOrderMessage()" /> <span>58-Wilaya COD Checkout</span></label>
+                  <label class="order-check-item"><input type="checkbox" value="Stop-Desk vs Home Pricing" checked onchange="updateOrderMessage()" /> <span>Stop-Desk vs Home Pricing</span></label>
+                </div>
+              </div>
+
+              <!-- 11. Additional Notes -->
+              <div class="order-field full">
+                <label class="order-field-label" for="orderNotesInput">
+                  <span data-i18n="ord_lbl_notes">11. Additional Notes</span>
+                  <span class="order-field-hint" data-i18n="ord_optional">Optional</span>
+                </label>
+                <textarea id="orderNotesInput" class="form-textarea" data-i18n-placeholder="ord_ph_notes" placeholder="Special requests, promo codes, or deadline..." oninput="updateOrderMessage()"></textarea>
+              </div>
             </div>
-            <span class="btn btn-glass btn-sm" style="pointer-events:none;" data-i18n="btn_choose_file">اختيار ملف</span>
-            <input type="file" id="logoFileInput" accept="image/*" style="display:none;" onchange="handleLogoUpload(this)" />
-          </label>
 
-          <div class="order-preview-box" id="orderPreviewBox"></div>
+            <!-- Compact Summary Box -->
+            <div class="order-compact-summary" id="orderCompactSummary">
+              <div class="order-summary-item">
+                <span class="order-summary-k" data-i18n="ord_sum_tpl">Template</span>
+                <span class="order-summary-v" id="summaryTplVal">Black Code Store</span>
+              </div>
+              <div class="order-summary-item">
+                <span class="order-summary-k" data-i18n="ord_sum_pkg">Package</span>
+                <span class="order-summary-v" id="summaryPkgVal">Web + Admin + Android APK</span>
+              </div>
+              <div class="order-summary-item">
+                <span class="order-summary-k" data-i18n="ord_sum_var">Variants</span>
+                <span class="order-summary-v" id="summaryVarVal">Colors, Size</span>
+              </div>
+            </div>
 
-          <div class="order-success-banner" id="orderSuccessBanner">
-            <span data-i18n="order_confirmed">تم تجهيز طلبك بنجاح! أرسله الآن عبر واتساب أو تيليغرام.</span>
-          </div>
+            <div class="order-preview-box" id="orderPreviewBox"></div>
 
-          <div class="order-actions">
-            <button type="button" class="btn btn-glass btn-sm" onclick="copyOrderMessage()" id="copyMsgBtn" data-i18n="btn_copy">نسخ الرسالة</button>
-            <a href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm" id="whatsappSendBtn" onclick="triggerOrderCheckmark()" data-i18n="btn_whatsapp">إرسال واتساب</a>
-            <a href="#" target="_blank" rel="noopener" class="btn btn-glass btn-sm" id="telegramSendBtn" onclick="triggerOrderCheckmark()" data-i18n="btn_telegram">إرسال تيليغرام</a>
-          </div>
+            <div class="order-success-banner" id="orderSuccessBanner">
+              <span data-i18n="order_confirmed">تم تجهيز طلبك بنجاح! أرسله الآن عبر واتساب أو تيليغرام.</span>
+            </div>
+
+            <button type="submit" class="btn-confirm-order" data-i18n="btn_confirm_order">Confirm &amp; Order Store</button>
+
+            <div class="order-actions">
+              <button type="button" class="btn btn-glass btn-sm" onclick="copyOrderMessage()" id="copyMsgBtn" data-i18n="btn_copy">نسخ الرسالة</button>
+              <a href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm" id="whatsappSendBtn" onclick="triggerOrderCheckmark()" data-i18n="btn_whatsapp">إرسال واتساب</a>
+              <a href="#" target="_blank" rel="noopener" class="btn btn-glass btn-sm" id="telegramSendBtn" onclick="triggerOrderCheckmark()" data-i18n="btn_telegram">إرسال تيليغرام</a>
+            </div>
+          </form>
         </div>
       </div>
     </section>
@@ -3669,8 +4122,37 @@
         pricing_note: 'اختر القالب المفضل لديك واحصل على عرض فوري عبر واتساب أو تيليغرام.',
         order_title: 'اطلب متجرك + تطبيقك الآن',
         order_sub: 'اختر الباقة وأدخل معلوماتك لتوليد رسالة طلب مباشرة.',
+        order_selected_tpl_lbl: 'القالب المختار',
+        btn_change_tpl: 'تغيير القالب',
+        ord_lbl_brand: '1. اسم المتجر / العلامة التجارية *',
+        ord_lbl_type: '2. نوع المنتجات',
+        ord_ph_other_type: 'حدد تصنيف منتجاتك...',
+        ord_lbl_variants: '3. خيارات ومتغيرات المنتجات',
+        ord_hint_variants: 'اختر كل ما يناسب متجرك',
+        ord_ph_custom_var: 'متغيرات إضافية (مثال: السعة، النوتات...)',
+        ord_lbl_cname: '4. الاسم الكامل *',
+        ord_ph_cname: 'اسمك الكامل',
+        ord_lbl_phone: '5. رقم الواتساب / الهاتف *',
+        ord_lbl_langs: '6. لغات المتجر',
+        ord_lbl_logo: '7. رفع الشعار (Logo)',
+        ord_no_logo: 'ليس لدي شعار بعد',
+        ord_lbl_colors: '8. ألوان العلامة التجارية',
+        ord_keep_colors: 'الاحتفاظ بألوان القالب',
+        ord_custom_colors: 'استخدام ألوان علامتي',
+        ord_primary_col: 'الأساسي',
+        ord_accent_col: 'الثانوي',
+        ord_lbl_social: '9. رابط صفحة التواصل الاجتماعي',
+        ord_ph_social: 'رابط إنستغرام، فيسبوك أو تيك توك',
+        ord_optional: 'اختياري',
+        ord_lbl_package: '10. خيار الباقة',
+        ord_lbl_notes: '11. ملاحظات إضافية',
+        ord_ph_notes: 'طلبات خاصة، أكواد خصم، أو موعد التسليم...',
+        ord_sum_tpl: 'القالب',
+        ord_sum_pkg: 'الباقة',
+        ord_sum_var: 'المتغيرات',
+        btn_confirm_order: 'تأكيد وطلب المتجر',
         order_brand_ph: 'اسم متجرك / علامتك التجارية',
-        order_contact_ph: 'رقم الواتساب أو معرف تيليغرام',
+        order_contact_ph: 'رقم الواتساب أو الهاتف',
         order_confirmed: 'تم تجهيز طلبك بنجاح! أرسله الآن عبر واتساب أو تيليغرام.',
         btn_copy: 'نسخ الرسالة',
         btn_copied: 'تم النسخ ✓',
@@ -3770,8 +4252,37 @@
         pricing_note: 'Select your preferred template and get an instant quote via WhatsApp or Telegram.',
         order_title: 'Order Your Store + App Now',
         order_sub: 'Choose your template and enter your details to generate a direct order message.',
+        order_selected_tpl_lbl: 'Selected Template',
+        btn_change_tpl: 'Change Template',
+        ord_lbl_brand: '1. Store / Brand Name *',
+        ord_lbl_type: '2. Type of Product',
+        ord_ph_other_type: 'Specify your product category...',
+        ord_lbl_variants: '3. Product Preferences / Variants',
+        ord_hint_variants: 'Select all that apply',
+        ord_ph_custom_var: 'Optional custom variant (e.g. Storage, Scent Notes...)',
+        ord_lbl_cname: '4. Contact Name *',
+        ord_ph_cname: 'Your full name',
+        ord_lbl_phone: '5. WhatsApp / Phone *',
+        ord_lbl_langs: '6. Store Languages',
+        ord_lbl_logo: '7. Logo Upload',
+        ord_no_logo: "I don't have a logo yet",
+        ord_lbl_colors: '8. Brand Color Preference',
+        ord_keep_colors: 'Keep Template Colors',
+        ord_custom_colors: 'Use My Brand Colors',
+        ord_primary_col: 'Primary',
+        ord_accent_col: 'Accent',
+        ord_lbl_social: '9. Social Media / Current Page Link',
+        ord_ph_social: 'Instagram, Facebook, or TikTok link',
+        ord_optional: 'Optional',
+        ord_lbl_package: '10. Package Option',
+        ord_lbl_notes: '11. Additional Notes',
+        ord_ph_notes: 'Special requests, promo codes, or deadline...',
+        ord_sum_tpl: 'Template',
+        ord_sum_pkg: 'Package',
+        ord_sum_var: 'Variants',
+        btn_confirm_order: 'Confirm & Order Store',
         order_brand_ph: 'Your Brand / Store Name',
-        order_contact_ph: 'WhatsApp Number or Telegram Handle',
+        order_contact_ph: 'WhatsApp / Phone Number',
         order_confirmed: 'Order ready! Send it now via WhatsApp or Telegram.',
         btn_copy: 'Copy Message',
         btn_copied: 'Copied ✓',
@@ -4452,7 +4963,7 @@
       navigateToView(targetView, opts, false);
     });
 
-    (function initRoute() {
+    window.addEventListener('DOMContentLoaded', function initRoute() {
       const params = new URLSearchParams(window.location.search);
       const qView = params.get('view');
       const qTpl = params.get('template');
@@ -4462,7 +4973,7 @@
       if (initial !== 'home') {
         navigateToView(initial, qTpl ? { template: qTpl } : {}, false);
       }
-    })();
+    });
 
     // Quick Order / Cart Logic & FAQ Ask Bar
     let uploadedLogoName = '';
@@ -4501,48 +5012,187 @@
       updateOrderMessage();
     }
 
+    const TEMPLATE_THUMBS = {
+      'Black Code Store': './assets/thumbnails/black-code.jpg',
+      'Veloura': './assets/thumbnails/veloura.jpg',
+      'TechPulse': './assets/thumbnails/techpulse.jpg',
+      'Bistro Express': './assets/thumbnails/bistro-express.jpg',
+      'Sora Rubi': './assets/thumbnails/sora-rubi.jpg',
+      'Vespera Lab': './assets/thumbnails/vespera-lab.jpg',
+      'Vérone': './assets/verone-hero.jpeg?v=2'
+    };
+
+    const TEMPLATE_ALIASES = {
+      'black-code': 'Black Code Store',
+      'blackcode': 'Black Code Store',
+      'veloura': 'Veloura',
+      'techpulse': 'TechPulse',
+      'bistro': 'Bistro Express',
+      'bistro-express': 'Bistro Express',
+      'sora-rubi': 'Sora Rubi',
+      'vespera': 'Vespera Lab',
+      'vespera-lab': 'Vespera Lab',
+      'verone': 'Vérone',
+      'verone-parfum': 'Vérone'
+    };
+
+    function syncSelectedTemplateBanner(name) {
+      const thumb = document.getElementById('selectedTemplateThumb');
+      const label = document.getElementById('selectedTemplateName');
+      const sumTpl = document.getElementById('summaryTplVal');
+      if (label) label.textContent = name;
+      if (sumTpl) sumTpl.textContent = name;
+      if (thumb && TEMPLATE_THUMBS[name]) {
+        thumb.src = TEMPLATE_THUMBS[name];
+        thumb.alt = name;
+      }
+    }
+
     function selectTemplate(btn) {
       selectedTemplate = btn.getAttribute('data-tpl');
       document.querySelectorAll('.template-option').forEach(opt => opt.classList.remove('selected'));
       btn.classList.add('selected');
+      syncSelectedTemplateBanner(selectedTemplate);
       updateOrderMessage();
     }
 
     function selectTemplateByName(name) {
-      selectedTemplate = name;
+      const raw = (name || '').trim();
+      const resolved = TEMPLATE_ALIASES[raw.toLowerCase()] || raw || 'Black Code Store';
+      selectedTemplate = resolved;
       document.querySelectorAll('.template-option').forEach(opt => {
-        opt.classList.toggle('selected', opt.getAttribute('data-tpl') === name);
+        opt.classList.toggle('selected', opt.getAttribute('data-tpl') === resolved);
       });
+      syncSelectedTemplateBanner(resolved);
+      updateOrderMessage();
+    }
+
+    function toggleOrderOtherProduct() {
+      const sel = document.getElementById('orderProductTypeSelect');
+      const wrap = document.getElementById('orderOtherProductWrap');
+      if (sel && wrap) {
+        wrap.style.display = sel.value === 'Other' ? 'flex' : 'none';
+      }
+    }
+
+    function toggleOrderVariant(btn) {
+      if (!btn) return;
+      const val = btn.getAttribute('data-var');
+      if (val === 'None') {
+        const wasActive = btn.classList.contains('active');
+        document.querySelectorAll('#orderVariantChips .order-chip').forEach(c => c.classList.remove('active'));
+        if (!wasActive) btn.classList.add('active');
+      } else {
+        const noneBtn = document.querySelector('#orderVariantChips .order-chip[data-var="None"]');
+        if (noneBtn) noneBtn.classList.remove('active');
+        btn.classList.toggle('active');
+      }
+      updateOrderMessage();
+    }
+
+    function toggleNoLogoYet() {
+      const cb = document.getElementById('noLogoYetCheck');
+      const bar = document.getElementById('orderLogoUploadBar');
+      if (bar && cb) {
+        bar.style.opacity = cb.checked ? '0.45' : '1';
+        bar.style.pointerEvents = cb.checked ? 'none' : 'auto';
+      }
+      updateOrderMessage();
+    }
+
+    function toggleOrderColorPickers() {
+      const chosen = document.querySelector('input[name="orderColorPref"]:checked');
+      const reveal = document.getElementById('orderColorsReveal');
+      if (reveal && chosen) {
+        reveal.classList.toggle('visible', chosen.value === 'Use My Brand Colors');
+      }
       updateOrderMessage();
     }
 
     function updateOrderMessage() {
-      const brand = (document.getElementById('brandNameInput').value || '').trim();
-      const contact = (document.getElementById('contactInput').value || '').trim();
+      const brandEl = document.getElementById('brandNameInput');
+      if (!brandEl) return;
+      const brand = (brandEl.value || '').trim();
+      const contactName = (document.getElementById('orderContactNameInput')?.value || '').trim();
+      const phone = (document.getElementById('contactInput')?.value || '').trim();
 
-      let msg = '';
-      if (currentLang === 'ar') {
-        const logoText = uploadedLogoName ? `مرفق (${uploadedLogoName})` : 'سيتم إرساله لاحقاً';
-        msg = `السلام عليكم فريق NEXUS 👋\n` +
-              `أريد طلب باقة المتجر الإلكتروني + تطبيق أندرويد (48 ساعة):\n` +
-              `• القالب المختار: ${selectedTemplate}\n` +
-              `• اسم المتجر: ${brand || '[سيتم تحديده]'}\n` +
-              `• وسيلة التواصل: ${contact || '[رقمك / حسابك]'}\n` +
-              `• الشعار: ${logoText}`;
-      } else {
-        const logoText = uploadedLogoName ? `Attached (${uploadedLogoName})` : 'Will be sent later';
-        msg = `Hello NEXUS Team 👋\n` +
-              `I would like to order the 48h Online Store + Android App package:\n` +
-              `• Selected Template: ${selectedTemplate}\n` +
-              `• Brand Name: ${brand || '[To be provided]'}\n` +
-              `• Contact: ${contact || '[Phone / Handle]'}\n` +
-              `• Logo: ${logoText}`;
-      }
+      const typeSel = document.getElementById('orderProductTypeSelect')?.value || 'Fashion';
+      const otherType = (document.getElementById('orderOtherProductInput')?.value || '').trim();
+      const productType = typeSel === 'Other' && otherType ? `Other (${otherType})` : typeSel;
+
+      const variants = Array.from(document.querySelectorAll('#orderVariantChips .order-chip.active'))
+        .map(c => c.getAttribute('data-var'));
+      const customVar = (document.getElementById('orderCustomVariantInput')?.value || '').trim();
+      if (customVar) variants.push(customVar);
+      const variantsText = variants.length ? variants.join(', ') : 'None';
+
+      const langs = Array.from(document.querySelectorAll('#orderLangChecks input[type="checkbox"]:checked'))
+        .map(c => c.value);
+      const langsText = langs.length ? langs.join(', ') : 'Arabic';
+
+      const noLogo = document.getElementById('noLogoYetCheck')?.checked;
+      const logoText = noLogo
+        ? "Don't have a logo yet"
+        : (uploadedLogoName ? `Attached (${uploadedLogoName})` : 'Will be sent later');
+
+      const colorPref = document.querySelector('input[name="orderColorPref"]:checked')?.value || 'Keep Template Colors';
+      const primaryHex = document.getElementById('orderPrimaryColor')?.value.toUpperCase() || '#0F172A';
+      const accentHex = document.getElementById('orderAccentColor')?.value.toUpperCase() || '#38BDF8';
+      const colorText = colorPref === 'Use My Brand Colors'
+        ? `Custom (${primaryHex} / ${accentHex})`
+        : 'Keep Template Colors';
+
+      const social = (document.getElementById('orderSocialInput')?.value || '').trim();
+      const pkg = document.getElementById('orderPackageSelect')?.value || 'Web + Admin + Android APK';
+      const deliveryOpts = Array.from(document.querySelectorAll('#orderDeliveryChecks input[type="checkbox"]:checked'))
+        .map(c => c.value);
+      const deliveryText = deliveryOpts.length ? deliveryOpts.join(' + ') : 'Standard';
+      const notes = (document.getElementById('orderNotesInput')?.value || '').trim();
+
+      const sumTpl = document.getElementById('summaryTplVal');
+      const sumPkg = document.getElementById('summaryPkgVal');
+      const sumVar = document.getElementById('summaryVarVal');
+      if (sumTpl) sumTpl.textContent = selectedTemplate;
+      if (sumPkg) sumPkg.textContent = pkg;
+      if (sumVar) sumVar.textContent = variantsText;
+
+      const msg = [
+        'Hello NEXUS Team 👋',
+        `• Template: ${selectedTemplate}`,
+        `• Store / Brand: ${brand || '[To be provided]'}`,
+        `• Product Type: ${productType}`,
+        `• Variants: ${variantsText}`,
+        `• Contact Name: ${contactName || '[To be provided]'}`,
+        `• WhatsApp / Phone: ${phone || '[To be provided]'}`,
+        `• Store Languages: ${langsText}`,
+        `• Logo: ${logoText}`,
+        `• Brand Colors: ${colorText}`,
+        social ? `• Social / Page: ${social}` : null,
+        `• Package: ${pkg}`,
+        `• Delivery Options: ${deliveryText}`,
+        notes ? `• Notes: ${notes}` : null
+      ].filter(Boolean).join('\n');
 
       document.getElementById('orderPreviewBox').textContent = msg;
       const encoded = encodeURIComponent(msg);
       document.getElementById('whatsappSendBtn').href = `https://wa.me/?text=${encoded}`;
       document.getElementById('telegramSendBtn').href = `https://t.me/share/url?url=https://nexus-store.com&text=${encoded}`;
+    }
+
+    function submitOrderStoreForm(e) {
+      e.preventDefault();
+      updateOrderMessage();
+      triggerOrderCheckmark();
+      const msg = document.getElementById('orderPreviewBox').textContent;
+      try {
+        localStorage.setItem('nexus_last_store_order', JSON.stringify({
+          template: selectedTemplate,
+          summary: msg,
+          submittedAt: new Date().toISOString()
+        }));
+      } catch (_) {}
+      const waHref = document.getElementById('whatsappSendBtn').href;
+      window.open(waHref, '_blank', 'noopener');
     }
 
     let selectedCustomProjectType = 'Store + Admin Panel';

@@ -180,6 +180,9 @@
     }
 
     .glass-panel {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
       background: var(--glass-bg);
       border: 1px solid var(--glass-border);
       border-radius: var(--radius-lg);
@@ -193,12 +196,16 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 18px;
+      width: 100%;
+      max-width: 100%;
     }
 
     .form-field {
       display: flex;
       flex-direction: column;
       gap: 8px;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .form-field.full {
@@ -210,9 +217,11 @@
       font-weight: 600;
       color: #E2E8F0;
       display: flex;
-      align-items: center;
+      flex-wrap: wrap;
+      align-items: baseline;
       justify-content: space-between;
-      gap: 8px;
+      gap: 4px 12px;
+      max-width: 100%;
     }
 
     .field-hint {
@@ -222,8 +231,11 @@
     }
 
     .glass-input,
-    .glass-select {
+    .glass-select,
+    textarea {
       width: 100%;
+      max-width: 100%;
+      min-width: 0;
       padding: 12px 14px;
       border-radius: var(--radius-sm);
       background: var(--input-bg);
@@ -236,16 +248,20 @@
     }
 
     .glass-input:focus,
-    .glass-select:focus {
+    .glass-select:focus,
+    textarea:focus {
       border-color: var(--cyan);
       box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
     }
 
     .upload-box {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       padding: 12px 14px;
       border-radius: var(--radius-md);
       background: var(--input-bg);
@@ -262,8 +278,16 @@
     .upload-meta {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       min-width: 0;
+      flex: 1;
+    }
+
+    .upload-browse-btn {
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      pointer-events: none;
+      flex-shrink: 0;
     }
 
     .upload-preview {
@@ -282,6 +306,9 @@
     }
 
     .upload-filename {
+      display: block;
+      min-width: 0;
+      flex: 1;
       font-size: 0.85rem;
       color: var(--text-secondary);
       white-space: nowrap;
@@ -290,12 +317,18 @@
     }
 
     .colors-row {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
     }
 
     .color-card {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -443,7 +476,7 @@
 
     @media (max-width: 720px) {
       .glass-panel {
-        padding: 18px 16px;
+        padding: 20px 16px;
       }
       .form-grid,
       .colors-row {
@@ -451,6 +484,12 @@
       }
       .btn-command {
         width: 100%;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .glass-panel {
+        padding: 20px 16px;
       }
     }
   </style>
@@ -488,30 +527,15 @@
           </div>
 
           <!-- 2. Upload Logo -->
-          <div class="form-field">
+          <div class="form-field full">
             <span class="field-label" data-i18n="lbl_logo">2. Upload Logo</span>
             <label class="upload-box" for="logoInput">
               <div class="upload-meta">
                 <img id="logoPreview" class="upload-preview" alt="Logo preview" />
                 <span id="logoFileName" class="upload-filename" data-i18n="choose_logo">Choose logo image (PNG, JPG, SVG)...</span>
               </div>
-              <span class="btn-glass" style="padding: 6px 12px; font-size: 0.78rem; pointer-events: none;" data-i18n="btn_browse">Browse</span>
+              <span class="btn-glass upload-browse-btn" data-i18n="btn_browse">Browse</span>
               <input type="file" id="logoInput" accept="image/*" style="display: none;" onchange="previewImageFile(this, 'logoPreview', 'logoFileName', 'logo')" />
-            </label>
-          </div>
-
-          <!-- 4. Upload Similar Template / Reference -->
-          <div class="form-field">
-            <span class="field-label">
-              <span data-i18n="lbl_reference">4. Upload Similar Template / Reference</span>
-            </span>
-            <label class="upload-box" for="refInput">
-              <div class="upload-meta">
-                <img id="refPreview" class="upload-preview" alt="Reference preview" />
-                <span id="refFileName" class="upload-filename" data-i18n="choose_ref">Upload inspiration screenshot or design...</span>
-              </div>
-              <span class="btn-glass" style="padding: 6px 12px; font-size: 0.78rem; pointer-events: none;" data-i18n="btn_browse">Browse</span>
-              <input type="file" id="refInput" accept="image/*,.pdf" style="display: none;" onchange="previewImageFile(this, 'refPreview', 'refFileName', 'ref')" />
             </label>
           </div>
 
@@ -535,6 +559,21 @@
                 <input type="color" id="accentColorInput" class="color-picker-input" value="#38BDF8" oninput="document.getElementById('accentHex').textContent = this.value.toUpperCase()" />
               </label>
             </div>
+          </div>
+
+          <!-- 4. Upload Similar Template / Reference -->
+          <div class="form-field full">
+            <span class="field-label">
+              <span data-i18n="lbl_reference">4. Upload Similar Template / Reference</span>
+            </span>
+            <label class="upload-box" for="refInput">
+              <div class="upload-meta">
+                <img id="refPreview" class="upload-preview" alt="Reference preview" />
+                <span id="refFileName" class="upload-filename" data-i18n="choose_ref">Upload inspiration screenshot or design...</span>
+              </div>
+              <span class="btn-glass upload-browse-btn" data-i18n="btn_browse">Browse</span>
+              <input type="file" id="refInput" accept="image/*,.pdf" style="display: none;" onchange="previewImageFile(this, 'refPreview', 'refFileName', 'ref')" />
+            </label>
           </div>
 
           <!-- 5. Type of Product -->
