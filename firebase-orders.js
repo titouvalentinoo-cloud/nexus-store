@@ -1,0 +1,231 @@
+/**
+ * NEXUS Store — Firebase Realtime Database REST API Module
+ * Node: /nexus_orders (isolated from /rooms and other root nodes)
+ * Falls back gracefully to localStorage ('nexus_orders') when offline.
+ */
+(function (global) {
+  'use strict';
+
+  const BASE_URL = 'https://abderrahmane-bd-default-rtdb.firebaseio.com/nexus_orders';
+  const STORAGE_KEY = 'nexus_orders';
+
+  let lastCloudConnected = false;
+
+  function readLocalOrders() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function writeLocalOrders(orders) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function sortNewestFirst(orders) {
+    return [...orders].sort(
+      (a, b) => new Date(b.timestamp || 0) - new Date(a.timestamp || 0)
+    );
+  }
+
+  function generateOrderId() {
+    const year = new Date().getFullYear();
+    const prefix = `NX-${year}-`;
+    const orders = readLocalOrders();
+    let maxNum = 0;
+    for (const o of orders) {
+      if (o && typeof o.orderId === 'string' && o.orderId.startsWith(prefix)) {
+        const n = parseInt(o.orderId.slice(prefix.length), 10);
+        if (!Number.isNaN(n) && n > maxNum) maxNum = n;
+      }
+    }
+    return `${prefix}${String(maxNum + 1).padStart(3, '0')}`;
+  }
+
+  function normalizeOrder(orderInput) {
+    return {
+      orderId: orderInput.orderId || generateOrderId(),
+      timestamp: orderInput.timestamp || new Date().toISOString(),
+      source: orderInput.source || 'template',
+      template: orderInput.template || 'Black Code Store',
+      storeName: (orderInput.storeName || '').trim(),
+      productType: orderInput.productType || 'Fashion',
+      variants: Array.isArray(orderInput.variants) ? orderInput.variants : [],
+      contactName: (orderInput.contactName || '').trim(),
+      phone: (orderInput.phone || '').trim(),
+      languages: Array.isArray(orderInput.languages) ? orderInput.languages : ['Arabic'],
+      logoStatus: orderInput.logoStatus || 'Will be sent later',
+      logoPreview: orderInput.logoPreview || '',
+      referenceName: orderInput.referenceName || '',
+      referencePreview: orderInput.referencePreview || '',
+      brandColors: orderInput.brandColors || 'Keep Template Colors',
+      social: (orderInput.social || '').trim(),
+      package: orderInput.package || 'Web + Admin + Android APK',
+      deliveryOptions: Array.isArray(orderInput.deliveryOptions) ? orderInput.deliveryOptions : [],
+      notes: (orderInput.notes || '').trim(),
+      status: orderInput.status || 'Pending'
+    };
+  }
+
+  async function saveOrder(orderInput) {
+    const order = normalizeOrder(orderInput);
+
+    // Save to localStorage immediately
+    const local = readLocalOrders().filter(o => o && o.orderId !== order.orderId);
+    local.unshift(order);
+    writeLocalOrders(sortNewestFirst(local));
+
+    // PUT to Firebase RTDB /nexus_orders/<orderId>.json
+    try {
+      const res = await fetch(`${BASE_URL}/${encodeURIComponent(order.orderId)}.json`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(order)
+      });
+      lastCloudConnected = res.ok;
+    } catch (_) {
+      lastCloudConnected = false;
+    }
+
+    return order;
+  }
+
+  async function fetchOrders() {
+    try {
+      const res = await fetch(`${BASE_URL}.json`, { cache: 'no-store' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      lastCloudConnected = true;
+
+      const orders = data && typeof data === 'object'
+        ? sortNewestFirst(Object.values(data).filter(Boolean))
+        : [];
+      writeLocalOrders(orders);
+      return orders;
+    } catch (_) {
+      lastCloudConnected = false;
+      return sortNewestFirst(readLocalOrders());
+    }
+  }
+
+  async function updateOrderStatus(orderId, newStatus) {
+    const updatedAt = new Date().toISOString();
+    const local = readLocalOrders();
+    const idx = local.findIndex(o => o && o.orderId === orderId);
+    if (idx !== -1) {
+      local[idx].status = newStatus;
+      local[idx].updatedAt = updatedAt;
+      writeLocalOrders(local);
+    }
+
+    try {
+      const res = await fetch(`${BASE_URL}/${encodeURIComponent(orderId)}.json`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: newStatus, updatedAt })
+      });
+      lastCloudConnected = res.ok;
+    } catch (_) {
+      lastCloudConnected = false;
+    }
+
+    return idx !== -1 ? local[idx] : null;
+  }
+
+  async function deleteOrder(orderId) {
+    const local = readLocalOrders().filter(o => o && o.orderId !== orderId);
+    writeLocalOrders(local);
+
+    try {
+      const res = await fetch(`${BASE_URL}/${encodeURIComponent(orderId)}.json`, {
+        method: 'DELETE'
+      });
+      lastCloudConnected = res.ok;
+    } catch (_) {
+      lastCloudConnected = false;
+    }
+
+    return local;
+  }
+
+  async function clearAllOrders() {
+    writeLocalOrders([]);
+    try {
+      const res = await fetch(`${BASE_URL}.json`, { method: 'DELETE' });
+      lastCloudConnected = res.ok;
+    } catch (_) {
+      lastCloudConnected = false;
+    }
+    return [];
+  }
+
+  function fileToSmallBase64(file, maxDim = 220) {
+    return new Promise((resolve) => {
+      if (!file || !file.type || !file.type.startsWith('image/')) {
+        resolve('');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onerror = () => resolve('');
+      reader.onload = (ev) => {
+        const dataUrl = ev.target && ev.target.result ? String(ev.target.result) : '';
+        if (file.type === 'image/svg+xml' || dataUrl.length <= 45000) {
+          resolve(dataUrl);
+          return;
+        }
+        const img = new Image();
+        img.onerror = () => resolve('');
+        img.onload = () => {
+          const scale = Math.min(1, maxDim / Math.max(img.width || 1, img.height || 1));
+          const w = Math.max(1, Math.round((img.width || maxDim) * scale));
+          const h = Math.max(1, Math.round((img.height || maxDim) * scale));
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) {
+            resolve('');
+            return;
+          }
+          ctx.drawImage(img, 0, 0, w, h);
+          try {
+            resolve(canvas.toDataURL('image/webp', 0.8));
+          } catch (_) {
+            resolve(canvas.toDataURL('image/png'));
+          }
+        };
+        img.src = dataUrl;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  global.NexusFirebaseOrders = {
+    BASE_URL,
+    STORAGE_KEY,
+    saveOrder,
+    fetchOrders,
+    updateOrderStatus,
+    deleteOrder,
+    clearAllOrders,
+    generateOrderId,
+    fileToSmallBase64,
+    getOrdersLocal: readLocalOrders,
+    isCloudConnected: () => lastCloudConnected
+  };
+
+  // Top-level helpers for direct usage
+  global.saveOrder = saveOrder;
+  global.fetchOrders = fetchOrders;
+  global.updateOrderStatus = updateOrderStatus;
+  global.deleteOrder = deleteOrder;
+})(window);

@@ -5010,8 +5010,8 @@
           thumb.style.display = 'block';
         };
         reader.readAsDataURL(file);
-        if (window.NexusOrders) {
-          uploadedLogoPreview = await window.NexusOrders.fileToSmallBase64(file);
+        if (window.NexusFirebaseOrders) {
+          uploadedLogoPreview = await window.NexusFirebaseOrders.fileToSmallBase64(file);
         }
       } else {
         uploadedLogoName = '';
@@ -5216,24 +5216,39 @@
         .map(c => c.value);
       const notes = (document.getElementById('orderNotesInput')?.value || '').trim();
 
-      const saved = await window.NexusOrders.saveOrder({
-        source: 'template',
-        template: selectedTemplate,
-        storeName: brand,
-        productType,
-        variants: variants.length ? variants : ['None'],
-        contactName,
-        phone,
-        languages: langs.length ? langs : ['Arabic'],
-        logoStatus,
-        logoPreview: noLogo ? '' : uploadedLogoPreview,
-        brandColors,
-        social,
-        package: pkg,
-        deliveryOptions: deliveryOptions.length ? deliveryOptions : ['Standard'],
-        notes,
-        status: 'Pending'
-      });
+      const submitBtn = e.target?.querySelector('.btn-confirm-order') || document.querySelector('.btn-confirm-order');
+      const originalBtnText = submitBtn ? submitBtn.textContent : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = currentLang === 'ar' ? 'جاري الإرسال...' : 'Sending...';
+      }
+
+      let saved;
+      try {
+        saved = await saveOrder({
+          source: 'template',
+          template: selectedTemplate,
+          storeName: brand,
+          productType,
+          variants: variants.length ? variants : ['None'],
+          contactName,
+          phone,
+          languages: langs.length ? langs : ['Arabic'],
+          logoStatus,
+          logoPreview: noLogo ? '' : uploadedLogoPreview,
+          brandColors,
+          social,
+          package: pkg,
+          deliveryOptions: deliveryOptions.length ? deliveryOptions : ['Standard'],
+          notes,
+          status: 'Pending'
+        });
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalBtnText || I18N[currentLang].btn_confirm_order;
+        }
+      }
 
       const idBadge = document.getElementById('orderConfirmedIdBadge');
       if (idBadge) {
@@ -5695,6 +5710,6 @@
 
     updateOrderMessage();
   </script>
-  <script src="./nexus-orders.js"></script>
+  <script src="./firebase-orders.js"></script>
 </body>
 </html>

@@ -815,8 +815,8 @@
           preview.classList.add('visible');
         };
         reader.readAsDataURL(file);
-        if (window.NexusOrders) {
-          uploadedFiles[key + 'Preview'] = await window.NexusOrders.fileToSmallBase64(file);
+        if (window.NexusFirebaseOrders) {
+          uploadedFiles[key + 'Preview'] = await window.NexusFirebaseOrders.fileToSmallBase64(file);
         }
       } else {
         uploadedFiles[key + 'Preview'] = '';
@@ -861,25 +861,42 @@
       const customVariant = document.getElementById('customVariantInput').value.trim();
       if (customVariant) variants.push(customVariant);
 
-      const saved = await window.NexusOrders.saveOrder({
-        source: 'custom-build',
-        template: 'Custom Build',
-        storeName,
-        productType,
-        variants: variants.length ? variants : ['Standard'],
-        contactName,
-        phone: contactPhone,
-        languages: [currentLang.toUpperCase()],
-        logoStatus: uploadedFiles.logo ? `Attached (${uploadedFiles.logo})` : 'Will be shared later',
-        logoPreview: uploadedFiles.logoPreview || '',
-        referenceName: uploadedFiles.ref || '',
-        referencePreview: uploadedFiles.refPreview || '',
-        brandColors: `Custom (${primaryColor} / ${accentColor})`,
-        package: 'Custom Build (Web + Admin + Android APK)',
-        deliveryOptions: ['Custom Specification'],
-        notes: uploadedFiles.ref ? `Reference file: ${uploadedFiles.ref}` : '',
-        status: 'Pending'
-      });
+      const submitBtn = e.target?.querySelector('.btn-command') || document.querySelector('.btn-command');
+      const originalBtnText = submitBtn ? submitBtn.textContent : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = currentLang === 'ar'
+          ? 'جاري الإرسال...'
+          : (currentLang === 'fr' ? 'Envoi...' : 'Sending...');
+      }
+
+      let saved;
+      try {
+        saved = await saveOrder({
+          source: 'custom-build',
+          template: 'Custom Build',
+          storeName,
+          productType,
+          variants: variants.length ? variants : ['Standard'],
+          contactName,
+          phone: contactPhone,
+          languages: [currentLang.toUpperCase()],
+          logoStatus: uploadedFiles.logo ? `Attached (${uploadedFiles.logo})` : 'Will be shared later',
+          logoPreview: uploadedFiles.logoPreview || '',
+          referenceName: uploadedFiles.ref || '',
+          referencePreview: uploadedFiles.refPreview || '',
+          brandColors: `Custom (${primaryColor} / ${accentColor})`,
+          package: 'Custom Build (Web + Admin + Android APK)',
+          deliveryOptions: ['Custom Specification'],
+          notes: uploadedFiles.ref ? `Reference file: ${uploadedFiles.ref}` : '',
+          status: 'Pending'
+        });
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalBtnText || I18N[currentLang].btn_command;
+        }
+      }
 
       const idBadge = document.getElementById('orderConfirmedIdBadge');
       if (idBadge) {
@@ -892,6 +909,6 @@
       card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
   </script>
-  <script src="./nexus-orders.js"></script>
+  <script src="./firebase-orders.js"></script>
 </body>
 </html>

@@ -116,6 +116,32 @@
       color: var(--text-secondary);
     }
 
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.12);
+      color: #FCD34D;
+    }
+
+    .sync-badge.cloud {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(16, 185, 129, 0.14);
+      color: #6EE7B7;
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
     .topbar-actions {
       display: flex;
       align-items: center;
@@ -583,6 +609,9 @@
       </div>
 
       <div class="topbar-actions">
+        <span id="syncStatusBadge" class="sync-badge" title="Firebase Realtime Database status">
+          <span id="syncStatusText">🟡 Local Fallback</span>
+        </span>
         <a href="./index.html" class="btn" data-i18n="back_store">← المتجر</a>
         <button type="button" class="btn btn-cyan" id="syncBtn" onclick="refreshOrders()" style="display:none;" data-i18n="btn_refresh">تحديث</button>
         <button type="button" class="btn btn-emerald" id="exportBtn" onclick="exportOrdersJson()" style="display:none;" data-i18n="btn_export">تصدير JSON</button>
@@ -690,7 +719,7 @@
     </div>
   </div>
 
-  <script src="./nexus-orders.js"></script>
+  <script src="./firebase-orders.js"></script>
   <script>
     // =========================================================================
     // CONFIGURABLE ADMIN PIN
@@ -704,6 +733,8 @@
       ar: {
         admin_title: 'Nexus Admin',
         admin_sub: 'لوحة إدارة طلبات المتاجر',
+        sync_cloud: 'متصل بالسحابة',
+        sync_local: 'محلي فقط',
         back_store: '← المتجر',
         btn_refresh: 'تحديث',
         btn_export: 'تصدير JSON',
@@ -757,6 +788,8 @@
       en: {
         admin_title: 'Nexus Admin',
         admin_sub: 'Store Orders Dashboard',
+        sync_cloud: 'Cloud Synced',
+        sync_local: 'Local Only',
         back_store: '← Storefront',
         btn_refresh: 'Refresh',
         btn_export: 'Export JSON',
@@ -812,6 +845,17 @@
     let currentLang = 'ar';
     let currentFilter = 'All';
     let allOrders = [];
+    let pollTimerId = null;
+    let isFetchingOrders = false;
+
+    function updateSyncBadge() {
+      const badge = document.getElementById('syncStatusBadge');
+      const text = document.getElementById('syncStatusText');
+      if (!badge || !text) return;
+      const connected = window.NexusFirebaseOrders && window.NexusFirebaseOrders.isCloudConnected();
+      badge.classList.toggle('cloud', connected);
+      text.textContent = connected ? '🟢 Cloud Connected' : '🟡 Local Fallback';
+    }
 
     function t(key) {
       return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
@@ -831,6 +875,7 @@
       document.querySelectorAll('[data-i18n-ph]').forEach(el => {
         el.placeholder = t(el.getAttribute('data-i18n-ph'));
       });
+      updateSyncBadge();
       renderOrders();
     }
 
@@ -860,7 +905,7 @@
       });
     }
 
-    async function handlePinSubmit(e) {
+    function handlePinSubmit(e) {
       e.preventDefault();
       const input = document.getElementById('pinInput');
       const err = document.getElementById('pinError');
@@ -869,7 +914,7 @@
         input.value = '';
         sessionStorage.setItem(SESSION_AUTH_KEY, '1');
         setAuthUi(true);
-        await refreshOrders();
+        startRealtimeOrders();
       } else {
         err.textContent = t('pin_wrong');
         input.select();
@@ -877,14 +922,31 @@
     }
 
     function lockDashboard() {
+      if (pollTimerId) {
+        clearInterval(pollTimerId);
+        pollTimerId = null;
+      }
       sessionStorage.removeItem(SESSION_AUTH_KEY);
       setAuthUi(false);
     }
 
     async function refreshOrders() {
-      allOrders = await window.NexusOrders.syncFromFirebase();
-      updateStats();
-      renderOrders();
+      if (isFetchingOrders) return;
+      isFetchingOrders = true;
+      try {
+        allOrders = await fetchOrders();
+        updateSyncBadge();
+        updateStats();
+        renderOrders();
+      } finally {
+        isFetchingOrders = false;
+      }
+    }
+
+    function startRealtimeOrders() {
+      refreshOrders();
+      if (pollTimerId) clearInterval(pollTimerId);
+      pollTimerId = setInterval(refreshOrders, 5000);
     }
 
     function updateStats() {
@@ -991,7 +1053,8 @@
 
     async function changeOrderStatus(orderId, newStatus, selectEl) {
       if (selectEl) selectEl.setAttribute('data-status', newStatus);
-      await window.NexusOrders.updateOrderStatus(orderId, newStatus);
+      await updateOrderStatus(orderId, newStatus);
+      updateSyncBadge();
       const target = allOrders.find(o => o.orderId === orderId);
       if (target) target.status = newStatus;
       updateStats();
@@ -999,7 +1062,8 @@
 
     async function removeOrder(orderId) {
       if (!confirm(t('confirm_delete'))) return;
-      allOrders = await window.NexusOrders.deleteOrder(orderId);
+      allOrders = await deleteOrder(orderId);
+      updateSyncBadge();
       closeOrderModal();
       updateStats();
       renderOrders();
@@ -1008,7 +1072,8 @@
     async function handleClearAll() {
       if (!allOrders.length) return;
       if (!confirm(t('confirm_clear'))) return;
-      allOrders = await window.NexusOrders.clearAllOrders();
+      allOrders = await window.NexusFirebaseOrders.clearAllOrders();
+      updateSyncBadge();
       updateStats();
       renderOrders();
     }
@@ -1123,12 +1188,13 @@
       if (e.key === 'Escape') closeOrderModal();
     });
 
-    (async function init() {
+    (function init() {
       setLang('ar');
+      updateSyncBadge();
       const isAuthed = sessionStorage.getItem(SESSION_AUTH_KEY) === '1';
       setAuthUi(isAuthed);
       if (isAuthed) {
-        await refreshOrders();
+        startRealtimeOrders();
       }
     })();
   </script>
