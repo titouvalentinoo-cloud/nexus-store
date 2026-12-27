@@ -338,10 +338,10 @@
         width: 100% !important;
         height: 100% !important;
         object-fit: cover !important;
-        object-position: 78% 20% !important;
+        object-position: center center !important;
       }
       html[dir="rtl"] .hero-bg-img {
-        object-position: 78% 20% !important;
+        object-position: center center !important;
         transform: scaleX(-1) !important;
       }
       .hero-fade-overlay,
@@ -5222,19 +5222,9 @@
           }
 
           if (window.innerWidth <= 768) {
-            // Mobile-only 60fps LERP horizontal image pan (0% -> 64%)
-            const sy = window.scrollY || 0;
-            const targetPan = Math.min(Math.max(sy / (heroHeight * 0.45), 0), 1);
-            if (sy <= 0) {
-              currentPan = 0;
-            } else {
-              const panDiff = targetPan - currentPan;
-              currentPan = Math.abs(panDiff) > 0.0005 ? currentPan + panDiff * 0.14 : targetPan;
-            }
-            if (heroImg && (Math.abs(currentPan - lastPanApplied) > 0.0005 || lastPanApplied === -1)) {
-              lastPanApplied = currentPan;
-              const posX = currentPan >= 0.999 ? 64 : currentPan * 64;
-              heroImg.style.setProperty("object-position", `${posX.toFixed(2)}% 15%`, "important");
+            if (heroImg && heroImg.style.objectPosition) {
+              heroImg.style.removeProperty("object-position");
+              lastPanApplied = -1;
             }
             heroContent.style.transform = "none";
             heroContent.style.opacity = "1";

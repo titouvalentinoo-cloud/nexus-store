@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS — Custom Store Builder</title>
+  <meta name="description" content="Design your custom NEXUS online store + Android app tailored to your brand." />
+  <link rel="icon" type="image/png" href="./assets/nexus-logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-page: #050814;
+      --glass-bg: rgba(8, 15, 32, 0.72);
+      --glass-bg-strong: rgba(10, 18, 38, 0.90);
+      --glass-border: rgba(56, 189, 248, 0.24);
+      --glass-border-hover: rgba(56, 189, 248, 0.62);
+      --glass-shadow: 0 18px 42px rgba(0, 0, 0, 0.52);
+      --cyan: #38BDF8;
+      --cyan-deep: #0284C7;
+      --emerald: #34D399;
+      --text-primary: #FFFFFF;
+      --text-secondary: rgba(255, 255, 255, 0.78);
+      --text-muted: rgba(255, 255, 255, 0.54);
+      --input-bg: rgba(3, 7, 18, 0.78);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --font-en: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+      --font-ar: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-en);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    html[dir="rtl"] body {
+      font-family: var(--font-ar);
+    }
+
+    .cosmic-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(56, 189, 248, 0.16), transparent 45%),
+        radial-gradient(circle at 82% 75%, rgba(168, 85, 247, 0.14), transparent 48%),
+        radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.08), transparent 60%);
+    }
+
+    .cosmic-backdrop::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url('./assets/cosmic-bg.jpeg') center / cover no-repeat;
+      opacity: 0.24;
+      filter: contrast(1.08) saturate(1.12);
+    }
+
+    .page-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 18px 56px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .btn-glass {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: all 0.2s ease;
+    }
+
+    .btn-glass:hover {
+      border-color: var(--glass-border-hover);
+      background: rgba(56, 189, 248, 0.14);
+      transform: translateY(-1px);
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.68);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(2, 132, 199, 0.45));
+      color: #FFFFFF;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.28);
+    }
+
+    .builder-header {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .kicker {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #7DD3FC;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.34);
+      margin-bottom: 10px;
+    }
+
+    .builder-title {
+      margin: 0 0 8px;
+      font-size: clamp(1.65rem, 3.6vw, 2.35rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, #FFFFFF 0%, #BAE6FD 55%, #38BDF8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .builder-subtitle {
+      margin: 0 auto;
+      max-width: 58ch;
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      line-height: 1.55;
+    }
+
+    .glass-panel {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--glass-shadow);
+      backdrop-filter: blur(20px) saturate(150%);
+      -webkit-backdrop-filter: blur(20px) saturate(150%);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #E2E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .field-hint {
+      font-size: 0.74rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .glass-input,
+    .glass-select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--input-bg);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .glass-input:focus,
+    .glass-select:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+    }
+
+    .upload-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--input-bg);
+      border: 1.5px dashed rgba(56, 189, 248, 0.38);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .upload-box:hover {
+      border-color: var(--cyan);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .upload-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .upload-preview {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.05);
+      display: none;
+      flex-shrink: 0;
+    }
+
+    .upload-preview.visible {
+      display: block;
+    }
+
+    .upload-filename {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .colors-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .color-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--input-bg);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .color-card-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .color-card-name {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .color-card-hex {
+      font-size: 0.86rem;
+      font-weight: 700;
+      font-family: monospace;
+      color: var(--text-primary);
+    }
+
+    .color-picker-input {
+      width: 42px;
+      height: 36px;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 8px;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .chips-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .variant-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.18s ease;
+    }
+
+    .variant-chip:hover {
+      border-color: rgba(56, 189, 248, 0.55);
+      color: #FFFFFF;
+    }
+
+    .variant-chip.active {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: var(--cyan);
+      color: #E0F2FE;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.22);
+    }
+
+    .submit-row {
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-command {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 28px;
+      border-radius: 999px;
+      border: 1px solid rgba(16, 185, 129, 0.7);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.28) 0%, rgba(5, 150, 105, 0.45) 100%);
+      color: #ECFDF5;
+      font-size: 0.96rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 26px rgba(16, 185, 129, 0.25);
+      transition: all 0.22s ease;
+    }
+
+    .btn-command:hover {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.42) 0%, rgba(5, 150, 105, 0.62) 100%);
+      box-shadow: 0 0 28px rgba(16, 185, 129, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .summary-card {
+      margin-top: 22px;
+      display: none;
+      padding: 20px;
+      border-radius: var(--radius-md);
+      background: rgba(6, 78, 59, 0.22);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+    }
+
+    .summary-card.open {
+      display: block;
+    }
+
+    .summary-title {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #6EE7B7;
+    }
+
+    .summary-pre {
+      margin: 0 0 14px;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(3, 7, 18, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #E2E8F0;
+      font-size: 0.85rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      font-family: inherit;
+    }
+
+    .summary-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 720px) {
+      .glass-panel {
+        padding: 18px 16px;
+      }
+      .form-grid,
+      .colors-row {
+        grid-template-columns: 1fr;
+      }
+      .btn-command {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="cosmic-backdrop" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <div class="top-bar">
+      <a href="./index.html?view=preview" class="btn-glass" id="backTemplatesLink" data-i18n="back_templates">← Back to Templates</a>
+      <div class="lang-switcher" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" data-lang="en" onclick="setLang('en')">EN</button>
+        <button type="button" class="lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
+        <button type="button" class="lang-btn" data-lang="ar" onclick="setLang('ar')">AR</button>
+      </div>
+    </div>
+
+    <header class="builder-header">
+      <span class="kicker" data-i18n="kicker">NEXUS STUDIO • CUSTOM STORE BUILDER</span>
+      <h1 class="builder-title" data-i18n="title">Build Your Custom Store</h1>
+      <p class="builder-subtitle" data-i18n="subtitle">
+        Share your brand identity, colors, reference inspiration, and product variants. We will craft your custom web store + Android app in 48 hours.
+      </p>
+    </header>
+
+    <main class="glass-panel">
+      <form id="customStoreForm" onsubmit="handleCommandSubmit(event)">
+        <div class="form-grid">
+          <!-- 1. Store Name -->
+          <div class="form-field full">
+            <label class="field-label" for="storeNameInput">
+              <span data-i18n="lbl_store_name">1. Store Name</span>
+            </label>
+            <input type="text" id="storeNameInput" class="glass-input" required data-i18n-ph="ph_store_name" placeholder="e.g. Maison Lumière, Aura Tech..." />
+          </div>
+
+          <!-- 2. Upload Logo -->
+          <div class="form-field">
+            <span class="field-label" data-i18n="lbl_logo">2. Upload Logo</span>
+            <label class="upload-box" for="logoInput">
+              <div class="upload-meta">
+                <img id="logoPreview" class="upload-preview" alt="Logo preview" />
+                <span id="logoFileName" class="upload-filename" data-i18n="choose_logo">Choose logo image (PNG, JPG, SVG)...</span>
+              </div>
+              <span class="btn-glass" style="padding: 6px 12px; font-size: 0.78rem; pointer-events: none;" data-i18n="btn_browse">Browse</span>
+              <input type="file" id="logoInput" accept="image/*" style="display: none;" onchange="previewImageFile(this, 'logoPreview', 'logoFileName', 'logo')" />
+            </label>
+          </div>
+
+          <!-- 4. Upload Similar Template / Reference -->
+          <div class="form-field">
+            <span class="field-label">
+              <span data-i18n="lbl_reference">4. Upload Similar Template / Reference</span>
+            </span>
+            <label class="upload-box" for="refInput">
+              <div class="upload-meta">
+                <img id="refPreview" class="upload-preview" alt="Reference preview" />
+                <span id="refFileName" class="upload-filename" data-i18n="choose_ref">Upload inspiration screenshot or design...</span>
+              </div>
+              <span class="btn-glass" style="padding: 6px 12px; font-size: 0.78rem; pointer-events: none;" data-i18n="btn_browse">Browse</span>
+              <input type="file" id="refInput" accept="image/*,.pdf" style="display: none;" onchange="previewImageFile(this, 'refPreview', 'refFileName', 'ref')" />
+            </label>
+          </div>
+
+          <!-- 3. Brand Colors -->
+          <div class="form-field full">
+            <span class="field-label" data-i18n="lbl_colors">3. Brand Colors</span>
+            <div class="colors-row">
+              <label class="color-card" for="primaryColorInput">
+                <div class="color-card-left">
+                  <span class="color-card-name" data-i18n="lbl_primary_color">Primary Color</span>
+                  <span class="color-card-hex" id="primaryHex">#0F172A</span>
+                </div>
+                <input type="color" id="primaryColorInput" class="color-picker-input" value="#0F172A" oninput="document.getElementById('primaryHex').textContent = this.value.toUpperCase()" />
+              </label>
+
+              <label class="color-card" for="accentColorInput">
+                <div class="color-card-left">
+                  <span class="color-card-name" data-i18n="lbl_accent_color">Accent Color</span>
+                  <span class="color-card-hex" id="accentHex">#38BDF8</span>
+                </div>
+                <input type="color" id="accentColorInput" class="color-picker-input" value="#38BDF8" oninput="document.getElementById('accentHex').textContent = this.value.toUpperCase()" />
+              </label>
+            </div>
+          </div>
+
+          <!-- 5. Type of Product -->
+          <div class="form-field">
+            <label class="field-label" for="productTypeSelect" data-i18n="lbl_product_type">5. Type of Product</label>
+            <select id="productTypeSelect" class="glass-select" onchange="toggleOtherProductType()">
+              <option value="Fashion" data-i18n="opt_fashion">Fashion</option>
+              <option value="Perfumes" data-i18n="opt_perfumes">Perfumes</option>
+              <option value="Beauty" data-i18n="opt_beauty">Beauty</option>
+              <option value="Electronics" data-i18n="opt_electronics">Electronics</option>
+              <option value="Food" data-i18n="opt_food">Food</option>
+              <option value="Home Décor" data-i18n="opt_home">Home Décor</option>
+              <option value="Other" data-i18n="opt_other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-field" id="otherProductTypeWrap" style="display: none;">
+            <label class="field-label" for="otherProductTypeInput" data-i18n="lbl_other_type">Specify Product Type</label>
+            <input type="text" id="otherProductTypeInput" class="glass-input" data-i18n-ph="ph_other_type" placeholder="Describe your product category..." />
+          </div>
+
+          <!-- 6. Product Preferences / Variants -->
+          <div class="form-field full">
+            <span class="field-label">
+              <span data-i18n="lbl_variants">6. Product Preferences / Variants</span>
+              <span class="field-hint" data-i18n="hint_variants">Select all that apply</span>
+            </span>
+            <div class="chips-grid" id="variantChips">
+              <button type="button" class="variant-chip active" data-variant="Colors" onclick="toggleVariantChip(this)" data-i18n="var_colors">Colors</button>
+              <button type="button" class="variant-chip active" data-variant="Size" onclick="toggleVariantChip(this)" data-i18n="var_size">Size</button>
+              <button type="button" class="variant-chip" data-variant="Weight" onclick="toggleVariantChip(this)" data-i18n="var_weight">Weight</button>
+              <button type="button" class="variant-chip" data-variant="Volume/ml" onclick="toggleVariantChip(this)" data-i18n="var_volume">Volume / ml</button>
+              <button type="button" class="variant-chip" data-variant="Flavor" onclick="toggleVariantChip(this)" data-i18n="var_flavor">Flavor</button>
+              <button type="button" class="variant-chip" data-variant="Material" onclick="toggleVariantChip(this)" data-i18n="var_material">Material</button>
+            </div>
+            <input type="text" id="customVariantInput" class="glass-input" style="margin-top: 6px;" data-i18n-ph="ph_custom_variant" placeholder="Optional custom variants (e.g. RAM/Storage, Scent Notes, Packaging...)" />
+          </div>
+
+          <!-- 7. Contact Info -->
+          <div class="form-field">
+            <label class="field-label" for="contactNameInput">
+              <span data-i18n="lbl_contact_name">7. Contact Name</span>
+              <span class="field-hint" data-i18n="optional_tag">Optional</span>
+            </label>
+            <input type="text" id="contactNameInput" class="glass-input" data-i18n-ph="ph_contact_name" placeholder="Your full name" />
+          </div>
+
+          <div class="form-field">
+            <label class="field-label" for="contactPhoneInput">
+              <span data-i18n="lbl_contact_phone">WhatsApp / Phone Number</span>
+              <span class="field-hint" data-i18n="optional_tag">Optional</span>
+            </label>
+            <input type="tel" id="contactPhoneInput" class="glass-input" data-i18n-ph="ph_contact_phone" placeholder="+213 550 00 00 00" />
+          </div>
+        </div>
+
+        <div class="submit-row">
+          <button type="submit" class="btn-command" data-i18n="btn_command">Command your store</button>
+        </div>
+      </form>
+
+      <div id="orderSummaryCard" class="summary-card" aria-live="polite">
+        <h2 class="summary-title" data-i18n="summary_title">✓ Custom Store Order Prepared</h2>
+        <pre id="orderSummaryText" class="summary-pre"></pre>
+        <div class="summary-actions">
+          <button type="button" class="btn-glass" id="copySummaryBtn" onclick="copySummary()" data-i18n="btn_copy">Copy Summary</button>
+          <a href="#" target="_blank" rel="noopener" id="whatsappOrderLink" class="btn-command" style="padding: 9px 18px; font-size: 0.86rem; text-decoration: none;" data-i18n="btn_send_wa">Send via WhatsApp ↗</a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const I18N = {
+      en: {
+        back_templates: '← Back to Templates',
+        kicker: 'NEXUS STUDIO • CUSTOM STORE BUILDER',
+        title: 'Build Your Custom Store',
+        subtitle: 'Share your brand identity, colors, reference inspiration, and product variants. We will craft your custom web store + Android app in 48 hours.',
+        lbl_store_name: '1. Store Name',
+        ph_store_name: 'e.g. Maison Lumière, Aura Tech...',
+        lbl_logo: '2. Upload Logo',
+        choose_logo: 'Choose logo image (PNG, JPG, SVG)...',
+        lbl_reference: '4. Upload Similar Template / Reference',
+        choose_ref: 'Upload inspiration screenshot or design...',
+        btn_browse: 'Browse',
+        lbl_colors: '3. Brand Colors',
+        lbl_primary_color: 'Primary Color',
+        lbl_accent_color: 'Accent Color',
+        lbl_product_type: '5. Type of Product',
+        opt_fashion: 'Fashion',
+        opt_perfumes: 'Perfumes',
+        opt_beauty: 'Beauty',
+        opt_electronics: 'Electronics',
+        opt_food: 'Food',
+        opt_home: 'Home Décor',
+        opt_other: 'Other',
+        lbl_other_type: 'Specify Product Type',
+        ph_other_type: 'Describe your product category...',
+        lbl_variants: '6. Product Preferences / Variants',
+        hint_variants: 'Select all that apply',
+        var_colors: 'Colors',
+        var_size: 'Size',
+        var_weight: 'Weight',
+        var_volume: 'Volume / ml',
+        var_flavor: 'Flavor',
+        var_material: 'Material',
+        ph_custom_variant: 'Optional custom variants (e.g. RAM/Storage, Scent Notes, Packaging...)',
+        lbl_contact_name: '7. Contact Name',
+        ph_contact_name: 'Your full name',
+        lbl_contact_phone: 'WhatsApp / Phone Number',
+        ph_contact_phone: '+213 550 00 00 00',
+        optional_tag: 'Optional',
+        btn_command: 'Command your store',
+        summary_title: '✓ Custom Store Order Prepared',
+        btn_copy: 'Copy Summary',
+        btn_copied: 'Copied ✓',
+        btn_send_wa: 'Send via WhatsApp ↗'
+      },
+      fr: {
+        back_templates: '← Retour aux Modèles',
+        kicker: 'NEXUS STUDIO • CRÉATION SUR MESURE',
+        title: 'Créez Votre Boutique Sur Mesure',
+        subtitle: 'Partagez votre identité de marque, vos couleurs, votre référence et vos variantes produits. Nous livrons votre boutique + application Android en 48h.',
+        lbl_store_name: '1. Nom de la Boutique',
+        ph_store_name: 'ex. Maison Lumière, Aura Tech...',
+        lbl_logo: '2. Importer le Logo',
+        choose_logo: 'Choisir un logo (PNG, JPG, SVG)...',
+        lbl_reference: '4. Importer un Modèle Similaire / Référence',
+        choose_ref: 'Importer une capture d’inspiration...',
+        btn_browse: 'Parcourir',
+        lbl_colors: '3. Couleurs de la Marque',
+        lbl_primary_color: 'Couleur Principale',
+        lbl_accent_color: 'Couleur d’Accent',
+        lbl_product_type: '5. Type de Produit',
+        opt_fashion: 'Mode & Vêtements',
+        opt_perfumes: 'Parfums',
+        opt_beauty: 'Beauté & Cosmétiques',
+        opt_electronics: 'Électronique',
+        opt_food: 'Alimentation',
+        opt_home: 'Décoration Maison',
+        opt_other: 'Autre',
+        lbl_other_type: 'Préciser le Type de Produit',
+        ph_other_type: 'Décrivez votre catégorie de produits...',
+        lbl_variants: '6. Préférences / Variantes Produits',
+        hint_variants: 'Sélectionnez tout ce qui s’applique',
+        var_colors: 'Couleurs',
+        var_size: 'Taille',
+        var_weight: 'Poids',
+        var_volume: 'Volume / ml',
+        var_flavor: 'Saveur',
+        var_material: 'Matière',
+        ph_custom_variant: 'Variantes personnalisées (ex. RAM/Stockage, Notes olfactives...)',
+        lbl_contact_name: '7. Nom du Contact',
+        ph_contact_name: 'Votre nom complet',
+        lbl_contact_phone: 'Numéro WhatsApp / Téléphone',
+        ph_contact_phone: '+213 550 00 00 00',
+        optional_tag: 'Optionnel',
+        btn_command: 'Command your store',
+        summary_title: '✓ Commande Sur Mesure Prête',
+        btn_copy: 'Copier le Résumé',
+        btn_copied: 'Copié ✓',
+        btn_send_wa: 'Envoyer via WhatsApp ↗'
+      },
+      ar: {
+        back_templates: '← العودة للقوالب',
+        kicker: 'ستوديو NEXUS • تصميم متجر مخصص',
+        title: 'صمّم متجرك الإلكتروني المخصص',
+        subtitle: 'شاركنا اسم متجرك، الشعار، الألوان، التصميم المرجعي وخيارات المنتجات وسنقوم بتجهيز متجرك + تطبيق الأندرويد خلال 48 ساعة.',
+        lbl_store_name: '1. اسم المتجر',
+        ph_store_name: 'مثال: دار النور، أورا تك...',
+        lbl_logo: '2. رفع الشعار (Logo)',
+        choose_logo: 'اختر صورة الشعار (PNG, JPG, SVG)...',
+        lbl_reference: '4. رفع قالب مشابه / تصميم مرجعي',
+        choose_ref: 'ارفع صورة للإلهام أو المرجع...',
+        btn_browse: 'اختيار ملف',
+        lbl_colors: '3. ألوان العلامة التجارية',
+        lbl_primary_color: 'اللون الأساسي',
+        lbl_accent_color: 'اللون الثانوي',
+        lbl_product_type: '5. نوع المنتجات',
+        opt_fashion: 'أزياء وملابس',
+        opt_perfumes: 'عطور',
+        opt_beauty: 'تجميل وعناية',
+        opt_electronics: 'إلكترونيات',
+        opt_food: 'مأكولات ومشروبات',
+        opt_home: 'ديكور منزلي',
+        opt_other: 'أخرى',
+        lbl_other_type: 'حدد نوع المنتج',
+        ph_other_type: 'اكتب تصنيف منتجاتك...',
+        lbl_variants: '6. خيارات ومتغيرات المنتجات',
+        hint_variants: 'اختر كل ما يناسب متجرك',
+        var_colors: 'الألوان',
+        var_size: 'المقاس',
+        var_weight: 'الوزن',
+        var_volume: 'الحجم / مل',
+        var_flavor: 'النكهة',
+        var_material: 'الخامة',
+        ph_custom_variant: 'متغيرات إضافية (مثال: السعة، التغليف، النوتات...)',
+        lbl_contact_name: '7. الاسم',
+        ph_contact_name: 'الاسم الكامل',
+        lbl_contact_phone: 'رقم الواتساب / الهاتف',
+        ph_contact_phone: '+213 550 00 00 00',
+        optional_tag: 'اختياري',
+        btn_command: 'اطلب متجرك المخصص',
+        summary_title: '✓ تم تجهيز طلب المتجر المخصص',
+        btn_copy: 'نسخ الملخص',
+        btn_copied: 'تم النسخ ✓',
+        btn_send_wa: 'إرسال عبر واتساب ↗'
+      }
+    };
+
+    let currentLang = 'en';
+    const uploadedFiles = { logo: '', ref: '' };
+
+    function setLang(lang) {
+      if (!I18N[lang]) return;
+      currentLang = lang;
+      const dict = I18N[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+      });
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+        const key = el.getAttribute('data-i18n-ph');
+        if (dict[key]) el.placeholder = dict[key];
+      });
+    }
+
+    function previewImageFile(input, previewId, fileNameId, key) {
+      const file = input.files && input.files[0];
+      const preview = document.getElementById(previewId);
+      const label = document.getElementById(fileNameId);
+      if (!file) {
+        uploadedFiles[key] = '';
+        preview.classList.remove('visible');
+        return;
+      }
+      uploadedFiles[key] = file.name;
+      label.textContent = file.name;
+
+      if (file.type && file.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          preview.src = ev.target.result;
+          preview.classList.add('visible');
+        };
+        reader.readAsDataURL(file);
+      } else {
+        preview.classList.remove('visible');
+      }
+    }
+
+    function toggleOtherProductType() {
+      const sel = document.getElementById('productTypeSelect').value;
+      const wrap = document.getElementById('otherProductTypeWrap');
+      wrap.style.display = sel === 'Other' ? 'flex' : 'none';
+    }
+
+    function toggleVariantChip(btn) {
+      btn.classList.toggle('active');
+    }
+
+    function handleCommandSubmit(e) {
+      e.preventDefault();
+      const storeName = document.getElementById('storeNameInput').value.trim();
+      const primaryColor = document.getElementById('primaryColorInput').value.toUpperCase();
+      const accentColor = document.getElementById('accentColorInput').value.toUpperCase();
+      const productTypeVal = document.getElementById('productTypeSelect').value;
+      const otherType = document.getElementById('otherProductTypeInput').value.trim();
+      const productType = productTypeVal === 'Other' && otherType ? `Other (${otherType})` : productTypeVal;
+
+      const variants = Array.from(document.querySelectorAll('#variantChips .variant-chip.active'))
+        .map(el => el.getAttribute('data-variant'));
+      const customVariant = document.getElementById('customVariantInput').value.trim();
+      if (customVariant) variants.push(customVariant);
+
+      const contactName = document.getElementById('contactNameInput').value.trim();
+      const contactPhone = document.getElementById('contactPhoneInput').value.trim();
+
+      const summary = [
+        'NEXUS Custom Store Order',
+        `• Store Name: ${storeName}`,
+        `• Brand Colors: Primary ${primaryColor} | Accent ${accentColor}`,
+        `• Logo: ${uploadedFiles.logo || 'Will be shared later'}`,
+        `• Reference Template: ${uploadedFiles.ref || 'None attached'}`,
+        `• Product Type: ${productType}`,
+        `• Product Variants: ${variants.length ? variants.join(', ') : 'Standard'}`,
+        `• Contact Name: ${contactName || 'Not provided'}`,
+        `• WhatsApp / Phone: ${contactPhone || 'Not provided'}`
+      ].join('\n');
+
+      try {
+        localStorage.setItem('nexus_custom_build_last_order', JSON.stringify({
+          storeName,
+          primaryColor,
+          accentColor,
+          logo: uploadedFiles.logo,
+          reference: uploadedFiles.ref,
+          productType,
+          variants,
+          contactName,
+          contactPhone,
+          submittedAt: new Date().toISOString()
+        }));
+      } catch (_) {}
+
+      document.getElementById('orderSummaryText').textContent = summary;
+      document.getElementById('whatsappOrderLink').href = 'https://wa.me/?text=' + encodeURIComponent(summary);
+      const card = document.getElementById('orderSummaryCard');
+      card.classList.add('open');
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function copySummary() {
+      const text = document.getElementById('orderSummaryText').textContent;
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('copySummaryBtn');
+        btn.textContent = I18N[currentLang].btn_copied;
+        setTimeout(() => {
+          btn.textContent = I18N[currentLang].btn_copy;
+        }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>

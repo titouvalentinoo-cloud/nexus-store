@@ -196,17 +196,34 @@
     }
     @media (max-width: 768px) {
       .hero-section {
-        min-height: 360px;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        min-height: unset;
         height: auto;
       }
+      .hero-media {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        height: 250px;
+      }
+      .hero-bg-img {
+        object-fit: cover;
+        object-position: center right;
+      }
+      html[dir="rtl"] .hero-bg-img {
+        object-position: center left;
+      }
       .hero-content {
-        padding: 32px 24px;
+        padding: 20px 20px 26px;
+        max-width: 100%;
       }
       .hero-fade-overlay {
-        background: linear-gradient(to top, #0D0C0F 15%, rgba(13, 12, 15, 0.78) 60%, rgba(13, 12, 15, 0.35) 100%);
+        background: linear-gradient(to top, rgba(13, 12, 15, 0.72) 0%, rgba(13, 12, 15, 0.16) 45%, rgba(13, 12, 15, 0) 100%);
       }
       html[dir="rtl"] .hero-fade-overlay {
-        background: linear-gradient(to top, #0D0C0F 15%, rgba(13, 12, 15, 0.78) 60%, rgba(13, 12, 15, 0.35) 100%);
+        background: linear-gradient(to top, rgba(13, 12, 15, 0.72) 0%, rgba(13, 12, 15, 0.16) 45%, rgba(13, 12, 15, 0) 100%);
       }
     }
 
@@ -4316,19 +4333,9 @@
           }
 
           if (window.innerWidth <= 768) {
-            // Mobile-only 60fps LERP horizontal image pan (0% -> 64%)
-            const sy = window.scrollY || 0;
-            const targetPan = Math.min(Math.max(sy / (heroHeight * 0.45), 0), 1);
-            if (sy <= 0) {
-              currentPan = 0;
-            } else {
-              const panDiff = targetPan - currentPan;
-              currentPan = Math.abs(panDiff) > 0.0005 ? currentPan + panDiff * 0.14 : targetPan;
-            }
-            if (heroImg && (Math.abs(currentPan - lastPanApplied) > 0.0005 || lastPanApplied === -1)) {
-              lastPanApplied = currentPan;
-              const posX = currentPan >= 0.999 ? 64 : currentPan * 64;
-              heroImg.style.setProperty("object-position", `${posX.toFixed(2)}% 15%`, "important");
+            if (heroImg && heroImg.style.objectPosition) {
+              heroImg.style.removeProperty("object-position");
+              lastPanApplied = -1;
             }
             heroContent.style.transform = "none";
             heroContent.style.opacity = "1";

@@ -2068,6 +2068,175 @@
       margin-top: 2px;
     }
 
+    /* 8th Card: Custom Build Glassmorphic Canvas & Modal */
+    .custom-build-thumb {
+      background: radial-gradient(circle at 30% 25%, rgba(56, 189, 248, 0.18), transparent 55%),
+                  radial-gradient(circle at 75% 80%, rgba(197, 148, 94, 0.16), transparent 55%),
+                  linear-gradient(135deg, #070D1D 0%, #0F172A 55%, #161028 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+    }
+
+    .custom-build-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 9px;
+      border: 1.5px dashed rgba(125, 211, 252, 0.5);
+      box-shadow: inset 0 0 24px rgba(56, 189, 248, 0.12), 0 0 18px rgba(168, 85, 247, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .hub-card:hover .custom-build-frame {
+      border-color: rgba(125, 211, 252, 0.85);
+      box-shadow: inset 0 0 28px rgba(56, 189, 248, 0.22), 0 0 24px rgba(197, 148, 94, 0.2);
+    }
+
+    .custom-wireframe {
+      position: absolute;
+      inset: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      opacity: 0.28;
+      pointer-events: none;
+    }
+
+    .custom-wire-bar {
+      height: 8px;
+      width: 58%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(125, 211, 252, 0.55), rgba(168, 85, 247, 0.35));
+    }
+
+    .custom-wire-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      flex: 1;
+    }
+
+    .custom-wire-box {
+      border-radius: 6px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .custom-build-icon {
+      position: relative;
+      z-index: 2;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(168, 85, 247, 0.22));
+      border: 1px solid rgba(125, 211, 252, 0.55);
+      color: #E0F2FE;
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.35);
+      transition: transform 0.3s var(--ease-out-expo);
+    }
+
+    .hub-card:hover .custom-build-icon {
+      transform: scale(1.08) rotate(4deg);
+    }
+
+    .custom-modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(3, 7, 18, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.24s ease, visibility 0.24s ease;
+    }
+
+    .custom-modal-overlay.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .custom-modal-card {
+      width: 100%;
+      max-width: 520px;
+      border-radius: 22px;
+      padding: 22px;
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.94), rgba(10, 15, 32, 0.96));
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.65), 0 0 40px rgba(56, 189, 248, 0.12);
+      color: #F8FAFC;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    :root:not([data-theme="dark"]) .custom-modal-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(241, 245, 249, 0.96));
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      color: #0F172A;
+    }
+
+    .custom-type-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .custom-type-pill {
+      padding: 9px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(255, 255, 255, 0.05);
+      color: inherit;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .custom-type-pill.active {
+      border-color: rgba(56, 189, 248, 0.75);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(168, 85, 247, 0.18));
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.22);
+    }
+
+    .custom-modal-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(255, 255, 255, 0.06);
+      color: inherit;
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    :root:not([data-theme="dark"]) .custom-modal-input {
+      background: rgba(15, 23, 42, 0.04);
+      border-color: rgba(15, 23, 42, 0.16);
+    }
+
+    .custom-modal-input:focus {
+      border-color: rgba(56, 189, 248, 0.75);
+    }
+
     .hub-card-soon {
       border-style: dashed;
       opacity: 0.78;
@@ -2102,7 +2271,8 @@
       height: 100vh;
       height: 100dvh;
       z-index: 9998;
-      display: block;
+      display: flex;
+      flex-direction: column;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
@@ -2142,10 +2312,30 @@
     #view-preview.active .hub-card:nth-child(4) { animation-delay: 165ms; }
     #view-preview.active .hub-card:nth-child(5) { animation-delay: 220ms; }
     #view-preview.active .hub-card:nth-child(6) { animation-delay: 275ms; }
+    #view-preview.active .hub-card:nth-child(7) { animation-delay: 330ms; }
+    #view-preview.active .hub-card:nth-child(8) { animation-delay: 385ms; }
+
+    .preview-top-bar {
+      position: relative;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 18px;
+      direction: ltr;
+      background: rgba(5, 8, 20, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+      flex-shrink: 0;
+    }
 
     #fullscreenPreviewIframe {
+      flex: 1;
       width: 100%;
-      height: 100%;
+      height: 0;
+      min-height: 0;
       border: none;
       display: block;
       transform: none;
@@ -2160,14 +2350,40 @@
     }
 
     #exitFullscreenPreviewBtn {
-      position: fixed;
-      top: 16px;
-      left: 20px;
-      right: auto;
-      z-index: 9999;
+      position: static;
       white-space: nowrap;
       flex-shrink: 0;
-      max-width: calc(100vw - 40px);
+    }
+
+    #chooseTemplatePreviewBtn {
+      white-space: nowrap;
+      flex-shrink: 0;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(16, 185, 129, 0.6);
+      color: #6ee7b7;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.16);
+      transition: all 0.22s ease;
+    }
+
+    #chooseTemplatePreviewBtn:hover {
+      background: rgba(16, 185, 129, 0.30);
+      border-color: rgba(52, 211, 153, 0.9);
+      color: #a7f3d0;
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.42);
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 640px) {
+      .preview-top-bar {
+        padding: 8px 12px;
+      }
+      #exitFullscreenPreviewBtn,
+      #chooseTemplatePreviewBtn {
+        font-size: 0.78rem;
+        padding: 7px 12px;
+      }
     }
 
     /* Coming Soon Bilingual Toast */
@@ -2756,7 +2972,7 @@
 
       <div class="hub-wrap">
         <div class="hub-header">
-          <span class="section-kicker" data-i18n="hub_kicker">معاينة حية مجانية • 6 قوالب</span>
+          <span class="section-kicker" data-i18n="hub_kicker">معاينة حية مجانية • 7 قوالب + تصميم مخصص</span>
           <h2 class="section-title" data-i18n="hub_title">اختر قالباً للمعاينة المباشرة</h2>
         </div>
 
@@ -2854,24 +3070,105 @@
           <button type="button" class="hub-card" data-pkg-key="verone-parfum" onclick="openFullscreenPreview('verone-parfum')">
             <div class="glass-glare" aria-hidden="true"></div>
             <div class="hub-card-thumb">
-              <img src="./assets/verone-hero.jpeg" alt="Vérone" loading="eager" />
+              <img src="./assets/verone-hero.jpeg?v=2" alt="Vérone — Haute Parfumerie" loading="eager" style="object-fit: cover;" />
             </div>
             <div class="hub-card-meta">
               <h3 class="hub-card-title" style="display: flex; align-items: center; gap: 6px;">
-                <img src="./assets/verone-logo.png" alt="V" style="width: 18px; height: 18px; object-fit: contain; border-radius: 4px; background: #3B2417; border: 1px solid rgba(248, 244, 239, 0.35); padding: 1px;" />
-                <span>Vérone</span>
+                <img src="./assets/verone-logo.png" alt="V" style="width: 18px; height: 18px; object-fit: contain; border-radius: 4px; background: #2A1A12; border: 1px solid rgba(197, 148, 94, 0.45); padding: 1px;" />
+                <span>Vérone — Haute Parfumerie</span>
               </h3>
-              <span data-i18n="niche_perfume" style="display: inline-block; padding: 2px 10px; border-radius: 999px; background: #3B2417; color: #F8F4EF; border: 1px solid rgba(248, 244, 239, 0.25); font-size: 0.75rem; font-weight: 600; width: fit-content;">Haute Parfumerie &amp; Oud</span>
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px;">
+                <span data-i18n="niche_perfume" style="display: inline-block; padding: 2px 8px; border-radius: 999px; background: #2A1A12; color: #F8F4EE; border: 1px solid rgba(197, 148, 94, 0.35); font-size: 0.7rem; font-weight: 600;">Luxury Fragrance</span>
+                <span style="display: inline-block; padding: 2px 8px; border-radius: 999px; background: rgba(197, 148, 94, 0.16); color: #F8F4EE; border: 1px solid rgba(197, 148, 94, 0.35); font-size: 0.7rem; font-weight: 600;">58-Wilaya COD</span>
+                <span style="display: inline-block; padding: 2px 8px; border-radius: 999px; background: rgba(255, 253, 249, 0.1); color: #FFFDF9; border: 1px solid rgba(255, 253, 249, 0.22); font-size: 0.7rem; font-weight: 600;">FR/AR/EN</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 5px; margin-top: 2px;" aria-label="Color palette: #F8F4EE, #FFFDF9, #2A1A12, #C5945E">
+                <span title="#F8F4EE" style="width: 12px; height: 12px; border-radius: 50%; background: #F8F4EE; border: 1px solid rgba(255,255,255,0.35); display: inline-block;"></span>
+                <span title="#FFFDF9" style="width: 12px; height: 12px; border-radius: 50%; background: #FFFDF9; border: 1px solid rgba(255,255,255,0.35); display: inline-block;"></span>
+                <span title="#2A1A12" style="width: 12px; height: 12px; border-radius: 50%; background: #2A1A12; border: 1px solid rgba(255,255,255,0.35); display: inline-block;"></span>
+                <span title="#C5945E" style="width: 12px; height: 12px; border-radius: 50%; background: #C5945E; border: 1px solid rgba(255,255,255,0.35); display: inline-block;"></span>
+              </div>
               <span class="hub-card-cue" data-i18n="click_live_preview">اضغط للمعاينة المباشرة ↗</span>
+            </div>
+          </button>
+
+          <button type="button" class="hub-card" data-pkg-key="custom-build" onclick="openCustomBuildPage()">
+            <div class="glass-glare" aria-hidden="true"></div>
+            <div class="hub-card-thumb custom-build-thumb">
+              <div class="custom-build-frame">
+                <div class="custom-wireframe" aria-hidden="true">
+                  <div class="custom-wire-bar"></div>
+                  <div class="custom-wire-row">
+                    <div class="custom-wire-box"></div>
+                    <div class="custom-wire-box"></div>
+                    <div class="custom-wire-box"></div>
+                  </div>
+                </div>
+                <div class="custom-build-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div class="hub-card-meta">
+              <h3 class="hub-card-title" style="display: flex; align-items: center; gap: 6px;">
+                <span style="display: inline-block; width: 18px; height: 18px; border-radius: 4px; background: linear-gradient(135deg, #38BDF8, #A855F7, #C5945E); border: 1px solid rgba(255,255,255,0.35); flex-shrink: 0;" aria-hidden="true"></span>
+                <span data-i18n="custom_card_title">تصميم مخصص</span>
+              </h3>
+              <span data-i18n="custom_card_badge" style="display: inline-block; padding: 2px 10px; border-radius: 999px; background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(168, 85, 247, 0.24), rgba(197, 148, 94, 0.22)); color: #E0F2FE; border: 1px solid rgba(125, 211, 252, 0.42); font-size: 0.75rem; font-weight: 600; width: fit-content;">مصمم لهوية علامتك</span>
+              <span class="hub-card-cue" data-i18n="custom_card_cta">ابدأ التخصيص ↗</span>
             </div>
           </button>
         </div>
       </div>
     </section>
 
+    <!-- Nexus Customization / Custom Build Modal -->
+    <div id="customBuildModal" class="custom-modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="customModalTitle" onclick="if(event.target===this) closeCustomBuildModal()">
+      <div class="custom-modal-card">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+          <div>
+            <span class="section-kicker" style="margin-bottom:4px; display:inline-block;" data-i18n="custom_modal_kicker">NEXUS STUDIO • CUSTOM BUILD</span>
+            <h3 id="customModalTitle" style="margin:0; font-size:1.15rem;" data-i18n="custom_modal_title">اطلب متجرك أو تطبيقك المخصص</h3>
+          </div>
+          <button type="button" class="btn btn-glass btn-sm" onclick="closeCustomBuildModal()" aria-label="Close">✕</button>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <label style="font-size:0.8rem; font-weight:600; opacity:0.85;" data-i18n="custom_type_label">نوع المشروع</label>
+          <div class="custom-type-grid" id="customTypeGrid">
+            <button type="button" class="custom-type-pill" data-custom-type="E-Commerce Store" onclick="selectCustomProjectType(this)" data-i18n="custom_type_ecom">متجر إلكتروني</button>
+            <button type="button" class="custom-type-pill" data-custom-type="Mobile App (Android)" onclick="selectCustomProjectType(this)" data-i18n="custom_type_app">تطبيق أندرويد</button>
+            <button type="button" class="custom-type-pill active" data-custom-type="Store + Admin Panel" onclick="selectCustomProjectType(this)" data-i18n="custom_type_both">متجر + لوحة تحكم</button>
+            <button type="button" class="custom-type-pill" data-custom-type="Custom Idea" onclick="selectCustomProjectType(this)" data-i18n="custom_type_idea">فكرة مخصصة</button>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <label for="customStyleInput" style="font-size:0.8rem; font-weight:600; opacity:0.85;" data-i18n="custom_style_label">الألوان أو الأسلوب المفضل (اختياري)</label>
+          <input type="text" id="customStyleInput" class="custom-modal-input" data-i18n-placeholder="custom_style_ph" placeholder="مثال: داكن فاخر، كريمي وإسبريسو، أزرق عصري..." oninput="updateCustomBuildWhatsAppLink()" />
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <input type="text" id="customNameInput" class="custom-modal-input" data-i18n-placeholder="custom_name_ph" placeholder="الاسم / العلامة التجارية" oninput="updateCustomBuildWhatsAppLink()" />
+          <input type="tel" id="customPhoneInput" class="custom-modal-input" data-i18n-placeholder="custom_phone_ph" placeholder="رقم الواتساب / الهاتف" oninput="updateCustomBuildWhatsAppLink()" />
+        </div>
+
+        <div style="display:flex; gap:10px; align-items:center; justify-content:flex-end; flex-wrap:wrap; margin-top:4px;">
+          <button type="button" class="btn btn-glass btn-sm" onclick="copyCustomBuildRequest()" data-i18n="btn_copy">نسخ الرسالة</button>
+          <a href="https://wa.me/" target="_blank" rel="noopener" id="customWhatsappBtn" class="btn btn-primary btn-sm" onclick="submitCustomBuildRequest()" data-i18n="custom_send_btn">إرسال عبر واتساب ↗</a>
+        </div>
+      </div>
+    </div>
+
     <!-- Direct Device-Native Fullscreen Real Preview Overlay -->
     <div id="fullscreenPreviewOverlay" aria-hidden="true">
-      <button type="button" class="btn btn-glass btn-sm" id="exitFullscreenPreviewBtn" onclick="closeFullscreenPreview()" data-i18n="btn_exit_preview">← العودة للقوالب</button>
+      <div class="preview-top-bar">
+        <button type="button" class="btn btn-glass btn-sm" id="exitFullscreenPreviewBtn" onclick="closeFullscreenPreview()" data-i18n="btn_exit_preview">← العودة للقوالب</button>
+        <button type="button" class="btn btn-sm" id="chooseTemplatePreviewBtn" onclick="chooseCurrentPreviewTemplate()" data-i18n="btn_choose_template">اختيار القالب</button>
+      </div>
       <iframe id="fullscreenPreviewIframe" src="about:blank" title="Real Storefront Preview"></iframe>
     </div>
     <div id="hubToast" role="status" aria-live="polite"></div>
@@ -3023,10 +3320,12 @@
             <button type="button" class="apps-phone-pill" data-admin-pkg="techpulse" onclick="switchAdminShowcaseStore('techpulse')">TechPulse Store</button>
             <button type="button" class="apps-phone-pill" data-admin-pkg="bistro" onclick="switchAdminShowcaseStore('bistro')">Bistro Express</button>
             <button type="button" class="apps-phone-pill" data-admin-pkg="vespera-lab" onclick="switchAdminShowcaseStore('vespera-lab')">Vespera Lab</button>
+            <button type="button" class="apps-phone-pill" data-admin-pkg="verone-parfum" onclick="switchAdminShowcaseStore('verone-parfum')">Vérone</button>
           </div>
 
           <div class="admin-frame">
             <img id="adminShowcaseImg" src="./assets/thumbnails/admin-black-code.jpg" alt="Black Code Admin Panel" />
+            <iframe id="adminShowcaseIframe" src="about:blank" title="Vérone Admin Panel" style="display:none; width:100%; height:100%; border:0; border-radius:12px; background:#F8F4EE;"></iframe>
           </div>
         </div>
       </div>
@@ -3170,6 +3469,9 @@
             <button type="button" class="template-option" data-tpl="Bistro Express" onclick="selectTemplate(this)">
               <strong>Bistro Express</strong>
             </button>
+            <button type="button" class="template-option" data-tpl="Sora Rubi" onclick="selectTemplate(this)">
+              <strong>Sora Rubi</strong>
+            </button>
             <button type="button" class="template-option" data-tpl="Vespera Lab" onclick="selectTemplate(this)">
               <strong>Vespera Lab</strong>
             </button>
@@ -3254,9 +3556,9 @@
       },
       'verone-parfum': {
         id: 'verone-parfum',
-        name: 'Vérone',
+        name: 'Vérone — Haute Parfumerie',
         category: 'Haute Parfumerie & Oud',
-        palette: ['Espresso & Ivoire', '#3B2417', '#F8F4EF'],
+        palette: ['Ivoire & Espresso', '#F8F4EE', '#FFFDF9', '#2A1A12', '#C5945E'],
         tagline: "L'art du sillage, éternel & rare.",
         description: "Boutique de haute parfumerie artisanale (Extraits de Parfum, Oud, Ambre, Rose & Coffrets) au design chaleureux et sophistiqué. Filtres olfactifs, gestion des contenances, support FR/EN/AR (RTL) et panneau d'administration synchronisé.",
         features: [
@@ -3266,10 +3568,10 @@
           'Intégration Yalidine (58 Wilayas) + Livraison Stop-Desk ou Domicile',
           'Prêt pour le multilingue FR / EN / AR avec interface RTL automatique'
         ],
-        image: './assets/verone-hero.jpeg',
+        image: './assets/verone-hero.jpeg?v=2',
         logo: './assets/verone-logo.png',
-        previewUrl: './assets/previews/verone-parfum/index.html',
-        template: './assets/previews/verone-parfum/index.html'
+        previewUrl: './assets/previews/verone-parfum/app1-storefront/index.html',
+        template: './assets/previews/verone-parfum/app1-storefront/index.html'
       }
     };
 
@@ -3298,9 +3600,25 @@
         btn_back_home: '← الرئيسية',
         btn_real_preview: 'معاينة حقيقية',
         btn_exit_preview: '← العودة للقوالب',
-        hub_kicker: 'معاينة حية مجانية • 6 قوالب',
+        btn_choose_template: 'اختيار القالب',
+        hub_kicker: 'معاينة حية مجانية • 7 قوالب + تصميم مخصص',
         hub_title: 'اختر قالباً للمعاينة المباشرة',
         click_live_preview: 'اضغط للمعاينة المباشرة ↗',
+        custom_card_title: 'تصميم مخصص',
+        custom_card_badge: 'مصمم لهوية علامتك',
+        custom_card_cta: 'ابدأ التخصيص ↗',
+        custom_modal_kicker: 'ستوديو NEXUS • تصميم مخصص',
+        custom_modal_title: 'اطلب متجرك أو تطبيقك المخصص',
+        custom_type_label: 'نوع المشروع',
+        custom_type_ecom: 'متجر إلكتروني',
+        custom_type_app: 'تطبيق أندرويد',
+        custom_type_both: 'متجر + لوحة تحكم',
+        custom_type_idea: 'فكرة مخصصة',
+        custom_style_label: 'الألوان أو الأسلوب المفضل (اختياري)',
+        custom_style_ph: 'مثال: داكن فاخر، كريمي وإسبريسو، أزرق عصري...',
+        custom_name_ph: 'الاسم / العلامة التجارية',
+        custom_phone_ph: 'رقم الواتساب / الهاتف',
+        custom_send_btn: 'إرسال عبر واتساب ↗',
         coming_soon_title: 'قالب قريباً',
         coming_soon_desc: 'قالب جديد قيد التجهيز',
         coming_soon_toast: 'هذا القالب قيد التجهيز وسيُضاف قريباً',
@@ -3383,9 +3701,25 @@
         btn_back_home: '← Back',
         btn_real_preview: 'Real Preview',
         btn_exit_preview: '← Back to Templates',
-        hub_kicker: 'Free Live Preview • 6 Templates',
+        btn_choose_template: 'Choose',
+        hub_kicker: 'Free Live Preview • 7 Templates + Custom',
         hub_title: 'Choose a Template for Live Preview',
         click_live_preview: 'Click for Live Preview ↗',
+        custom_card_title: 'Custom Build',
+        custom_card_badge: 'Tailored to Your Brand',
+        custom_card_cta: 'Start Customization ↗',
+        custom_modal_kicker: 'NEXUS STUDIO • CUSTOM BUILD',
+        custom_modal_title: 'Request Your Custom Store or App',
+        custom_type_label: 'Project Type',
+        custom_type_ecom: 'E-Commerce Store',
+        custom_type_app: 'Mobile App (Android)',
+        custom_type_both: 'Store + Admin Panel',
+        custom_type_idea: 'Custom Idea',
+        custom_style_label: 'Preferred Style / Colors (Optional)',
+        custom_style_ph: 'e.g. Dark Luxury, Cream & Espresso, Cyan Glass...',
+        custom_name_ph: 'Your Name / Brand',
+        custom_phone_ph: 'WhatsApp / Phone Number',
+        custom_send_btn: 'Send via WhatsApp ↗',
         coming_soon_title: 'Coming Soon',
         coming_soon_desc: 'New Template in Progress',
         coming_soon_toast: 'This template is coming soon',
@@ -3911,6 +4245,26 @@
       document.body.classList.add('real-preview-active');
     }
 
+    const PREVIEW_TO_TEMPLATE_MAP = {
+      'black-code': 'Black Code Store',
+      'veloura': 'Veloura',
+      'techpulse': 'TechPulse',
+      'bistro': 'Bistro Express',
+      'sora-rubi': 'Sora Rubi',
+      'vespera-lab': 'Vespera Lab',
+      'verone-parfum': 'Vérone'
+    };
+
+    function chooseCurrentPreviewTemplate() {
+      const tplName = PREVIEW_TO_TEMPLATE_MAP[currentPreviewKey] || (STORES[currentPreviewKey] && STORES[currentPreviewKey].name) || 'Black Code Store';
+      closeFullscreenPreview();
+      navigateToView('cart', { template: tplName });
+    }
+
+    function openCustomBuildPage() {
+      window.location.href = './custom-build.html';
+    }
+
     function closeFullscreenPreview() {
       const overlay = document.getElementById('fullscreenPreviewOverlay');
       if (overlay) {
@@ -3925,14 +4279,24 @@
       'veloura': { src: './assets/thumbnails/admin-veloura.jpg', alt: 'Veloura Admin Panel' },
       'techpulse': { src: './assets/thumbnails/admin-techpulse.jpg', alt: 'TechPulse Admin Panel' },
       'bistro': { src: './assets/thumbnails/admin-bistro-express.jpg', alt: 'Bistro Express Admin Panel' },
-      'vespera-lab': { src: './assets/thumbnails/admin-vespera-lab.jpg', alt: 'Vespera Lab Admin Panel' }
+      'vespera-lab': { src: './assets/thumbnails/admin-vespera-lab.jpg', alt: 'Vespera Lab Admin Panel' },
+      'verone-parfum': { iframeSrc: './assets/previews/verone-parfum/app2-admin/index.html', alt: 'Vérone Admin Panel' }
     };
 
     function switchAdminShowcaseStore(storeKey) {
       const info = ADMIN_THUMBS[storeKey];
       if (!info) return;
       const img = document.getElementById('adminShowcaseImg');
-      if (img) {
+      const iframe = document.getElementById('adminShowcaseIframe');
+      if (info.iframeSrc && iframe) {
+        if (img) img.style.display = 'none';
+        if (iframe.getAttribute('src') !== info.iframeSrc) {
+          iframe.src = info.iframeSrc;
+        }
+        iframe.style.display = 'block';
+      } else if (img) {
+        if (iframe) iframe.style.display = 'none';
+        img.style.display = 'block';
         img.src = info.src;
         img.alt = info.alt;
       }
@@ -4089,8 +4453,15 @@
     });
 
     (function initRoute() {
-      // Keep Page 1 (#view-home) as the initial landing view after Page 0
+      const params = new URLSearchParams(window.location.search);
+      const qView = params.get('view');
+      const qTpl = params.get('template');
+      const hashView = (window.location.hash || '').replace('#', '');
+      const initial = (qView && VALID_VIEWS.includes(qView)) ? qView : (VALID_VIEWS.includes(hashView) ? hashView : 'home');
       currentView = 'home';
+      if (initial !== 'home') {
+        navigateToView(initial, qTpl ? { template: qTpl } : {}, false);
+      }
     })();
 
     // Quick Order / Cart Logic & FAQ Ask Bar
@@ -4173,6 +4544,73 @@
       document.getElementById('whatsappSendBtn').href = `https://wa.me/?text=${encoded}`;
       document.getElementById('telegramSendBtn').href = `https://t.me/share/url?url=https://nexus-store.com&text=${encoded}`;
     }
+
+    let selectedCustomProjectType = 'Store + Admin Panel';
+
+    function openCustomBuildModal() {
+      const modal = document.getElementById('customBuildModal');
+      if (!modal) return;
+      updateCustomBuildWhatsAppLink();
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeCustomBuildModal() {
+      const modal = document.getElementById('customBuildModal');
+      if (!modal) return;
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    function selectCustomProjectType(btn) {
+      if (!btn) return;
+      selectedCustomProjectType = btn.getAttribute('data-custom-type') || 'Store + Admin Panel';
+      document.querySelectorAll('#customTypeGrid .custom-type-pill').forEach(p => {
+        p.classList.toggle('active', p === btn);
+      });
+      updateCustomBuildWhatsAppLink();
+    }
+
+    function buildCustomRequestMessage() {
+      const style = (document.getElementById('customStyleInput')?.value || '').trim();
+      const name = (document.getElementById('customNameInput')?.value || '').trim();
+      const phone = (document.getElementById('customPhoneInput')?.value || '').trim();
+      if (currentLang === 'ar') {
+        return `السلام عليكم فريق NEXUS 👋\n` +
+          `أريد طلب تصميم مخصص (Custom Build):\n` +
+          `• نوع المشروع: ${selectedCustomProjectType}\n` +
+          `• الأسلوب / الألوان: ${style || 'حسب اقتراح الفريق'}\n` +
+          `• الاسم / العلامة: ${name || '[سيتم تحديده]'}\n` +
+          `• رقم الواتساب / الهاتف: ${phone || '[سيتم تحديده]'}`;
+      }
+      return `Hello NEXUS Team 👋\n` +
+        `I would like to request a Custom Build:\n` +
+        `• Project Type: ${selectedCustomProjectType}\n` +
+        `• Preferred Style / Colors: ${style || 'Open to recommendations'}\n` +
+        `• Name / Brand: ${name || '[To be provided]'}\n` +
+        `• WhatsApp / Phone: ${phone || '[To be provided]'}`;
+    }
+
+    function updateCustomBuildWhatsAppLink() {
+      const btn = document.getElementById('customWhatsappBtn');
+      if (!btn) return;
+      btn.href = `https://wa.me/?text=${encodeURIComponent(buildCustomRequestMessage())}`;
+    }
+
+    function copyCustomBuildRequest() {
+      const msg = buildCustomRequestMessage();
+      if (navigator.clipboard) navigator.clipboard.writeText(msg).catch(() => {});
+      showHubToast(currentLang === 'ar' ? 'تم نسخ تفاصيل طلبك المخصص ✓' : 'Custom request copied to clipboard ✓');
+    }
+
+    function submitCustomBuildRequest() {
+      updateCustomBuildWhatsAppLink();
+      showHubToast(currentLang === 'ar' ? 'تم تجهيز رسالة الواتساب ✓' : 'WhatsApp request ready ✓');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeCustomBuildModal();
+    });
 
     // 3D Glass Tilt & Moving Specular Glare on All 6 Hub Cards (Hover-capable devices only)
     if (window.matchMedia('(hover: hover)').matches) {

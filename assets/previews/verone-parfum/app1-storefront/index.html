@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>VÉRONE — Haute Parfumerie Alger</title>
+  <link rel="stylesheet" href="../shared/theme.css" />
+  <link rel="stylesheet" href="storefront.css" />
+</head>
+<body>
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar" data-i18n="announcement">
+    Livraison 58 Wilayas • Paiement à la livraison • Échantillon offert avec chaque commande
+  </div>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand-logo">
+        <span class="brand-title" data-i18n="brandName">VÉRONE</span>
+        <span class="brand-sub" data-i18n="brandSub">HAUTE PARFUMERIE - ALGER</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#catalog" class="nav-link" data-i18n="navCollection">Collection</a>
+        <a href="#savoir-faire" class="nav-link" data-i18n="navNotes">Savoir-Faire</a>
+        <button type="button" class="nav-link" id="openTrackBtn" data-i18n="navTrack">Suivi Commande</button>
+        <a href="../app2-admin/index.html" class="nav-link" data-i18n="navAdmin">Admin</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="nav-search">
+          <span class="nav-search-icon" id="searchIconSlot"></span>
+          <input type="search" class="input" id="catalogSearch" data-i18n-placeholder="searchPlaceholder" placeholder="Rechercher..." />
+        </div>
+
+        <button type="button" class="icon-btn" id="openWishlistBtn" aria-label="Wishlist">
+          <span id="wishlistIconSlot"></span>
+          <span class="cart-badge" id="wishlistCountBadge" style="display:none;">0</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="openCartBtn" aria-label="Shopping Bag">
+          <span id="cartIconSlot"></span>
+          <span class="cart-badge" id="cartCountBadge">0</span>
+        </button>
+
+        <div class="lang-switcher" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="fr">FR</button>
+          <span>|</span>
+          <button type="button" class="lang-btn" data-lang="ar">AR</button>
+          <span>|</span>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle Theme"></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal is-visible">
+          <span class="hero-eyebrow" data-i18n="heroEyebrow">COLLECTION PRIVÉE • AMBRE &amp; BOIS</span>
+          <h1 class="hero-title" data-i18n="heroTitle">L'Art du sillage, éternel &amp; rare.</h1>
+          <p class="hero-desc" data-i18n="heroDesc">
+            Élaborés avec du oud du Cambodge rare, du labdanum vieilli et du cuir florentin. Livraison et Paiement à la Livraison dans les 58 wilayas.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#catalog" class="btn btn-primary" data-i18n="heroCta">Découvrir la Collection →</a>
+            <button type="button" class="btn btn-outline" id="heroFeaturedBtn" data-i18n="heroFeaturedBtn">Coffret Découverte</button>
+          </div>
+        </div>
+
+        <div class="hero-media reveal is-visible">
+          <img src="../assets/images/hero-verone.jpeg?v=2" alt="Vérone Haute Parfumerie Collection" id="heroEditorialImg" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Collection Section -->
+    <section id="catalog" class="section">
+      <div class="container">
+        <div class="collection-header reveal">
+          <div>
+            <h2 class="section-title" data-i18n="catalogTitle">La Collection Olfactive</h2>
+            <p class="section-sub" data-i18n="catalogSub">Filtrez par famille olfactive ou concentration pour trouver votre signature.</p>
+          </div>
+
+          <div class="filter-pills" id="familyFilters">
+            <button type="button" class="filter-pill active" data-filter="All" data-i18n="filterAll">Tous les parfums</button>
+            <button type="button" class="filter-pill" data-filter="Oud & Bois" data-i18n="filterOudBois">Oud &amp; Bois</button>
+            <button type="button" class="filter-pill" data-filter="Ambre & Épices" data-i18n="filterAmbreEpices">Ambre &amp; Épices</button>
+            <button type="button" class="filter-pill" data-filter="Floraux & Violette" data-i18n="filterFloraux">Floraux &amp; Violette</button>
+            <button type="button" class="filter-pill" data-filter="Cuir & Tabac" data-i18n="filterCuirTabac">Cuir &amp; Tabac</button>
+            <button type="button" class="filter-pill" data-filter="Coffrets Découverte" data-i18n="filterCoffrets">Coffrets Découverte</button>
+          </div>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <!-- Savoir-Faire Section -->
+    <section id="savoir-faire" class="section">
+      <div class="container">
+        <h2 class="section-title reveal" data-i18n="savoirTitle">Savoir-Faire Vérone</h2>
+        <div class="savoir-grid">
+          <article class="glass-card savoir-card reveal">
+            <div class="savoir-icon" id="savoirIcon1"></div>
+            <h3 data-i18n="savoir1Title">Macération Artisanale</h3>
+            <p data-i18n="savoir1Desc">Chaque extrait repose six semaines en cuve ambrée pour révéler toute sa profondeur.</p>
+          </article>
+          <article class="glass-card savoir-card reveal">
+            <div class="savoir-icon" id="savoirIcon2"></div>
+            <h3 data-i18n="savoir2Title">Réseau 58 Wilayas</h3>
+            <p data-i18n="savoir2Desc">Retrait en Stop-Desk ou livraison à domicile partout en Algérie avec paiement à la réception.</p>
+          </article>
+          <article class="glass-card savoir-card reveal">
+            <div class="savoir-icon" id="savoirIcon3"></div>
+            <h3 data-i18n="savoir3Title">Échantillon Offert</h3>
+            <p data-i18n="savoir3Desc">Un échantillon de découverte est offert avec chaque commande passée à Alger et dans les 58 wilayas.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span data-i18n="footerCopy">© 2026 Vérone Haute Parfumerie — Alger. Tous droits réservés.</span>
+      <div style="display:flex; gap:1.25rem; align-items:center;">
+        <button type="button" class="nav-link" id="footerTrackBtn" data-i18n="navTrack">Suivi Commande</button>
+        <a href="../app2-admin/index.html" class="nav-link" data-i18n="navAdmin">Admin</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Product Detail Modal -->
+  <div class="overlay" id="productModalOverlay" aria-hidden="true">
+    <div class="glass-card modal" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" id="closeProductModal"></button>
+      <div class="detail-grid" id="productModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Wishlist Modal -->
+  <div class="overlay" id="wishlistModalOverlay" aria-hidden="true">
+    <div class="glass-card modal modal-sm" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" id="closeWishlistModal"></button>
+      <h3 style="font-family:var(--font-display); font-size:1.45rem; margin-bottom:1rem;" data-i18n="wishlistTitle">Vos Favoris</h3>
+      <div id="wishlistModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Slide-over Shopping Cart -->
+  <div class="drawer-overlay" id="cartDrawerOverlay" aria-hidden="true">
+    <aside class="drawer" role="dialog" aria-modal="true">
+      <div class="drawer-header">
+        <h3 style="font-family:var(--font-display); font-size:1.35rem;" data-i18n="cartTitle">Votre Panier</h3>
+        <button type="button" class="icon-btn" id="closeCartBtn"></button>
+      </div>
+      <div class="drawer-body" id="cartItemsList"></div>
+      <div class="drawer-footer" id="cartFooter"></div>
+    </aside>
+  </div>
+
+  <!-- 58-Wilaya COD Checkout Modal -->
+  <div class="overlay" id="checkoutModalOverlay" aria-hidden="true">
+    <div class="glass-card modal modal-sm" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" id="closeCheckoutModal"></button>
+      <div id="checkoutModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Order Tracking Modal -->
+  <div class="overlay" id="trackModalOverlay" aria-hidden="true">
+    <div class="glass-card modal modal-sm" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" id="closeTrackModal"></button>
+      <h3 style="font-family:var(--font-display); font-size:1.45rem; margin-bottom:1rem;" data-i18n="trackOrderTitle">Suivi de Commande</h3>
+      <form id="trackOrderForm" style="display:flex; gap:0.5rem; margin-bottom:1.25rem;">
+        <input type="text" class="input" id="trackQueryInput" data-i18n-placeholder="trackPlaceholder" placeholder="N° de commande (ex: VRN-2026-8412) ou Tél" required />
+        <button type="submit" class="btn btn-primary btn-sm" data-i18n="trackBtn">Vérifier</button>
+      </form>
+      <div id="trackOrderResult"></div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script defer src="../shared/firebase-config.js"></script>
+  <script defer src="../shared/wilayas.js"></script>
+  <script defer src="../shared/i18n.js"></script>
+  <script defer src="../shared/icons.js"></script>
+  <script defer src="../shared/store-core.js"></script>
+  <script defer src="storefront.js"></script>
+</body>
+</html>

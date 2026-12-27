@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>VÉRONE — Atelier Admin</title>
+  <link rel="stylesheet" href="../shared/theme.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <!-- PIN Lock Screen -->
+  <section class="pin-screen" id="pinScreen">
+    <div class="glass-card pin-card">
+      <div class="pin-icon" id="pinLockIcon"></div>
+      <h1 style="font-family:var(--font-display); font-size:1.7rem; margin-bottom:0.35rem;" data-i18n="adminPinTitle">Accès Atelier</h1>
+      <p style="color:var(--text-secondary); font-size:0.88rem; margin-bottom:1.35rem;" data-i18n="adminPinSub">Entrez votre code PIN à 4 chiffres (défaut : 1234)</p>
+      <form id="pinForm" style="display:flex; flex-direction:column; gap:0.85rem;">
+        <input type="password" class="input" id="pinInput" maxlength="8" inputmode="numeric" placeholder="••••" style="text-align:center; font-size:1.35rem; letter-spacing:0.4em;" required />
+        <p id="pinError" style="color:var(--danger); font-size:0.84rem; display:none;" data-i18n="adminPinError">Code PIN incorrect.</p>
+        <button type="submit" class="btn btn-primary" data-i18n="adminUnlock">Déverrouiller</button>
+      </form>
+      <div style="margin-top:1.25rem;">
+        <a href="../app1-storefront/index.html" class="btn btn-ghost btn-sm">← Storefront</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Admin Shell -->
+  <div class="admin-layout" id="adminShell" style="display:none;">
+    <aside class="admin-sidebar">
+      <div>
+        <div style="font-family:var(--font-display); font-size:1.45rem; font-weight:700; letter-spacing:0.15em;">VÉRONE</div>
+        <small style="color:var(--text-muted); letter-spacing:0.14em; text-transform:uppercase; font-size:0.66rem;" data-i18n="adminTitle">Vérone Atelier Admin</small>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <button type="button" class="sidebar-btn active" data-tab="overview" data-i18n="tabOverview">Aperçu</button>
+        <button type="button" class="sidebar-btn" data-tab="catalog" data-i18n="tabCatalog">Catalogue</button>
+        <button type="button" class="sidebar-btn" data-tab="orders" data-i18n="tabOrders">Commandes</button>
+        <button type="button" class="sidebar-btn" data-tab="shipping" data-i18n="tabShipping">Livraison &amp; Promos</button>
+        <button type="button" class="sidebar-btn" data-tab="backup" data-i18n="tabBackup">Synchro &amp; Sauvegarde</button>
+      </nav>
+
+      <div style="margin-top:auto; display:flex; flex-direction:column; gap:0.5rem;">
+        <a href="../app1-storefront/index.html" class="btn btn-outline btn-sm">Storefront ↗</a>
+        <button type="button" class="btn btn-ghost btn-sm" id="lockAdminBtn" data-i18n="lockAdmin">Verrouiller</button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <h2 id="activeTabTitle" style="font-family:var(--font-display); font-size:1.65rem;">Aperçu</h2>
+        <div style="display:flex; align-items:center; gap:0.65rem;">
+          <div class="lang-switcher">
+            <button type="button" class="lang-btn" data-lang="fr">FR</button>
+            <button type="button" class="lang-btn" data-lang="ar">AR</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+          </div>
+          <button type="button" class="icon-btn" id="adminThemeToggle" aria-label="Toggle Theme"></button>
+        </div>
+      </div>
+
+      <!-- Tab: Overview -->
+      <section class="admin-tab" id="tab-overview">
+        <div class="kpi-grid" id="kpiGrid"></div>
+        <div class="glass-card panel-card">
+          <h3 style="font-family:var(--font-display); margin-bottom:1rem;">Commandes Récentes &amp; Alertes Stock</h3>
+          <div id="overviewLists"></div>
+        </div>
+      </section>
+
+      <!-- Tab: Catalog -->
+      <section class="admin-tab" id="tab-catalog" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:0.75rem;">
+          <input type="search" class="input" id="adminCatalogSearch" placeholder="Rechercher un parfum..." style="max-width:300px;" />
+          <button type="button" class="btn btn-primary btn-sm" id="addPerfumeBtn" data-i18n="addPerfume">Ajouter un Parfum</button>
+        </div>
+        <div class="glass-card panel-card table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Parfum</th>
+                <th>Concentration</th>
+                <th>Famille</th>
+                <th>Formats (Prix / Stock)</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminCatalogBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Tab: Orders -->
+      <section class="admin-tab" id="tab-orders" style="display:none;">
+        <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-bottom:1rem;">
+          <input type="search" class="input" id="adminOrderSearch" placeholder="N° commande, client, tél..." style="max-width:280px;" />
+          <select class="select" id="adminOrderStatusFilter" style="max-width:200px;">
+            <option value="All">Tous les statuts</option>
+            <option value="Pending">Pending</option>
+            <option value="Confirmed">Confirmed</option>
+            <option value="Shipped">Shipped</option>
+            <option value="Delivered">Delivered</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+        </div>
+        <div class="glass-card panel-card table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>N° Commande</th>
+                <th>Client</th>
+                <th>Wilaya / Commune</th>
+                <th>Livraison</th>
+                <th>Articles</th>
+                <th>Total</th>
+                <th>Statut</th>
+              </tr>
+            </thead>
+            <tbody id="adminOrdersBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Tab: Shipping & Promos -->
+      <section class="admin-tab" id="tab-shipping" style="display:none;">
+        <div class="glass-card panel-card">
+          <h3 style="font-family:var(--font-display); margin-bottom:1rem;">Codes Promo</h3>
+          <form id="addPromoForm" style="display:flex; flex-wrap:wrap; gap:0.6rem; margin-bottom:1rem;">
+            <input type="text" class="input" id="promoCodeInput" placeholder="CODE (ex: LUXE15)" style="max-width:170px;" required />
+            <select class="select" id="promoTypeInput" style="max-width:140px;">
+              <option value="percent">% Pourcent</option>
+              <option value="fixed">DA Fixe</option>
+            </select>
+            <input type="number" class="input" id="promoValueInput" placeholder="Valeur" min="1" style="max-width:110px;" required />
+            <input type="number" class="input" id="promoMinInput" placeholder="Min (DA)" min="0" value="0" style="max-width:150px;" />
+            <button type="submit" class="btn btn-primary btn-sm">Ajouter</button>
+          </form>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Code</th><th>Remise</th><th>Commande Min</th><th>Statut</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="promoTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="glass-card panel-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
+            <h3 style="font-family:var(--font-display);">Tarifs Livraison 58 Wilayas (DA)</h3>
+            <input type="search" class="input" id="wilayaRateSearch" placeholder="Filtrer wilaya..." style="max-width:240px;" />
+          </div>
+          <div class="table-wrap" style="max-height:420px; overflow-y:auto;">
+            <table>
+              <thead>
+                <tr><th>Code</th><th>Wilaya</th><th>Stop-Desk (DA)</th><th>Domicile (DA)</th></tr>
+              </thead>
+              <tbody id="wilayaRatesBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab: Backup & Security -->
+      <section class="admin-tab" id="tab-backup" style="display:none;">
+        <div class="glass-card panel-card">
+          <h3 style="font-family:var(--font-display); margin-bottom:0.5rem;">Sauvegarde &amp; Synchronisation JSON</h3>
+          <p style="color:var(--text-secondary); font-size:0.9rem; margin-bottom:1rem;">
+            Exportez un instantané JSON complet (produits, commandes, tarifs wilayas, codes promo) ou importez-le pour synchroniser vos appareils.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
+            <button type="button" class="btn btn-primary btn-sm" id="exportJsonBtn" data-i18n="exportJson">Exporter JSON</button>
+            <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+              <span data-i18n="importJson">Importer JSON</span>
+              <input type="file" id="importJsonInput" accept="application/json,.json" style="display:none;" />
+            </label>
+            <button type="button" class="btn btn-danger btn-sm" id="resetSeedBtn">Réinitialiser</button>
+          </div>
+        </div>
+
+        <div class="glass-card panel-card">
+          <h3 style="font-family:var(--font-display); margin-bottom:0.75rem;">Code PIN Atelier</h3>
+          <form id="changePinForm" style="display:flex; gap:0.65rem; flex-wrap:wrap; align-items:center;">
+            <input type="password" class="input" id="newPinInput" placeholder="Nouveau PIN (4+ chiffres)" minlength="4" maxlength="8" style="max-width:220px;" required />
+            <button type="submit" class="btn btn-outline btn-sm">Mettre à jour</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Perfume Editor Modal -->
+  <div class="overlay" id="perfumeModalOverlay" aria-hidden="true">
+    <div class="glass-card modal" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" id="closePerfumeModal"></button>
+      <h3 id="perfumeModalTitle" style="font-family:var(--font-display); font-size:1.5rem; margin-bottom:1rem;">Ajouter un Parfum</h3>
+      <form id="perfumeForm" class="form-grid">
+        <input type="hidden" id="editPerfumeId" />
+        <div class="form-group">
+          <label>Nom</label>
+          <input type="text" class="input" id="pName" required />
+        </div>
+        <div class="form-group">
+          <label>Concentration</label>
+          <input type="text" class="input" id="pConc" value="Extrait de Parfum" required />
+        </div>
+        <div class="form-group">
+          <label>Catégorie</label>
+          <select class="select" id="pCategory">
+            <option value="Oud & Bois">Oud &amp; Bois</option>
+            <option value="Ambre & Épices">Ambre &amp; Épices</option>
+            <option value="Floraux & Violette">Floraux &amp; Violette</option>
+            <option value="Cuir & Tabac">Cuir &amp; Tabac</option>
+            <option value="Coffrets Découverte">Coffrets Découverte</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Badge (ex: Best-seller, Nouveau)</label>
+          <input type="text" class="input" id="pBadge" placeholder="Optionnel" />
+        </div>
+        <div class="form-group full">
+          <label>Notes clés (affichées sur la carte)</label>
+          <input type="text" class="input" id="pSubtitle" placeholder="Bois d'Oud • Encens • Cuir" required />
+        </div>
+        <div class="form-group full">
+          <label>Description</label>
+          <textarea class="textarea" id="pDesc" rows="2"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Notes de Tête (virgules)</label>
+          <input type="text" class="input" id="pTopNotes" placeholder="Safran, Bergamote" />
+        </div>
+        <div class="form-group">
+          <label>Notes de Cœur (virgules)</label>
+          <input type="text" class="input" id="pHeartNotes" placeholder="Oud, Rose" />
+        </div>
+        <div class="form-group">
+          <label>Notes de Fond (virgules)</label>
+          <input type="text" class="input" id="pBaseNotes" placeholder="Ambre, Cuir" />
+        </div>
+        <div class="form-group">
+          <label>Tenue / Sillage (0–100)</label>
+          <div style="display:flex; gap:0.5rem;">
+            <input type="number" class="input" id="pLongevity" min="10" max="100" value="90" />
+            <input type="number" class="input" id="pSillage" min="10" max="100" value="85" />
+          </div>
+        </div>
+        <div class="form-group full">
+          <label>Chemin image ou Upload</label>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <input type="text" class="input" id="pImage" value="../assets/images/oud-imperial.jpg?v=2" style="flex:1;" />
+            <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+              Upload
+              <input type="file" id="pImageUpload" accept="image/*" style="display:none;" />
+            </label>
+          </div>
+        </div>
+        <div class="form-group full">
+          <label>Formats (Prix DA &amp; Stock)</label>
+          <div class="variant-edit-grid">
+            <div class="variant-box">
+              <strong>50ml</strong>
+              <input type="number" class="input" id="v50p" placeholder="Prix" style="margin:4px 0;" required />
+              <input type="number" class="input" id="v50s" placeholder="Stock" required />
+            </div>
+            <div class="variant-box">
+              <strong>100ml</strong>
+              <input type="number" class="input" id="v100p" placeholder="Prix" style="margin:4px 0;" required />
+              <input type="number" class="input" id="v100s" placeholder="Stock" required />
+            </div>
+            <div class="variant-box">
+              <strong>Échantillon (Sample)</strong>
+              <input type="number" class="input" id="vSampleP" placeholder="Prix" style="margin:4px 0;" required />
+              <input type="number" class="input" id="vSampleS" placeholder="Stock" required />
+            </div>
+          </div>
+        </div>
+        <div class="form-group full" style="display:flex; flex-direction:row; align-items:center; gap:0.5rem;">
+          <input type="checkbox" id="pFeatured" />
+          <label for="pFeatured" style="margin:0;">Mettre en avant (Hero)</label>
+        </div>
+        <div class="form-group full">
+          <button type="submit" class="btn btn-primary" data-i18n="saveChanges">Enregistrer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script defer src="../shared/firebase-config.js"></script>
+  <script defer src="../shared/wilayas.js"></script>
+  <script defer src="../shared/i18n.js"></script>
+  <script defer src="../shared/icons.js"></script>
+  <script defer src="../shared/store-core.js"></script>
+  <script defer src="admin.js"></script>
+</body>
+</html>

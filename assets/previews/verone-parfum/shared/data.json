@@ -1,0 +1,222 @@
+{
+  "brand": {
+    "name": "VÉRONE",
+    "sub": "HAUTE PARFUMERIE - ALGER",
+    "currency": "DA"
+  },
+  "settings": {
+    "adminPin": "1234",
+    "defaultTheme": "light",
+    "defaultLang": "fr"
+  },
+  "products": [
+    {
+      "id": "vrn-oud-imperial",
+      "name": "Oud Impérial",
+      "badge": "Best-seller",
+      "subtitle": {
+        "fr": "Bois d'Oud • Encens • Cuir",
+        "en": "Oud Wood • Incense • Leather",
+        "ar": "خشب العود • بخور • جلد"
+      },
+      "description": {
+        "fr": "Un élixir majestueux de oud du Cambodge vieilli en fûts de chêne brûlé, enveloppé d'encens sacré et de cuir florentin.",
+        "en": "A commanding elixir of Cambodian oud aged in charred oak barrels, wrapped in sacred incense and Florentine leather.",
+        "ar": "إكسير مهيب من العود الكمبودي المعتق في براميل البلوط المحروق، يلفه البخور المقدس والجلد الفلورنسي."
+      },
+      "concentration": "Extrait de Parfum",
+      "category": "Oud & Bois",
+      "featured": true,
+      "image": "../assets/images/oud-imperial.jpg?v=2",
+      "longevity": 95,
+      "sillage": 92,
+      "notes": {
+        "top": ["Safran", "Poivre Rose", "Bergamote"],
+        "heart": ["Oud du Cambodge", "Encens", "Rose Turque"],
+        "base": ["Cuir Florentin", "Ambre Gris", "Chêne Vieilli"]
+      },
+      "variants": {
+        "50ml": { "price": 14500, "stock": 12 },
+        "100ml": { "price": 22900, "stock": 7 },
+        "Sample": { "price": 2400, "stock": 25 }
+      }
+    },
+    {
+      "id": "vrn-ambre-solaire",
+      "name": "Ambre Solaire",
+      "badge": "",
+      "subtitle": {
+        "fr": "Ambre chaud • Vanille • Cannelle",
+        "en": "Warm Amber • Vanilla • Cinnamon",
+        "ar": "عنبر دافئ • فانيليا • قرفة"
+      },
+      "description": {
+        "fr": "La chaleur dorée du crépuscule : résine d'ambre, gousses de vanille de Madagascar et écorce de cannelle épicée.",
+        "en": "Golden twilight warmth: amber resin, Madagascar vanilla pods, and spiced cinnamon bark.",
+        "ar": "دفء الغسق الذهبي: راتنج العنبر، قرون فانيليا مدغشقر ولحاء القرفة المتبل."
+      },
+      "concentration": "Eau de Parfum",
+      "category": "Ambre & Épices",
+      "featured": false,
+      "image": "../assets/images/ambre-solaire.jpg?v=2",
+      "longevity": 90,
+      "sillage": 86,
+      "notes": {
+        "top": ["Cannelle", "Cardamome", "Orange Amère"],
+        "heart": ["Ambre Doré", "Labdanum", "Myrrhe"],
+        "base": ["Vanille de Madagascar", "Fève Tonka", "Benjoin"]
+      },
+      "variants": {
+        "50ml": { "price": 12800, "stock": 14 },
+        "100ml": { "price": 19500, "stock": 6 },
+        "Sample": { "price": 2100, "stock": 22 }
+      }
+    },
+    {
+      "id": "vrn-cuir-de-verone",
+      "name": "Cuir de Vérone",
+      "badge": "Nouveau",
+      "subtitle": {
+        "fr": "Cuir de Toscane • Tabac • Épices",
+        "en": "Tuscan Leather • Tobacco • Spices",
+        "ar": "جلد توسكان • تبغ • توابل"
+      },
+      "description": {
+        "fr": "L'élégance sur mesure : cuir souple de Toscane posé sur des feuilles de tabac blond et des épices chaudes.",
+        "en": "Tailored elegance: supple Tuscan leather layered over blonde tobacco leaves and warm spices.",
+        "ar": "أناقة متقنة: جلد توسكان مرن فوق أوراق التبغ الأشقر والتوابل الدافئة."
+      },
+      "concentration": "Extrait de Parfum",
+      "category": "Cuir & Tabac",
+      "featured": false,
+      "image": "../assets/images/cuir-verone.jpg?v=2",
+      "longevity": 93,
+      "sillage": 88,
+      "notes": {
+        "top": ["Baies de Genièvre", "Poivre Noir", "Muscade"],
+        "heart": ["Cuir de Toscane", "Feuille de Tabac", "Iris"],
+        "base": ["Cèdre de l'Atlas", "Vétiver Fumé", "Patchouli"]
+      },
+      "variants": {
+        "50ml": { "price": 15200, "stock": 9 },
+        "100ml": { "price": 23800, "stock": 4 },
+        "Sample": { "price": 2500, "stock": 18 }
+      }
+    },
+    {
+      "id": "vrn-rose-de-constantine",
+      "name": "Rose de Constantine",
+      "badge": "",
+      "subtitle": {
+        "fr": "Rose de Damas • Safran • Patchouli",
+        "en": "Damask Rose • Saffron • Patchouli",
+        "ar": "ورد دمشقي • زعفران • باتشولي"
+      },
+      "description": {
+        "fr": "Un portrait floral-oriental opulent où la rose de Damas rencontre le safran rouge et le patchouli velouté.",
+        "en": "An opulent floral-oriental portrait where Damask rose meets red saffron and velvety patchouli.",
+        "ar": "لوحة زهرية شرقية فاخرة يلتقي فيها الورد الدمشقي بالزعفران الأحمر والباتشولي المخملي."
+      },
+      "concentration": "Extrait de Parfum",
+      "category": "Floraux & Violette",
+      "featured": false,
+      "image": "../assets/images/rose-constantine.jpg?v=2",
+      "longevity": 89,
+      "sillage": 84,
+      "notes": {
+        "top": ["Safran Rouge", "Litchi Rose", "Mandarine"],
+        "heart": ["Rose de Damas", "Violette", "Pivoine"],
+        "base": ["Patchouli", "Bois de Cachemire", "Musc Blanc"]
+      },
+      "variants": {
+        "50ml": { "price": 13900, "stock": 11 },
+        "100ml": { "price": 21500, "stock": 5 },
+        "Sample": { "price": 2300, "stock": 20 }
+      }
+    },
+    {
+      "id": "vrn-coffret-decouverte",
+      "name": "Coffret Découverte",
+      "badge": "Coffret",
+      "subtitle": {
+        "fr": "5 × 10ml • Toute la Collection Privée",
+        "en": "5 × 10ml • Complete Private Collection",
+        "ar": "5 × 10 مل • المجموعة الخاصة الكاملة"
+      },
+      "description": {
+        "fr": "Cinq vaporisateurs de voyage 10ml présentés dans un écrin en lin beige : Oud Impérial, Ambre Solaire, Cuir de Vérone, Rose de Constantine et Santal Doré.",
+        "en": "Five 10ml travel atomizers presented in a cream linen gift box: Oud Impérial, Ambre Solaire, Cuir de Vérone, Rose de Constantine, and Santal Doré.",
+        "ar": "خمس عبوات سفر سعة 10 مل في علبة كتان فاخرة: عود إمبريال، عنبر سولير، جلد فيرون، روز قسنطينة وصندل ذهبي."
+      },
+      "concentration": "Coffret 5×10ml",
+      "category": "Coffrets Découverte",
+      "featured": false,
+      "image": "../assets/images/decant-discovery.jpeg?v=2",
+      "longevity": 92,
+      "sillage": 85,
+      "notes": {
+        "top": ["Safran", "Cannelle", "Bergamote"],
+        "heart": ["Oud", "Rose de Damas", "Cuir"],
+        "base": ["Ambre", "Vanille", "Santal"]
+      },
+      "variants": {
+        "50ml": { "price": 5500, "stock": 16 },
+        "100ml": { "price": 9800, "stock": 8 },
+        "Sample": { "price": 1500, "stock": 30 }
+      }
+    }
+  ],
+  "promoCodes": [
+    { "code": "VERONE10", "type": "percent", "value": 10, "minOrder": 3000, "active": true },
+    { "code": "OUD20", "type": "percent", "value": 20, "minOrder": 15000, "active": true },
+    { "code": "ALGER500", "type": "fixed", "value": 500, "minOrder": 5000, "active": true }
+  ],
+  "orders": [
+    {
+      "id": "VRN-2026-8412",
+      "createdAt": "2026-12-24T15:30:00.000Z",
+      "customer": {
+        "name": "Amine Benali",
+        "phone": "0550123456",
+        "wilayaCode": "16",
+        "wilayaName": "Alger",
+        "commune": "Hydra",
+        "address": "Rue Didouche Mourad, Hydra"
+      },
+      "deliveryType": "home",
+      "shippingFee": 500,
+      "promoCode": "VERONE10",
+      "discount": 1450,
+      "subtotal": 14500,
+      "total": 13550,
+      "status": "Confirmed",
+      "items": [
+        { "productId": "vrn-oud-imperial", "name": "Oud Impérial", "volume": "50ml", "price": 14500, "qty": 1 }
+      ],
+      "notes": "Appeler avant livraison SVP"
+    },
+    {
+      "id": "VRN-2026-8419",
+      "createdAt": "2026-12-25T10:15:00.000Z",
+      "customer": {
+        "name": "Yasmine Khelifi",
+        "phone": "0661987654",
+        "wilayaCode": "31",
+        "wilayaName": "Oran",
+        "commune": "Bir El Djir",
+        "address": "Stop-Desk Vérone Oran"
+      },
+      "deliveryType": "stopdesk",
+      "shippingFee": 400,
+      "promoCode": null,
+      "discount": 0,
+      "subtotal": 13900,
+      "total": 14300,
+      "status": "Pending",
+      "items": [
+        { "productId": "vrn-rose-de-constantine", "name": "Rose de Constantine", "volume": "50ml", "price": 13900, "qty": 1 }
+      ],
+      "notes": ""
+    }
+  ]
+}

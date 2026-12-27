@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 400" fill="none">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="55%" r="50%">
+      <stop offset="0%" stop-color="#E0B88D" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#120C08" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cap" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3A261B"/>
+      <stop offset="50%" stop-color="#1E150F"/>
+      <stop offset="100%" stop-color="#0D0805"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#8C4E22" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#4A240D" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#1D0D05"/>
+    </linearGradient>
+  </defs>
+  <circle cx="160" cy="220" r="140" fill="url(#glow)"/>
+  <ellipse cx="160" cy="360" rx="76" ry="11" fill="#000" fill-opacity="0.42"/>
+  <rect x="142" y="100" width="36" height="22" fill="#C89B6E"/>
+  <circle cx="160" cy="64" r="34" fill="url(#cap)" stroke="#C89B6E" stroke-width="1.5"/>
+  <circle cx="150" cy="54" r="10" fill="#FFF" fill-opacity="0.08"/>
+  <path d="M84 148 C84 128 102 120 160 120 C218 120 236 128 236 148 L244 334 C244 346 234 354 220 354 L100 354 C86 354 76 346 76 334 Z" fill="url(#glass)" stroke="#E0B88D" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="92" y="142" width="12" height="195" rx="6" fill="#FFF" fill-opacity="0.14"/>
+  <rect x="104" y="188" width="112" height="114" rx="10" fill="#160E09" fill-opacity="0.92" stroke="#C89B6E" stroke-width="1.2"/>
+  <text x="160" y="218" text-anchor="middle" fill="#E0B88D" font-family="Georgia, serif" font-size="11" letter-spacing="4">VÉRONE</text>
+  <line x1="132" y1="227" x2="188" y2="227" stroke="#C89B6E" stroke-opacity="0.45" stroke-width="0.8"/>
+  <text x="160" y="250" text-anchor="middle" fill="#F5EFE8" font-family="Georgia, serif" font-size="14" font-weight="bold" letter-spacing="1.5">AMBRE</text>
+  <text x="160" y="268" text-anchor="middle" fill="#F5EFE8" font-family="Georgia, serif" font-size="12" letter-spacing="2">NOCTURNE</text>
+  <text x="160" y="288" text-anchor="middle" fill="#C89B6E" font-family="sans-serif" font-size="8" letter-spacing="2">EAU DE PARFUM</text>
+</svg>
