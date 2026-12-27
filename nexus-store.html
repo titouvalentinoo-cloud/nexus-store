@@ -3214,6 +3214,7 @@
       <a href="#workflow" data-i18n="nav_workflow" onclick="event.preventDefault(); closeMobileMenu(); navigateToView('workflow');">كيف يعمل</a>
       <a href="#faq" data-i18n="nav_faq" onclick="event.preventDefault(); closeMobileMenu(); navigateToView('faq');">الأسئلة</a>
       <a href="#contact" data-i18n="nav_contact" onclick="event.preventDefault(); closeMobileMenu(); navigateToView('contact');">تواصل معنا</a>
+      <a href="./admin.html" data-i18n="nav_admin">لوحة الإدارة</a>
     </div>
   </header>
 
@@ -3724,6 +3725,9 @@
             <button type="button" class="btn btn-glass btn-sm" onclick="navigateToView('preview')" data-i18n="btn_free_preview">المعاينة الحرة</button>
           </div>
         </div>
+        <div style="text-align: center; margin-top: 22px;">
+          <a href="./admin.html" style="font-size: 0.78rem; color: var(--text-muted); text-decoration: none; opacity: 0.75;" data-i18n="nav_admin_subtle">Nexus Admin • لوحة الإدارة</a>
+        </div>
       </div>
     </section>
 
@@ -3944,19 +3948,15 @@
               </div>
             </div>
 
-            <div class="order-preview-box" id="orderPreviewBox"></div>
-
-            <div class="order-success-banner" id="orderSuccessBanner">
-              <span data-i18n="order_confirmed">تم تجهيز طلبك بنجاح! أرسله الآن عبر واتساب أو تيليغرام.</span>
+            <div class="order-success-banner" id="orderSuccessBanner" role="status" aria-live="polite" style="flex-direction: column; align-items: flex-start; gap: 6px;">
+              <div style="display: flex; align-items: center; gap: 8px; font-weight: 700;">
+                <span>✓</span>
+                <span id="orderConfirmedIdBadge"></span>
+              </div>
+              <span data-i18n="order_confirmed">تم استلام طلبك بنجاح! سيتواصل معك فريقنا قريباً.</span>
             </div>
 
             <button type="submit" class="btn-confirm-order" data-i18n="btn_confirm_order">Confirm &amp; Order Store</button>
-
-            <div class="order-actions">
-              <button type="button" class="btn btn-glass btn-sm" onclick="copyOrderMessage()" id="copyMsgBtn" data-i18n="btn_copy">نسخ الرسالة</button>
-              <a href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm" id="whatsappSendBtn" onclick="triggerOrderCheckmark()" data-i18n="btn_whatsapp">إرسال واتساب</a>
-              <a href="#" target="_blank" rel="noopener" class="btn btn-glass btn-sm" id="telegramSendBtn" onclick="triggerOrderCheckmark()" data-i18n="btn_telegram">إرسال تيليغرام</a>
-            </div>
           </form>
         </div>
       </div>
@@ -4153,7 +4153,9 @@
         btn_confirm_order: 'تأكيد وطلب المتجر',
         order_brand_ph: 'اسم متجرك / علامتك التجارية',
         order_contact_ph: 'رقم الواتساب أو الهاتف',
-        order_confirmed: 'تم تجهيز طلبك بنجاح! أرسله الآن عبر واتساب أو تيليغرام.',
+        order_confirmed: 'تم استلام طلبك بنجاح! سيتواصل معك فريقنا قريباً.',
+        nav_admin: 'لوحة الإدارة',
+        nav_admin_subtle: 'Nexus Admin • لوحة الإدارة',
         btn_copy: 'نسخ الرسالة',
         btn_copied: 'تم النسخ ✓',
         btn_whatsapp: 'إرسال واتساب',
@@ -4283,7 +4285,9 @@
         btn_confirm_order: 'Confirm & Order Store',
         order_brand_ph: 'Your Brand / Store Name',
         order_contact_ph: 'WhatsApp / Phone Number',
-        order_confirmed: 'Order ready! Send it now via WhatsApp or Telegram.',
+        order_confirmed: 'Your order has been received! Our team will contact you shortly.',
+        nav_admin: 'Admin',
+        nav_admin_subtle: 'Nexus Admin Dashboard',
         btn_copy: 'Copy Message',
         btn_copied: 'Copied ✓',
         btn_whatsapp: 'Send WhatsApp',
@@ -4991,7 +4995,9 @@
       setTimeout(() => { fb.textContent = ''; }, 4000);
     }
 
-    function handleLogoUpload(input) {
+    let uploadedLogoPreview = '';
+
+    async function handleLogoUpload(input) {
       const file = input.files && input.files[0];
       const lbl = document.getElementById('logoFileLabel');
       const thumb = document.getElementById('logoPreviewThumb');
@@ -5004,8 +5010,12 @@
           thumb.style.display = 'block';
         };
         reader.readAsDataURL(file);
+        if (window.NexusOrders) {
+          uploadedLogoPreview = await window.NexusOrders.fileToSmallBase64(file);
+        }
       } else {
         uploadedLogoName = '';
+        uploadedLogoPreview = '';
         lbl.textContent = I18N[currentLang].btn_add_logo;
         thumb.style.display = 'none';
       }
@@ -5155,44 +5165,87 @@
       if (sumTpl) sumTpl.textContent = selectedTemplate;
       if (sumPkg) sumPkg.textContent = pkg;
       if (sumVar) sumVar.textContent = variantsText;
-
-      const msg = [
-        'Hello NEXUS Team 👋',
-        `• Template: ${selectedTemplate}`,
-        `• Store / Brand: ${brand || '[To be provided]'}`,
-        `• Product Type: ${productType}`,
-        `• Variants: ${variantsText}`,
-        `• Contact Name: ${contactName || '[To be provided]'}`,
-        `• WhatsApp / Phone: ${phone || '[To be provided]'}`,
-        `• Store Languages: ${langsText}`,
-        `• Logo: ${logoText}`,
-        `• Brand Colors: ${colorText}`,
-        social ? `• Social / Page: ${social}` : null,
-        `• Package: ${pkg}`,
-        `• Delivery Options: ${deliveryText}`,
-        notes ? `• Notes: ${notes}` : null
-      ].filter(Boolean).join('\n');
-
-      document.getElementById('orderPreviewBox').textContent = msg;
-      const encoded = encodeURIComponent(msg);
-      document.getElementById('whatsappSendBtn').href = `https://wa.me/?text=${encoded}`;
-      document.getElementById('telegramSendBtn').href = `https://t.me/share/url?url=https://nexus-store.com&text=${encoded}`;
     }
 
-    function submitOrderStoreForm(e) {
+    async function submitOrderStoreForm(e) {
       e.preventDefault();
-      updateOrderMessage();
+      const brandEl = document.getElementById('brandNameInput');
+      const contactEl = document.getElementById('orderContactNameInput');
+      const phoneEl = document.getElementById('contactInput');
+
+      const brand = (brandEl?.value || '').trim();
+      const contactName = (contactEl?.value || '').trim();
+      const phone = (phoneEl?.value || '').trim();
+
+      if (!brand || !contactName || !phone) {
+        const missing = !brand ? brandEl : (!contactName ? contactEl : phoneEl);
+        if (missing) missing.focus();
+        showHubToast(currentLang === 'ar'
+          ? 'يرجى ملء اسم المتجر واسم جهة الاتصال ورقم الهاتف.'
+          : 'Please fill in Store Name, Contact Name, and WhatsApp / Phone.');
+        return;
+      }
+
+      const typeSel = document.getElementById('orderProductTypeSelect')?.value || 'Fashion';
+      const otherType = (document.getElementById('orderOtherProductInput')?.value || '').trim();
+      const productType = typeSel === 'Other' && otherType ? `Other (${otherType})` : typeSel;
+
+      const variants = Array.from(document.querySelectorAll('#orderVariantChips .order-chip.active'))
+        .map(c => c.getAttribute('data-var'));
+      const customVar = (document.getElementById('orderCustomVariantInput')?.value || '').trim();
+      if (customVar) variants.push(customVar);
+
+      const langs = Array.from(document.querySelectorAll('#orderLangChecks input[type="checkbox"]:checked'))
+        .map(c => c.value);
+
+      const noLogo = document.getElementById('noLogoYetCheck')?.checked;
+      const logoStatus = noLogo
+        ? "Don't have a logo yet"
+        : (uploadedLogoName ? `Attached (${uploadedLogoName})` : 'Will be sent later');
+
+      const colorPref = document.querySelector('input[name="orderColorPref"]:checked')?.value || 'Keep Template Colors';
+      const primaryHex = document.getElementById('orderPrimaryColor')?.value.toUpperCase() || '#0F172A';
+      const accentHex = document.getElementById('orderAccentColor')?.value.toUpperCase() || '#38BDF8';
+      const brandColors = colorPref === 'Use My Brand Colors'
+        ? `Custom (${primaryHex} / ${accentHex})`
+        : 'Keep Template Colors';
+
+      const social = (document.getElementById('orderSocialInput')?.value || '').trim();
+      const pkg = document.getElementById('orderPackageSelect')?.value || 'Web + Admin + Android APK';
+      const deliveryOptions = Array.from(document.querySelectorAll('#orderDeliveryChecks input[type="checkbox"]:checked'))
+        .map(c => c.value);
+      const notes = (document.getElementById('orderNotesInput')?.value || '').trim();
+
+      const saved = await window.NexusOrders.saveOrder({
+        source: 'template',
+        template: selectedTemplate,
+        storeName: brand,
+        productType,
+        variants: variants.length ? variants : ['None'],
+        contactName,
+        phone,
+        languages: langs.length ? langs : ['Arabic'],
+        logoStatus,
+        logoPreview: noLogo ? '' : uploadedLogoPreview,
+        brandColors,
+        social,
+        package: pkg,
+        deliveryOptions: deliveryOptions.length ? deliveryOptions : ['Standard'],
+        notes,
+        status: 'Pending'
+      });
+
+      const idBadge = document.getElementById('orderConfirmedIdBadge');
+      if (idBadge) {
+        idBadge.textContent = currentLang === 'ar'
+          ? `رقم الطلب: ${saved.orderId}`
+          : `Order ID: ${saved.orderId}`;
+      }
       triggerOrderCheckmark();
-      const msg = document.getElementById('orderPreviewBox').textContent;
-      try {
-        localStorage.setItem('nexus_last_store_order', JSON.stringify({
-          template: selectedTemplate,
-          summary: msg,
-          submittedAt: new Date().toISOString()
-        }));
-      } catch (_) {}
-      const waHref = document.getElementById('whatsappSendBtn').href;
-      window.open(waHref, '_blank', 'noopener');
+      document.getElementById('orderSuccessBanner')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      showHubToast(currentLang === 'ar'
+        ? `تم استلام الطلب ${saved.orderId} ✓`
+        : `Order ${saved.orderId} received ✓`);
     }
 
     let selectedCustomProjectType = 'Store + Admin Panel';
@@ -5323,16 +5376,6 @@
 
     function triggerOrderCheckmark() {
       document.getElementById('orderSuccessBanner').classList.add('visible');
-    }
-
-    function copyOrderMessage() {
-      const text = document.getElementById('orderPreviewBox').textContent;
-      navigator.clipboard.writeText(text).then(() => {
-        const btn = document.getElementById('copyMsgBtn');
-        btn.textContent = I18N[currentLang].btn_copied;
-        triggerOrderCheckmark();
-        setTimeout(() => { btn.textContent = I18N[currentLang].btn_copy; }, 1800);
-      });
     }
 
     function handleImgError(img, label) {
@@ -5652,5 +5695,6 @@
 
     updateOrderMessage();
   </script>
+  <script src="./nexus-orders.js"></script>
 </body>
 </html>

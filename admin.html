@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexus Admin — Orders Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #0A0F1C;
+      --surface: rgba(15, 23, 42, 0.72);
+      --surface-strong: rgba(15, 23, 42, 0.9);
+      --glass-border: rgba(56, 189, 248, 0.22);
+      --glass-border-hover: rgba(56, 189, 248, 0.55);
+      --cyan: #38BDF8;
+      --emerald: #10B981;
+      --amber: #F59E0B;
+      --indigo: #818CF8;
+      --rose: #F43F5E;
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --input-bg: rgba(10, 15, 28, 0.85);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg-base);
+      color: var(--text-primary);
+      font-family: 'Cairo', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html[dir="ltr"] body {
+      font-family: 'Plus Jakarta Sans', 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .cosmic-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(56, 189, 248, 0.14), transparent 42%),
+        radial-gradient(circle at 86% 20%, rgba(16, 185, 129, 0.11), transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(56, 189, 248, 0.08), transparent 50%),
+        linear-gradient(180deg, #060913 0%, #0A0F1C 55%, #0F172A 100%);
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 18px 64px;
+    }
+
+    .glass-card {
+      background: var(--surface);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #0A0F1C;
+      background: linear-gradient(135deg, var(--cyan), var(--emerald));
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.35);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.2s ease, transform 0.18s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--glass-border-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-cyan {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #BAE6FD;
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.3), rgba(5, 150, 105, 0.45));
+      border-color: rgba(16, 185, 129, 0.65);
+      color: #ECFDF5;
+    }
+
+    .btn-danger {
+      background: rgba(244, 63, 94, 0.12);
+      border-color: rgba(244, 63, 94, 0.35);
+      color: #FDA4AF;
+    }
+
+    .btn-danger:hover {
+      border-color: rgba(244, 63, 94, 0.75);
+      background: rgba(244, 63, 94, 0.2);
+    }
+
+    .lang-pill-group {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--input-bg);
+      border: 1px solid var(--glass-border);
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: rgba(56, 189, 248, 0.2);
+      color: var(--cyan);
+    }
+
+    /* PIN Lock Screen */
+    .pin-gate {
+      min-height: calc(100vh - 110px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .pin-card {
+      width: 100%;
+      max-width: 400px;
+      padding: 30px 26px;
+      text-align: center;
+    }
+
+    .pin-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 16px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--cyan);
+    }
+
+    .pin-title {
+      margin: 0 0 6px;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .pin-desc {
+      margin: 0 0 20px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .pin-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--glass-border);
+      background: var(--input-bg);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 1.15rem;
+      letter-spacing: 0.35em;
+      text-align: center;
+      outline: none;
+      margin-bottom: 14px;
+    }
+
+    .pin-input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+    }
+
+    .pin-error {
+      min-height: 20px;
+      font-size: 0.82rem;
+      color: #FDA4AF;
+      margin-bottom: 10px;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(14px);
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 1.8rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .stat-total .stat-value { color: var(--cyan); }
+    .stat-pending .stat-value { color: var(--amber); }
+    .stat-progress .stat-value { color: var(--indigo); }
+    .stat-completed .stat-value { color: var(--emerald); }
+
+    /* Controls Bar */
+    .controls-bar {
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: var(--input-bg);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-pill.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--cyan);
+      color: var(--text-primary);
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 250px;
+      max-width: 360px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: var(--input-bg);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--cyan);
+    }
+
+    /* Orders Table (Desktop) & Cards (Mobile) */
+    .orders-panel {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: start;
+      font-size: 0.86rem;
+    }
+
+    th {
+      padding: 14px 16px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--glass-border);
+      white-space: nowrap;
+      background: rgba(10, 15, 28, 0.55);
+    }
+
+    td {
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.1);
+      vertical-align: middle;
+    }
+
+    tbody tr {
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+
+    tbody tr:hover {
+      background: rgba(56, 189, 248, 0.06);
+    }
+
+    .order-id-chip {
+      font-weight: 800;
+      color: var(--cyan);
+      font-size: 0.84rem;
+      white-space: nowrap;
+    }
+
+    .source-badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      background: rgba(56, 189, 248, 0.1);
+      color: #BAE6FD;
+    }
+
+    .source-badge.custom {
+      border-color: rgba(16, 185, 129, 0.35);
+      background: rgba(16, 185, 129, 0.12);
+      color: #A7F3D0;
+    }
+
+    .status-select {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: var(--input-bg);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .status-select[data-status="Pending"] { border-color: rgba(245, 158, 11, 0.55); color: #FCD34D; }
+    .status-select[data-status="Confirmed"] { border-color: rgba(56, 189, 248, 0.55); color: #7DD3FC; }
+    .status-select[data-status="In Progress"] { border-color: rgba(129, 140, 248, 0.55); color: #C7D2FE; }
+    .status-select[data-status="Delivered"] { border-color: rgba(16, 185, 129, 0.6); color: #6EE7B7; }
+    .status-select[data-status="Cancelled"] { border-color: rgba(244, 63, 94, 0.55); color: #FDA4AF; }
+
+    .mobile-orders-list {
+      display: none;
+      padding: 14px;
+      gap: 12px;
+      flex-direction: column;
+    }
+
+    .mobile-order-card {
+      padding: 15px;
+      border-radius: var(--radius-md);
+      background: rgba(10, 15, 28, 0.65);
+      border: 1px solid var(--glass-border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mobile-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mobile-card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(56, 189, 248, 0.12);
+    }
+
+    .empty-state {
+      padding: 52px 20px;
+      text-align: center;
+      color: var(--text-secondary);
+    }
+
+    /* Detail Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(3, 7, 18, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 700px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+      background: var(--surface-strong);
+      border: 1px solid var(--glass-border-hover);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .spec-item {
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(10, 15, 28, 0.65);
+      border: 1px solid rgba(56, 189, 248, 0.14);
+    }
+
+    .spec-item.full {
+      grid-column: 1 / -1;
+    }
+
+    .spec-k {
+      display: block;
+      font-size: 0.73rem;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .spec-v {
+      font-size: 0.9rem;
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .preview-img {
+      margin-top: 8px;
+      max-width: 140px;
+      max-height: 140px;
+      border-radius: 10px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.04);
+      object-fit: contain;
+    }
+
+    @media (max-width: 820px) {
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .table-wrap { display: none; }
+      .mobile-orders-list { display: flex; }
+      .spec-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cosmic-bg" aria-hidden="true"></div>
+
+  <div class="shell">
+    <!-- Top Bar -->
+    <header class="glass-card topbar">
+      <div class="brand">
+        <div class="brand-mark">NX</div>
+        <div>
+          <h1 class="brand-title" data-i18n="admin_title">Nexus Admin</h1>
+          <span class="brand-sub" data-i18n="admin_sub">لوحة إدارة طلبات المتاجر</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <a href="./index.html" class="btn" data-i18n="back_store">← المتجر</a>
+        <button type="button" class="btn btn-cyan" id="syncBtn" onclick="refreshOrders()" style="display:none;" data-i18n="btn_refresh">تحديث</button>
+        <button type="button" class="btn btn-emerald" id="exportBtn" onclick="exportOrdersJson()" style="display:none;" data-i18n="btn_export">تصدير JSON</button>
+        <button type="button" class="btn btn-danger" id="clearAllBtn" onclick="handleClearAll()" style="display:none;" data-i18n="btn_clear_all">مسح الكل</button>
+        <button type="button" class="btn" id="lockBtn" onclick="lockDashboard()" style="display:none;" data-i18n="btn_lock">قفل</button>
+        <div class="lang-pill-group">
+          <button type="button" class="lang-btn active" data-lang="ar" onclick="setLang('ar')">AR</button>
+          <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- PIN Gate -->
+    <section id="pinGate" class="pin-gate">
+      <form class="glass-card pin-card" onsubmit="handlePinSubmit(event)">
+        <div class="pin-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </div>
+        <h2 class="pin-title" data-i18n="pin_title">دخول لوحة الإدارة</h2>
+        <p class="pin-desc" data-i18n="pin_desc">أدخل رمز PIN للوصول إلى طلبات المتاجر</p>
+        <input type="password" id="pinInput" class="pin-input" inputmode="numeric" autocomplete="off" placeholder="••••" required />
+        <div id="pinError" class="pin-error"></div>
+        <button type="submit" class="btn btn-emerald" style="width:100%; padding: 12px;" data-i18n="pin_unlock">فتح اللوحة</button>
+      </form>
+    </section>
+
+    <!-- Dashboard Content -->
+    <main id="dashboardView" style="display:none;">
+      <!-- Stat Cards -->
+      <section class="stats-grid">
+        <div class="stat-card stat-total">
+          <span class="stat-label" data-i18n="stat_total">إجمالي الطلبات</span>
+          <div class="stat-value" id="statTotal">0</div>
+        </div>
+        <div class="stat-card stat-pending">
+          <span class="stat-label" data-i18n="stat_pending">قيد الانتظار</span>
+          <div class="stat-value" id="statPending">0</div>
+        </div>
+        <div class="stat-card stat-progress">
+          <span class="stat-label" data-i18n="stat_progress">قيد التنفيذ</span>
+          <div class="stat-value" id="statProgress">0</div>
+        </div>
+        <div class="stat-card stat-completed">
+          <span class="stat-label" data-i18n="stat_completed">مكتمل</span>
+          <div class="stat-value" id="statCompleted">0</div>
+        </div>
+      </section>
+
+      <!-- Filters & Search -->
+      <section class="glass-card controls-bar">
+        <div class="filter-pills" id="statusFilters">
+          <button type="button" class="filter-pill active" data-status="All" onclick="setStatusFilter('All')" data-i18n="flt_all">الكل</button>
+          <button type="button" class="filter-pill" data-status="Pending" onclick="setStatusFilter('Pending')" data-i18n="st_pending">Pending</button>
+          <button type="button" class="filter-pill" data-status="Confirmed" onclick="setStatusFilter('Confirmed')" data-i18n="st_confirmed">Confirmed</button>
+          <button type="button" class="filter-pill" data-status="In Progress" onclick="setStatusFilter('In Progress')" data-i18n="st_progress">In Progress</button>
+          <button type="button" class="filter-pill" data-status="Delivered" onclick="setStatusFilter('Delivered')" data-i18n="st_delivered">Delivered</button>
+          <button type="button" class="filter-pill" data-status="Cancelled" onclick="setStatusFilter('Cancelled')" data-i18n="st_cancelled">Cancelled</button>
+        </div>
+
+        <div class="search-box">
+          <input type="search" id="searchInput" class="search-input" data-i18n-ph="search_ph" placeholder="ابحث برقم الطلب، اسم المتجر أو الهاتف..." oninput="renderOrders()" />
+        </div>
+      </section>
+
+      <!-- Orders List -->
+      <section class="glass-card orders-panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="col_id">رقم الطلب</th>
+                <th data-i18n="col_store">المتجر</th>
+                <th data-i18n="col_template">القالب</th>
+                <th data-i18n="col_contact">العميل / الهاتف</th>
+                <th data-i18n="col_package">الباقة</th>
+                <th data-i18n="col_date">التاريخ</th>
+                <th data-i18n="col_status">الحالة</th>
+                <th data-i18n="col_actions">إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody"></tbody>
+          </table>
+        </div>
+
+        <div id="mobileOrdersList" class="mobile-orders-list"></div>
+        <div id="emptyOrdersState" class="empty-state" style="display:none;" data-i18n="empty_orders">لا توجد طلبات مطابقة حالياً.</div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Order Detail Modal -->
+  <div id="orderModal" class="modal-backdrop" onclick="if (event.target === this) closeOrderModal()">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalOrderId">
+      <div class="modal-head">
+        <div>
+          <span class="order-id-chip" id="modalOrderId"></span>
+          <div style="font-size:0.78rem; color: var(--text-secondary);" id="modalOrderDate"></div>
+        </div>
+        <button type="button" class="btn" onclick="closeOrderModal()" data-i18n="btn_close">إغلاق</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="./nexus-orders.js"></script>
+  <script>
+    // =========================================================================
+    // CONFIGURABLE ADMIN PIN
+    // Change this value to set your own Nexus Admin PIN.
+    // =========================================================================
+    const ADMIN_PIN = '1234';
+    const SESSION_AUTH_KEY = 'nexus_admin_auth';
+    const STATUSES = ['Pending', 'Confirmed', 'In Progress', 'Delivered', 'Cancelled'];
+
+    const I18N = {
+      ar: {
+        admin_title: 'Nexus Admin',
+        admin_sub: 'لوحة إدارة طلبات المتاجر',
+        back_store: '← المتجر',
+        btn_refresh: 'تحديث',
+        btn_export: 'تصدير JSON',
+        btn_clear_all: 'مسح الكل',
+        btn_lock: 'قفل',
+        pin_title: 'دخول لوحة الإدارة',
+        pin_desc: 'أدخل رمز PIN للوصول إلى طلبات المتاجر',
+        pin_unlock: 'فتح اللوحة',
+        pin_wrong: 'رمز PIN غير صحيح',
+        stat_total: 'إجمالي الطلبات',
+        stat_pending: 'قيد الانتظار',
+        stat_progress: 'قيد التنفيذ',
+        stat_completed: 'مكتمل',
+        flt_all: 'الكل',
+        st_pending: 'Pending',
+        st_confirmed: 'Confirmed',
+        st_progress: 'In Progress',
+        st_delivered: 'Delivered',
+        st_cancelled: 'Cancelled',
+        search_ph: 'ابحث برقم الطلب، اسم المتجر أو الهاتف...',
+        col_id: 'رقم الطلب',
+        col_store: 'المتجر',
+        col_template: 'القالب',
+        col_contact: 'العميل / الهاتف',
+        col_package: 'الباقة',
+        col_date: 'التاريخ',
+        col_status: 'الحالة',
+        col_actions: 'إجراء',
+        empty_orders: 'لا توجد طلبات مطابقة حالياً.',
+        btn_close: 'إغلاق',
+        btn_delete: 'حذف',
+        confirm_delete: 'هل تريد حذف هذا الطلب نهائياً؟',
+        confirm_clear: 'هل أنت متأكد من مسح جميع الطلبات؟ لا يمكن التراجع.',
+        lbl_source: 'المصدر',
+        lbl_store_name: 'اسم المتجر',
+        lbl_contact_name: 'اسم العميل',
+        lbl_phone: 'الواتساب / الهاتف',
+        lbl_template: 'القالب',
+        lbl_product_type: 'نوع المنتجات',
+        lbl_variants: 'المتغيرات',
+        lbl_colors: 'ألوان العلامة',
+        lbl_langs: 'لغات المتجر',
+        lbl_package: 'الباقة',
+        lbl_delivery: 'خيارات التوصيل',
+        lbl_social: 'رابط التواصل الاجتماعي',
+        lbl_logo: 'الشعار',
+        lbl_ref: 'ملف المرجع',
+        lbl_notes: 'ملاحظات إضافية',
+        lbl_status: 'حالة الطلب'
+      },
+      en: {
+        admin_title: 'Nexus Admin',
+        admin_sub: 'Store Orders Dashboard',
+        back_store: '← Storefront',
+        btn_refresh: 'Refresh',
+        btn_export: 'Export JSON',
+        btn_clear_all: 'Clear All',
+        btn_lock: 'Lock',
+        pin_title: 'Admin Sign In',
+        pin_desc: 'Enter your PIN to access incoming store orders',
+        pin_unlock: 'Unlock Dashboard',
+        pin_wrong: 'Incorrect PIN. Please try again.',
+        stat_total: 'Total Orders',
+        stat_pending: 'Pending',
+        stat_progress: 'In Progress',
+        stat_completed: 'Completed',
+        flt_all: 'All',
+        st_pending: 'Pending',
+        st_confirmed: 'Confirmed',
+        st_progress: 'In Progress',
+        st_delivered: 'Delivered',
+        st_cancelled: 'Cancelled',
+        search_ph: 'Search by Order ID, Store Name, or Phone...',
+        col_id: 'Order ID',
+        col_store: 'Store',
+        col_template: 'Template',
+        col_contact: 'Contact / Phone',
+        col_package: 'Package',
+        col_date: 'Date',
+        col_status: 'Status',
+        col_actions: 'Actions',
+        empty_orders: 'No matching orders found.',
+        btn_close: 'Close',
+        btn_delete: 'Delete',
+        confirm_delete: 'Delete this order permanently?',
+        confirm_clear: 'Clear ALL orders? This action cannot be undone.',
+        lbl_source: 'Source',
+        lbl_store_name: 'Store Name',
+        lbl_contact_name: 'Contact Name',
+        lbl_phone: 'WhatsApp / Phone',
+        lbl_template: 'Template',
+        lbl_product_type: 'Product Type',
+        lbl_variants: 'Variants',
+        lbl_colors: 'Brand Colors',
+        lbl_langs: 'Languages',
+        lbl_package: 'Package',
+        lbl_delivery: 'Delivery Options',
+        lbl_social: 'Social / Page Link',
+        lbl_logo: 'Logo',
+        lbl_ref: 'Reference File',
+        lbl_notes: 'Notes',
+        lbl_status: 'Order Status'
+      }
+    };
+
+    let currentLang = 'ar';
+    let currentFilter = 'All';
+    let allOrders = [];
+
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
+    }
+
+    function setLang(lang) {
+      if (!I18N[lang]) return;
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.querySelectorAll('.lang-btn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+      });
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        el.textContent = t(el.getAttribute('data-i18n'));
+      });
+      document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+        el.placeholder = t(el.getAttribute('data-i18n-ph'));
+      });
+      renderOrders();
+    }
+
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatDate(iso) {
+      if (!iso) return '—';
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return iso;
+      return d.toLocaleString(currentLang === 'ar' ? 'ar-DZ' : 'en-GB', {
+        year: 'numeric', month: 'short', day: '2-digit',
+        hour: '2-digit', minute: '2-digit'
+      });
+    }
+
+    function setAuthUi(unlocked) {
+      document.getElementById('pinGate').style.display = unlocked ? 'none' : 'flex';
+      document.getElementById('dashboardView').style.display = unlocked ? 'block' : 'none';
+      ['syncBtn', 'exportBtn', 'clearAllBtn', 'lockBtn'].forEach(id => {
+        document.getElementById(id).style.display = unlocked ? 'inline-flex' : 'none';
+      });
+    }
+
+    async function handlePinSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('pinInput');
+      const err = document.getElementById('pinError');
+      if (input.value.trim() === ADMIN_PIN) {
+        err.textContent = '';
+        input.value = '';
+        sessionStorage.setItem(SESSION_AUTH_KEY, '1');
+        setAuthUi(true);
+        await refreshOrders();
+      } else {
+        err.textContent = t('pin_wrong');
+        input.select();
+      }
+    }
+
+    function lockDashboard() {
+      sessionStorage.removeItem(SESSION_AUTH_KEY);
+      setAuthUi(false);
+    }
+
+    async function refreshOrders() {
+      allOrders = await window.NexusOrders.syncFromFirebase();
+      updateStats();
+      renderOrders();
+    }
+
+    function updateStats() {
+      const total = allOrders.length;
+      const pending = allOrders.filter(o => o.status === 'Pending').length;
+      const inProgress = allOrders.filter(o => o.status === 'In Progress').length;
+      const completed = allOrders.filter(o => o.status === 'Delivered').length;
+
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statPending').textContent = pending;
+      document.getElementById('statProgress').textContent = inProgress;
+      document.getElementById('statCompleted').textContent = completed;
+    }
+
+    function setStatusFilter(status) {
+      currentFilter = status;
+      document.querySelectorAll('#statusFilters .filter-pill').forEach(p => {
+        p.classList.toggle('active', p.getAttribute('data-status') === status);
+      });
+      renderOrders();
+    }
+
+    function getFilteredOrders() {
+      const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+      return allOrders.filter(o => {
+        if (currentFilter !== 'All' && o.status !== currentFilter) return false;
+        if (!q) return true;
+        return (
+          (o.orderId || '').toLowerCase().includes(q) ||
+          (o.storeName || '').toLowerCase().includes(q) ||
+          (o.phone || '').toLowerCase().includes(q) ||
+          (o.contactName || '').toLowerCase().includes(q)
+        );
+      });
+    }
+
+    function buildStatusSelect(order) {
+      const opts = STATUSES.map(st =>
+        `<option value="${st}" ${order.status === st ? 'selected' : ''}>${st}</option>`
+      ).join('');
+      return `<select class="status-select" data-status="${esc(order.status)}" onclick="event.stopPropagation()" onchange="changeOrderStatus('${esc(order.orderId)}', this.value, this)">${opts}</select>`;
+    }
+
+    function renderOrders() {
+      const list = getFilteredOrders();
+      const tbody = document.getElementById('ordersTableBody');
+      const mobile = document.getElementById('mobileOrdersList');
+      const empty = document.getElementById('emptyOrdersState');
+
+      if (!list.length) {
+        tbody.innerHTML = '';
+        mobile.innerHTML = '';
+        empty.style.display = 'block';
+        return;
+      }
+      empty.style.display = 'none';
+
+      tbody.innerHTML = list.map(o => {
+        const isCustom = o.source === 'custom-build';
+        return `
+          <tr onclick="openOrderModal('${esc(o.orderId)}')">
+            <td><span class="order-id-chip">${esc(o.orderId)}</span></td>
+            <td>
+              <strong>${esc(o.storeName || '—')}</strong>
+              <div style="margin-top:4px;"><span class="source-badge ${isCustom ? 'custom' : ''}">${isCustom ? 'Custom Build' : 'Template'}</span></div>
+            </td>
+            <td>${esc(o.template || '—')}</td>
+            <td>
+              <div>${esc(o.contactName || '—')}</div>
+              <div style="font-size:0.78rem; color: var(--text-secondary);" dir="ltr">${esc(o.phone || '—')}</div>
+            </td>
+            <td style="max-width:190px;">${esc(o.package || '—')}</td>
+            <td style="white-space:nowrap; font-size:0.78rem; color: var(--text-secondary);">${esc(formatDate(o.timestamp))}</td>
+            <td>${buildStatusSelect(o)}</td>
+            <td>
+              <button type="button" class="btn btn-danger" style="padding:5px 11px; font-size:0.75rem;" onclick="event.stopPropagation(); removeOrder('${esc(o.orderId)}')">${t('btn_delete')}</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      mobile.innerHTML = list.map(o => {
+        const isCustom = o.source === 'custom-build';
+        return `
+          <div class="mobile-order-card" onclick="openOrderModal('${esc(o.orderId)}')">
+            <div class="mobile-card-top">
+              <span class="order-id-chip">${esc(o.orderId)}</span>
+              <span class="source-badge ${isCustom ? 'custom' : ''}">${isCustom ? 'Custom Build' : 'Template'}</span>
+            </div>
+            <div>
+              <strong style="font-size:1rem;">${esc(o.storeName || '—')}</strong>
+              <div style="font-size:0.82rem; color: var(--text-secondary); margin-top:2px;">
+                ${esc(o.template)} • ${esc(o.contactName)} (<span dir="ltr">${esc(o.phone)}</span>)
+              </div>
+            </div>
+            <div class="mobile-card-actions">
+              ${buildStatusSelect(o)}
+              <button type="button" class="btn btn-danger" style="padding:6px 12px; font-size:0.76rem;" onclick="event.stopPropagation(); removeOrder('${esc(o.orderId)}')">${t('btn_delete')}</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function changeOrderStatus(orderId, newStatus, selectEl) {
+      if (selectEl) selectEl.setAttribute('data-status', newStatus);
+      await window.NexusOrders.updateOrderStatus(orderId, newStatus);
+      const target = allOrders.find(o => o.orderId === orderId);
+      if (target) target.status = newStatus;
+      updateStats();
+    }
+
+    async function removeOrder(orderId) {
+      if (!confirm(t('confirm_delete'))) return;
+      allOrders = await window.NexusOrders.deleteOrder(orderId);
+      closeOrderModal();
+      updateStats();
+      renderOrders();
+    }
+
+    async function handleClearAll() {
+      if (!allOrders.length) return;
+      if (!confirm(t('confirm_clear'))) return;
+      allOrders = await window.NexusOrders.clearAllOrders();
+      updateStats();
+      renderOrders();
+    }
+
+    function exportOrdersJson() {
+      const blob = new Blob([JSON.stringify(allOrders, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `nexus-orders-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function openOrderModal(orderId) {
+      const o = allOrders.find(item => item.orderId === orderId);
+      if (!o) return;
+      document.getElementById('modalOrderId').textContent = o.orderId;
+      document.getElementById('modalOrderDate').textContent = formatDate(o.timestamp);
+
+      const variants = Array.isArray(o.variants) ? o.variants.join(', ') : (o.variants || '—');
+      const langs = Array.isArray(o.languages) ? o.languages.join(', ') : (o.languages || '—');
+      const delivery = Array.isArray(o.deliveryOptions) && o.deliveryOptions.length ? o.deliveryOptions.join(' + ') : '—';
+
+      document.getElementById('modalBody').innerHTML = `
+        <div class="spec-grid">
+          <div class="spec-item">
+            <span class="spec-k">${t('lbl_store_name')}</span>
+            <span class="spec-v">${esc(o.storeName)}</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-k">${t('lbl_source')}</span>
+            <span class="spec-v">${o.source === 'custom-build' ? 'Custom Build' : 'Template Order'}</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-k">${t('lbl_contact_name')}</span>
+            <span class="spec-v">${esc(o.contactName)}</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-k">${t('lbl_phone')}</span>
+            <span class="spec-v" dir="ltr">${esc(o.phone)}</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-k">${t('lbl_template')}</span>
+            <span class="spec-v">${esc(o.template)}</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-k">${t('lbl_product_type')}</span>
+            <span class="spec-v">${esc(o.productType)}</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-k">${t('lbl_variants')}</span>
+            <span class="spec-v">${esc(variants || '—')}</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-k">${t('lbl_colors')}</span>
+            <span class="spec-v">${esc(o.brandColors)}</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-k">${t('lbl_langs')}</span>
+            <span class="spec-v">${esc(langs)}</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-k">${t('lbl_package')}</span>
+            <span class="spec-v">${esc(o.package)}</span>
+          </div>
+          <div class="spec-item full">
+            <span class="spec-k">${t('lbl_delivery')}</span>
+            <span class="spec-v">${esc(delivery)}</span>
+          </div>
+          ${o.social ? `
+          <div class="spec-item full">
+            <span class="spec-k">${t('lbl_social')}</span>
+            <span class="spec-v">${esc(o.social)}</span>
+          </div>` : ''}
+          <div class="spec-item ${o.referencePreview ? '' : 'full'}">
+            <span class="spec-k">${t('lbl_logo')}</span>
+            <span class="spec-v">${esc(o.logoStatus || '—')}</span>
+            ${o.logoPreview ? `<div><img class="preview-img" src="${esc(o.logoPreview)}" alt="Logo preview" /></div>` : ''}
+          </div>
+          ${o.referencePreview ? `
+          <div class="spec-item">
+            <span class="spec-k">${t('lbl_ref')}</span>
+            <span class="spec-v">${esc(o.referenceName || 'Attached')}</span>
+            <div><img class="preview-img" src="${esc(o.referencePreview)}" alt="Reference preview" /></div>
+          </div>` : ''}
+          ${o.notes ? `
+          <div class="spec-item full">
+            <span class="spec-k">${t('lbl_notes')}</span>
+            <span class="spec-v">${esc(o.notes)}</span>
+          </div>` : ''}
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span style="font-size:0.82rem; color: var(--text-secondary);">${t('lbl_status')}:</span>
+            ${buildStatusSelect(o)}
+          </div>
+          <button type="button" class="btn btn-danger" onclick="removeOrder('${esc(o.orderId)}')">${t('btn_delete')}</button>
+        </div>
+      `;
+
+      document.getElementById('orderModal').classList.add('open');
+    }
+
+    function closeOrderModal() {
+      document.getElementById('orderModal').classList.remove('open');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeOrderModal();
+    });
+
+    (async function init() {
+      setLang('ar');
+      const isAuthed = sessionStorage.getItem(SESSION_AUTH_KEY) === '1';
+      setAuthUi(isAuthed);
+      if (isAuthed) {
+        await refreshOrders();
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -615,33 +615,27 @@
           <!-- 7. Contact Info -->
           <div class="form-field">
             <label class="field-label" for="contactNameInput">
-              <span data-i18n="lbl_contact_name">7. Contact Name</span>
-              <span class="field-hint" data-i18n="optional_tag">Optional</span>
+              <span data-i18n="lbl_contact_name">7. Contact Name *</span>
             </label>
-            <input type="text" id="contactNameInput" class="glass-input" data-i18n-ph="ph_contact_name" placeholder="Your full name" />
+            <input type="text" id="contactNameInput" class="glass-input" required data-i18n-ph="ph_contact_name" placeholder="Your full name" />
           </div>
 
           <div class="form-field">
             <label class="field-label" for="contactPhoneInput">
-              <span data-i18n="lbl_contact_phone">WhatsApp / Phone Number</span>
-              <span class="field-hint" data-i18n="optional_tag">Optional</span>
+              <span data-i18n="lbl_contact_phone">WhatsApp / Phone Number *</span>
             </label>
-            <input type="tel" id="contactPhoneInput" class="glass-input" data-i18n-ph="ph_contact_phone" placeholder="+213 550 00 00 00" />
+            <input type="tel" id="contactPhoneInput" class="glass-input" required data-i18n-ph="ph_contact_phone" placeholder="+213 550 00 00 00" />
           </div>
         </div>
 
         <div class="submit-row">
-          <button type="submit" class="btn-command" data-i18n="btn_command">Command your store</button>
+          <button type="submit" class="btn-command" data-i18n="btn_command">Confirm &amp; Order Store</button>
         </div>
       </form>
 
       <div id="orderSummaryCard" class="summary-card" aria-live="polite">
-        <h2 class="summary-title" data-i18n="summary_title">✓ Custom Store Order Prepared</h2>
-        <pre id="orderSummaryText" class="summary-pre"></pre>
-        <div class="summary-actions">
-          <button type="button" class="btn-glass" id="copySummaryBtn" onclick="copySummary()" data-i18n="btn_copy">Copy Summary</button>
-          <a href="#" target="_blank" rel="noopener" id="whatsappOrderLink" class="btn-command" style="padding: 9px 18px; font-size: 0.86rem; text-decoration: none;" data-i18n="btn_send_wa">Send via WhatsApp ↗</a>
-        </div>
+        <h2 class="summary-title" id="orderSummaryTitle">✓ <span id="orderConfirmedIdBadge"></span></h2>
+        <p id="orderConfirmedMsg" style="margin: 0; color: #E2E8F0; font-size: 0.92rem; line-height: 1.6;" data-i18n="order_received_msg">Your order has been received! Our team will contact you shortly.</p>
       </div>
     </main>
   </div>
@@ -682,16 +676,13 @@
         var_flavor: 'Flavor',
         var_material: 'Material',
         ph_custom_variant: 'Optional custom variants (e.g. RAM/Storage, Scent Notes, Packaging...)',
-        lbl_contact_name: '7. Contact Name',
+        lbl_contact_name: '7. Contact Name *',
         ph_contact_name: 'Your full name',
-        lbl_contact_phone: 'WhatsApp / Phone Number',
+        lbl_contact_phone: 'WhatsApp / Phone Number *',
         ph_contact_phone: '+213 550 00 00 00',
         optional_tag: 'Optional',
-        btn_command: 'Command your store',
-        summary_title: '✓ Custom Store Order Prepared',
-        btn_copy: 'Copy Summary',
-        btn_copied: 'Copied ✓',
-        btn_send_wa: 'Send via WhatsApp ↗'
+        btn_command: 'Confirm & Order Store',
+        order_received_msg: 'Your order has been received! Our team will contact you shortly.'
       },
       fr: {
         back_templates: '← Retour aux Modèles',
@@ -727,16 +718,13 @@
         var_flavor: 'Saveur',
         var_material: 'Matière',
         ph_custom_variant: 'Variantes personnalisées (ex. RAM/Stockage, Notes olfactives...)',
-        lbl_contact_name: '7. Nom du Contact',
+        lbl_contact_name: '7. Nom du Contact *',
         ph_contact_name: 'Votre nom complet',
-        lbl_contact_phone: 'Numéro WhatsApp / Téléphone',
+        lbl_contact_phone: 'Numéro WhatsApp / Téléphone *',
         ph_contact_phone: '+213 550 00 00 00',
         optional_tag: 'Optionnel',
-        btn_command: 'Command your store',
-        summary_title: '✓ Commande Sur Mesure Prête',
-        btn_copy: 'Copier le Résumé',
-        btn_copied: 'Copié ✓',
-        btn_send_wa: 'Envoyer via WhatsApp ↗'
+        btn_command: 'Confirmer et Commander',
+        order_received_msg: 'Votre commande a bien été reçue ! Notre équipe vous contactera sous peu.'
       },
       ar: {
         back_templates: '← العودة للقوالب',
@@ -772,21 +760,18 @@
         var_flavor: 'النكهة',
         var_material: 'الخامة',
         ph_custom_variant: 'متغيرات إضافية (مثال: السعة، التغليف، النوتات...)',
-        lbl_contact_name: '7. الاسم',
+        lbl_contact_name: '7. الاسم *',
         ph_contact_name: 'الاسم الكامل',
-        lbl_contact_phone: 'رقم الواتساب / الهاتف',
+        lbl_contact_phone: 'رقم الواتساب / الهاتف *',
         ph_contact_phone: '+213 550 00 00 00',
         optional_tag: 'اختياري',
-        btn_command: 'اطلب متجرك المخصص',
-        summary_title: '✓ تم تجهيز طلب المتجر المخصص',
-        btn_copy: 'نسخ الملخص',
-        btn_copied: 'تم النسخ ✓',
-        btn_send_wa: 'إرسال عبر واتساب ↗'
+        btn_command: 'تأكيد وطلب المتجر',
+        order_received_msg: 'تم استلام طلبك بنجاح! سيتواصل معك فريقنا قريباً.'
       }
     };
 
     let currentLang = 'en';
-    const uploadedFiles = { logo: '', ref: '' };
+    const uploadedFiles = { logo: '', logoPreview: '', ref: '', refPreview: '' };
 
     function setLang(lang) {
       if (!I18N[lang]) return;
@@ -810,12 +795,13 @@
       });
     }
 
-    function previewImageFile(input, previewId, fileNameId, key) {
+    async function previewImageFile(input, previewId, fileNameId, key) {
       const file = input.files && input.files[0];
       const preview = document.getElementById(previewId);
       const label = document.getElementById(fileNameId);
       if (!file) {
         uploadedFiles[key] = '';
+        uploadedFiles[key + 'Preview'] = '';
         preview.classList.remove('visible');
         return;
       }
@@ -829,7 +815,11 @@
           preview.classList.add('visible');
         };
         reader.readAsDataURL(file);
+        if (window.NexusOrders) {
+          uploadedFiles[key + 'Preview'] = await window.NexusOrders.fileToSmallBase64(file);
+        }
       } else {
+        uploadedFiles[key + 'Preview'] = '';
         preview.classList.remove('visible');
       }
     }
@@ -844,9 +834,22 @@
       btn.classList.toggle('active');
     }
 
-    function handleCommandSubmit(e) {
+    async function handleCommandSubmit(e) {
       e.preventDefault();
-      const storeName = document.getElementById('storeNameInput').value.trim();
+      const storeEl = document.getElementById('storeNameInput');
+      const contactEl = document.getElementById('contactNameInput');
+      const phoneEl = document.getElementById('contactPhoneInput');
+
+      const storeName = (storeEl?.value || '').trim();
+      const contactName = (contactEl?.value || '').trim();
+      const contactPhone = (phoneEl?.value || '').trim();
+
+      if (!storeName || !contactName || !contactPhone) {
+        const missing = !storeName ? storeEl : (!contactName ? contactEl : phoneEl);
+        if (missing) missing.focus();
+        return;
+      }
+
       const primaryColor = document.getElementById('primaryColorInput').value.toUpperCase();
       const accentColor = document.getElementById('accentColorInput').value.toUpperCase();
       const productTypeVal = document.getElementById('productTypeSelect').value;
@@ -858,54 +861,37 @@
       const customVariant = document.getElementById('customVariantInput').value.trim();
       if (customVariant) variants.push(customVariant);
 
-      const contactName = document.getElementById('contactNameInput').value.trim();
-      const contactPhone = document.getElementById('contactPhoneInput').value.trim();
+      const saved = await window.NexusOrders.saveOrder({
+        source: 'custom-build',
+        template: 'Custom Build',
+        storeName,
+        productType,
+        variants: variants.length ? variants : ['Standard'],
+        contactName,
+        phone: contactPhone,
+        languages: [currentLang.toUpperCase()],
+        logoStatus: uploadedFiles.logo ? `Attached (${uploadedFiles.logo})` : 'Will be shared later',
+        logoPreview: uploadedFiles.logoPreview || '',
+        referenceName: uploadedFiles.ref || '',
+        referencePreview: uploadedFiles.refPreview || '',
+        brandColors: `Custom (${primaryColor} / ${accentColor})`,
+        package: 'Custom Build (Web + Admin + Android APK)',
+        deliveryOptions: ['Custom Specification'],
+        notes: uploadedFiles.ref ? `Reference file: ${uploadedFiles.ref}` : '',
+        status: 'Pending'
+      });
 
-      const summary = [
-        'NEXUS Custom Store Order',
-        `• Store Name: ${storeName}`,
-        `• Brand Colors: Primary ${primaryColor} | Accent ${accentColor}`,
-        `• Logo: ${uploadedFiles.logo || 'Will be shared later'}`,
-        `• Reference Template: ${uploadedFiles.ref || 'None attached'}`,
-        `• Product Type: ${productType}`,
-        `• Product Variants: ${variants.length ? variants.join(', ') : 'Standard'}`,
-        `• Contact Name: ${contactName || 'Not provided'}`,
-        `• WhatsApp / Phone: ${contactPhone || 'Not provided'}`
-      ].join('\n');
-
-      try {
-        localStorage.setItem('nexus_custom_build_last_order', JSON.stringify({
-          storeName,
-          primaryColor,
-          accentColor,
-          logo: uploadedFiles.logo,
-          reference: uploadedFiles.ref,
-          productType,
-          variants,
-          contactName,
-          contactPhone,
-          submittedAt: new Date().toISOString()
-        }));
-      } catch (_) {}
-
-      document.getElementById('orderSummaryText').textContent = summary;
-      document.getElementById('whatsappOrderLink').href = 'https://wa.me/?text=' + encodeURIComponent(summary);
+      const idBadge = document.getElementById('orderConfirmedIdBadge');
+      if (idBadge) {
+        idBadge.textContent = currentLang === 'ar'
+          ? `رقم الطلب: ${saved.orderId}`
+          : (currentLang === 'fr' ? `Commande : ${saved.orderId}` : `Order ID: ${saved.orderId}`);
+      }
       const card = document.getElementById('orderSummaryCard');
       card.classList.add('open');
       card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
-
-    function copySummary() {
-      const text = document.getElementById('orderSummaryText').textContent;
-      if (!text) return;
-      navigator.clipboard.writeText(text).then(() => {
-        const btn = document.getElementById('copySummaryBtn');
-        btn.textContent = I18N[currentLang].btn_copied;
-        setTimeout(() => {
-          btn.textContent = I18N[currentLang].btn_copy;
-        }, 2000);
-      });
-    }
   </script>
+  <script src="./nexus-orders.js"></script>
 </body>
 </html>
