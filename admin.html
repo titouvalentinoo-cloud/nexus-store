@@ -681,6 +681,38 @@
         </div>
       </section>
 
+      <!-- Social Catalog & Pixel Settings (Meta · TikTok) -->
+      <section class="glass-card" style="padding: 16px 18px; margin-bottom: 18px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:12px;">
+          <div>
+            <h2 style="margin:0; font-size:0.98rem; font-weight:700;" data-i18n="social_cfg_title">إعدادات البيكسل وتصدير كتالوج السوشيال (Meta · TikTok)</h2>
+            <p style="margin:4px 0 0; font-size:0.78rem; color:var(--text-secondary);" data-i18n="social_cfg_sub">أضف معرفات Pixel وصدّر ملفات CSV متوافقة مع Facebook و Instagram و TikTok.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-cyan" onclick="exportMetaCatalogCsv()" data-i18n="btn_export_meta_csv">تصدير Meta Catalog CSV</button>
+            <button type="button" class="btn btn-emerald" onclick="exportTiktokCatalogCsv()" data-i18n="btn_export_tt_csv">تصدير TikTok Catalog CSV</button>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap:10px; align-items:end;">
+          <div>
+            <label for="metaPixelIdInput" style="display:block; font-size:0.76rem; color:var(--text-secondary); margin-bottom:4px;" data-i18n="lbl_meta_pixel">Meta Pixel ID</label>
+            <input type="text" id="metaPixelIdInput" class="search-input" dir="ltr" placeholder="e.g. 123456789012345" />
+          </div>
+          <div>
+            <label for="tiktokPixelIdInput" style="display:block; font-size:0.76rem; color:var(--text-secondary); margin-bottom:4px;" data-i18n="lbl_tiktok_pixel">TikTok Pixel ID</label>
+            <input type="text" id="tiktokPixelIdInput" class="search-input" dir="ltr" placeholder="e.g. C9ABCDEF123456" />
+          </div>
+          <div>
+            <label for="catalogBaseUrlInput" style="display:block; font-size:0.76rem; color:var(--text-secondary); margin-bottom:4px;" data-i18n="lbl_catalog_url">رابط المتجر الأساسي (HTTPS)</label>
+            <input type="url" id="catalogBaseUrlInput" class="search-input" dir="ltr" placeholder="https://your-store.web.app" />
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button type="button" class="btn btn-emerald" onclick="saveAdminPixelSettings()" data-i18n="btn_save_pixels">حفظ الإعدادات</button>
+            <span id="pixelSaveStatus" style="font-size:0.76rem; color:#6EE7B7;"></span>
+          </div>
+        </div>
+      </section>
+
       <!-- Filters & Search -->
       <section class="glass-card controls-bar">
         <div class="filter-pills" id="statusFilters">
@@ -818,7 +850,16 @@
         lbl_logo: 'الشعار',
         lbl_ref: 'ملف المرجع',
         lbl_notes: 'ملاحظات إضافية',
-        lbl_status: 'حالة الطلب'
+        lbl_status: 'حالة الطلب',
+        social_cfg_title: 'إعدادات البيكسل وتصدير كتالوج السوشيال (Meta · TikTok)',
+        social_cfg_sub: 'أضف معرفات Pixel وصدّر ملفات CSV متوافقة مع Facebook و Instagram و TikTok.',
+        btn_export_meta_csv: 'تصدير Meta Catalog CSV',
+        btn_export_tt_csv: 'تصدير TikTok Catalog CSV',
+        lbl_meta_pixel: 'معرف Meta Pixel ID',
+        lbl_tiktok_pixel: 'معرف TikTok Pixel ID',
+        lbl_catalog_url: 'رابط المتجر الأساسي (HTTPS)',
+        btn_save_pixels: 'حفظ الإعدادات',
+        msg_pixels_saved: 'تم الحفظ ✓'
       },
       en: {
         admin_title: 'Nexus Admin',
@@ -881,7 +922,16 @@
         lbl_logo: 'Logo',
         lbl_ref: 'Reference File',
         lbl_notes: 'Notes',
-        lbl_status: 'Order Status'
+        lbl_status: 'Order Status',
+        social_cfg_title: 'Social Catalog & Pixel Settings (Meta · TikTok)',
+        social_cfg_sub: 'Configure Pixel IDs and export ready-to-upload CSV feeds for Facebook, Instagram & TikTok.',
+        btn_export_meta_csv: 'Export Meta Catalog CSV',
+        btn_export_tt_csv: 'Export TikTok Catalog CSV',
+        lbl_meta_pixel: 'Meta Pixel ID',
+        lbl_tiktok_pixel: 'TikTok Pixel ID',
+        lbl_catalog_url: 'Store Base URL (HTTPS)',
+        btn_save_pixels: 'Save Settings',
+        msg_pixels_saved: 'Saved ✓'
       }
     };
 
@@ -1161,6 +1211,154 @@
       URL.revokeObjectURL(url);
     }
 
+    const PIXEL_SETTINGS_KEY = 'nexus_admin_pixel_settings_v1';
+
+    function loadAdminPixelSettings() {
+      try {
+        const raw = localStorage.getItem(PIXEL_SETTINGS_KEY);
+        const cfg = raw ? JSON.parse(raw) : {};
+        const metaEl = document.getElementById('metaPixelIdInput');
+        const ttEl = document.getElementById('tiktokPixelIdInput');
+        const urlEl = document.getElementById('catalogBaseUrlInput');
+        if (metaEl && cfg.metaPixelId) metaEl.value = cfg.metaPixelId;
+        if (ttEl && cfg.tiktokPixelId) ttEl.value = cfg.tiktokPixelId;
+        if (urlEl) {
+          urlEl.value = cfg.catalogBaseUrl || (window.location.origin.startsWith('https://') ? window.location.origin : 'https://nexus-store.web.app');
+        }
+      } catch (_) {}
+    }
+
+    function saveAdminPixelSettings() {
+      const metaPixelId = (document.getElementById('metaPixelIdInput')?.value || '').trim();
+      const tiktokPixelId = (document.getElementById('tiktokPixelIdInput')?.value || '').trim();
+      const catalogBaseUrl = (document.getElementById('catalogBaseUrlInput')?.value || '').trim().replace(/\/+$/, '');
+      try {
+        localStorage.setItem(PIXEL_SETTINGS_KEY, JSON.stringify({ metaPixelId, tiktokPixelId, catalogBaseUrl }));
+        // Also propagate to local preview settings if present
+        ['blackcode_settings_v2', 'veloura_settings_v1', 'techpulse_settings_v1', 'bistro_express_settings_v1', 'sorarubi_settings_v1', 'vesperalab_settings_v2'].forEach((k) => {
+          const raw = localStorage.getItem(k);
+          if (raw) {
+            const obj = JSON.parse(raw);
+            obj.metaPixelId = metaPixelId;
+            obj.tiktokPixelId = tiktokPixelId;
+            localStorage.setItem(k, JSON.stringify(obj));
+          }
+        });
+      } catch (_) {}
+      const statusEl = document.getElementById('pixelSaveStatus');
+      if (statusEl) {
+        statusEl.textContent = t('msg_pixels_saved');
+        setTimeout(() => { statusEl.textContent = ''; }, 2500);
+      }
+    }
+
+    function getCatalogBaseUrl() {
+      const raw = (document.getElementById('catalogBaseUrlInput')?.value || '').trim().replace(/\/+$/, '');
+      if (raw && raw.startsWith('https://')) return raw;
+      return window.location.origin.startsWith('https://') ? window.location.origin : 'https://nexus-store.web.app';
+    }
+
+    function getCatalogExportRows() {
+      const base = getCatalogBaseUrl();
+      const fallbackProducts = [
+        { id: 'nx-hoodie-01', item_group_id: 'nx-hoodie-grp', title: 'Heavyweight Boxy Hoodie', description: '480gsm organic cotton streetwear hoodie with drop-shoulder cut.', price: 4500, inStock: true, image: `${base}/assets/feed-images/boxy-hoodie.jpg`, brand: 'Black Code' },
+        { id: 'nx-hoodie-01-l', item_group_id: 'nx-hoodie-grp', title: 'Heavyweight Boxy Hoodie - L', description: '480gsm organic cotton streetwear hoodie with drop-shoulder cut.', price: 4500, inStock: true, image: `${base}/assets/feed-images/boxy-hoodie.jpg`, brand: 'Black Code' },
+        { id: 'nx-serum-02', item_group_id: 'nx-serum-grp', title: 'Veloura Glow Elixir Serum', description: 'Hydrating botanical facial serum for daily radiance.', price: 3200, inStock: true, image: `${base}/assets/feed-images/veloura-serum.jpg`, brand: 'Veloura' },
+        { id: 'nx-watch-03', item_group_id: 'nx-watch-grp', title: 'Vespera Automatic Chronograph', description: 'Sapphire crystal stainless steel timepiece.', price: 14500, inStock: false, image: `${base}/assets/feed-images/vespera-watch.jpg`, brand: 'Vespera Lab' }
+      ];
+
+      try {
+        const raw = localStorage.getItem('blackcode_products_v2');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length) {
+            const rows = [];
+            parsed.forEach((p) => {
+              const pid = String(p.id || '');
+              const title = String(p.titleFr || p.name || pid);
+              const desc = String(p.descriptionFr || p.description || title);
+              const price = Number(p.price || 0);
+              const rawImg = (Array.isArray(p.images) && p.images[0]) ? p.images[0] : 'catalog-item.jpg';
+              const imgFile = rawImg.split('/').pop().replace(/\.webp$/i, '.jpg');
+              const imageLink = `${base}/assets/feed-images/${imgFile}`;
+              const stockTotal = p.stockByVariant
+                ? Object.values(p.stockByVariant).reduce((s, v) => s + Number(v || 0), 0)
+                : Number(p.stock !== undefined ? p.stock : 10);
+              rows.push({
+                id: pid,
+                item_group_id: pid,
+                title,
+                description: desc,
+                price,
+                inStock: stockTotal > 0,
+                image: imageLink,
+                brand: 'Nexus Store'
+              });
+            });
+            if (rows.length) return rows;
+          }
+        }
+      } catch (_) {}
+      return fallbackProducts;
+    }
+
+    function csvCell(val) {
+      const s = String(val === null || val === undefined ? '' : val).replace(/\r?\n/g, ' ');
+      return `"${s.replace(/"/g, '""')}"`;
+    }
+
+    function downloadUtf8Csv(filename, headers, rows) {
+      const lines = [headers.map(csvCell).join(',')];
+      rows.forEach((r) => lines.push(r.map(csvCell).join(',')));
+      const csvContent = '\uFEFF' + lines.join('\r\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportMetaCatalogCsv() {
+      const base = getCatalogBaseUrl();
+      const items = getCatalogExportRows();
+      const headers = ['id', 'title', 'description', 'availability', 'condition', 'price', 'link', 'image_link', 'brand'];
+      const rows = items.map((it) => [
+        it.id,
+        it.title,
+        it.description,
+        it.inStock ? 'in stock' : 'out of stock',
+        'new',
+        `${Number(it.price || 0).toFixed(2)} DZD`,
+        `${base}/?product=${encodeURIComponent(it.id)}`,
+        it.image,
+        it.brand
+      ]);
+      downloadUtf8Csv(`nexus-meta-catalog-${new Date().toISOString().slice(0, 10)}.csv`, headers, rows);
+    }
+
+    function exportTiktokCatalogCsv() {
+      const base = getCatalogBaseUrl();
+      const items = getCatalogExportRows();
+      const headers = ['sku_id', 'title', 'description', 'availability', 'condition', 'price', 'link', 'image_link', 'brand', 'item_group_id'];
+      const rows = items.map((it) => [
+        it.id,
+        it.title,
+        it.description,
+        it.inStock ? 'in stock' : 'out of stock',
+        'new',
+        `${Number(it.price || 0).toFixed(2)} DZD`,
+        `${base}/?product=${encodeURIComponent(it.id)}`,
+        it.image,
+        it.brand,
+        it.item_group_id || it.id
+      ]);
+      downloadUtf8Csv(`nexus-tiktok-catalog-${new Date().toISOString().slice(0, 10)}.csv`, headers, rows);
+    }
+
     function openOrderModal(orderId) {
       const o = allOrders.find(item => item.orderId === orderId);
       if (!o) return;
@@ -1193,6 +1391,11 @@
             <span class="spec-k">${t('lbl_template')}</span>
             <span class="spec-v">${esc(o.template)}</span>
           </div>
+          ${o.plan ? `
+          <div class="spec-item">
+            <span class="spec-k">${currentLang === 'ar' ? 'الباقة المختارة' : 'Plan'}</span>
+            <span class="spec-v">${esc(o.plan)}</span>
+          </div>` : ''}
           <div class="spec-item">
             <span class="spec-k">${t('lbl_product_type')}</span>
             <span class="spec-v">${esc(o.productType)}</span>
@@ -1261,6 +1464,7 @@
 
     (function init() {
       setLang('ar');
+      loadAdminPixelSettings();
       updateSyncBadge();
       firebase.auth().onAuthStateChanged((user) => {
         if (user) {

@@ -485,12 +485,154 @@
       flex-wrap: wrap;
     }
 
+    .addon-card {
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      cursor: pointer;
+      transition: all 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .addon-card:hover {
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+
+    .addon-card.active {
+      background: rgba(6, 78, 59, 0.28);
+      border-color: rgba(52, 211, 153, 0.7);
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.16);
+    }
+
+    .addon-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .addon-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .addon-checkbox {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.5px solid rgba(148, 163, 184, 0.5);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #052e16;
+      background: transparent;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .addon-card.active .addon-checkbox {
+      background: #34D399;
+      border-color: #34D399;
+    }
+
+    .addon-name {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #F8FAFC;
+    }
+
+    .addon-price-pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6EE7B7;
+    }
+
+    .addon-checklist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 14px;
+      font-size: 0.82rem;
+      color: #CBD5E1;
+    }
+
+    .addon-checklist li {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .addon-checklist li::before {
+      content: "✓";
+      color: #34D399;
+      font-weight: 700;
+    }
+
+    .sticky-live-summary {
+      position: sticky;
+      bottom: 12px;
+      z-index: 20;
+      margin-top: 20px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(7, 13, 28, 0.88);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .live-sum-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      font-size: 0.83rem;
+      color: #E2E8F0;
+    }
+
+    .live-sum-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .live-sum-badge.active {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(52, 211, 153, 0.5);
+      color: #6EE7B7;
+    }
+
     @media (max-width: 720px) {
       .glass-panel {
         padding: 20px 16px;
       }
       .form-grid,
-      .colors-row {
+      .colors-row,
+      .addon-checklist {
         grid-template-columns: 1fr;
       }
       .btn-command {
@@ -521,6 +663,7 @@
 
     <header class="builder-header">
       <span class="kicker" data-i18n="kicker">NEXUS STUDIO • CUSTOM STORE BUILDER</span>
+      <div id="customPlanBadge" style="display:inline-flex; align-items:center; gap:6px; margin-top:8px; padding:5px 14px; border-radius:999px; background:rgba(16,185,129,0.16); border:1px solid rgba(52,211,153,0.5); color:#6EE7B7; font-size:0.82rem; font-weight:700;">E-Shop — 80,000 DA</div>
       <h1 class="builder-title" data-i18n="title">Build Your Custom Store</h1>
       <p class="builder-subtitle" data-i18n="subtitle">
         Share your brand identity, colors, reference inspiration, and product variants. We will craft your custom web store + Android app in 48 hours.
@@ -621,7 +764,30 @@
               <button type="button" class="variant-chip" data-variant="Flavor" onclick="toggleVariantChip(this)" data-i18n="var_flavor">Flavor</button>
               <button type="button" class="variant-chip" data-variant="Material" onclick="toggleVariantChip(this)" data-i18n="var_material">Material</button>
             </div>
-            <input type="text" id="customVariantInput" class="glass-input" style="margin-top: 6px;" data-i18n-ph="ph_custom_variant" placeholder="Optional custom variants (e.g. RAM/Storage, Scent Notes, Packaging...)" />
+            <input type="text" id="customVariantInput" class="glass-input" style="margin-top: 6px;" data-i18n-ph="ph_custom_variant" placeholder="Optional custom variants (e.g. RAM/Storage, Scent Notes, Packaging...)" oninput="updateLiveSummary()" />
+          </div>
+
+          <!-- 6b. Social Catalog & Pixel Pack Add-on -->
+          <div class="form-field full">
+            <span class="field-label">
+              <span data-i18n="lbl_addons">Add-on Modules</span>
+              <span class="field-hint" data-i18n="optional_tag">Optional</span>
+            </span>
+            <div id="socialAddonCard" class="addon-card" role="checkbox" aria-checked="false" tabindex="0" onclick="toggleSocialAddon()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleSocialAddon();}">
+              <div class="addon-header">
+                <div class="addon-title-wrap">
+                  <span class="addon-checkbox" id="socialAddonCheck" aria-hidden="true"></span>
+                  <span class="addon-name" data-i18n="addon_social_title">Social Catalog &amp; Pixel Pack (Facebook · Instagram · TikTok)</span>
+                </div>
+                <span class="addon-price-pill" data-i18n="addon_quote_badge">Add-on / Custom Quote</span>
+              </div>
+              <ul class="addon-checklist">
+                <li data-i18n="addon_chk_1">Meta &amp; TikTok Pixel ID slots</li>
+                <li data-i18n="addon_chk_2">1-Click Meta &amp; TikTok CSV catalog exports</li>
+                <li data-i18n="addon_chk_3">?product=id deep-links to product modal</li>
+                <li data-i18n="addon_chk_4">Fast in-app browser loading &amp; tuning</li>
+              </ul>
+            </div>
           </div>
 
           <!-- 7. Contact Info -->
@@ -640,7 +806,12 @@
           </div>
         </div>
 
-        <div class="submit-row">
+        <div class="sticky-live-summary" id="stickyLiveSummary">
+          <div class="live-sum-items">
+            <span><strong data-i18n="sum_store_lbl">Store:</strong> <span id="sumStoreVal">—</span></span>
+            <span><strong data-i18n="sum_type_lbl">Category:</strong> <span id="sumTypeVal">Fashion</span></span>
+            <span class="live-sum-badge" id="sumSocialBadge" data-i18n="sum_social_off">Social Catalog Pack: Not Added</span>
+          </div>
           <button type="submit" class="btn-command" data-i18n="btn_command">Confirm &amp; Order Store</button>
         </div>
       </form>
@@ -693,6 +864,17 @@
         lbl_contact_phone: 'WhatsApp / Phone Number *',
         ph_contact_phone: '+213 550 00 00 00',
         optional_tag: 'Optional',
+        lbl_addons: 'Add-on Modules',
+        addon_social_title: 'Social Catalog & Pixel Pack (Facebook · Instagram · TikTok)',
+        addon_quote_badge: 'Add-on / Custom Quote',
+        addon_chk_1: 'Meta & TikTok Pixel ID slots',
+        addon_chk_2: '1-Click Meta & TikTok CSV catalog exports',
+        addon_chk_3: '?product=id deep-links to product modal',
+        addon_chk_4: 'Fast in-app browser loading & tuning',
+        sum_store_lbl: 'Store:',
+        sum_type_lbl: 'Category:',
+        sum_social_off: 'Social Catalog Pack: Not Added',
+        sum_social_on: 'Social Catalog Pack: Included (Add-on / Custom Quote)',
         btn_command: 'Confirm & Order Store',
         order_received_msg: 'Your order has been received! Our team will contact you shortly.'
       },
@@ -735,6 +917,17 @@
         lbl_contact_phone: 'Numéro WhatsApp / Téléphone *',
         ph_contact_phone: '+213 550 00 00 00',
         optional_tag: 'Optionnel',
+        lbl_addons: 'Modules Complémentaires',
+        addon_social_title: 'Pack Catalogue Social & Pixel (Facebook · Instagram · TikTok)',
+        addon_quote_badge: 'Option / Sur Devis',
+        addon_chk_1: 'Champs Meta & TikTok Pixel ID',
+        addon_chk_2: 'Exports CSV Meta & TikTok en 1 clic',
+        addon_chk_3: 'Liens profonds ?product=id vers le produit',
+        addon_chk_4: 'Chargement rapide navigateur in-app',
+        sum_store_lbl: 'Boutique :',
+        sum_type_lbl: 'Catégorie :',
+        sum_social_off: 'Pack Catalogue Social : Non inclus',
+        sum_social_on: 'Pack Catalogue Social : Inclus (Option / Sur Devis)',
         btn_command: 'Confirmer et Commander',
         order_received_msg: 'Votre commande a bien été reçue ! Notre équipe vous contactera sous peu.'
       },
@@ -777,6 +970,17 @@
         lbl_contact_phone: 'رقم الواتساب / الهاتف *',
         ph_contact_phone: '+213 550 00 00 00',
         optional_tag: 'اختياري',
+        lbl_addons: 'إضافات متقدمة',
+        addon_social_title: 'حزمة كتالوج السوشيال والبيكسل (Facebook · Instagram · TikTok)',
+        addon_quote_badge: 'إضافة / حسب الطلب',
+        addon_chk_1: 'خانات Meta & TikTok Pixel ID مدمجة',
+        addon_chk_2: 'تصدير كتالوج CSV لـ Meta و TikTok بضغطة واحدة',
+        addon_chk_3: 'روابط مباشرة ?product=id تفتح المنتج فوراً',
+        addon_chk_4: 'تحسين السرعة داخل متصفح التطبيقات',
+        sum_store_lbl: 'المتجر:',
+        sum_type_lbl: 'التصنيف:',
+        sum_social_off: 'حزمة السوشيال والبيكسل: غير مضافة',
+        sum_social_on: 'حزمة السوشيال والبيكسل: مضافة (إضافة / حسب الطلب)',
         btn_command: 'تأكيد وطلب المتجر',
         order_received_msg: 'تم استلام طلبك بنجاح! سيتواصل معك فريقنا قريباً.'
       }
@@ -806,6 +1010,8 @@
         const key = el.getAttribute('data-i18n-ph');
         if (dict[key]) el.placeholder = dict[key];
       });
+      if (typeof renderPlanBadge === 'function') renderPlanBadge();
+      if (typeof updateLiveSummary === 'function') updateLiveSummary();
     }
 
     (function initLangFromStorage() {
@@ -855,6 +1061,82 @@
     }
 
     let isSubmitting = false;
+    let socialAddonSelected = false;
+
+    const PLAN_CONFIG = {
+      showcase: {
+        canonical: 'Showcase — 35,000 DA',
+        en: 'Selected Plan: Showcase — 35,000 DA',
+        fr: 'Formule choisie : Vitrine — 35 000 DA',
+        ar: 'الباقة المختارة: عرض الأعمال — 35,000 دج',
+        defaultTpl: 'Custom Showcase Build'
+      },
+      eshop: {
+        canonical: 'E-Shop — 80,000 DA',
+        en: 'Selected Plan: E-Shop — 80,000 DA',
+        fr: 'Formule choisie : E-Shop — 80 000 DA',
+        ar: 'الباقة المختارة: المتجر الإلكتروني — 80,000 دج',
+        defaultTpl: 'Custom Build'
+      },
+      'android-app': {
+        canonical: 'Android App — On quote',
+        en: 'Selected Plan: Android App — On quote',
+        fr: 'Formule choisie : Application Android — Sur devis',
+        ar: 'الباقة المختارة: تطبيق أندرويد — حسب الطلب',
+        defaultTpl: 'Custom Android App'
+      }
+    };
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const rawPlanParam = (urlParams.get('plan') || 'eshop').toLowerCase().trim();
+    const activePlanKey = PLAN_CONFIG[rawPlanParam] ? rawPlanParam : 'eshop';
+    const activePlanInfo = PLAN_CONFIG[activePlanKey];
+    const activeTemplateName = (urlParams.get('template') || '').trim() || activePlanInfo.defaultTpl;
+
+    function renderPlanBadge() {
+      const el = document.getElementById('customPlanBadge');
+      if (!el) return;
+      el.textContent = activePlanInfo[currentLang] || activePlanInfo.en;
+    }
+    renderPlanBadge();
+
+    function toggleSocialAddon() {
+      socialAddonSelected = !socialAddonSelected;
+      const card = document.getElementById('socialAddonCard');
+      const chk = document.getElementById('socialAddonCheck');
+      if (card) {
+        card.classList.toggle('active', socialAddonSelected);
+        card.setAttribute('aria-checked', socialAddonSelected ? 'true' : 'false');
+      }
+      if (chk) chk.textContent = socialAddonSelected ? '✓' : '';
+      updateLiveSummary();
+    }
+
+    function updateLiveSummary() {
+      const storeValEl = document.getElementById('sumStoreVal');
+      const typeValEl = document.getElementById('sumTypeVal');
+      const socialBadge = document.getElementById('sumSocialBadge');
+      const dict = I18N[currentLang] || I18N.en;
+      if (storeValEl) {
+        const s = (document.getElementById('storeNameInput')?.value || '').trim();
+        storeValEl.textContent = s || '—';
+      }
+      if (typeValEl) {
+        const sel = document.getElementById('productTypeSelect');
+        if (sel) {
+          const opt = sel.options[sel.selectedIndex];
+          typeValEl.textContent = opt ? opt.textContent : sel.value;
+        }
+      }
+      if (socialBadge) {
+        socialBadge.classList.toggle('active', socialAddonSelected);
+        socialBadge.textContent = socialAddonSelected ? dict.sum_social_on : dict.sum_social_off;
+      }
+    }
+
+    document.getElementById('storeNameInput')?.addEventListener('input', updateLiveSummary);
+    document.getElementById('productTypeSelect')?.addEventListener('change', updateLiveSummary);
+    updateLiveSummary();
 
     async function handleCommandSubmit(e) {
       e.preventDefault();
@@ -898,13 +1180,18 @@
       const customVariant = document.getElementById('customVariantInput').value.trim();
       if (customVariant) variants.push(customVariant);
 
+      const addons = socialAddonSelected ? ['Social Catalog & Pixel Pack (Facebook · Instagram · TikTok)'] : [];
+
       const saved = await saveOrder({
         orderId,
         source: 'custom-build',
-        template: 'Custom Build',
+        plan: activePlanInfo.canonical,
+        template: activeTemplateName,
         storeName,
         productType,
         variants: variants.length ? variants : ['Standard'],
+        addons,
+        socialCatalogPack: socialAddonSelected,
         contactName,
         phone: contactPhone,
         languages: [currentLang.toUpperCase()],
@@ -913,9 +1200,14 @@
         referenceName: uploadedFiles.ref || '',
         referencePreview: uploadedFiles.refPreview || '',
         brandColors: `Custom (${primaryColor} / ${accentColor})`,
-        package: 'Custom Build (Web + Admin + Android APK)',
+        package: socialAddonSelected
+          ? 'Custom Build (Web + Admin + Android APK) + Social Catalog & Pixel Pack'
+          : 'Custom Build (Web + Admin + Android APK)',
         deliveryOptions: ['Custom Specification'],
-        notes: uploadedFiles.ref ? `Reference file: ${uploadedFiles.ref}` : '',
+        notes: [
+          uploadedFiles.ref ? `Reference file: ${uploadedFiles.ref}` : '',
+          socialAddonSelected ? 'Add-on: Social Catalog & Pixel Pack (Add-on / Custom Quote)' : ''
+        ].filter(Boolean).join(' | '),
         status: 'Pending'
       });
 

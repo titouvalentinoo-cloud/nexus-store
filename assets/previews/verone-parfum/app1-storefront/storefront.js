@@ -200,6 +200,10 @@
     renderProductModal();
     document.getElementById('productModalOverlay').classList.add('open');
     document.getElementById('productModalOverlay').setAttribute('aria-hidden', 'false');
+    if (window.NexusSocialPixel) {
+      var unitP = (product.variants[firstAvailable] && product.variants[firstAvailable].price) || product.price || 0;
+      window.NexusSocialPixel.trackViewContent({ id: product.id, name: product.name, price: unitP });
+    }
   }
 
   function renderProductModal() {
@@ -320,6 +324,9 @@
     var product = data.products.find(function (p) { return p.id === productId; });
     if (!product || !product.variants[volume]) return;
     var stock = product.variants[volume].stock;
+    if (window.NexusSocialPixel && stock > 0) {
+      window.NexusSocialPixel.trackAddToCart({ id: product.id, name: product.name }, qty, product.variants[volume].price);
+    }
     if (stock <= 0) {
       showToast(t('outOfStock'));
       return;
@@ -449,6 +456,7 @@
   function renderCheckoutForm() {
     var cart = Store.getCart();
     var subtotal = cart.reduce(function (s, i) { return s + i.price * i.qty; }, 0);
+    if (window.NexusSocialPixel) window.NexusSocialPixel.trackInitiateCheckout(cart, subtotal);
     var promoRes = state.appliedPromoCode ? Store.validatePromo(state.appliedPromoCode, subtotal) : null;
     var discount = promoRes ? promoRes.discount : 0;
     var shippingFee = Store.getShippingRate(state.selectedWilaya, state.deliveryType);
@@ -564,6 +572,7 @@
       state.appliedPromoCode = null;
       renderCart();
       renderCatalog();
+      if (window.NexusSocialPixel) window.NexusSocialPixel.trackPurchase(order.id, order.items, order.total);
       renderOrderConfirmation(order);
     });
   }
@@ -712,6 +721,11 @@
     Store.hydrateFromJsonIfEmpty(function () {
       applyLang(state.lang);
       observeReveals();
+      if (window.NexusSocialPixel) {
+        var storeData = Store.getData();
+        window.NexusSocialPixel.syncSettings(storeData.settings || {});
+        window.NexusSocialPixel.handleDeepLink(storeData.products || [], openProductModal);
+      }
     });
   });
 })();

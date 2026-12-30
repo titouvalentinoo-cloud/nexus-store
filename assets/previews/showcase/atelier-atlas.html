@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atelier Atlas — Showcase Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #181615;
+      --surface: #221F1D;
+      --border: rgba(214, 189, 152, 0.2);
+      --text: #F5F2EB;
+      --muted: #B8B0A4;
+      --sand: #D6BD98;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif;
+      line-height: 1.65;
+    }
+    .nexus-preview-bar {
+      position: sticky; top: 0; z-index: 50;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 10px 18px;
+      background: rgba(3, 7, 18, 0.94);
+      border-bottom: 1px solid rgba(52, 211, 153, 0.3);
+      backdrop-filter: blur(12px);
+    }
+    .nx-btn-back { color: #E2E8F0; text-decoration: none; font-size: 0.84rem; font-weight: 600; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(148,163,184,0.3); }
+    .nx-bar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .nx-lang-btn { background: rgba(255,255,255,0.08); color: #E2E8F0; border: 1px solid rgba(148,163,184,0.3); border-radius: 999px; padding: 6px 12px; font-size: 0.78rem; font-weight: 700; cursor: pointer; font-family: inherit; }
+    .nx-btn-choose { background: #10B981; color: #FFFFFF; text-decoration: none; font-size: 0.84rem; font-weight: 700; padding: 8px 18px; border-radius: 999px; }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .hero { padding: 64px 0 50px; border-bottom: 1px solid var(--border); background: radial-gradient(circle at 20% 20%, rgba(214,189,152,0.12), transparent 45%), var(--bg); }
+    .kicker { display: inline-block; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--border); color: var(--sand); font-size: 0.78rem; font-weight: 700; margin-bottom: 12px; }
+    h1 { margin: 0 0 14px; font-size: clamp(1.9rem, 3.8vw, 2.8rem); line-height: 1.22; }
+    .lead { margin: 0 0 22px; color: var(--muted); max-width: 640px; }
+    .btn-sand { display: inline-flex; padding: 11px 22px; border-radius: 999px; background: var(--sand); color: #181615; text-decoration: none; font-weight: 800; border: none; cursor: pointer; font-family: inherit; }
+    .section { padding: 50px 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px; }
+    .filter-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .filter-btn { padding: 7px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-weight: 700; font-size: 0.82rem; cursor: pointer; font-family: inherit; }
+    .filter-btn.active { background: var(--sand); color: #181615; border-color: var(--sand); }
+    .proj-thumb { height: 140px; border-radius: 12px; background: linear-gradient(135deg, #2D2724, #4A3E35); border: 1px solid var(--border); display: flex; align-items: flex-end; padding: 12px; font-weight: 700; color: var(--sand); margin-bottom: 10px; }
+    .input { width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--border); background: #181615; color: var(--text); font-family: inherit; }
+    .confirm-msg { display: none; margin-top: 10px; padding: 10px 14px; border-radius: 10px; background: rgba(16,185,129,0.16); border: 1px solid #10B981; color: #6EE7B7; font-size: 0.86rem; }
+    @media (max-width: 860px) { .grid-3, .grid-4, .grid-2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="nexus-preview-bar">
+    <a href="../../../showcase.html" class="nx-btn-back" data-i18n="nx_back">← العودة إلى عرض الأعمال</a>
+    <div class="nx-bar-right">
+      <button type="button" class="nx-lang-btn" onclick="toggleLang()" id="langBtn">EN</button>
+      <a href="../../../index.html?view=cart&plan=showcase&template=Atelier%20Atlas" class="nx-btn-choose" data-i18n="nx_choose">اختر هذا القالب</a>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="container">
+      <span class="kicker" data-i18n="hero_k">مكتب هندسة معمارية وتهيئة • وهران والجزائر</span>
+      <h1 data-i18n="hero_t">نصمم فضاءات تجمع بين الوظيفة والجمال المعماري</h1>
+      <p class="lead" data-i18n="hero_d">تصميم معماري، إعادة تهيئة شاملة، وإشراف ميداني على التنفيذ للمشاريع السكنية والتجارية.</p>
+      <a href="#quote" class="btn-sand" data-i18n="hero_cta">اطلب دراسة مشروعك ↓</a>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <h2 style="margin:0 0 18px;" data-i18n="srv_t">خدماتنا</h2>
+      <div class="grid-3">
+        <div class="card"><h3 style="color:var(--sand); margin-top:0;" data-i18n="s1_t">التصميم المعماري 3D</h3><p style="color:var(--muted); margin:0;" data-i18n="s1_d">مخططات هندسية وتصورات ثلاثية الأبعاد قبل بدء الأشغال.</p></div>
+        <div class="card"><h3 style="color:var(--sand); margin-top:0;" data-i18n="s2_t">الترميم والتهيئة</h3><p style="color:var(--muted); margin:0;" data-i18n="s2_d">تجديد الشقق والمحلات بأعلى معايير التشطيب والمواد.</p></div>
+        <div class="card"><h3 style="color:var(--sand); margin-top:0;" data-i18n="s3_t">الإشراف والمتابعة</h3><p style="color:var(--muted); margin:0;" data-i18n="s3_d">تنسيق كامل للورشات وتسليم المشروع جاهزاً في الموعد.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <h2 style="margin:0 0 14px;" data-i18n="prj_t">مشاريع منجزة</h2>
+      <div class="filter-row">
+        <button type="button" class="filter-btn active" onclick="filterProjects('all', this)" data-i18n="f_all">الكل</button>
+        <button type="button" class="filter-btn" onclick="filterProjects('residential', this)" data-i18n="f_res">سكني</button>
+        <button type="button" class="filter-btn" onclick="filterProjects('commercial', this)" data-i18n="f_com">تجاري</button>
+        <button type="button" class="filter-btn" onclick="filterProjects('interior', this)" data-i18n="f_int">داخلي</button>
+      </div>
+      <div class="grid-3" id="projGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <h2 style="margin:0 0 16px;" data-i18n="proc_t">منهجية العمل في 4 خطوات</h2>
+      <div class="grid-4">
+        <div class="card"><strong style="color:var(--sand);">01</strong><p style="margin:6px 0 0;" data-i18n="p1">معاينة الموقع وفهم الاحتياجات</p></div>
+        <div class="card"><strong style="color:var(--sand);">02</strong><p style="margin:6px 0 0;" data-i18n="p2">المخططات والتصور ثلاثي الأبعاد</p></div>
+        <div class="card"><strong style="color:var(--sand);">03</strong><p style="margin:6px 0 0;" data-i18n="p3">التنفيذ والإشراف الميداني</p></div>
+        <div class="card"><strong style="color:var(--sand);">04</strong><p style="margin:6px 0 0;" data-i18n="p4">التسليم النهائي والمطابقة</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="quote" class="section" style="border-top:1px solid var(--border);">
+    <div class="container grid-2">
+      <div class="card">
+        <h2 style="margin-top:0;" data-i18n="q_info_t">مكتب أتيلييه أطلس</h2>
+        <p style="color:var(--muted);" data-i18n="q_info_d">الجزائر العاصمة • وهران • متاح للمشاريع السكنية والتجارية.</p>
+      </div>
+      <div class="card">
+        <h2 style="margin-top:0;" data-i18n="q_t">طلب عرض دراسة</h2>
+        <form style="display:grid; gap:10px;" onsubmit="handleQuote(event)">
+          <input type="text" class="input" required data-i18n-ph="ph_n" placeholder="الاسم الكامل" />
+          <input type="tel" class="input" required data-i18n-ph="ph_p" placeholder="رقم الهاتف" />
+          <input type="text" class="input" data-i18n-ph="ph_m" placeholder="نوع المشروع والمساحة التقريبية" />
+          <button type="submit" class="btn-sand" style="justify-content:center;" data-i18n="q_b">إرسال الطلب</button>
+        </form>
+        <div id="confirmMsg" class="confirm-msg" data-i18n="q_ok">✓ تم تسجيل طلبك التجريبي بنجاح. سيتواصل معك المكتب قريباً.</div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const PROJECTS = [
+      { cat: 'residential', titleAr: 'فيلا الساحل — 340 م²', titleEn: 'Coastal Villa — 340 m²', locAr: 'الشراقة، الجزائر', locEn: 'Cheraga, Algiers' },
+      { cat: 'commercial', titleAr: 'مقر شركة حديث — 220 م²', titleEn: 'Modern HQ Office — 220 m²', locAr: 'حيدرة، الجزائر', locEn: 'Hydra, Algiers' },
+      { cat: 'interior', titleAr: 'شقة مودرن — 145 م²', titleEn: 'Minimalist Loft — 145 m²', locAr: 'وهران', locEn: 'Oran' }
+    ];
+    const I18N = {
+      ar: {
+        nx_back: '← العودة إلى عرض الأعمال', nx_choose: 'اختر هذا القالب',
+        hero_k: 'مكتب هندسة معمارية وتهيئة • وهران والجزائر', hero_t: 'نصمم فضاءات تجمع بين الوظيفة والجمال المعماري',
+        hero_d: 'تصميم معماري، إعادة تهيئة شاملة، وإشراف ميداني على التنفيذ للمشاريع السكنية والتجارية.',
+        hero_cta: 'اطلب دراسة مشروعك ↓', srv_t: 'خدماتنا',
+        s1_t: 'التصميم المعماري 3D', s1_d: 'مخططات هندسية وتصورات ثلاثية الأبعاد قبل بدء الأشغال.',
+        s2_t: 'الترميم والتهيئة', s2_d: 'تجديد الشقق والمحلات بأعلى معايير التشطيب والمواد.',
+        s3_t: 'الإشراف والمتابعة', s3_d: 'تنسيق كامل للورشات وتسليم المشروع جاهزاً في الموعد.',
+        prj_t: 'مشاريع منجزة', f_all: 'الكل', f_res: 'سكني', f_com: 'تجاري', f_int: 'داخلي',
+        proc_t: 'منهجية العمل في 4 خطوات', p1: 'معاينة الموقع وفهم الاحتياجات', p2: 'المخططات والتصور ثلاثي الأبعاد', p3: 'التنفيذ والإشراف الميداني', p4: 'التسليم النهائي والمطابقة',
+        q_info_t: 'مكتب أتيلييه أطلس', q_info_d: 'الجزائر العاصمة • وهران • متاح للمشاريع السكنية والتجارية.',
+        q_t: 'طلب عرض دراسة', ph_n: 'الاسم الكامل', ph_p: 'رقم الهاتف', ph_m: 'نوع المشروع والمساحة التقريبية', q_b: 'إرسال الطلب',
+        q_ok: '✓ تم تسجيل طلبك التجريبي بنجاح. سيتواصل معك المكتب قريباً.'
+      },
+      en: {
+        nx_back: '← Back to Showcase', nx_choose: 'Choose This Template',
+        hero_k: 'Architecture & Renovation • Algiers & Oran', hero_t: 'Spaces Crafted for Function and Architectural Clarity',
+        hero_d: 'Architectural design, full interior renovation, and turnkey site supervision for residential and commercial spaces.',
+        hero_cta: 'Request Project Quote ↓', srv_t: 'Our Services',
+        s1_t: '3D Architectural Design', s1_d: 'Technical blueprints and realistic 3D renders before construction.',
+        s2_t: 'Renovation & Fit-Out', s2_d: 'Complete apartment and retail upgrades with durable finishes.',
+        s3_t: 'Turnkey Supervision', s3_d: 'End-to-end site coordination delivered on schedule.',
+        prj_t: 'Completed Projects', f_all: 'All', f_res: 'Residential', f_com: 'Commercial', f_int: 'Interior',
+        proc_t: '4-Step Work Process', p1: 'Site Visit & Brief', p2: 'Concept & 3D Blueprints', p3: 'Execution & Supervision', p4: 'Final Handover',
+        q_info_t: 'Atelier Atlas Studio', q_info_d: 'Algiers • Oran • Available for residential & commercial projects.',
+        q_t: 'Request a Quote', ph_n: 'Full Name', ph_p: 'Phone Number', ph_m: 'Project type & approximate area', q_b: 'Send Request',
+        q_ok: '✓ Demo quote request received. The studio will contact you shortly.'
+      }
+    };
+    let lang = 'ar';
+    let currentCat = 'all';
+    function renderProjects() {
+      const list = currentCat === 'all' ? PROJECTS : PROJECTS.filter(p => p.cat === currentCat);
+      document.getElementById('projGrid').innerHTML = list.map(p => `
+        <article class="card">
+          <div class="proj-thumb">${lang === 'ar' ? p.titleAr : p.titleEn}</div>
+          <div style="color:var(--muted); font-size:0.85rem;">${lang === 'ar' ? p.locAr : p.locEn}</div>
+        </article>
+      `).join('');
+    }
+    function filterProjects(cat, btn) {
+      currentCat = cat;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderProjects();
+    }
+    function applyLang(l) {
+      lang = l;
+      document.documentElement.lang = l;
+      document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+      const d = I18N[l];
+      document.querySelectorAll('[data-i18n]').forEach(el => { if (d[el.dataset.i18n]) el.textContent = d[el.dataset.i18n]; });
+      document.querySelectorAll('[data-i18n-ph]').forEach(el => { if (d[el.dataset.i18nPh]) el.placeholder = d[el.dataset.i18nPh]; });
+      document.getElementById('langBtn').textContent = l === 'ar' ? 'EN' : 'AR';
+      renderProjects();
+    }
+    function toggleLang() { applyLang(lang === 'ar' ? 'en' : 'ar'); }
+    function handleQuote(e) { e.preventDefault(); document.getElementById('confirmMsg').style.display = 'block'; e.target.reset(); }
+    applyLang('ar');
+  </script>
+</body>
+</html>

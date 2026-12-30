@@ -20,7 +20,7 @@ const IGNORED_NAMES = new Set([
 
 const IMAGE_EXTS = new Set(['.png', '.jpg', '.jpeg']);
 const TEXT_EXTS = new Set(['.html', '.htm', '.css', '.js']);
-const PRESERVED_IMAGE_RE = /(?:^|[\\/])(?:favicon[^\\/]*|apple-touch-icon[^\\/]*|og[-_.][^\\/]*)\.(?:png|jpe?g)$/i;
+const PRESERVED_IMAGE_RE = /(?:^|[\\/])(?:favicon[^\\/]*|apple-touch-icon[^\\/]*|og[-_.][^\\/]*)\.(?:png|jpe?g)$|(?:^|[\\/])feed-images[\\/].*\.(?:png|jpe?g)$/i;
 const IMAGE_REF_RE = /([a-zA-Z0-9_./\\-]*?)\.(png|jpe?g)(?=[\s"'`)?#]|$)/gi;
 
 function copyDirRecursive(src, dest) {
@@ -94,7 +94,7 @@ function rewriteImageReferences(files) {
     const original = fs.readFileSync(filePath, 'utf8');
     const updated = original.replace(IMAGE_REF_RE, (match, prefix, imgExt) => {
       const candidate = `${prefix}.${imgExt}`;
-      if (/(?:^|[/\\])(?:favicon[^/\\]*|apple-touch-icon[^/\\]*|og[-_.][^/\\]*)\.(?:png|jpe?g)$/i.test(candidate)) {
+      if (/(?:^|[/\\])(?:favicon[^/\\]*|apple-touch-icon[^/\\]*|og[-_.][^/\\]*)\.(?:png|jpe?g)$/i.test(candidate) || /(?:^|[/\\])feed-images[/\\]/i.test(candidate)) {
         return match;
       }
       return `${prefix}.webp`;

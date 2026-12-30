@@ -819,7 +819,9 @@
       adminPin: "123456",
       stopDeskBaseFee: 400,
       homeDeliveryBaseFee: 600,
-      returnPenaltyCost: 300
+      returnPenaltyCost: 300,
+      metaPixelId: "",
+      tiktokPixelId: ""
     };
 
     const DEFAULT_PRODUCTS = [
@@ -1543,6 +1545,7 @@
         if (val && typeof val === "object") {
           appState.settings = val;
           try { window.localStorage.setItem(KEYS.SETTINGS, JSON.stringify(appState.settings)); } catch {}
+          if (window.NexusSocialPixel) window.NexusSocialPixel.syncSettings(appState.settings);
           syncHeaderUI();
           renderCurrentView();
         } else if (val === null) {
@@ -2369,6 +2372,7 @@
           const c0 = p.colors[0].nameFr;
           const specs = getProductSpecs(p, c0);
           appState.previewSize = specs.find((sz) => getVariantStock(p, c0, sz) > 0) || specs[0] || "One Size";
+          if (view === "preview" && window.NexusSocialPixel) window.NexusSocialPixel.trackViewContent(p);
         }
       }
       syncHeaderUI();
@@ -2395,6 +2399,7 @@
         found.qty = Math.min(avail, found.qty + qty);
       } else {
         appState.cart.push({ productId, colorName: colorNameFr, size, qty: Math.min(avail, qty) });
+      if (window.NexusSocialPixel) window.NexusSocialPixel.trackAddToCart(prod, qty, prod.price);
       }
       safeWrite(KEYS.CART, appState.cart);
       syncHeaderUI();
@@ -2555,6 +2560,7 @@
       }
 
       const subtotal = itemsToCheckout.reduce((s, it) => s + it.price * it.qty, 0);
+      if (window.NexusSocialPixel) window.NexusSocialPixel.trackInitiateCheckout(itemsToCheckout, subtotal);
       const discountAmount = computePromoDiscount(subtotal, appState.appliedPromo);
       const discountedSubtotal = Math.max(0, subtotal - discountAmount);
       const shippingFee = calcShippingFee(appState.wilayaCode, appState.deliveryType, discountedSubtotal);
@@ -2834,6 +2840,7 @@
 
       syncHeaderUI();
       if (appState.view === "preview") renderCurrentView();
+      if (window.NexusSocialPixel) window.NexusSocialPixel.trackPurchase(newOrder.id, newOrder.items, newOrder.totalPrice);
       showOrderSuccessModal(newOrder);
     }
 
@@ -3501,6 +3508,7 @@
 
       syncHeaderUI();
       renderCurrentView();
+      if (window.NexusSocialPixel) window.NexusSocialPixel.trackPurchase(newOrder.id, newOrder.items, newOrder.totalPrice);
       showOrderSuccessModal(newOrder);
     }
 
@@ -4416,8 +4424,13 @@
       syncHeaderUI();
       renderCurrentView();
       initLuxuryScrollMotion();
+      if (window.NexusSocialPixel) {
+        window.NexusSocialPixel.syncSettings(appState.settings);
+        window.NexusSocialPixel.handleDeepLink(appState.products, (id) => navigateTo("preview", { productId: id }));
+      }
     });
   </script>
+  <script src="../nexus-social-pixel.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload@19.2.0/dist/lazyload.min.js"></script>
   <script>

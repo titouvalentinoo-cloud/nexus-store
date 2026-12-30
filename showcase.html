@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexus Showcase — 35,000 DA</title>
+  <meta name="description" content="Choose a Showcase template for your business. Display-only bilingual EN/AR sites ready in 3-5 days." />
+  <link rel="icon" type="image/png" href="./assets/nexus-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #030712;
+      --surface: rgba(15, 23, 42, 0.68);
+      --border: rgba(148, 163, 184, 0.2);
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --emerald: #10B981;
+      --emerald-light: #6EE7B7;
+    }
+
+    :root:not([data-theme="dark"]) {
+      --bg: #F8FAFC;
+      --surface: rgba(255, 255, 255, 0.9);
+      --border: rgba(15, 23, 42, 0.12);
+      --text: #0F172A;
+      --muted: #475569;
+      --emerald: #059669;
+      --emerald-light: #047857;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 20% 15%, rgba(16, 185, 129, 0.14), transparent 42%),
+                  radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.08), transparent 45%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .btn-glass {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      transition: all 0.2s ease;
+    }
+
+    .btn-glass:hover {
+      border-color: var(--emerald);
+      transform: translateY(-1px);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lang-pill-group {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .lang-btn.active {
+      background: var(--emerald);
+      color: #FFFFFF;
+    }
+
+    .gallery-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 30px;
+    }
+
+    .plan-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: var(--emerald-light);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .gallery-title {
+      margin: 0 0 8px;
+      font-size: clamp(1.6rem, 3.2vw, 2.35rem);
+      font-weight: 800;
+    }
+
+    .gallery-sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.6;
+    }
+
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .hub-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+      height: 100%;
+    }
+
+    a.hub-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(52, 211, 153, 0.65);
+      box-shadow: 0 14px 36px rgba(16, 185, 129, 0.16);
+    }
+
+    .hub-card.coming-soon {
+      opacity: 0.62;
+      cursor: not-allowed;
+      filter: saturate(0.75);
+    }
+
+    .hub-thumb {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      width: 100%;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .thumb-mock {
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .mock-lumiere { background: linear-gradient(135deg, #F0FDFA 0%, #CCFBF1 100%); color: #0F172A; }
+    .mock-apex { background: linear-gradient(135deg, #111827 0%, #1F2937 65%, #7F1D1D 100%); color: #F8FAFC; }
+    .mock-atlas { background: linear-gradient(135deg, #1C1917 0%, #292524 65%, #78350F 100%); color: #F5F5F4; }
+    .mock-soon { background: linear-gradient(135deg, rgba(30, 41, 59, 0.85), rgba(15, 23, 42, 0.95)); color: #94A3B8; }
+    .mock-custom { background: linear-gradient(135deg, rgba(6, 78, 59, 0.45), rgba(15, 23, 42, 0.95)); color: #ECFDF5; border-style: dashed; border-color: rgba(52, 211, 153, 0.55); }
+
+    .mock-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.68rem;
+      font-weight: 700;
+      opacity: 0.85;
+    }
+
+    .mock-dots { display: flex; gap: 4px; }
+    .mock-dots span { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.45; }
+
+    .mock-hero-line { font-size: 0.82rem; font-weight: 800; line-height: 1.25; }
+    .mock-sub-line { font-size: 0.66rem; opacity: 0.72; }
+
+    .soon-badge {
+      position: absolute;
+      top: 10px;
+      inset-inline-end: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: #CBD5E1;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .hub-meta {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .hub-card-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .niche-pill {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--emerald-light);
+      width: fit-content;
+    }
+
+    .hub-cue {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--emerald-light);
+    }
+
+    .coming-soon .hub-cue {
+      color: var(--muted);
+    }
+
+    @media (max-width: 1024px) {
+      .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 580px) {
+      .hub-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a href="./index.html#pricing" class="btn-glass" data-i18n="back_pricing">← رجوع</a>
+      <div class="controls">
+        <div class="lang-pill-group">
+          <button type="button" class="lang-btn active" data-lang="ar" onclick="setLang('ar')">AR</button>
+          <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+        </div>
+        <button type="button" class="btn-glass" onclick="toggleTheme()" id="themeBtn" aria-label="Toggle theme">◐</button>
+      </div>
+    </header>
+
+    <section class="gallery-head">
+      <span class="plan-pill" data-i18n="plan_pill">عرض الأعمال — 35,000 دج</span>
+      <h1 class="gallery-title" data-i18n="gallery_title">اختر قالب عرض الأعمال</h1>
+      <p class="gallery-sub" data-i18n="gallery_sub">مواقع عرض احترافية بدون سلة شراء أو دفع إلكتروني، مصممة لهويتك وجاهزة خلال ~3–5 أيام بعد استلام التفاصيل.</p>
+    </section>
+
+    <main class="hub-grid">
+      <!-- 1. Lumière Clinic (Live) -->
+      <a href="./assets/previews/showcase/lumiere-clinic.html" class="hub-card">
+        <div class="hub-thumb">
+          <div class="thumb-mock mock-lumiere">
+            <div class="mock-bar"><span>LUMIÈRE CLINIC</span><div class="mock-dots"><span></span><span></span><span></span></div></div>
+            <div>
+              <div class="mock-hero-line" data-i18n="m1_hero">عيادة طب وتجميل الأسنان</div>
+              <div class="mock-sub-line" data-i18n="m1_sub">حجز موعد • الفريق الطبي • ساعات العمل</div>
+            </div>
+          </div>
+        </div>
+        <div class="hub-meta">
+          <h2 class="hub-card-title">Lumière Clinic</h2>
+          <span class="niche-pill" data-i18n="n1">عيادة طبية وطب الأسنان</span>
+          <span class="hub-cue" data-i18n="cta_preview">اضغط للمعاينة المباشرة ↗</span>
+        </div>
+      </a>
+
+      <!-- 2. Apex Auto (Live) -->
+      <a href="./assets/previews/showcase/apex-auto.html" class="hub-card">
+        <div class="hub-thumb">
+          <div class="thumb-mock mock-apex">
+            <div class="mock-bar"><span>APEX AUTO</span><div class="mock-dots"><span></span><span></span><span></span></div></div>
+            <div>
+              <div class="mock-hero-line" data-i18n="m2_hero">أسطول سيارات حديثة للكراء والعرض</div>
+              <div class="mock-sub-line" data-i18n="m2_sub">اقتصادية • SUV • فاخرة • شروط الحجز</div>
+            </div>
+          </div>
+        </div>
+        <div class="hub-meta">
+          <h2 class="hub-card-title">Apex Auto</h2>
+          <span class="niche-pill" data-i18n="n2">كراء وبيع السيارات</span>
+          <span class="hub-cue" data-i18n="cta_preview">اضغط للمعاينة المباشرة ↗</span>
+        </div>
+      </a>
+
+      <!-- 3. Atelier Atlas (Live) -->
+      <a href="./assets/previews/showcase/atelier-atlas.html" class="hub-card">
+        <div class="hub-thumb">
+          <div class="thumb-mock mock-atlas">
+            <div class="mock-bar"><span>ATELIER ATLAS</span><div class="mock-dots"><span></span><span></span><span></span></div></div>
+            <div>
+              <div class="mock-hero-line" data-i18n="m3_hero">هندسة معمارية وتهيئة داخلية</div>
+              <div class="mock-sub-line" data-i18n="m3_sub">معرض المشاريع • مراحل العمل • طلب دراسة</div>
+            </div>
+          </div>
+        </div>
+        <div class="hub-meta">
+          <h2 class="hub-card-title">Atelier Atlas</h2>
+          <span class="niche-pill" data-i18n="n3">هندسة معمارية وترميم</span>
+          <span class="hub-cue" data-i18n="cta_preview">اضغط للمعاينة المباشرة ↗</span>
+        </div>
+      </a>
+
+      <!-- 4. IronPulse Club (Coming Soon) -->
+      <div class="hub-card coming-soon" aria-disabled="true">
+        <div class="hub-thumb">
+          <div class="thumb-mock mock-soon">
+            <div class="mock-bar"><span>IRONPULSE CLUB</span></div>
+            <div class="mock-hero-line" data-i18n="n4">نادي رياضي ولياقة بدنية</div>
+          </div>
+          <span class="soon-badge">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            <span data-i18n="soon_badge">قريباً</span>
+          </span>
+        </div>
+        <div class="hub-meta">
+          <h2 class="hub-card-title">IronPulse Club</h2>
+          <span class="niche-pill" data-i18n="n4">نادي رياضي ولياقة بدنية</span>
+          <span class="hub-cue" data-i18n="soon_badge">قريباً</span>
+        </div>
+      </div>
+
+      <!-- 5. Maison Solène (Coming Soon) -->
+      <div class="hub-card coming-soon" aria-disabled="true">
+        <div class="hub-thumb">
+          <div class="thumb-mock mock-soon">
+            <div class="mock-bar"><span>MAISON SOLÈNE</span></div>
+            <div class="mock-hero-line" data-i18n="n5">صالون تجميل وحلاقة وسبا</div>
+          </div>
+          <span class="soon-badge">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            <span data-i18n="soon_badge">قريباً</span>
+          </span>
+        </div>
+        <div class="hub-meta">
+          <h2 class="hub-card-title">Maison Solène</h2>
+          <span class="niche-pill" data-i18n="n5">صالون تجميل وحلاقة وسبا</span>
+          <span class="hub-cue" data-i18n="soon_badge">قريباً</span>
+        </div>
+      </div>
+
+      <!-- 6. Immo Vista (Coming Soon) -->
+      <div class="hub-card coming-soon" aria-disabled="true">
+        <div class="hub-thumb">
+          <div class="thumb-mock mock-soon">
+            <div class="mock-bar"><span>IMMO VISTA</span></div>
+            <div class="mock-hero-line" data-i18n="n6">عقارات ومشاريع سكنية</div>
+          </div>
+          <span class="soon-badge">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            <span data-i18n="soon_badge">قريباً</span>
+          </span>
+        </div>
+        <div class="hub-meta">
+          <h2 class="hub-card-title">Immo Vista</h2>
+          <span class="niche-pill" data-i18n="n6">عقارات ومشاريع سكنية</span>
+          <span class="hub-cue" data-i18n="soon_badge">قريباً</span>
+        </div>
+      </div>
+
+      <!-- 7. Cabinet Al-Mizan (Coming Soon) -->
+      <div class="hub-card coming-soon" aria-disabled="true">
+        <div class="hub-thumb">
+          <div class="thumb-mock mock-soon">
+            <div class="mock-bar"><span>CABINET AL-MIZAN</span></div>
+            <div class="mock-hero-line" data-i18n="n7">مكتب محاماة، محاسبة واستشارات</div>
+          </div>
+          <span class="soon-badge">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            <span data-i18n="soon_badge">قريباً</span>
+          </span>
+        </div>
+        <div class="hub-meta">
+          <h2 class="hub-card-title">Cabinet Al-Mizan</h2>
+          <span class="niche-pill" data-i18n="n7">محاماة، محاسبة واستشارات</span>
+          <span class="hub-cue" data-i18n="soon_badge">قريباً</span>
+        </div>
+      </div>
+
+      <!-- 8. Custom Showcase Build -->
+      <a href="./custom-build.html?plan=showcase" class="hub-card">
+        <div class="hub-thumb">
+          <div class="thumb-mock mock-custom">
+            <div class="mock-bar"><span>NEXUS STUDIO</span><span>✦</span></div>
+            <div>
+              <div class="mock-hero-line" data-i18n="c8_title">تصميم عرض أعمال مخصص</div>
+              <div class="mock-sub-line" data-i18n="c8_sub">مصمم خصيصاً لنشاطك التجاري</div>
+            </div>
+          </div>
+        </div>
+        <div class="hub-meta">
+          <h2 class="hub-card-title" data-i18n="c8_title">تصميم عرض أعمال مخصص</h2>
+          <span class="niche-pill" data-i18n="c8_sub">مصمم خصيصاً لنشاطك</span>
+          <span class="hub-cue" data-i18n="c8_cta">ابدأ التخصيص ↗</span>
+        </div>
+      </a>
+    </main>
+  </div>
+
+  <script>
+    const I18N = {
+      ar: {
+        back_pricing: '← رجوع',
+        plan_pill: 'عرض الأعمال — 35,000 دج',
+        gallery_title: 'اختر قالب عرض الأعمال',
+        gallery_sub: 'مواقع عرض احترافية بدون سلة شراء أو دفع إلكتروني، مصممة لهويتك وجاهزة خلال ~3–5 أيام بعد استلام التفاصيل.',
+        cta_preview: 'اضغط للمعاينة المباشرة ↗',
+        soon_badge: 'قريباً',
+        n1: 'عيادة طبية وطب الأسنان',
+        m1_hero: 'عيادة طب وتجميل الأسنان',
+        m1_sub: 'حجز موعد • الفريق الطبي • ساعات العمل',
+        n2: 'كراء وبيع السيارات',
+        m2_hero: 'أسطول سيارات حديثة للكراء والعرض',
+        m2_sub: 'اقتصادية • SUV • فاخرة • شروط الحجز',
+        n3: 'هندسة معمارية وترميم',
+        m3_hero: 'هندسة معمارية وتهيئة داخلية',
+        m3_sub: 'معرض المشاريع • مراحل العمل • طلب دراسة',
+        n4: 'نادي رياضي ولياقة بدنية',
+        n5: 'صالون تجميل وحلاقة وسبا',
+        n6: 'عقارات ومشاريع سكنية',
+        n7: 'محاماة، محاسبة واستشارات',
+        c8_title: 'تصميم عرض أعمال مخصص',
+        c8_sub: 'مصمم خصيصاً لنشاطك',
+        c8_cta: 'ابدأ التخصيص ↗'
+      },
+      en: {
+        back_pricing: '← Back',
+        plan_pill: 'Showcase — 35,000 DA',
+        gallery_title: 'Choose a Showcase Template',
+        gallery_sub: 'Display-only websites with no cart or checkout, tailored to your brand and delivered in ~3–5 days after brief.',
+        cta_preview: 'Click for Live Preview ↗',
+        soon_badge: 'Coming Soon',
+        n1: 'Medical & Dental Clinic',
+        m1_hero: 'Medical & Dental Care Showcase',
+        m1_sub: 'Appointments • Medical Team • Opening Hours',
+        n2: 'Car Rental & Showroom',
+        m2_hero: 'Modern Fleet for Rental & Showroom',
+        m2_sub: 'Economy • SUV • Luxury • Rental Terms',
+        n3: 'Architecture & Renovation',
+        m3_hero: 'Architecture & Interior Renovation',
+        m3_sub: 'Projects Gallery • 4-Step Process • Quote',
+        n4: 'Gym & Fitness Studio',
+        n5: 'Salon, Barber & Spa',
+        n6: 'Real Estate & Property',
+        n7: 'Law, Accounting & Consulting',
+        c8_title: 'Custom Showcase Build',
+        c8_sub: 'Tailored to Your Business',
+        c8_cta: 'Start Customization ↗'
+      }
+    };
+
+    let currentLang = 'ar';
+    function setLang(lang) {
+      if (!I18N[lang]) return;
+      currentLang = lang;
+      try { localStorage.setItem('nexus_lang', lang); } catch (_) {}
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-lang') === lang));
+      const dict = I18N[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (dict[k]) el.textContent = dict[k];
+      });
+    }
+
+    function toggleTheme() {
+      const root = document.documentElement;
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('nexus_theme', next); } catch (_) {}
+    }
+
+    (function init() {
+      try {
+        const t = localStorage.getItem('nexus_theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+        const l = localStorage.getItem('nexus_lang');
+        if (l && I18N[l]) setLang(l);
+        else setLang('ar');
+      } catch (_) { setLang('ar'); }
+    })();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload@19.2.0/dist/lazyload.min.js"></script>
+  <script>
+    new Lenis({ autoRaf: true, anchors: true, allowNestedScroll: true });
+    new LazyLoad({ elements_selector: ".lazy" });
+  </script>
+</body>
+</html>

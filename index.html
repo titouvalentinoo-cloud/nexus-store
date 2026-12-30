@@ -826,6 +826,297 @@
       animation: warpIn 650ms var(--ease-warp) forwards;
     }
 
+    .page-view#view-home.active {
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    .hero-fold {
+      min-height: calc(100vh - 76px);
+      width: 100%;
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-emerald-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(16, 185, 129, 0.7);
+      background: rgba(16, 185, 129, 0.08);
+      color: #6EE7B7;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.22s ease;
+    }
+
+    .btn-emerald-outline:hover {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: #34D399;
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.25);
+      transform: translateY(-1px);
+    }
+
+    :root:not([data-theme="dark"]) .btn-emerald-outline {
+      color: #047857;
+      background: rgba(16, 185, 129, 0.08);
+      border-color: #059669;
+    }
+
+    /* =========================================
+       3b. Pricing Section (#pricing inside #view-home)
+    ========================================= */
+    .pricing-section {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 40px 24px 72px;
+      flex-shrink: 0;
+    }
+
+    .pricing-head {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .launch-offer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #6EE7B7;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    :root:not([data-theme="dark"]) .launch-offer-badge {
+      color: #047857;
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .pricing-card {
+      position: relative;
+      padding: 26px 22px;
+      border-radius: 20px;
+      background: rgba(15, 23, 42, 0.68);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    :root:not([data-theme="dark"]) .pricing-card {
+      background: rgba(255, 255, 255, 0.85);
+      border-color: rgba(15, 23, 42, 0.12);
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+
+    .pricing-card.featured {
+      border-color: rgba(52, 211, 153, 0.7);
+      box-shadow: 0 0 36px rgba(16, 185, 129, 0.18);
+      background: rgba(6, 78, 59, 0.22);
+    }
+
+    :root:not([data-theme="dark"]) .pricing-card.featured {
+      background: rgba(236, 253, 245, 0.92);
+      border-color: #10B981;
+    }
+
+    .popular-pill {
+      position: absolute;
+      top: -12px;
+      inset-inline-end: 20px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #10B981, #059669);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
+    }
+
+    .pricing-tier-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .pricing-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pricing-old {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      text-decoration: line-through;
+      opacity: 0.75;
+    }
+
+    .pricing-new {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #34D399;
+      line-height: 1.1;
+    }
+
+    :root:not([data-theme="dark"]) .pricing-new {
+      color: #059669;
+    }
+
+    .pricing-cadence {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .pricing-timeline {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #A7F3D0;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      border-radius: 10px;
+      padding: 6px 10px;
+      width: fit-content;
+    }
+
+    :root:not([data-theme="dark"]) .pricing-timeline {
+      color: #047857;
+    }
+
+    .pricing-features {
+      list-style: none;
+      margin: 4px 0 8px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .pricing-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .pricing-features li::before {
+      content: "✓";
+      color: #34D399;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .pricing-cta {
+      width: 100%;
+      justify-content: center;
+      margin-top: auto;
+    }
+
+    .upgrades-wrap {
+      margin-top: 26px;
+      padding: 20px;
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    :root:not([data-theme="dark"]) .upgrades-wrap {
+      background: rgba(255, 255, 255, 0.78);
+      border-color: rgba(15, 23, 42, 0.12);
+    }
+
+    .upgrades-title {
+      margin: 0 0 14px;
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+
+    .upgrades-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .upgrade-item {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--glass-border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    :root:not([data-theme="dark"]) .upgrade-item {
+      background: rgba(15, 23, 42, 0.03);
+    }
+
+    .upgrade-name {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent-emerald);
+    }
+
+    .upgrade-desc {
+      margin: 0;
+      font-size: 0.77rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    @media (max-width: 960px) {
+      .pricing-grid { grid-template-columns: 1fr; }
+      .upgrades-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 600px) {
+      .upgrades-grid { grid-template-columns: 1fr; }
+      .hero-cta-row { flex-direction: column; align-items: stretch; }
+      .hero-cta-row .btn, .hero-cta-row .btn-emerald-outline { width: 100%; justify-content: center; }
+    }
+
     /* =========================================
        3. Page 1 (#view-home) — Stacked Hero & Single CTA
     ========================================= */
@@ -1308,6 +1599,98 @@
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 20px;
+    }
+
+    .grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .svc-num-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent-emerald);
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 999px;
+      padding: 2px 9px;
+      width: fit-content;
+    }
+
+    .social-funnel-strip {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+    }
+
+    :root:not([data-theme="dark"]) .social-funnel-strip {
+      background: rgba(255, 255, 255, 0.75);
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    .social-funnel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .social-funnel-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .social-funnel-cols {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .social-funnel-card {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--glass-border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    :root:not([data-theme="dark"]) .social-funnel-card {
+      background: rgba(15, 23, 42, 0.03);
+    }
+
+    .social-funnel-platform {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-emerald);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .social-funnel-desc {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    .social-funnel-note {
+      margin: 10px 0 0;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
     }
 
     .grid-3 {
@@ -1855,6 +2238,8 @@
       .mobile-menu-btn { display: inline-flex; }
       .nav-actions { gap: 12px; }
       .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .social-funnel-cols { grid-template-columns: 1fr; }
       .grid-3 { grid-template-columns: 1fr; }
       .studio-layout { flex-direction: column; height: auto; padding-top: 48px; }
       .preview-sidebar { width: 100%; flex-direction: row; overflow-x: auto; max-height: none; }
@@ -1862,7 +2247,7 @@
     }
 
     @media (max-width: 600px) {
-      .grid-4, .grid-2, .form-row, .order-actions, .order-form-grid, .order-colors-reveal, .order-compact-summary { grid-template-columns: 1fr; }
+      .grid-4, .grid-5, .grid-2, .form-row, .order-actions, .order-form-grid, .order-colors-reveal, .order-compact-summary { grid-template-columns: 1fr; }
       .selected-tpl-banner {
         flex-direction: column;
         align-items: stretch;
@@ -3272,31 +3657,124 @@
 
   <!-- Zero-Scroll 100vh Multi-View SPA Container -->
   <div class="spa-viewport">
-    <!-- VIEW 1: Home (Stacked Hero + Single Free Live Preview CTA) -->
+    <!-- VIEW 1: Home (Stacked Hero + Pricing Funnel) -->
     <main id="view-home" class="page-view active" aria-hidden="false">
-      <div class="container">
-        <div class="hero-stack">
-          <div class="hero-badge">
-            <span class="pulse-dot"></span>
-            <span data-i18n="hero_badge">NEXUS • التجارة الذكية</span>
+      <div class="hero-fold">
+        <div class="container">
+          <div class="hero-stack">
+            <div class="hero-badge">
+              <span class="pulse-dot"></span>
+              <span data-i18n="hero_badge">NEXUS • التجارة الذكية</span>
+            </div>
+
+            <h1 class="hero-title">
+              <span class="accent" data-i18n="hero_title">متجرك وتطبيقك. في مكان واحد.</span>
+            </h1>
+
+            <p class="hero-subtitle" data-i18n="hero_subtitle">
+              أطلق علامتك التجارية بتجربة تسوق فائقة السرعة على الويب والأندرويد، جاهزة للبيع والدفع الفوري.
+            </p>
+
+            <div class="hero-cta-row">
+              <button type="button" class="btn btn-primary hero-free-btn" onclick="scrollToPricing()">
+                <span data-i18n="btn_get_started">ابدأ الآن</span>
+              </button>
+              <button type="button" class="btn-emerald-outline" onclick="navigateToView('preview')">
+                <span data-i18n="btn_browse_templates">تصفح القوالب</span>
+              </button>
+            </div>
           </div>
-
-          <h1 class="hero-title">
-            <span class="accent" data-i18n="hero_title">متجرك وتطبيقك. في مكان واحد.</span>
-          </h1>
-
-          <p class="hero-subtitle" data-i18n="hero_subtitle">
-            أطلق علامتك التجارية بتجربة تسوق فائقة السرعة على الويب والأندرويد، جاهزة للبيع والدفع الفوري.
-          </p>
-
-          <button type="button" class="btn btn-primary hero-free-btn" onclick="navigateToView('preview')">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polygon points="5 3 19 12 5 21 5 3"></polygon>
-            </svg>
-            <span data-i18n="btn_free_preview">المعاينة الحرة</span>
-          </button>
         </div>
       </div>
+
+      <section id="pricing" class="pricing-section" aria-label="Pricing Plans">
+        <div class="pricing-head">
+          <span class="launch-offer-badge" data-i18n="launch_offer_badge">عرض الإطلاق · أول 5 متاجر</span>
+          <h2 class="section-title" data-i18n="pricing_title">باقات واضحة لإطلاق علامتك بسرعة</h2>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Card 1: Showcase -->
+          <article class="pricing-card">
+            <h3 class="pricing-tier-name" data-i18n="tier_showcase_name">عرض الأعمال (Showcase)</h3>
+            <div class="pricing-price-row">
+              <span class="pricing-old">50,000 DA</span>
+              <span class="pricing-new">35,000 DA</span>
+              <span class="pricing-cadence" data-i18n="price_one_time">دفعة واحدة</span>
+            </div>
+            <span class="pricing-timeline" data-i18n="tier_showcase_time">~3–5 أيام بعد استلام التفاصيل</span>
+            <ul class="pricing-features">
+              <li data-i18n="sc_f1">رابط مجاني .web.app + شهادة SSL تلقائية</li>
+              <li data-i18n="sc_f2">تحميل فائق السرعة على الموبايل (WebP + Google CDN) لمتصفحات فيسبوك وإنستغرام وتيك توك</li>
+              <li data-i18n="sc_f3">تصميم ثنائي اللغة EN/AR متوافق مع RTL وهوية علامتك</li>
+              <li data-i18n="sc_f4">0% رسوم اشتراك شهرية / 0% عمولة على المبيعات</li>
+              <li data-i18n="sc_f5">دعم إطلاق لمدة 30 يوماً + إصلاح الأعطال الحرجة</li>
+            </ul>
+            <a href="./showcase.html" class="btn-emerald-outline pricing-cta" data-i18n="btn_choose_showcase">اختر عرض الأعمال</a>
+          </article>
+
+          <!-- Card 2: E-Shop (Most Popular) -->
+          <article class="pricing-card featured">
+            <span class="popular-pill" data-i18n="badge_most_popular">الأكثر طلباً</span>
+            <h3 class="pricing-tier-name" data-i18n="tier_eshop_name">المتجر الإلكتروني (E-Shop)</h3>
+            <div class="pricing-price-row">
+              <span class="pricing-old">120,000 DA</span>
+              <span class="pricing-new">80,000 DA</span>
+              <span class="pricing-cadence" data-i18n="price_one_time">دفعة واحدة</span>
+            </div>
+            <span class="pricing-timeline" data-i18n="tier_eshop_time">~5–7 أيام بعد استلام التفاصيل</span>
+            <ul class="pricing-features">
+              <li data-i18n="es_f1">رابط مجاني .web.app + شهادة SSL تلقائية</li>
+              <li data-i18n="es_f2">لوحة تحكم مدمجة (تعديل المنتجات، الأسعار، رسوم التوصيل ومتابعة الطلبات من الهاتف أو الحاسوب)</li>
+              <li data-i18n="es_f3">دفع عند الاستلام (COD) لـ 69 ولاية (التوصيل للمنزل والمكتب Stop Desk)</li>
+              <li data-i18n="es_f4">تحميل فائق السرعة على الموبايل (WebP + Google CDN) لمتصفحات فيسبوك وإنستغرام وتيك توك</li>
+              <li data-i18n="es_f5">جاهز لبيكسل Meta و TikTok وتصدير كتالوج CSV</li>
+              <li data-i18n="es_f6">0% رسوم اشتراك شهرية / 0% عمولة على المبيعات</li>
+              <li data-i18n="es_f7">دعم إطلاق لمدة 30 يوماً + إصلاح الأعطال الحرجة</li>
+            </ul>
+            <button type="button" class="btn btn-primary pricing-cta" onclick="navigateToView('preview')" data-i18n="btn_choose_eshop">اختر المتجر الإلكتروني</button>
+          </article>
+
+          <!-- Card 3: Android App -->
+          <article class="pricing-card">
+            <h3 class="pricing-tier-name" data-i18n="tier_app_name">تطبيق أندرويد (Android App)</h3>
+            <div class="pricing-price-row">
+              <span class="pricing-new" data-i18n="price_on_quote">حسب الطلب</span>
+            </div>
+            <span class="pricing-timeline" data-i18n="tier_app_time">المدة حسب الطلب</span>
+            <ul class="pricing-features">
+              <li data-i18n="ap_f1">تطبيق أندرويد قابل للتثبيت (APK) لمتجرك و/أو لوحة التحكم</li>
+              <li data-i18n="ap_f2">مزامنة فورية مع متجر الويب ولوحة إدارة الطلبات</li>
+              <li data-i18n="ap_f3">أيقونة تطبيق وشاشة بداية بهوية علامتك التجارية</li>
+              <li data-i18n="ap_f4">رابط مجاني .web.app + شهادة SSL تلقائية</li>
+              <li data-i18n="ap_f5">دعم إطلاق لمدة 30 يوماً + إصلاح الأعطال الحرجة</li>
+            </ul>
+            <a href="./custom-build.html?plan=android-app" class="btn-emerald-outline pricing-cta" data-i18n="btn_request_quote">اطلب عرض سعر</a>
+          </article>
+        </div>
+
+        <div class="upgrades-wrap">
+          <h3 class="upgrades-title" data-i18n="upgrades_title">إضافات اختيارية</h3>
+          <div class="upgrades-grid">
+            <div class="upgrade-item">
+              <span class="upgrade-name" data-i18n="upg_1_title">ربط نطاق مخصص (.com / .dz)</span>
+              <p class="upgrade-desc" data-i18n="upg_1_desc">ربط نطاقك الخاص (رسوم التجديد السنوي للنطاق يدفعها العميل).</p>
+            </div>
+            <div class="upgrade-item">
+              <span class="upgrade-name" data-i18n="upg_2_title">الدفع الإلكتروني CIB / الذهبية</span>
+              <p class="upgrade-desc" data-i18n="upg_2_desc">إعداد الربط عبر بوابة دفع جزائرية معتمدة مع طبقة الخادم.</p>
+            </div>
+            <div class="upgrade-item">
+              <span class="upgrade-name" data-i18n="upg_3_title">النشر على Google Play</span>
+              <p class="upgrade-desc" data-i18n="upg_3_desc">إعداد صفحة المتجر ورفع التطبيق (يغطي العميل رسوم المطور 25$ لمرة واحدة ومتطلبات المراجعة).</p>
+            </div>
+            <div class="upgrade-item">
+              <span class="upgrade-name" data-i18n="upg_4_title">دعم وتحديثات ممتدة</span>
+              <p class="upgrade-desc" data-i18n="upg_4_desc">باقة صيانة شهرية أو سنوية بعد انتهاء فترة الـ 30 يوماً المشمولة.</p>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <!-- VIEW 2: Immersive Live Preview Studio (Top Bar Auto-Hidden) -->
@@ -3673,27 +4151,69 @@
           <h2 class="section-title" data-i18n="why_title">كل ما تحتاجه لمضاعفة مبيعاتك في نظام واحد</h2>
         </div>
 
-        <div class="grid-4">
+        <div class="grid-5">
           <div class="glass-card compact-card">
-            <div class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <div class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></div>
+              <span class="svc-num-badge">01</span>
+            </div>
             <h3 class="pkg-title" data-i18n="f1_title">سيت ويب سريع</h3>
             <p class="pkg-desc" data-i18n="f1_desc">سرعة تحميل فائقة وتجربة شراء سلسة في صفحة واحدة.</p>
           </div>
           <div class="glass-card compact-card">
-            <div class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg></div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <div class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg></div>
+              <span class="svc-num-badge">02</span>
+            </div>
             <h3 class="pkg-title" data-i18n="f2_title">تطبيق أندرويد خاص بيك</h3>
             <p class="pkg-desc" data-i18n="f2_desc">تطبيق Android APK باسم وشعار متجرك مع إشعارات فورية.</p>
           </div>
           <div class="glass-card compact-card">
-            <div class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg></div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <div class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg></div>
+              <span class="svc-num-badge">03</span>
+            </div>
             <h3 class="pkg-title" data-i18n="f3_title">لوحة تحكم سهلة</h3>
             <p class="pkg-desc" data-i18n="f3_desc">أضف منتجاتك وتابع الطلبات والمخزون من هاتفك بكل بساطة.</p>
           </div>
           <div class="glass-card compact-card">
-            <div class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg></div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <div class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg></div>
+              <span class="svc-num-badge">04</span>
+            </div>
             <h3 class="pkg-title" data-i18n="f4_title">الدفع عند الاستلام والتوصيل</h3>
             <p class="pkg-desc" data-i18n="f4_desc">58 ولاية، BaridiMob / CCP، وربط Yalidine & ZR Express.</p>
           </div>
+          <div class="glass-card compact-card">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <div class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg></div>
+              <span class="svc-num-badge">05</span>
+            </div>
+            <h3 class="pkg-title" data-i18n="f5_title">05 · كتالوج جاهز لإعلانات السوشيال (FB · IG · TikTok)</h3>
+            <p class="pkg-desc" data-i18n="f5_desc">متجرك ينطلق جاهزاً لإعلانات Collection و Catalog وزر «اطلب الآن» مع Meta و TikTok Pixel، روابط منتجات مباشرة، تحميل فوري داخل متصفح التطبيقات، وبدون أي علامة مائية.</p>
+          </div>
+        </div>
+
+        <div class="social-funnel-strip">
+          <div class="social-funnel-head">
+            <h3 class="social-funnel-title" data-i18n="social_strip_title">يعمل بسلاسة عبر Facebook و Instagram و TikTok</h3>
+            <span class="svc-num-badge" data-i18n="social_strip_badge">إضافة / حسب الطلب</span>
+          </div>
+          <div class="social-funnel-cols">
+            <div class="social-funnel-card">
+              <div class="social-funnel-platform">Facebook</div>
+              <p class="social-funnel-desc" data-i18n="social_fb_desc">إعلانات Collection & Catalog ← رابط مباشر ?product=id ← دفع سريع في صفحة واحدة + تتبع Meta Pixel.</p>
+            </div>
+            <div class="social-funnel-card">
+              <div class="social-funnel-platform">Instagram</div>
+              <p class="social-funnel-desc" data-i18n="social_ig_desc">إعلانات Reels والستوري وملصقات الروابط ← فتح فوري لنافذة المنتج داخل متصفح التطبيق ← طلب COD مباشر.</p>
+            </div>
+            <div class="social-funnel-card">
+              <div class="social-funnel-platform">TikTok</div>
+              <p class="social-funnel-desc" data-i18n="social_tt_desc">إعلانات الكتالوج أو رابط البايو ← تحويل المشتري مباشرة إلى نفس سلة Nexus السريعة مع تتبع TikTok Pixel.</p>
+            </div>
+          </div>
+          <p class="social-funnel-note" data-i18n="social_funnel_note">ملاحظة: صفحة الدفع على الموقع تعالج الطلبات من المنصات الثلاث معاً، مع دعم خيارات رابط البايو العضوي أو حسابات الوكالات لإعلانات TikTok في الجزائر.</p>
         </div>
       </div>
     </section>
@@ -3800,6 +4320,7 @@
               <div class="selected-tpl-meta">
                 <span class="selected-tpl-kicker" data-i18n="order_selected_tpl_lbl">Selected Template</span>
                 <span class="selected-tpl-name" id="selectedTemplateName">Black Code Store</span>
+                <span id="selectedPlanBadge" style="display:inline-block; margin-top:4px; font-size:0.75rem; font-weight:700; color:#6EE7B7; background:rgba(16,185,129,0.14); border:1px solid rgba(52,211,153,0.4); border-radius:999px; padding:2px 10px; width:fit-content;">E-Shop — 80,000 DA</span>
               </div>
             </div>
             <button type="button" class="btn btn-glass btn-sm" onclick="navigateToView('preview')" data-i18n="btn_change_tpl">Change Template</button>
@@ -4103,6 +4624,48 @@
         hero_title: 'متجرك وتطبيقك. في مكان واحد.',
         hero_subtitle: 'أطلق علامتك التجارية بتجربة تسوق فائقة السرعة على الويب والأندرويد، جاهزة للبيع والدفع الفوري.',
         btn_free_preview: 'المعاينة الحرة',
+        btn_get_started: 'ابدأ الآن',
+        btn_browse_templates: 'تصفح القوالب',
+        launch_offer_badge: 'عرض الإطلاق · أول 5 متاجر',
+        pricing_title: 'باقات واضحة لإطلاق علامتك بسرعة',
+        tier_showcase_name: 'عرض الأعمال (Showcase)',
+        tier_eshop_name: 'المتجر الإلكتروني (E-Shop)',
+        tier_app_name: 'تطبيق أندرويد (Android App)',
+        badge_most_popular: 'الأكثر طلباً',
+        price_one_time: 'دفعة واحدة',
+        price_on_quote: 'حسب الطلب',
+        tier_showcase_time: '~3–5 أيام بعد استلام التفاصيل',
+        tier_eshop_time: '~5–7 أيام بعد استلام التفاصيل',
+        tier_app_time: 'المدة حسب الطلب',
+        sc_f1: 'رابط مجاني .web.app + شهادة SSL تلقائية',
+        sc_f2: 'تحميل فائق السرعة على الموبايل (WebP + Google CDN) لمتصفحات فيسبوك وإنستغرام وتيك توك',
+        sc_f3: 'تصميم ثنائي اللغة EN/AR متوافق مع RTL وهوية علامتك',
+        sc_f4: '0% رسوم اشتراك شهرية / 0% عمولة على المبيعات',
+        sc_f5: 'دعم إطلاق لمدة 30 يوماً + إصلاح الأعطال الحرجة',
+        es_f1: 'رابط مجاني .web.app + شهادة SSL تلقائية',
+        es_f2: 'لوحة تحكم مدمجة (تعديل المنتجات، الأسعار، رسوم التوصيل ومتابعة الطلبات من الهاتف أو الحاسوب)',
+        es_f3: 'دفع عند الاستلام (COD) لـ 69 ولاية (التوصيل للمنزل والمكتب Stop Desk)',
+        es_f4: 'تحميل فائق السرعة على الموبايل (WebP + Google CDN) لمتصفحات فيسبوك وإنستغرام وتيك توك',
+        es_f5: 'جاهز لبيكسل Meta و TikTok وتصدير كتالوج CSV',
+        es_f6: '0% رسوم اشتراك شهرية / 0% عمولة على المبيعات',
+        es_f7: 'دعم إطلاق لمدة 30 يوماً + إصلاح الأعطال الحرجة',
+        ap_f1: 'تطبيق أندرويد قابل للتثبيت (APK) لمتجرك و/أو لوحة التحكم',
+        ap_f2: 'مزامنة فورية مع متجر الويب ولوحة إدارة الطلبات',
+        ap_f3: 'أيقونة تطبيق وشاشة بداية بهوية علامتك التجارية',
+        ap_f4: 'رابط مجاني .web.app + شهادة SSL تلقائية',
+        ap_f5: 'دعم إطلاق لمدة 30 يوماً + إصلاح الأعطال الحرجة',
+        btn_choose_showcase: 'اختر عرض الأعمال',
+        btn_choose_eshop: 'اختر المتجر الإلكتروني',
+        btn_request_quote: 'اطلب عرض سعر',
+        upgrades_title: 'إضافات اختيارية',
+        upg_1_title: 'ربط نطاق مخصص (.com / .dz)',
+        upg_1_desc: 'ربط نطاقك الخاص (رسوم التجديد السنوي للنطاق يدفعها العميل).',
+        upg_2_title: 'الدفع الإلكتروني CIB / الذهبية',
+        upg_2_desc: 'إعداد الربط عبر بوابة دفع جزائرية معتمدة مع طبقة الخادم.',
+        upg_3_title: 'النشر على Google Play',
+        upg_3_desc: 'إعداد صفحة المتجر ورفع التطبيق (يغطي العميل رسوم المطور 25$ لمرة واحدة ومتطلبات المراجعة).',
+        upg_4_title: 'دعم وتحديثات ممتدة',
+        upg_4_desc: 'باقة صيانة شهرية أو سنوية بعد انتهاء فترة الـ 30 يوماً المشمولة.',
         btn_back_home: '← الرئيسية',
         btn_real_preview: 'معاينة حقيقية',
         btn_exit_preview: '← العودة للقوالب',
@@ -4151,6 +4714,14 @@
         f3_desc: 'أضف منتجاتك وتابع الطلبات والمخزون من هاتفك بكل بساطة.',
         f4_title: 'الدفع عند الاستلام والتوصيل',
         f4_desc: '58 ولاية، BaridiMob / CCP، وربط Yalidine & ZR Express.',
+        f5_title: '05 · كتالوج جاهز لإعلانات السوشيال (FB · IG · TikTok)',
+        f5_desc: 'متجرك ينطلق جاهزاً لإعلانات Collection و Catalog وزر «اطلب الآن» مع Meta و TikTok Pixel، روابط منتجات مباشرة، تحميل فوري داخل متصفح التطبيقات، وبدون أي علامة مائية.',
+        social_strip_title: 'يعمل بسلاسة عبر Facebook و Instagram و TikTok',
+        social_strip_badge: 'إضافة / حسب الطلب',
+        social_fb_desc: 'إعلانات Collection & Catalog ← رابط مباشر ?product=id ← دفع سريع في صفحة واحدة + تتبع Meta Pixel.',
+        social_ig_desc: 'إعلانات Reels والستوري وملصقات الروابط ← فتح فوري لنافذة المنتج داخل متصفح التطبيق ← طلب COD مباشر.',
+        social_tt_desc: 'إعلانات الكتالوج أو رابط البايو ← تحويل المشتري مباشرة إلى نفس سلة Nexus السريعة مع تتبع TikTok Pixel.',
+        social_funnel_note: 'ملاحظة: صفحة الدفع على الموقع تعالج الطلبات من المنصات الثلاث معاً، مع دعم خيارات رابط البايو العضوي أو حسابات الوكالات لإعلانات TikTok في الجزائر.',
         wf_kicker: 'كيف يعمل NEXUS',
         wf_title: 'من اختيار القالب إلى إطلاق متجرك في 3 خطوات',
         wf_1_title: 'اختر الباقة المناسبة',
@@ -4258,6 +4829,48 @@
         hero_title: 'Your Store & App. Unified.',
         hero_subtitle: 'Launch your brand with a lightning-fast web storefront and native Android app, ready for instant sales.',
         btn_free_preview: 'Free Live Preview',
+        btn_get_started: 'Get started',
+        btn_browse_templates: 'Browse templates',
+        launch_offer_badge: 'Launch offer · First 5 stores',
+        pricing_title: 'Clear Plans to Launch Your Brand Fast',
+        tier_showcase_name: 'Showcase',
+        tier_eshop_name: 'E-Shop',
+        tier_app_name: 'Android App',
+        badge_most_popular: 'Most popular',
+        price_one_time: 'One-time payment',
+        price_on_quote: 'On quote',
+        tier_showcase_time: '~3–5 days after brief',
+        tier_eshop_time: '~5–7 days after brief',
+        tier_app_time: 'Timeline on quote',
+        sc_f1: 'Free .web.app link + automatic SSL',
+        sc_f2: 'Fast mobile loading (WebP + Google CDN) built for Facebook, Instagram & TikTok in-app browsers',
+        sc_f3: 'Bilingual EN/AR RTL-ready layout styled to your brand',
+        sc_f4: '0% monthly SaaS fees / 0% sales commission',
+        sc_f5: '30 days launch support + critical bug fixes',
+        es_f1: 'Free .web.app link + automatic SSL',
+        es_f2: 'Paired Admin Panel included (edit products, prices, delivery fees & track orders from phone or PC)',
+        es_f3: '69-wilaya Cash on Delivery (COD) checkout (Home & Stop Desk)',
+        es_f4: 'Fast mobile loading (WebP + Google CDN) built for Facebook, Instagram & TikTok in-app browsers',
+        es_f5: 'Meta & TikTok Pixel + Catalog CSV ready',
+        es_f6: '0% monthly SaaS fees / 0% sales commission',
+        es_f7: '30 days launch support + critical bug fixes',
+        ap_f1: 'Installable Android App (APK) for your store and/or Admin Panel',
+        ap_f2: 'Live sync with your storefront & order dashboard',
+        ap_f3: 'Branded app icon & splash screen',
+        ap_f4: 'Free .web.app link + automatic SSL',
+        ap_f5: '30 days launch support + critical bug fixes',
+        btn_choose_showcase: 'Choose Showcase',
+        btn_choose_eshop: 'Choose E-Shop',
+        btn_request_quote: 'Request a Quote',
+        upgrades_title: 'Optional Upgrades',
+        upg_1_title: 'Custom Domain Setup',
+        upg_1_desc: 'Connect your own .com or .dz domain (yearly domain fee paid by client).',
+        upg_2_title: 'CIB / EDAHABIA Online Payment',
+        upg_2_desc: 'Integration setup via a supported Algerian gateway + server layer.',
+        upg_3_title: 'Google Play Store Publishing',
+        upg_3_desc: 'Store listing setup & submission (client covers the $25 one-time developer fee and meets review requirements).',
+        upg_4_title: 'Extended Support & Updates',
+        upg_4_desc: 'Monthly or yearly care after the included 30 days.',
         btn_back_home: '← Back',
         btn_real_preview: 'Real Preview',
         btn_exit_preview: '← Back to Templates',
@@ -4306,6 +4919,14 @@
         f3_desc: 'Add products and manage orders effortlessly from your phone.',
         f4_title: 'COD & Local Delivery Ready',
         f4_desc: '58-wilaya COD, BaridiMob / CCP, and Yalidine & ZR Express sync.',
+        f5_title: '05 · Ad-Ready Social Catalog (FB · IG · TikTok)',
+        f5_desc: 'Launch ready for "Order now" Collection & Catalog Ads with built-in Meta/TikTok Pixels, deep product links, fast in-app browser loading, and zero third-party watermarks.',
+        social_strip_title: 'Works Across Facebook, Instagram & TikTok',
+        social_strip_badge: 'Add-on / Custom Quote',
+        social_fb_desc: 'Collection & Catalog Ads → ?product=id deep-link → 1-page Nexus checkout with Meta Pixel events.',
+        social_ig_desc: 'Reels, Story & Shoppable links → instant product modal in IG in-app browser → direct COD order.',
+        social_tt_desc: 'Catalog Ads or organic link-in-bio → same fast Nexus storefront checkout with TikTok Pixel events.',
+        social_funnel_note: 'Note: Website checkout handles orders across all three platforms (with organic link-in-bio / agency account options noted for TikTok in Algeria).',
         wf_kicker: 'How It Works',
         wf_title: 'From Template to Live Store in 3 Steps',
         wf_1_title: 'Choose Your Package',
@@ -4811,10 +5432,36 @@
       'verone-parfum': 'Vérone'
     };
 
+    function scrollToPricing() {
+      const homeView = document.getElementById('view-home');
+      const pricingEl = document.getElementById('pricing');
+      if (currentView !== 'home') {
+        navigateToView('home');
+      }
+      setTimeout(() => {
+        if (pricingEl) pricingEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        else if (homeView) homeView.scrollTo({ top: homeView.scrollHeight, behavior: 'smooth' });
+      }, currentView === 'home' ? 10 : 120);
+    }
+
+    let selectedPlan = 'E-Shop — 80,000 DA';
+    const PLAN_MAP = {
+      showcase: 'Showcase — 35,000 DA',
+      eshop: 'E-Shop — 80,000 DA',
+      'android-app': 'Android App — On quote'
+    };
+
+    function applySelectedPlan(planKeyOrLabel) {
+      const key = String(planKeyOrLabel || '').toLowerCase().trim();
+      selectedPlan = PLAN_MAP[key] || (planKeyOrLabel || 'E-Shop — 80,000 DA');
+      const badge = document.getElementById('selectedPlanBadge');
+      if (badge) badge.textContent = selectedPlan;
+    }
+
     function chooseCurrentPreviewTemplate() {
       const tplName = PREVIEW_TO_TEMPLATE_MAP[currentPreviewKey] || (STORES[currentPreviewKey] && STORES[currentPreviewKey].name) || 'Black Code Store';
       closeFullscreenPreview();
-      navigateToView('cart', { template: tplName });
+      navigateToView('cart', { template: tplName, plan: 'eshop' });
     }
 
     function openCustomBuildPage() {
@@ -4927,6 +5574,9 @@
       document.getElementById('navSearchBar').classList.remove('open');
       closeFullscreenPreview();
 
+      if (viewId === 'cart' && opts.plan) {
+        applySelectedPlan(opts.plan);
+      }
       if (viewId === 'cart' && opts.template) {
         selectTemplateByName(opts.template);
       }
@@ -5016,11 +5666,15 @@
       const params = new URLSearchParams(window.location.search);
       const qView = params.get('view');
       const qTpl = params.get('template');
+      const qPlan = params.get('plan');
       const hashView = (window.location.hash || '').replace('#', '');
       const initial = (qView && VALID_VIEWS.includes(qView)) ? qView : (VALID_VIEWS.includes(hashView) ? hashView : 'home');
       currentView = 'home';
+      if (qPlan) applySelectedPlan(qPlan);
       if (initial !== 'home') {
-        navigateToView(initial, qTpl ? { template: qTpl } : {}, false);
+        navigateToView(initial, { template: qTpl || '', plan: qPlan || '' }, false);
+      } else if (hashView === 'pricing') {
+        setTimeout(scrollToPricing, 120);
       }
     });
 
@@ -5287,6 +5941,7 @@
       const saved = await saveOrder({
         orderId,
         source: 'template',
+        plan: selectedPlan,
         template: selectedTemplate,
         storeName: brand,
         productType,
