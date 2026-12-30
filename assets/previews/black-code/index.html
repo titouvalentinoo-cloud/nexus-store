@@ -374,6 +374,7 @@
     }
   </style>
 <style>html,body,*{scrollbar-width:none!important;-ms-overflow-style:none!important;}*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important;}</style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.css" />
 </head>
 <body class="bg-white text-[#111111] min-h-screen flex flex-col selection:bg-[#111111] selection:text-white">
 
@@ -2154,7 +2155,7 @@
       appliedPromo: null,
       promoInput: "",
       cart: safeRead(KEYS.CART, []),
-      authSession: safeRead(KEYS.USER, null),
+      authSession: safeRead(KEYS.USER, { id: "guest", username: "Guest", isGuest: true }),
       savedUsers: safeRead(KEYS.USERS, []),
       authTab: "signup" // 'signup' | 'login'
     };
@@ -2177,89 +2178,6 @@
     });
 
     // Real-time Firebase Realtime Database sync (products/, orders/, settings/)
-    (function initFirebaseRealtimeSync() {
-      const rtdb = getFirebaseDb();
-      if (!rtdb) return;
-
-    const MAKEUP_LEAK_RE = /rouge\s*\u00e0\s*l\u00e8vres|fond\s*de\s*teint|palette\s*yeux|blush\s*liquide|mascara|correcteur|huile\s*\u00e0\s*l\u00e8vres|pinceaux|veloura/i;
-    function isLeakedMakeupProduct(p) {
-      if (!p || typeof p !== "object") return true;
-      return MAKEUP_LEAK_RE.test(String(p.titleFr || "") + " " + String(p.titleAr || "") + " " + String(p.category || ""));
-    }
-    function sanitizeMenswearProduct(p) {
-      if (p && typeof p.titleFr === "string") p.titleFr = p.titleFr.replace(/ \? /g, " \u2022 ");
-      if (p && typeof p.descFr === "string") p.descFr = p.descFr.replace(/ \? /g, " \u2022 ");
-      return p;
-    }
-      rtdb.ref("stores/blackcode/products").on("value", (snap) => {
-        const rawVal = snap.val();
-        const val = Array.isArray(rawVal) ? rawVal : (rawVal && typeof rawVal === "object" ? Object.values(rawVal) : null);
-        if (Array.isArray(val) && val.length > 0) {
-          const cleanList = val.filter((p) => !isLeakedMakeupProduct(p));
-          const hadMakeup = cleanList.length !== val.length;
-          const hadBadTitle = cleanList.some((p) => / \? /.test(String(p.titleFr || "")));
-          const hadBroken = hadMakeup || hadBadTitle || cleanList.some((p) =>
-            (p.images || []).some((u) => /\.svg/i.test(String(u)) || String(u).includes("image_generation_content") || String(u).includes("unsplash.com")) ||
-            Object.values(p.colorImages || {}).some((u) => /\.svg/i.test(String(u)))
-          );
-          appState.products = (cleanList.length > 0 ? cleanList : DEFAULT_PRODUCTS).map(ensureProductPhotos).map(sanitizeMenswearProduct);
-          try { window.localStorage.setItem(KEYS.PRODUCTS, JSON.stringify(appState.products)); } catch {}
-          if (hadBroken || cleanList.length === 0) {
-            rtdb.ref("stores/blackcode/products").set(appState.products).catch(() => {});
-          }
-          syncHeaderUI();
-          renderCurrentView();
-        } else if (val === null) {
-          rtdb.ref("stores/blackcode/products").set(appState.products);
-        }
-      });
-
-      rtdb.ref("stores/blackcode/orders").on("value", (snap) => {
-        const val = snap.val();
-        if (Array.isArray(val)) {
-          appState.orders = val;
-          try { window.localStorage.setItem(KEYS.ORDERS, JSON.stringify(appState.orders)); } catch {}
-          syncHeaderUI();
-          if (appState.view === "myOrders") renderCurrentView();
-        } else if (val === null) {
-          rtdb.ref("stores/blackcode/orders").set(appState.orders);
-        }
-      });
-
-      rtdb.ref("stores/blackcode/settings").on("value", (snap) => {
-        const val = snap.val();
-        if (val && typeof val === "object") {
-          appState.settings = val;
-          try { window.localStorage.setItem(KEYS.SETTINGS, JSON.stringify(appState.settings)); } catch {}
-          syncHeaderUI();
-          renderCurrentView();
-        } else if (val === null) {
-          rtdb.ref("stores/blackcode/settings").set(appState.settings);
-        }
-      });
-
-      rtdb.ref("stores/blackcode/promo_codes").on("value", (snap) => {
-        const val = snap.val();
-        if (val && typeof val === "object") {
-          appState.promoCodes = val;
-          try { window.localStorage.setItem(KEYS.PROMO_CODES, JSON.stringify(appState.promoCodes)); } catch {}
-        }
-      });
-
-      rtdb.ref("stores/blackcode/users").on("value", (snap) => {
-        const val = snap.val();
-        if (Array.isArray(val)) {
-          appState.savedUsers = val;
-          try { window.localStorage.setItem(KEYS.USERS, JSON.stringify(appState.savedUsers)); } catch {}
-        } else if (val === null) {
-          rtdb.ref("stores/blackcode/users").set(appState.savedUsers || []);
-        }
-      });
-    })();
-
-    /*************************************************************************
-     * 3. BILINGUAL DICTIONARY (FR / AR) & HELPERS
-     *************************************************************************/
     const I18N = {
       fr: {
         topBanner: "FREE SHIPPING ON ORDERS OVER 10,000 DA • 1–3 DAY DELIVERY ACROSS 58 WILAYAS",
@@ -2398,9 +2316,93 @@
     };
 
     function t(key) {
-      return (I18N[appState.lang] && I18N[appState.lang][key]) || I18N.fr[key] || key;
+      if (typeof I18N === "undefined") return key;
+      return (I18N[appState.lang] && I18N[appState.lang][key]) || (I18N.fr && I18N.fr[key]) || key;
     }
 
+    (function initFirebaseRealtimeSync() {
+      const rtdb = getFirebaseDb();
+      if (!rtdb) return;
+
+    const MAKEUP_LEAK_RE = /rouge\s*\u00e0\s*l\u00e8vres|fond\s*de\s*teint|palette\s*yeux|blush\s*liquide|mascara|correcteur|huile\s*\u00e0\s*l\u00e8vres|pinceaux|veloura/i;
+    function isLeakedMakeupProduct(p) {
+      if (!p || typeof p !== "object") return true;
+      return MAKEUP_LEAK_RE.test(String(p.titleFr || "") + " " + String(p.titleAr || "") + " " + String(p.category || ""));
+    }
+    function sanitizeMenswearProduct(p) {
+      if (p && typeof p.titleFr === "string") p.titleFr = p.titleFr.replace(/ \? /g, " \u2022 ");
+      if (p && typeof p.descFr === "string") p.descFr = p.descFr.replace(/ \? /g, " \u2022 ");
+      return p;
+    }
+      rtdb.ref("stores/blackcode/products").on("value", (snap) => {
+        const rawVal = snap.val();
+        const val = Array.isArray(rawVal) ? rawVal : (rawVal && typeof rawVal === "object" ? Object.values(rawVal) : null);
+        if (Array.isArray(val) && val.length > 0) {
+          const cleanList = val.filter((p) => !isLeakedMakeupProduct(p));
+          const hadMakeup = cleanList.length !== val.length;
+          const hadBadTitle = cleanList.some((p) => / \? /.test(String(p.titleFr || "")));
+          const hadBroken = hadMakeup || hadBadTitle || cleanList.some((p) =>
+            (p.images || []).some((u) => /\.svg/i.test(String(u)) || String(u).includes("image_generation_content") || String(u).includes("unsplash.com")) ||
+            Object.values(p.colorImages || {}).some((u) => /\.svg/i.test(String(u)))
+          );
+          appState.products = (cleanList.length > 0 ? cleanList : DEFAULT_PRODUCTS).map(ensureProductPhotos).map(sanitizeMenswearProduct);
+          try { window.localStorage.setItem(KEYS.PRODUCTS, JSON.stringify(appState.products)); } catch {}
+
+          syncHeaderUI();
+          renderCurrentView();
+        } else if (val === null) {
+          if (!Array.isArray(appState.products) || appState.products.length === 0) {
+            appState.products = DEFAULT_PRODUCTS.slice();
+          }
+        }
+      });
+
+      rtdb.ref("stores/blackcode/orders").on("value", (snap) => {
+        const val = snap.val();
+        if (Array.isArray(val)) {
+          appState.orders = val;
+          try { window.localStorage.setItem(KEYS.ORDERS, JSON.stringify(appState.orders)); } catch {}
+          syncHeaderUI();
+          if (appState.view === "myOrders") renderCurrentView();
+        } else if (val === null) {
+          rtdb.ref("stores/blackcode/orders").set(appState.orders);
+        }
+      });
+
+      rtdb.ref("stores/blackcode/settings").on("value", (snap) => {
+        const val = snap.val();
+        if (val && typeof val === "object") {
+          appState.settings = val;
+          try { window.localStorage.setItem(KEYS.SETTINGS, JSON.stringify(appState.settings)); } catch {}
+          syncHeaderUI();
+          renderCurrentView();
+        } else if (val === null) {
+          rtdb.ref("stores/blackcode/settings").set(appState.settings);
+        }
+      });
+
+      rtdb.ref("stores/blackcode/promo_codes").on("value", (snap) => {
+        const val = snap.val();
+        if (val && typeof val === "object") {
+          appState.promoCodes = val;
+          try { window.localStorage.setItem(KEYS.PROMO_CODES, JSON.stringify(appState.promoCodes)); } catch {}
+        }
+      });
+
+      rtdb.ref("stores/blackcode/users").on("value", (snap) => {
+        const val = snap.val();
+        if (Array.isArray(val)) {
+          appState.savedUsers = val;
+          try { window.localStorage.setItem(KEYS.USERS, JSON.stringify(appState.savedUsers)); } catch {}
+        } else if (val === null) {
+          rtdb.ref("stores/blackcode/users").set(appState.savedUsers || []);
+        }
+      });
+    })();
+
+    /*************************************************************************
+     * 3. BILINGUAL DICTIONARY (FR / AR) & HELPERS
+     *************************************************************************/
     function pTitle(p) {
       return appState.lang === "ar" ? p.titleAr : p.titleFr;
     }
@@ -2681,12 +2683,7 @@
     function syncAuthGatewayVisibility() {
       const gw = document.getElementById("welcome-gateway");
       if (!gw) return;
-      if (!appState.authSession) {
-        renderWelcomeGateway();
-        gw.classList.remove("hidden");
-      } else {
-        gw.classList.add("hidden");
-      }
+      gw.classList.add("hidden");
     }
 
     function applyUserSession(userObj) {
@@ -5279,6 +5276,12 @@
       renderCurrentView();
       initLuxuryScrollMotion();
     });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload@19.2.0/dist/lazyload.min.js"></script>
+  <script>
+    new Lenis({ autoRaf: true, anchors: true, allowNestedScroll: true });
+    new LazyLoad({ elements_selector: ".lazy" });
   </script>
 </body>
 </html>

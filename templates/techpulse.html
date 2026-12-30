@@ -37,6 +37,7 @@
     input { width: 100%; padding: 9px 12px; border-radius: 8px; background: #030712; border: 1px solid rgba(56,189,248,0.3); color: #fff; font-family: inherit; }
     .order-confirm { background: #38BDF8; color: #030712; border: none; padding: 11px; border-radius: 10px; font-weight: 700; cursor: pointer; }
   </style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.css" />
 </head>
 <body>
   <header>
@@ -92,6 +93,12 @@
     function toggleCart(force){ const d=document.getElementById('cartDrawer'); if(force===true) d.classList.add('open'); else d.classList.toggle('open'); }
     function submitOrder(){ if(!cart.length)return; document.getElementById('orderToast').textContent='✓ تم تسجيل طلبك بنجاح!'; cart.length=0; update(); }
     render();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload@19.2.0/dist/lazyload.min.js"></script>
+  <script>
+    new Lenis({ autoRaf: true, anchors: true, allowNestedScroll: true });
+    new LazyLoad({ elements_selector: ".lazy" });
   </script>
 </body>
 </html>

@@ -311,6 +311,7 @@
     }
   </style>
 <style>html,body,*{scrollbar-width:none!important;-ms-overflow-style:none!important;}*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important;}</style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.css" />
 </head>
 <body class="bg-[#FAF8F5] text-[#1A1817] min-h-screen flex flex-col selection:bg-black selection:text-white">
 
@@ -1206,7 +1207,7 @@
       promoInput: "",
       cart: safeRead(KEYS.CART, []),
       favorites: safeRead(KEYS.FAVORITES, []),
-      authSession: safeRead(KEYS.USER, null),
+      authSession: safeRead(KEYS.USER, { id: "guest", username: "Guest", isGuest: true }),
       savedUsers: safeRead(KEYS.USERS, []),
       authTab: "signup"
     };
@@ -1227,69 +1228,6 @@
       renderCurrentView();
     });
 
-    (function initFirebaseRealtimeSync() {
-      const rtdb = getFirebaseDb();
-      if (!rtdb) return;
-
-      rtdb.ref("stores/bistro_express/products").on("value", (snap) => {
-        const rawVal = snap.val();
-        const val = Array.isArray(rawVal) ? rawVal : (rawVal && typeof rawVal === "object" ? Object.values(rawVal) : null);
-        if (Array.isArray(val) && val.length > 0) {
-          appState.products = val.map(ensureProductPhotos);
-          try { window.localStorage.setItem(KEYS.PRODUCTS, JSON.stringify(appState.products)); } catch {}
-          syncHeaderUI();
-          renderCurrentView();
-        } else if (val === null) {
-          rtdb.ref("stores/bistro_express/products").set(appState.products);
-        }
-      });
-
-      rtdb.ref("stores/bistro_express/orders").on("value", (snap) => {
-        const val = snap.val();
-        if (Array.isArray(val)) {
-          appState.orders = val;
-          try { window.localStorage.setItem(KEYS.ORDERS, JSON.stringify(appState.orders)); } catch {}
-          syncHeaderUI();
-          if (appState.view === "myOrders") renderCurrentView();
-        } else if (val === null) {
-          rtdb.ref("stores/bistro_express/orders").set(appState.orders);
-        }
-      });
-
-      rtdb.ref("stores/bistro_express/settings").on("value", (snap) => {
-        const val = snap.val();
-        if (val && typeof val === "object") {
-          appState.settings = val;
-          try { window.localStorage.setItem(KEYS.SETTINGS, JSON.stringify(appState.settings)); } catch {}
-          syncHeaderUI();
-          renderCurrentView();
-        } else if (val === null) {
-          rtdb.ref("stores/bistro_express/settings").set(appState.settings);
-        }
-      });
-
-      rtdb.ref("stores/bistro_express/promo_codes").on("value", (snap) => {
-        const val = snap.val();
-        if (val && typeof val === "object") {
-          appState.promoCodes = val;
-          try { window.localStorage.setItem(KEYS.PROMO_CODES, JSON.stringify(appState.promoCodes)); } catch {}
-        }
-      });
-
-      rtdb.ref("stores/bistro_express/users").on("value", (snap) => {
-        const val = snap.val();
-        if (Array.isArray(val)) {
-          appState.savedUsers = val;
-          try { window.localStorage.setItem(KEYS.USERS, JSON.stringify(appState.savedUsers)); } catch {}
-        } else if (val === null) {
-          rtdb.ref("stores/bistro_express/users").set(appState.savedUsers || []);
-        }
-      });
-    })();
-
-    /*************************************************************************
-     * 3. BILINGUAL DICTIONARY (FR / AR) & HELPERS
-     *************************************************************************/
     const I18N = {
       fr: {
         topBanner: "LIVRAISON EXPRESS 30–45 MIN • PAIEMENT À LA LIVRAISON (COD) • 58 WILAYAS",
@@ -1432,8 +1370,77 @@
     };
 
     function t(key) {
-      return (I18N[appState.lang] && I18N[appState.lang][key]) || I18N.fr[key] || key;
+      if (typeof I18N === "undefined") return key;
+      return (I18N[appState.lang] && I18N[appState.lang][key]) || (I18N.fr && I18N.fr[key]) || key;
     }
+
+    (function initFirebaseRealtimeSync() {
+      const rtdb = getFirebaseDb();
+      if (!rtdb) return;
+
+      rtdb.ref("stores/bistro_express/products").on("value", (snap) => {
+        const rawVal = snap.val();
+        const val = Array.isArray(rawVal) ? rawVal : (rawVal && typeof rawVal === "object" ? Object.values(rawVal) : null);
+        if (Array.isArray(val) && val.length > 0) {
+          appState.products = val.map(ensureProductPhotos);
+          try { window.localStorage.setItem(KEYS.PRODUCTS, JSON.stringify(appState.products)); } catch {}
+          syncHeaderUI();
+          renderCurrentView();
+        } else if (val === null) {
+          if (!Array.isArray(appState.products) || appState.products.length === 0) {
+            appState.products = DEFAULT_PRODUCTS.slice();
+          }
+        }
+      });
+
+      rtdb.ref("stores/bistro_express/orders").on("value", (snap) => {
+        const val = snap.val();
+        if (Array.isArray(val)) {
+          appState.orders = val;
+          try { window.localStorage.setItem(KEYS.ORDERS, JSON.stringify(appState.orders)); } catch {}
+          syncHeaderUI();
+          if (appState.view === "myOrders") renderCurrentView();
+        } else if (val === null) {
+          rtdb.ref("stores/bistro_express/orders").set(appState.orders);
+        }
+      });
+
+      rtdb.ref("stores/bistro_express/settings").on("value", (snap) => {
+        const val = snap.val();
+        if (val && typeof val === "object") {
+          appState.settings = val;
+          try { window.localStorage.setItem(KEYS.SETTINGS, JSON.stringify(appState.settings)); } catch {}
+          syncHeaderUI();
+          renderCurrentView();
+        } else if (val === null) {
+          rtdb.ref("stores/bistro_express/settings").set(appState.settings);
+        }
+      });
+
+      rtdb.ref("stores/bistro_express/promo_codes").on("value", (snap) => {
+        const val = snap.val();
+        if (val && typeof val === "object") {
+          appState.promoCodes = val;
+          try { window.localStorage.setItem(KEYS.PROMO_CODES, JSON.stringify(appState.promoCodes)); } catch {}
+        }
+      });
+
+      rtdb.ref("stores/bistro_express/users").on("value", (snap) => {
+        const val = snap.val();
+        if (Array.isArray(val)) {
+          appState.savedUsers = val;
+          try { window.localStorage.setItem(KEYS.USERS, JSON.stringify(appState.savedUsers)); } catch {}
+        } else if (val === null) {
+          rtdb.ref("stores/bistro_express/users").set(appState.savedUsers || []);
+        }
+      });
+    })();
+
+    /*************************************************************************
+     * 3. BILINGUAL DICTIONARY (FR / AR) & HELPERS
+     *************************************************************************/
+
+
 
     function pTitle(p) {
       return appState.lang === "ar" ? p.titleAr : p.titleFr;
@@ -1684,12 +1691,7 @@
     function syncAuthGatewayVisibility() {
       const gw = document.getElementById("welcome-gateway");
       if (!gw) return;
-      if (!appState.authSession) {
-        renderWelcomeGateway();
-        gw.classList.remove("hidden");
-      } else {
-        gw.classList.add("hidden");
-      }
+      gw.classList.add("hidden");
     }
 
     function applyUserSession(userObj) {
@@ -4182,6 +4184,12 @@
       renderCurrentView();
       initLuxuryScrollMotion();
     });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload@19.2.0/dist/lazyload.min.js"></script>
+  <script>
+    new Lenis({ autoRaf: true, anchors: true, allowNestedScroll: true });
+    new LazyLoad({ elements_selector: ".lazy" });
   </script>
 </body>
 </html>

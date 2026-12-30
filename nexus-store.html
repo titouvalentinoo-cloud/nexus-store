@@ -5167,8 +5167,12 @@
       if (sumVar) sumVar.textContent = variantsText;
     }
 
+    let isSubmitting = false;
+
     async function submitOrderStoreForm(e) {
       e.preventDefault();
+      if (isSubmitting) return;
+
       const brandEl = document.getElementById('brandNameInput');
       const contactEl = document.getElementById('orderContactNameInput');
       const phoneEl = document.getElementById('contactInput');
@@ -5185,6 +5189,17 @@
           : 'Please fill in Store Name, Contact Name, and WhatsApp / Phone.');
         return;
       }
+
+      isSubmitting = true;
+      const submitBtn = e.target?.querySelector('.btn-confirm-order') || document.querySelector('.btn-confirm-order');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.style.pointerEvents = 'none';
+        submitBtn.style.opacity = '0.65';
+        submitBtn.textContent = currentLang === 'ar' ? 'جاري إرسال الطلب...' : 'Sending order...';
+      }
+
+      const orderId = 'NX-' + Date.now();
 
       const typeSel = document.getElementById('orderProductTypeSelect')?.value || 'Fashion';
       const otherType = (document.getElementById('orderOtherProductInput')?.value || '').trim();
@@ -5216,38 +5231,31 @@
         .map(c => c.value);
       const notes = (document.getElementById('orderNotesInput')?.value || '').trim();
 
-      const submitBtn = e.target?.querySelector('.btn-confirm-order') || document.querySelector('.btn-confirm-order');
-      const originalBtnText = submitBtn ? submitBtn.textContent : '';
+      const saved = await saveOrder({
+        orderId,
+        source: 'template',
+        template: selectedTemplate,
+        storeName: brand,
+        productType,
+        variants: variants.length ? variants : ['None'],
+        contactName,
+        phone,
+        languages: langs.length ? langs : ['Arabic'],
+        logoStatus,
+        logoPreview: noLogo ? '' : uploadedLogoPreview,
+        brandColors,
+        social,
+        package: pkg,
+        deliveryOptions: deliveryOptions.length ? deliveryOptions : ['Standard'],
+        notes,
+        status: 'Pending'
+      });
+
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.textContent = currentLang === 'ar' ? 'جاري الإرسال...' : 'Sending...';
-      }
-
-      let saved;
-      try {
-        saved = await saveOrder({
-          source: 'template',
-          template: selectedTemplate,
-          storeName: brand,
-          productType,
-          variants: variants.length ? variants : ['None'],
-          contactName,
-          phone,
-          languages: langs.length ? langs : ['Arabic'],
-          logoStatus,
-          logoPreview: noLogo ? '' : uploadedLogoPreview,
-          brandColors,
-          social,
-          package: pkg,
-          deliveryOptions: deliveryOptions.length ? deliveryOptions : ['Standard'],
-          notes,
-          status: 'Pending'
-        });
-      } finally {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = originalBtnText || I18N[currentLang].btn_confirm_order;
-        }
+        submitBtn.style.pointerEvents = 'none';
+        submitBtn.style.opacity = '0.65';
+        submitBtn.textContent = currentLang === 'ar' ? 'تم تأكيد الطلب ✓' : 'Order Confirmed ✓';
       }
 
       const idBadge = document.getElementById('orderConfirmedIdBadge');

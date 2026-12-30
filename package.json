@@ -1,0 +1,26 @@
+{
+  "name": "nexus-store",
+  "version": "1.0.0",
+  "description": "",
+  "main": "firebase-orders.js",
+  "scripts": {
+    "build": "node build.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/titouvalentinoo-cloud/nexus-store.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/titouvalentinoo-cloud/nexus-store/issues"
+  },
+  "homepage": "https://github.com/titouvalentinoo-cloud/nexus-store#readme",
+  "devDependencies": {
+    "javascript-obfuscator": "^5.12.3",
+    "sharp": "^0.35.6"
+  }
+}

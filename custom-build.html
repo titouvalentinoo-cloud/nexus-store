@@ -5,6 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NEXUS — Custom Store Builder</title>
   <meta name="description" content="Design your custom NEXUS online store + Android app tailored to your brand." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://nexus-store-dz.web.app/custom-build.html" />
+  <meta property="og:title" content="NEXUS — Custom Store Builder" />
+  <meta property="og:description" content="Design your custom NEXUS e-commerce storefront, admin panel, and Android app tailored to your brand in 48 hours." />
+  <meta property="og:image" content="https://nexus-store-dz.web.app/assets/og-preview.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NEXUS — Custom Store Builder" />
+  <meta name="twitter:description" content="Design your custom NEXUS e-commerce storefront, admin panel, and Android app tailored to your brand in 48 hours." />
+  <meta name="twitter:image" content="https://nexus-store-dz.web.app/assets/og-preview.jpg" />
   <link rel="icon" type="image/png" href="./assets/nexus-logo.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -493,6 +504,7 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.css" />
 </head>
 <body>
   <div class="cosmic-backdrop" aria-hidden="true"></div>
@@ -776,6 +788,7 @@
     function setLang(lang) {
       if (!I18N[lang]) return;
       currentLang = lang;
+      try { localStorage.setItem('nexus_lang', lang); } catch (_) {}
       const dict = I18N[lang];
       document.documentElement.lang = lang;
       document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
@@ -794,6 +807,13 @@
         if (dict[key]) el.placeholder = dict[key];
       });
     }
+
+    (function initLangFromStorage() {
+      try {
+        const saved = localStorage.getItem('nexus_lang');
+        if (saved && I18N[saved]) setLang(saved);
+      } catch (_) {}
+    })();
 
     async function previewImageFile(input, previewId, fileNameId, key) {
       const file = input.files && input.files[0];
@@ -834,8 +854,12 @@
       btn.classList.toggle('active');
     }
 
+    let isSubmitting = false;
+
     async function handleCommandSubmit(e) {
       e.preventDefault();
+      if (isSubmitting) return;
+
       const storeEl = document.getElementById('storeNameInput');
       const contactEl = document.getElementById('contactNameInput');
       const phoneEl = document.getElementById('contactPhoneInput');
@@ -850,6 +874,19 @@
         return;
       }
 
+      isSubmitting = true;
+      const submitBtn = e.target?.querySelector('.btn-command') || document.querySelector('.btn-command');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.style.pointerEvents = 'none';
+        submitBtn.style.opacity = '0.65';
+        submitBtn.textContent = currentLang === 'ar'
+          ? 'جاري إرسال الطلب...'
+          : (currentLang === 'fr' ? 'Envoi de la commande...' : 'Sending order...');
+      }
+
+      const orderId = 'NX-' + Date.now();
+
       const primaryColor = document.getElementById('primaryColorInput').value.toUpperCase();
       const accentColor = document.getElementById('accentColorInput').value.toUpperCase();
       const productTypeVal = document.getElementById('productTypeSelect').value;
@@ -861,41 +898,34 @@
       const customVariant = document.getElementById('customVariantInput').value.trim();
       if (customVariant) variants.push(customVariant);
 
-      const submitBtn = e.target?.querySelector('.btn-command') || document.querySelector('.btn-command');
-      const originalBtnText = submitBtn ? submitBtn.textContent : '';
+      const saved = await saveOrder({
+        orderId,
+        source: 'custom-build',
+        template: 'Custom Build',
+        storeName,
+        productType,
+        variants: variants.length ? variants : ['Standard'],
+        contactName,
+        phone: contactPhone,
+        languages: [currentLang.toUpperCase()],
+        logoStatus: uploadedFiles.logo ? `Attached (${uploadedFiles.logo})` : 'Will be shared later',
+        logoPreview: uploadedFiles.logoPreview || '',
+        referenceName: uploadedFiles.ref || '',
+        referencePreview: uploadedFiles.refPreview || '',
+        brandColors: `Custom (${primaryColor} / ${accentColor})`,
+        package: 'Custom Build (Web + Admin + Android APK)',
+        deliveryOptions: ['Custom Specification'],
+        notes: uploadedFiles.ref ? `Reference file: ${uploadedFiles.ref}` : '',
+        status: 'Pending'
+      });
+
       if (submitBtn) {
         submitBtn.disabled = true;
+        submitBtn.style.pointerEvents = 'none';
+        submitBtn.style.opacity = '0.65';
         submitBtn.textContent = currentLang === 'ar'
-          ? 'جاري الإرسال...'
-          : (currentLang === 'fr' ? 'Envoi...' : 'Sending...');
-      }
-
-      let saved;
-      try {
-        saved = await saveOrder({
-          source: 'custom-build',
-          template: 'Custom Build',
-          storeName,
-          productType,
-          variants: variants.length ? variants : ['Standard'],
-          contactName,
-          phone: contactPhone,
-          languages: [currentLang.toUpperCase()],
-          logoStatus: uploadedFiles.logo ? `Attached (${uploadedFiles.logo})` : 'Will be shared later',
-          logoPreview: uploadedFiles.logoPreview || '',
-          referenceName: uploadedFiles.ref || '',
-          referencePreview: uploadedFiles.refPreview || '',
-          brandColors: `Custom (${primaryColor} / ${accentColor})`,
-          package: 'Custom Build (Web + Admin + Android APK)',
-          deliveryOptions: ['Custom Specification'],
-          notes: uploadedFiles.ref ? `Reference file: ${uploadedFiles.ref}` : '',
-          status: 'Pending'
-        });
-      } finally {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = originalBtnText || I18N[currentLang].btn_command;
-        }
+          ? 'تم تأكيد الطلب ✓'
+          : (currentLang === 'fr' ? 'Commande confirmée ✓' : 'Order Confirmed ✓');
       }
 
       const idBadge = document.getElementById('orderConfirmedIdBadge');
@@ -910,5 +940,11 @@
     }
   </script>
   <script src="./firebase-orders.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload@19.2.0/dist/lazyload.min.js"></script>
+  <script>
+    new Lenis({ autoRaf: true, anchors: true, allowNestedScroll: true });
+    new LazyLoad({ elements_selector: ".lazy" });
+  </script>
 </body>
 </html>

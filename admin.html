@@ -220,8 +220,8 @@
       color: var(--cyan);
     }
 
-    /* PIN Lock Screen */
-    .pin-gate {
+    /* Auth Login Screen */
+    .auth-gate {
       min-height: calc(100vh - 110px);
       display: flex;
       align-items: center;
@@ -229,14 +229,14 @@
       padding: 16px;
     }
 
-    .pin-card {
+    .auth-card {
       width: 100%;
       max-width: 400px;
       padding: 30px 26px;
       text-align: center;
     }
 
-    .pin-icon {
+    .auth-icon {
       width: 56px;
       height: 56px;
       margin: 0 auto 16px;
@@ -248,43 +248,54 @@
       color: var(--cyan);
     }
 
-    .pin-title {
+    .auth-title {
       margin: 0 0 6px;
       font-size: 1.35rem;
       font-weight: 800;
     }
 
-    .pin-desc {
+    .auth-desc {
       margin: 0 0 20px;
       font-size: 0.86rem;
       color: var(--text-secondary);
     }
 
-    .pin-input {
+    .auth-field {
+      text-align: start;
+      margin-bottom: 12px;
+    }
+
+    .auth-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .auth-input {
       width: 100%;
-      padding: 13px 16px;
+      padding: 12px 14px;
       border-radius: var(--radius-md);
       border: 1px solid var(--glass-border);
       background: var(--input-bg);
       color: var(--text-primary);
       font-family: inherit;
-      font-size: 1.15rem;
-      letter-spacing: 0.35em;
-      text-align: center;
+      font-size: 0.94rem;
       outline: none;
-      margin-bottom: 14px;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
-    .pin-input:focus {
+    .auth-input:focus {
       border-color: var(--cyan);
       box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
     }
 
-    .pin-error {
+    .auth-error {
       min-height: 20px;
       font-size: 0.82rem;
       color: #FDA4AF;
-      margin-bottom: 10px;
+      margin: 6px 0 12px;
     }
 
     /* Stats Grid */
@@ -616,7 +627,7 @@
         <button type="button" class="btn btn-cyan" id="syncBtn" onclick="refreshOrders()" style="display:none;" data-i18n="btn_refresh">تحديث</button>
         <button type="button" class="btn btn-emerald" id="exportBtn" onclick="exportOrdersJson()" style="display:none;" data-i18n="btn_export">تصدير JSON</button>
         <button type="button" class="btn btn-danger" id="clearAllBtn" onclick="handleClearAll()" style="display:none;" data-i18n="btn_clear_all">مسح الكل</button>
-        <button type="button" class="btn" id="lockBtn" onclick="lockDashboard()" style="display:none;" data-i18n="btn_lock">قفل</button>
+        <button type="button" class="btn" id="signOutBtn" onclick="handleSignOut()" style="display:none;" data-i18n="btn_sign_out">تسجيل الخروج</button>
         <div class="lang-pill-group">
           <button type="button" class="lang-btn active" data-lang="ar" onclick="setLang('ar')">AR</button>
           <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
@@ -624,20 +635,27 @@
       </div>
     </header>
 
-    <!-- PIN Gate -->
-    <section id="pinGate" class="pin-gate">
-      <form class="glass-card pin-card" onsubmit="handlePinSubmit(event)">
-        <div class="pin-icon">
+    <!-- Firebase Auth Login Gate -->
+    <section id="authGate" class="auth-gate" style="display:none;">
+      <form class="glass-card auth-card" onsubmit="handleAuthSubmit(event)">
+        <div class="auth-icon">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
             <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
           </svg>
         </div>
-        <h2 class="pin-title" data-i18n="pin_title">دخول لوحة الإدارة</h2>
-        <p class="pin-desc" data-i18n="pin_desc">أدخل رمز PIN للوصول إلى طلبات المتاجر</p>
-        <input type="password" id="pinInput" class="pin-input" inputmode="numeric" autocomplete="off" placeholder="••••" required />
-        <div id="pinError" class="pin-error"></div>
-        <button type="submit" class="btn btn-emerald" style="width:100%; padding: 12px;" data-i18n="pin_unlock">فتح اللوحة</button>
+        <h2 class="auth-title" data-i18n="auth_title">دخول لوحة الإدارة</h2>
+        <p class="auth-desc" data-i18n="auth_desc">سجّل الدخول بحساب الإدارة للوصول إلى طلبات المتاجر</p>
+        <div class="auth-field">
+          <label for="authEmail" class="auth-label" data-i18n="auth_email_lbl">البريد الإلكتروني</label>
+          <input type="email" id="authEmail" class="auth-input" autocomplete="email" dir="ltr" data-i18n-ph="auth_email_ph" placeholder="admin@nexus-store.dz" required />
+        </div>
+        <div class="auth-field">
+          <label for="authPassword" class="auth-label" data-i18n="auth_pass_lbl">كلمة المرور</label>
+          <input type="password" id="authPassword" class="auth-input" autocomplete="current-password" dir="ltr" placeholder="••••••••" required />
+        </div>
+        <div id="authError" class="auth-error" role="alert"></div>
+        <button type="submit" id="authSubmitBtn" class="btn btn-emerald" style="width:100%; padding: 12px;" data-i18n="auth_sign_in">تسجيل الدخول</button>
       </form>
     </section>
 
@@ -719,14 +737,23 @@
     </div>
   </div>
 
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="./firebase-orders.js"></script>
   <script>
-    // =========================================================================
-    // CONFIGURABLE ADMIN PIN
-    // Change this value to set your own Nexus Admin PIN.
-    // =========================================================================
-    const ADMIN_PIN = '220398';
-    const SESSION_AUTH_KEY = 'nexus_admin_auth';
+    const firebaseConfig = {
+      apiKey: "AIzaSyA2Vr4CYAL9y0zlIKlPo7Tnyt5epx3JyrQ",
+      authDomain: "abderrahmane-bd.firebaseapp.com",
+      databaseURL: "https://abderrahmane-bd-default-rtdb.firebaseio.com",
+      projectId: "abderrahmane-bd",
+      storageBucket: "abderrahmane-bd.firebasestorage.app",
+      messagingSenderId: "601403524823",
+      appId: "1:601403524823:web:424b857e9e62ff47d6d292"
+    };
+    if (window.firebase && !firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+    }
+
     const STATUSES = ['Pending', 'Confirmed', 'In Progress', 'Delivered', 'Cancelled'];
 
     const I18N = {
@@ -739,11 +766,19 @@
         btn_refresh: 'تحديث',
         btn_export: 'تصدير JSON',
         btn_clear_all: 'مسح الكل',
-        btn_lock: 'قفل',
-        pin_title: 'دخول لوحة الإدارة',
-        pin_desc: 'أدخل رمز PIN للوصول إلى طلبات المتاجر',
-        pin_unlock: 'فتح اللوحة',
-        pin_wrong: 'رمز PIN غير صحيح',
+        btn_sign_out: 'تسجيل الخروج',
+        auth_title: 'دخول لوحة الإدارة',
+        auth_desc: 'سجّل الدخول بحساب الإدارة للوصول إلى طلبات المتاجر',
+        auth_email_lbl: 'البريد الإلكتروني',
+        auth_email_ph: 'admin@nexus-store.dz',
+        auth_pass_lbl: 'كلمة المرور',
+        auth_sign_in: 'تسجيل الدخول',
+        auth_signing_in: 'جاري تسجيل الدخول...',
+        auth_err_invalid: 'البريد الإلكتروني أو كلمة المرور غير صحيحة.',
+        auth_err_email: 'صيغة البريد الإلكتروني غير صالحة.',
+        auth_err_many: 'محاولات كثيرة جداً. يرجى المحاولة لاحقاً.',
+        auth_err_network: 'تعذر الاتصال بالخادم. تحقق من الإنترنت.',
+        auth_err_generic: 'فشل تسجيل الدخول. يرجى المحاولة مجدداً.',
         stat_total: 'إجمالي الطلبات',
         stat_pending: 'قيد الانتظار',
         stat_progress: 'قيد التنفيذ',
@@ -794,11 +829,19 @@
         btn_refresh: 'Refresh',
         btn_export: 'Export JSON',
         btn_clear_all: 'Clear All',
-        btn_lock: 'Lock',
-        pin_title: 'Admin Sign In',
-        pin_desc: 'Enter your PIN to access incoming store orders',
-        pin_unlock: 'Unlock Dashboard',
-        pin_wrong: 'Incorrect PIN. Please try again.',
+        btn_sign_out: 'Sign Out',
+        auth_title: 'Admin Sign In',
+        auth_desc: 'Sign in with your admin account to access store orders',
+        auth_email_lbl: 'Email',
+        auth_email_ph: 'admin@nexus-store.dz',
+        auth_pass_lbl: 'Password',
+        auth_sign_in: 'Sign In',
+        auth_signing_in: 'Signing in...',
+        auth_err_invalid: 'Invalid email or password. Please try again.',
+        auth_err_email: 'Please enter a valid email address.',
+        auth_err_many: 'Too many failed attempts. Please try again later.',
+        auth_err_network: 'Network error. Please check your connection.',
+        auth_err_generic: 'Sign in failed. Please try again.',
         stat_total: 'Total Orders',
         stat_pending: 'Pending',
         stat_progress: 'In Progress',
@@ -897,37 +940,65 @@
       });
     }
 
-    function setAuthUi(unlocked) {
-      document.getElementById('pinGate').style.display = unlocked ? 'none' : 'flex';
-      document.getElementById('dashboardView').style.display = unlocked ? 'block' : 'none';
-      ['syncBtn', 'exportBtn', 'clearAllBtn', 'lockBtn'].forEach(id => {
-        document.getElementById(id).style.display = unlocked ? 'inline-flex' : 'none';
+    function setAuthUi(signedIn) {
+      document.getElementById('authGate').style.display = signedIn ? 'none' : 'flex';
+      document.getElementById('dashboardView').style.display = signedIn ? 'block' : 'none';
+      ['syncBtn', 'exportBtn', 'clearAllBtn', 'signOutBtn'].forEach(id => {
+        document.getElementById(id).style.display = signedIn ? 'inline-flex' : 'none';
       });
     }
 
-    function handlePinSubmit(e) {
+    function getAuthErrorMessage(err) {
+      const code = err && err.code ? err.code : '';
+      if (
+        code === 'auth/invalid-credential' ||
+        code === 'auth/wrong-password' ||
+        code === 'auth/user-not-found'
+      ) {
+        return t('auth_err_invalid');
+      }
+      if (code === 'auth/invalid-email') return t('auth_err_email');
+      if (code === 'auth/too-many-requests') return t('auth_err_many');
+      if (code === 'auth/network-request-failed') return t('auth_err_network');
+      return t('auth_err_generic');
+    }
+
+    async function handleAuthSubmit(e) {
       e.preventDefault();
-      const input = document.getElementById('pinInput');
-      const err = document.getElementById('pinError');
-      if (input.value.trim() === ADMIN_PIN) {
-        err.textContent = '';
-        input.value = '';
-        sessionStorage.setItem(SESSION_AUTH_KEY, '1');
-        setAuthUi(true);
-        startRealtimeOrders();
-      } else {
-        err.textContent = t('pin_wrong');
-        input.select();
+      const emailInput = document.getElementById('authEmail');
+      const passInput = document.getElementById('authPassword');
+      const errEl = document.getElementById('authError');
+      const submitBtn = document.getElementById('authSubmitBtn');
+
+      errEl.textContent = '';
+      submitBtn.disabled = true;
+      submitBtn.textContent = t('auth_signing_in');
+
+      try {
+        await firebase.auth().signInWithEmailAndPassword(
+          emailInput.value.trim(),
+          passInput.value
+        );
+        passInput.value = '';
+      } catch (err) {
+        errEl.textContent = getAuthErrorMessage(err);
+        passInput.select();
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = t('auth_sign_in');
       }
     }
 
-    function lockDashboard() {
+    function stopRealtimeOrders() {
       if (pollTimerId) {
         clearInterval(pollTimerId);
         pollTimerId = null;
       }
-      sessionStorage.removeItem(SESSION_AUTH_KEY);
-      setAuthUi(false);
+    }
+
+    async function handleSignOut() {
+      stopRealtimeOrders();
+      await firebase.auth().signOut();
     }
 
     async function refreshOrders() {
@@ -1191,11 +1262,19 @@
     (function init() {
       setLang('ar');
       updateSyncBadge();
-      const isAuthed = sessionStorage.getItem(SESSION_AUTH_KEY) === '1';
-      setAuthUi(isAuthed);
-      if (isAuthed) {
-        startRealtimeOrders();
-      }
+      firebase.auth().onAuthStateChanged((user) => {
+        if (user) {
+          document.getElementById('authError').textContent = '';
+          setAuthUi(true);
+          startRealtimeOrders();
+        } else {
+          stopRealtimeOrders();
+          allOrders = [];
+          updateStats();
+          renderOrders();
+          setAuthUi(false);
+        }
+      });
     })();
   </script>
 </body>

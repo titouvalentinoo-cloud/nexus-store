@@ -1,0 +1,18 @@
+{
+  "projects": {
+    "default": "abderrahmane-bd"
+  },
+  "targets": {
+    "abderrahmane-bd": {
+      "hosting": {
+        "store": [
+          "nexus-store-dz"
+        ],
+        "admin": [
+          "nexus-admin-dz"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

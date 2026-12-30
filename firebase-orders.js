@@ -11,6 +11,19 @@
 
   let lastCloudConnected = false;
 
+  async function getAuthQuery() {
+    try {
+      if (global.firebase && typeof global.firebase.auth === 'function') {
+        const user = global.firebase.auth().currentUser;
+        if (user && typeof user.getIdToken === 'function') {
+          const token = await user.getIdToken();
+          if (token) return `?auth=${encodeURIComponent(token)}`;
+        }
+      }
+    } catch (_) {}
+    return '';
+  }
+
   function readLocalOrders() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -38,17 +51,7 @@
   }
 
   function generateOrderId() {
-    const year = new Date().getFullYear();
-    const prefix = `NX-${year}-`;
-    const orders = readLocalOrders();
-    let maxNum = 0;
-    for (const o of orders) {
-      if (o && typeof o.orderId === 'string' && o.orderId.startsWith(prefix)) {
-        const n = parseInt(o.orderId.slice(prefix.length), 10);
-        if (!Number.isNaN(n) && n > maxNum) maxNum = n;
-      }
-    }
-    return `${prefix}${String(maxNum + 1).padStart(3, '0')}`;
+    return `NX-${Date.now()}`;
   }
 
   function normalizeOrder(orderInput) {
@@ -84,16 +87,33 @@
     local.unshift(order);
     writeLocalOrders(sortNewestFirst(local));
 
-    // PUT to Firebase RTDB /nexus_orders/<orderId>.json
-    try {
-      const res = await fetch(`${BASE_URL}/${encodeURIComponent(order.orderId)}.json`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(order)
-      });
+    // Direct write to /nexus_orders/<orderId>.json (PUT = REST set) with 5s timeout
+    const authQuery = await getAuthQuery();
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const writePromise = fetch(`${BASE_URL}/${encodeURIComponent(order.orderId)}.json${authQuery}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(order),
+      signal: controller ? controller.signal : undefined
+    }).then((res) => {
       lastCloudConnected = res.ok;
+      return res;
+    });
+
+    let timeoutId;
+    const timeoutPromise = new Promise((_, reject) => {
+      timeoutId = setTimeout(() => {
+        if (controller) controller.abort();
+        reject(new Error('Firebase write timeout'));
+      }, 5000);
+    });
+
+    try {
+      await Promise.race([writePromise, timeoutPromise]);
     } catch (_) {
       lastCloudConnected = false;
+    } finally {
+      clearTimeout(timeoutId);
     }
 
     return order;
@@ -101,7 +121,8 @@
 
   async function fetchOrders() {
     try {
-      const res = await fetch(`${BASE_URL}.json`, { cache: 'no-store' });
+      const authQuery = await getAuthQuery();
+      const res = await fetch(`${BASE_URL}.json${authQuery}`, { cache: 'no-store' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       lastCloudConnected = true;
@@ -128,7 +149,8 @@
     }
 
     try {
-      const res = await fetch(`${BASE_URL}/${encodeURIComponent(orderId)}.json`, {
+      const authQuery = await getAuthQuery();
+      const res = await fetch(`${BASE_URL}/${encodeURIComponent(orderId)}.json${authQuery}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status: newStatus, updatedAt })
@@ -146,7 +168,8 @@
     writeLocalOrders(local);
 
     try {
-      const res = await fetch(`${BASE_URL}/${encodeURIComponent(orderId)}.json`, {
+      const authQuery = await getAuthQuery();
+      const res = await fetch(`${BASE_URL}/${encodeURIComponent(orderId)}.json${authQuery}`, {
         method: 'DELETE'
       });
       lastCloudConnected = res.ok;
@@ -160,7 +183,8 @@
   async function clearAllOrders() {
     writeLocalOrders([]);
     try {
-      const res = await fetch(`${BASE_URL}.json`, { method: 'DELETE' });
+      const authQuery = await getAuthQuery();
+      const res = await fetch(`${BASE_URL}.json${authQuery}`, { method: 'DELETE' });
       lastCloudConnected = res.ok;
     } catch (_) {
       lastCloudConnected = false;
