@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.css" />
   <style>
     :root {
       --bg: #030712;
@@ -31,14 +32,30 @@
     }
 
     * { box-sizing: border-box; }
+    html {
+      scroll-behavior: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      overflow-x: clip;
+    }
     html, body {
       margin: 0;
       padding: 0;
       min-height: 100vh;
+      width: 100%;
       background: var(--bg);
       color: var(--text);
       font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif;
-      overflow-x: hidden;
+      overflow-x: clip;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar,
+    *::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
     }
 
     body::before {
@@ -56,16 +73,35 @@
       z-index: 1;
       max-width: 1240px;
       margin: 0 auto;
-      padding: 24px 20px 64px;
+      padding: 88px 20px 64px;
     }
 
     .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(3, 7, 18, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    :root:not([data-theme="dark"]) .topbar {
+      background: rgba(248, 250, 252, 0.9);
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 28px;
     }
 
     .btn-glass {
@@ -295,17 +331,20 @@
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="topbar">
+  <header class="topbar">
+    <div class="topbar-inner">
       <a href="./index.html#pricing" class="btn-glass" data-i18n="back_pricing">← رجوع</a>
       <div class="controls">
         <div class="lang-pill-group">
-          <button type="button" class="lang-btn active" data-lang="ar" onclick="setLang('ar')">AR</button>
           <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+          <button type="button" class="lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
+          <button type="button" class="lang-btn active" data-lang="ar" onclick="setLang('ar')">AR</button>
         </div>
         <button type="button" class="btn-glass" onclick="toggleTheme()" id="themeBtn" aria-label="Toggle theme">◐</button>
       </div>
-    </header>
+    </div>
+  </header>
+  <div class="wrap">
 
     <section class="gallery-head">
       <span class="plan-pill" data-i18n="plan_pill">عرض الأعمال — 35,000 دج</span>
@@ -513,6 +552,30 @@
         c8_title: 'Custom Showcase Build',
         c8_sub: 'Tailored to Your Business',
         c8_cta: 'Start Customization ↗'
+      },
+      fr: {
+        back_pricing: '← Retour',
+        plan_pill: 'Vitrine — 35 000 DA',
+        gallery_title: 'Choisir un modèle Vitrine',
+        gallery_sub: 'Sites vitrines professionnels sans panier ni paiement en ligne, adaptés à votre identité et prêts en ~3 à 5 jours après brief.',
+        cta_preview: 'Aperçu en direct ↗',
+        soon_badge: 'Bientôt disponible',
+        n1: 'Clinique médicale & dentaire',
+        m1_hero: 'Clinique médico-dentaire',
+        m1_sub: 'Rendez-vous • Équipe médicale • Horaires',
+        n2: 'Location & vente automobile',
+        m2_hero: 'Flotte moderne pour location & showroom',
+        m2_sub: 'Économique • SUV • Luxe • Conditions',
+        n3: 'Architecture & rénovation',
+        m3_hero: 'Architecture & aménagement intérieur',
+        m3_sub: 'Projets réalisés • Méthode 4 étapes • Devis',
+        n4: 'Salle de sport & fitness',
+        n5: 'Salon de beauté, coiffure & spa',
+        n6: 'Immobilier & résidences',
+        n7: 'Avocats, comptabilité & conseil',
+        c8_title: 'Création sur mesure',
+        c8_sub: 'Adapté à votre activité',
+        c8_cta: 'Personnaliser ↗'
       }
     };
 
@@ -551,8 +614,21 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload@19.2.0/dist/lazyload.min.js"></script>
   <script>
-    new Lenis({ autoRaf: true, anchors: true, allowNestedScroll: true });
-    new LazyLoad({ elements_selector: ".lazy" });
+    (function initNexusLenis() {
+      if (typeof Lenis !== 'function') return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (window.__nexusLenis) return;
+      window.__nexusLenis = new Lenis({
+        autoRaf: true,
+        lerp: 0.09,
+        smoothWheel: true,
+        anchors: { offset: -76 },
+        allowNestedScroll: true
+      });
+    })();
+    if (typeof LazyLoad === 'function') {
+      new LazyLoad({ elements_selector: ".lazy" });
+    }
   </script>
 </body>
 </html>

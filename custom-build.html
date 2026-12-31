@@ -48,15 +48,33 @@
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      overflow-x: clip;
+    }
+
     html, body {
       margin: 0;
       padding: 0;
       min-height: 100%;
+      width: 100%;
       background-color: var(--bg-page);
       color: var(--text-primary);
       font-family: var(--font-en);
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      overflow-x: clip;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar,
+    *::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
     }
 
     html[dir="rtl"] body {
@@ -88,16 +106,31 @@
       z-index: 1;
       max-width: 920px;
       margin: 0 auto;
-      padding: 24px 18px 56px;
+      padding: 86px 18px 56px;
     }
 
     .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(5, 8, 20, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.18);
+    }
+
+    .top-bar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 12px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 24px;
     }
 
     .btn-glass {
@@ -651,8 +684,8 @@
 <body>
   <div class="cosmic-backdrop" aria-hidden="true"></div>
 
-  <div class="page-shell">
-    <div class="top-bar">
+  <header class="top-bar">
+    <div class="top-bar-inner">
       <a href="./index.html?view=preview" class="btn-glass" id="backTemplatesLink" data-i18n="back_templates">← Back to Templates</a>
       <div class="lang-switcher" role="group" aria-label="Language">
         <button type="button" class="lang-btn active" data-lang="en" onclick="setLang('en')">EN</button>
@@ -660,6 +693,9 @@
         <button type="button" class="lang-btn" data-lang="ar" onclick="setLang('ar')">AR</button>
       </div>
     </div>
+  </header>
+
+  <div class="page-shell">
 
     <header class="builder-header">
       <span class="kicker" data-i18n="kicker">NEXUS STUDIO • CUSTOM STORE BUILDER</span>
@@ -1187,6 +1223,7 @@
         source: 'custom-build',
         plan: activePlanInfo.canonical,
         template: activeTemplateName,
+        lang: currentLang,
         storeName,
         productType,
         variants: variants.length ? variants : ['Standard'],
@@ -1235,8 +1272,21 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload@19.2.0/dist/lazyload.min.js"></script>
   <script>
-    new Lenis({ autoRaf: true, anchors: true, allowNestedScroll: true });
-    new LazyLoad({ elements_selector: ".lazy" });
+    (function initNexusLenis() {
+      if (typeof Lenis !== 'function') return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (window.__nexusLenis) return;
+      window.__nexusLenis = new Lenis({
+        autoRaf: true,
+        lerp: 0.09,
+        smoothWheel: true,
+        anchors: { offset: -76 },
+        allowNestedScroll: true
+      });
+    })();
+    if (typeof LazyLoad === 'function') {
+      new LazyLoad({ elements_selector: ".lazy" });
+    }
   </script>
 </body>
 </html>

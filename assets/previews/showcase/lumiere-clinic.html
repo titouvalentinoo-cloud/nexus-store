@@ -19,13 +19,28 @@
       --border: #E2E8F0;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      overflow-x: clip;
+    }
     body {
       margin: 0;
       background: var(--bg);
       color: var(--text);
       font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif;
       line-height: 1.6;
+      overflow-x: clip;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar,
+    *::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
     }
     .nexus-preview-bar {
       position: sticky;
@@ -52,16 +67,28 @@
       border: 1px solid rgba(148, 163, 184, 0.3);
     }
     .nx-bar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .nx-lang-btn {
-      background: rgba(255,255,255,0.08);
-      color: #E2E8F0;
-      border: 1px solid rgba(148,163,184,0.3);
+    .nx-lang-group {
+      display: inline-flex;
+      padding: 3px;
       border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.78rem;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(148,163,184,0.3);
+      gap: 2px;
+    }
+    .nx-lang-btn {
+      background: transparent;
+      color: #CBD5E1;
+      border: none;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.76rem;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
+    }
+    .nx-lang-btn.active {
+      background: #10B981;
+      color: #FFFFFF;
     }
     .nx-btn-choose {
       background: #10B981;
@@ -186,7 +213,11 @@
   <div class="nexus-preview-bar">
     <a href="../../../showcase.html" class="nx-btn-back" data-i18n="nx_back">← العودة إلى عرض الأعمال</a>
     <div class="nx-bar-right">
-      <button type="button" class="nx-lang-btn" onclick="toggleLang()" id="langBtn">EN / AR</button>
+      <div class="nx-lang-group" role="group" aria-label="Language">
+        <button type="button" class="nx-lang-btn" data-lang="en" onclick="applyLang('en')">EN</button>
+        <button type="button" class="nx-lang-btn" data-lang="fr" onclick="applyLang('fr')">FR</button>
+        <button type="button" class="nx-lang-btn active" data-lang="ar" onclick="applyLang('ar')">AR</button>
+      </div>
       <a href="../../../index.html?view=cart&plan=showcase&template=Lumi%C3%A8re%20Clinic" class="nx-btn-choose" data-i18n="nx_choose">اختر هذا القالب</a>
     </div>
   </div>
@@ -296,25 +327,46 @@
         hrs_title: 'Opening Hours & Location', hrs_1: 'Sat – Thu: 08:30 AM – 07:00 PM', hrs_2: 'Friday: Closed (Emergency on call)', hrs_3: 'Address: Hydra, Algiers',
         frm_title: 'Request an Appointment', ph_name: 'Full Name', ph_phone: 'Phone Number', ph_note: 'Preferred treatment or day',
         frm_btn: 'Send Request', frm_ok: '✓ Demo request received. The clinic will call to confirm your slot.'
+      },
+      fr: {
+        nx_back: '← Retour aux modèles Vitrine', nx_choose: 'Choisir ce modèle',
+        hero_kicker: 'Clinique médicale & dentaire • Alger', hero_title: 'Un sourire sain avec des soins précis et attentifs',
+        hero_desc: 'Soins dentaires esthétiques, restaurateurs et préventifs avec diagnostic numérique et équipe médicale dédiée.',
+        hero_cta: 'Prendre rendez-vous ↓', m_1: 'Diagnostic numérique 3D', m_2: 'Stérilisation certifiée', m_3: 'Urgences dentaires quotidiennes',
+        srv_title: 'Soins & Traitements', srv_sub: 'Des protocoles cliniques adaptés à chaque patient.',
+        s1_t: 'Esthétique du sourire & facettes', s1_d: 'Facettes en céramique sur mesure et blanchiment sécurisé.',
+        s2_t: 'Implantologie dentaire', s2_d: 'Implants guidés par scanner 3D pour une stabilité durable.',
+        s3_t: 'Aligneurs transparents', s3_d: 'Correction orthodontique discrète et confortable sans bagues.',
+        team_title: 'Équipe médicale', team_sub: 'Des praticiens expérimentés en chirurgie et esthétique dentaire.',
+        d1_n: 'Dr. Amine Benali', d1_r: 'Implantologie & Chirurgie orale', d2_n: 'Dr. Sara Mansouri', d2_r: 'Orthodontie & Esthétique', d3_n: 'Dr. Yacine Kacemi', d3_r: 'Endodontie & Soins préventifs',
+        gal_title: 'Galerie de la clinique', g1: 'Salle de soins numériques', g2: 'Salle d’imagerie panoramique', g3: 'Salon d’accueil apaisant',
+        hrs_title: 'Horaires & Localisation', hrs_1: 'Sam – Jeu : 08h30 – 19h00', hrs_2: 'Vendredi : Fermé (Urgences sur appel)', hrs_3: 'Adresse : Hydra, Alger',
+        frm_title: 'Demander un rendez-vous', ph_name: 'Nom complet', ph_phone: 'Numéro de téléphone', ph_note: 'Soin souhaité ou jour préféré',
+        frm_btn: 'Envoyer la demande', frm_ok: '✓ Demande de démonstration enregistrée. La clinique vous contactera pour confirmer.'
       }
     };
     let lang = 'ar';
     function applyLang(l) {
+      if (!I18N[l]) l = 'ar';
       lang = l;
+      try { localStorage.setItem('nexus_lang', l); } catch (_) {}
       document.documentElement.lang = l;
       document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
       const d = I18N[l];
       document.querySelectorAll('[data-i18n]').forEach(el => { if (d[el.dataset.i18n]) el.textContent = d[el.dataset.i18n]; });
       document.querySelectorAll('[data-i18n-ph]').forEach(el => { if (d[el.dataset.i18nPh]) el.placeholder = d[el.dataset.i18nPh]; });
-      document.getElementById('langBtn').textContent = l === 'ar' ? 'EN' : 'AR';
+      document.querySelectorAll('.nx-lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === l));
     }
-    function toggleLang() { applyLang(lang === 'ar' ? 'en' : 'ar'); }
     function handleBooking(e) {
       e.preventDefault();
       document.getElementById('confirmMsg').style.display = 'block';
       e.target.reset();
     }
-    applyLang('ar');
+    (function initLang() {
+      let saved = 'ar';
+      try { saved = localStorage.getItem('nexus_lang') || 'ar'; } catch (_) {}
+      applyLang(I18N[saved] ? saved : 'ar');
+    })();
   </script>
 </body>
 </html>

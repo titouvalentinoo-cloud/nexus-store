@@ -17,13 +17,28 @@
       --red: #EF4444;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      overflow-x: clip;
+    }
     body {
       margin: 0;
       background: var(--bg);
       color: var(--text);
       font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif;
       line-height: 1.6;
+      overflow-x: clip;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar,
+    *::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
     }
     .nexus-preview-bar {
       position: sticky;
@@ -41,7 +56,9 @@
     }
     .nx-btn-back { color: #E2E8F0; text-decoration: none; font-size: 0.84rem; font-weight: 600; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(148,163,184,0.3); }
     .nx-bar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .nx-lang-btn { background: rgba(255,255,255,0.08); color: #E2E8F0; border: 1px solid rgba(148,163,184,0.3); border-radius: 999px; padding: 6px 12px; font-size: 0.78rem; font-weight: 700; cursor: pointer; font-family: inherit; }
+    .nx-lang-group { display: inline-flex; padding: 3px; border-radius: 999px; background: rgba(255,255,255,0.08); border: 1px solid rgba(148,163,184,0.3); gap: 2px; }
+    .nx-lang-btn { background: transparent; color: #CBD5E1; border: none; border-radius: 999px; padding: 5px 10px; font-size: 0.76rem; font-weight: 700; cursor: pointer; font-family: inherit; }
+    .nx-lang-btn.active { background: #10B981; color: #FFFFFF; }
     .nx-btn-choose { background: #10B981; color: #FFFFFF; text-decoration: none; font-size: 0.84rem; font-weight: 700; padding: 8px 18px; border-radius: 999px; }
 
     .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
@@ -89,7 +106,11 @@
   <div class="nexus-preview-bar">
     <a href="../../../showcase.html" class="nx-btn-back" data-i18n="nx_back">← العودة إلى عرض الأعمال</a>
     <div class="nx-bar-right">
-      <button type="button" class="nx-lang-btn" onclick="toggleLang()" id="langBtn">EN</button>
+      <div class="nx-lang-group" role="group" aria-label="Language">
+        <button type="button" class="nx-lang-btn" data-lang="en" onclick="applyLang('en')">EN</button>
+        <button type="button" class="nx-lang-btn" data-lang="fr" onclick="applyLang('fr')">FR</button>
+        <button type="button" class="nx-lang-btn active" data-lang="ar" onclick="applyLang('ar')">AR</button>
+      </div>
       <a href="../../../index.html?view=cart&plan=showcase&template=Apex%20Auto" class="nx-btn-choose" data-i18n="nx_choose">اختر هذا القالب</a>
     </div>
   </div>
@@ -145,12 +166,12 @@
 
   <script>
     const FLEET = [
-      { cat: 'economy', name: 'Renault Clio 5', rate: '6,500 DA / day', rateAr: '6,500 دج / يوم', specs: 'Manual • Petrol • 5 Seats', specsAr: 'يدوي • بنزين • 5 مقاعد' },
-      { cat: 'economy', name: 'Hyundai i20', rate: '7,000 DA / day', rateAr: '7,000 دج / يوم', specs: 'Automatic • Petrol • 5 Seats', specsAr: 'أوتوماتيك • بنزين • 5 مقاعد' },
-      { cat: 'suv', name: 'Dacia Duster 4x4', rate: '11,500 DA / day', rateAr: '11,500 دج / يوم', specs: 'Manual • Diesel • 5 Seats', specsAr: 'يدوي • ديزل • 5 مقاعد' },
-      { cat: 'suv', name: 'Hyundai Tucson', rate: '16,000 DA / day', rateAr: '16,000 دج / يوم', specs: 'Automatic • Diesel • Panorama', specsAr: 'أوتوماتيك • ديزل • سقف بانورامي' },
-      { cat: 'luxury', name: 'Mercedes C-Class', rate: '28,000 DA / day', rateAr: '28,000 دج / يوم', specs: 'Automatic • AMG Line • Leather', specsAr: 'أوتوماتيك • AMG Line • جلد' },
-      { cat: 'luxury', name: 'Range Rover Evoque', rate: '34,000 DA / day', rateAr: '34,000 دج / يوم', specs: 'Automatic • AWD • Luxury Pack', specsAr: 'أوتوماتيك • دفع رباعي • فئة فاخرة' }
+      { cat: 'economy', name: 'Renault Clio 5', rate: '6,500 DA / day', rateFr: '6 500 DA / jour', rateAr: '6,500 دج / يوم', specs: 'Manual • Petrol • 5 Seats', specsFr: 'Manuelle • Essence • 5 places', specsAr: 'يدوي • بنزين • 5 مقاعد' },
+      { cat: 'economy', name: 'Hyundai i20', rate: '7,000 DA / day', rateFr: '7 000 DA / jour', rateAr: '7,000 دج / يوم', specs: 'Automatic • Petrol • 5 Seats', specsFr: 'Automatique • Essence • 5 places', specsAr: 'أوتوماتيك • بنزين • 5 مقاعد' },
+      { cat: 'suv', name: 'Dacia Duster 4x4', rate: '11,500 DA / day', rateFr: '11 500 DA / jour', rateAr: '11,500 دج / يوم', specs: 'Manual • Diesel • 5 Seats', specsFr: 'Manuelle • Diesel • 5 places', specsAr: 'يدوي • ديزل • 5 مقاعد' },
+      { cat: 'suv', name: 'Hyundai Tucson', rate: '16,000 DA / day', rateFr: '16 000 DA / jour', rateAr: '16,000 دج / يوم', specs: 'Automatic • Diesel • Panorama', specsFr: 'Automatique • Diesel • Toit panoramique', specsAr: 'أوتوماتيك • ديزل • سقف بانورامي' },
+      { cat: 'luxury', name: 'Mercedes C-Class', rate: '28,000 DA / day', rateFr: '28 000 DA / jour', rateAr: '28,000 دج / يوم', specs: 'Automatic • AMG Line • Leather', specsFr: 'Automatique • AMG Line • Cuir', specsAr: 'أوتوماتيك • AMG Line • جلد' },
+      { cat: 'luxury', name: 'Range Rover Evoque', rate: '34,000 DA / day', rateFr: '34 000 DA / jour', rateAr: '34,000 دج / يوم', specs: 'Automatic • AWD • Luxury Pack', specsFr: 'Automatique • 4x4 • Pack Luxe', specsAr: 'أوتوماتيك • دفع رباعي • فئة فاخرة' }
     ];
     const I18N = {
       ar: {
@@ -176,6 +197,18 @@
         show_t: 'Showroom Info', show_d: 'Bab Ezzouar, Algiers • Daily 08:30 AM – 08:00 PM',
         inq_t: 'Quick Inquiry', ph_n: 'Full Name', ph_p: 'Phone Number', inq_b: 'Send Inquiry',
         inq_ok: '✓ Demo inquiry received. The showroom team will reach out shortly.'
+      },
+      fr: {
+        nx_back: '← Retour aux modèles Vitrine', nx_choose: 'Choisir ce modèle',
+        hero_k: 'Location & Showroom Auto • Alger', hero_t: 'Une flotte moderne prête pour tous vos trajets',
+        hero_d: 'Consultez les véhicules disponibles, les fiches techniques et les tarifs journaliers indicatifs, puis contactez le showroom.',
+        hero_cta: 'Découvrir la flotte ↓', f_all: 'Tous', f_eco: 'Économique', f_suv: 'SUV', f_lux: 'Luxe',
+        t1_t: 'Documents requis', t1_d: 'Permis de conduire + Carte d’identité nationale + Caution.',
+        t2_t: 'Assurance & Assistance', t2_d: 'Couverture tous risques et assistance routière 24h/24.',
+        t3_t: 'Remise du véhicule', t3_d: 'Retrait au showroom ou livraison à l’aéroport sur accord.',
+        show_t: 'Informations showroom', show_d: 'Bab Ezzouar, Alger • Tous les jours 08h30 – 20h00',
+        inq_t: 'Demande rapide', ph_n: 'Nom complet', ph_p: 'Numéro de téléphone', inq_b: 'Envoyer la demande',
+        inq_ok: '✓ Demande de démonstration enregistrée. L’équipe vous contactera rapidement.'
       }
     };
     let lang = 'ar';
@@ -186,8 +219,8 @@
         <article class="fleet-card">
           <div class="car-visual">${c.name.toUpperCase()}</div>
           <h3 style="margin:0;">${c.name}</h3>
-          <div class="rate">${lang === 'ar' ? c.rateAr : c.rate}</div>
-          <div class="specs">${lang === 'ar' ? c.specsAr : c.specs}</div>
+          <div class="rate">${lang === 'ar' ? c.rateAr : (lang === 'fr' ? c.rateFr : c.rate)}</div>
+          <div class="specs">${lang === 'ar' ? c.specsAr : (lang === 'fr' ? c.specsFr : c.specs)}</div>
         </article>
       `).join('');
     }
@@ -198,18 +231,23 @@
       renderFleet();
     }
     function applyLang(l) {
+      if (!I18N[l]) l = 'ar';
       lang = l;
+      try { localStorage.setItem('nexus_lang', l); } catch (_) {}
       document.documentElement.lang = l;
       document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
       const d = I18N[l];
       document.querySelectorAll('[data-i18n]').forEach(el => { if (d[el.dataset.i18n]) el.textContent = d[el.dataset.i18n]; });
       document.querySelectorAll('[data-i18n-ph]').forEach(el => { if (d[el.dataset.i18nPh]) el.placeholder = d[el.dataset.i18nPh]; });
-      document.getElementById('langBtn').textContent = l === 'ar' ? 'EN' : 'AR';
+      document.querySelectorAll('.nx-lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === l));
       renderFleet();
     }
-    function toggleLang() { applyLang(lang === 'ar' ? 'en' : 'ar'); }
     function handleInquiry(e) { e.preventDefault(); document.getElementById('confirmMsg').style.display = 'block'; e.target.reset(); }
-    applyLang('ar');
+    (function initLang() {
+      let saved = 'ar';
+      try { saved = localStorage.getItem('nexus_lang') || 'ar'; } catch (_) {}
+      applyLang(I18N[saved] ? saved : 'ar');
+    })();
   </script>
 </body>
 </html>

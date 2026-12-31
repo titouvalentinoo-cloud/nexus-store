@@ -37,6 +37,7 @@
 
       --cyan: #0284C7;
       --cyan-deep: #0369A1;
+      --emerald: #059669;
       --text-primary: #090d16;
       --text-secondary: #1e293b;
       --text-muted: #475569;
@@ -86,6 +87,7 @@
 
       --cyan: #38BDF8;
       --cyan-deep: #0284C7;
+      --emerald: #10B981;
       --text-primary: #FFFFFF;
       --text-secondary: rgba(255, 255, 255, 0.78);
       --text-muted: rgba(255, 255, 255, 0.52);
@@ -122,15 +124,32 @@
     }
 
     /* =========================================
-       1. Zero Page Scrolling (100vh Fixed Viewport Lock)
+       1. Clean Single-Scroll Page + Hidden Scrollbar Chrome
     ========================================= */
+    html {
+      scroll-behavior: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      overflow-x: clip;
+    }
+
     html, body {
-      height: 100vh;
-      width: 100vw;
-      overflow: hidden;
+      min-height: 100%;
+      width: 100%;
+      overflow-x: clip;
       margin: 0;
       background: var(--bg-html);
       color: var(--text-primary);
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar,
+    *::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
     }
 
     body {
@@ -207,7 +226,6 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      will-change: transform, opacity;
       transition: opacity 0.5s ease;
       animation: nebulaDrift 28s ease-in-out infinite alternate;
       display: block;
@@ -280,9 +298,9 @@
     .spa-viewport {
       position: relative;
       z-index: 10;
-      height: 100vh;
-      width: 100vw;
-      overflow: hidden;
+      min-height: 100dvh;
+      width: 100%;
+      overflow-x: clip;
     }
 
     .container {
@@ -293,31 +311,35 @@
     }
 
     /* =========================================
-       2. Floating Borderless Top Bar (Auto-Hides on Live Preview)
+       2. Fixed Frosted Top Bar (Always Visible on Scroll)
     ========================================= */
     .navbar {
       position: fixed;
       top: 0;
       left: 0;
+      right: 0;
       width: 100%;
-      z-index: 50;
-      background: transparent !important;
-      backdrop-filter: none !important;
-      -webkit-backdrop-filter: none !important;
-      border: none !important;
-      box-shadow: none !important;
-      transition: opacity 0.35s var(--ease-out-expo), transform 0.35s var(--ease-out-expo);
+      z-index: 1000;
+      background: rgba(5, 8, 20, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
+      transition: background 0.25s ease, border-color 0.25s ease;
       view-transition-name: navbar;
     }
 
-    .navbar.nav-hidden,
-    body.hide-main-nav header#mainNavbar,
+    :root:not([data-theme="dark"]) .navbar {
+      background: rgba(248, 250, 252, 0.88);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.1);
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
     body.real-preview-active header#mainNavbar {
       display: none !important;
       opacity: 0 !important;
       pointer-events: none !important;
       visibility: hidden !important;
-      transform: translateY(-20px);
     }
 
     .nav-inner {
@@ -570,31 +592,43 @@
 
     .lang-toggle {
       position: relative;
-      overflow: hidden;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      background: transparent !important;
-      backdrop-filter: none !important;
-      -webkit-backdrop-filter: none !important;
-      border: none !important;
-      box-shadow: none !important;
-      padding: 2px;
+      gap: 3px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 999px;
+      padding: 3px;
       color: var(--cta-secondary-color);
       font-family: inherit;
-      font-size: 0.78rem;
-      cursor: pointer;
+      font-size: 0.76rem;
       transition: all 0.25s ease;
     }
 
+    :root:not([data-theme="dark"]) .lang-toggle {
+      background: rgba(255, 255, 255, 0.8);
+      border-color: rgba(15, 23, 42, 0.14);
+    }
+
     .lang-pill {
-      padding: 2px 7px;
-      border-radius: 7px;
+      border: none;
+      background: transparent;
+      padding: 4px 9px;
+      border-radius: 999px;
       color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
     .lang-pill.active {
-      background: var(--cta-primary-bg);
+      background: var(--emerald);
+      color: #030712;
+    }
+
+    :root:not([data-theme="dark"]) .lang-pill.active {
       color: #FFFFFF;
     }
 
@@ -788,18 +822,17 @@
     }
 
     .page-view {
-      position: absolute;
-      inset: 0;
-      height: 100vh;
-      width: 100vw;
-      overflow: hidden;
+      position: relative;
+      min-height: 100dvh;
+      width: 100%;
       display: none;
       opacity: 0;
       transform: scale(0.65);
       filter: blur(14px);
-      will-change: opacity, transform, filter;
+      will-change: opacity, transform;
       view-transition-name: page-content;
       padding-top: 76px;
+      scroll-margin-top: 76px;
     }
 
     .page-view.active {
@@ -807,8 +840,8 @@
       align-items: center;
       justify-content: center;
       opacity: 1;
-      transform: scale(1);
-      filter: blur(0px);
+      transform: none;
+      filter: none;
     }
 
     .page-view.warp-out {
@@ -830,9 +863,8 @@
       flex-direction: column;
       align-items: stretch;
       justify-content: flex-start;
-      overflow-y: auto;
-      overflow-x: hidden;
-      scroll-behavior: smooth;
+      height: auto;
+      overflow: visible;
     }
 
     .hero-fold {
@@ -844,10 +876,58 @@
     }
 
     .hero-cta-row {
-      display: flex;
-      align-items: center;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
-      flex-wrap: wrap;
+      width: fit-content;
+      max-width: 100%;
+    }
+
+    .hero-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      min-width: 210px;
+      height: 52px;
+      padding: 0 28px;
+      border-radius: 9999px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1;
+      white-space: nowrap;
+      border: 2px solid var(--emerald);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .hero-cta-btn--solid {
+      background: var(--emerald);
+      color: #030712;
+    }
+
+    .hero-cta-btn--solid:hover {
+      background: #34D399;
+      border-color: #34D399;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(16, 185, 129, 0.32);
+    }
+
+    :root:not([data-theme="dark"]) .hero-cta-btn--solid {
+      color: #FFFFFF;
+    }
+
+    .hero-cta-btn--outline {
+      background: transparent;
+      color: var(--emerald);
+    }
+
+    .hero-cta-btn--outline:hover {
+      background: rgba(16, 185, 129, 0.14);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.2);
     }
 
     .btn-emerald-outline {
@@ -889,6 +969,7 @@
       margin: 0 auto;
       padding: 40px 24px 72px;
       flex-shrink: 0;
+      scroll-margin-top: 76px;
     }
 
     .pricing-head {
@@ -932,6 +1013,8 @@
       -webkit-backdrop-filter: blur(16px);
       display: flex;
       flex-direction: column;
+      height: 100%;
+      min-width: 0;
       gap: 14px;
       transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
@@ -1048,10 +1131,37 @@
       flex-shrink: 0;
     }
 
-    .pricing-cta {
+    .pricing-cta-btn {
       width: 100%;
+      height: 48px;
+      display: inline-flex;
+      align-items: center;
       justify-content: center;
+      box-sizing: border-box;
+      border-radius: 9999px;
+      border: 2px solid var(--emerald);
+      background: var(--emerald);
+      color: #030712;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1;
+      padding: 0 20px;
       margin-top: auto;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .pricing-cta-btn:hover {
+      background: #34D399;
+      border-color: #34D399;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(16, 185, 129, 0.3);
+    }
+
+    :root:not([data-theme="dark"]) .pricing-cta-btn {
+      color: #FFFFFF;
     }
 
     .upgrades-wrap {
@@ -1113,8 +1223,11 @@
 
     @media (max-width: 600px) {
       .upgrades-grid { grid-template-columns: 1fr; }
-      .hero-cta-row { flex-direction: column; align-items: stretch; }
-      .hero-cta-row .btn, .hero-cta-row .btn-emerald-outline { width: 100%; justify-content: center; }
+    }
+
+    @media (max-width: 520px) {
+      .hero-cta-row { grid-template-columns: 1fr; width: 100%; }
+      .hero-cta-btn { min-width: 0; width: 100%; }
     }
 
     /* =========================================
@@ -1866,8 +1979,6 @@
     /* Order / Cart View (#view-cart) */
     #view-cart.page-view {
       align-items: flex-start;
-      overflow-y: auto;
-      overflow-x: hidden;
       padding-top: 88px;
       padding-bottom: 48px;
     }
@@ -3465,9 +3576,7 @@
       .admin-frame { max-height: 44dvh; aspect-ratio: 16 / 10; }
     }
 
-    /* Hide main navbar ONLY on Free Live Preview, Store Packages, and Android Apps */
-    body.hide-main-nav header#mainNavbar,
-    body.hide-main-nav .navbar,
+    /* Hide main navbar ONLY during fullscreen real preview overlay */
     body.real-preview-active header#mainNavbar {
       display: none !important;
       visibility: hidden !important;
@@ -3478,7 +3587,7 @@
     #view-apps,
     #view-admin-apps {
       top: 0;
-      padding-top: 24px !important;
+      padding-top: 84px !important;
       padding-bottom: 20px;
     }
 
@@ -3496,9 +3605,10 @@
     <canvas id="page0-plexus-canvas" aria-hidden="true"></canvas>
     <div class="page0-content">
       <img class="page0-logo" src="./assets/nexus-logo.png" alt="NEXUS" width="256" height="110" fetchpriority="high" />
-      <p class="page0-prompt">اختر لغتك للمتابعة • Choose Your Language</p>
+      <p class="page0-prompt">اختر لغتك للمتابعة • Choose Your Language • Choisissez votre langue</p>
       <div class="page0-actions">
         <button type="button" class="page0-lang-btn" id="page0BtnAr" onclick="enterSiteWithLang('ar')">العربية (AR)</button>
+        <button type="button" class="page0-lang-btn" id="page0BtnFr" onclick="enterSiteWithLang('fr')">Français (FR)</button>
         <button type="button" class="page0-lang-btn" id="page0BtnEn" onclick="enterSiteWithLang('en')">English (EN)</button>
       </div>
     </div>
@@ -3581,10 +3691,11 @@
         <div class="nav-actions">
           <a href="#contact" class="nav-contact-link" onclick="event.preventDefault(); navigateToView('contact');" data-i18n="nav_contact">تواصل معنا</a>
 
-          <button type="button" class="lang-toggle" id="langToggle" aria-label="Switch Language">
-            <span class="lang-pill active" id="pillAr">AR</span>
-            <span class="lang-pill" id="pillEn">EN</span>
-          </button>
+          <div class="lang-toggle" id="langToggle" role="group" aria-label="Switch Language">
+            <button type="button" class="lang-pill" id="pillEn" data-lang="en" onclick="setLanguage('en')">EN</button>
+            <button type="button" class="lang-pill" id="pillFr" data-lang="fr" onclick="setLanguage('fr')">FR</button>
+            <button type="button" class="lang-pill active" id="pillAr" data-lang="ar" onclick="setLanguage('ar')">AR</button>
+          </div>
 
           <button type="button" class="nav-icon-btn" id="themeToggle" aria-label="Toggle Light/Dark Theme" title="Toggle Theme">
             <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -3676,10 +3787,10 @@
             </p>
 
             <div class="hero-cta-row">
-              <button type="button" class="btn btn-primary hero-free-btn" onclick="scrollToPricing()">
+              <button type="button" class="hero-cta-btn hero-cta-btn--solid" onclick="scrollToPricing()">
                 <span data-i18n="btn_get_started">ابدأ الآن</span>
               </button>
-              <button type="button" class="btn-emerald-outline" onclick="navigateToView('preview')">
+              <button type="button" class="hero-cta-btn hero-cta-btn--outline" onclick="navigateToView('preview')">
                 <span data-i18n="btn_browse_templates">تصفح القوالب</span>
               </button>
             </div>
@@ -3710,7 +3821,7 @@
               <li data-i18n="sc_f4">0% رسوم اشتراك شهرية / 0% عمولة على المبيعات</li>
               <li data-i18n="sc_f5">دعم إطلاق لمدة 30 يوماً + إصلاح الأعطال الحرجة</li>
             </ul>
-            <a href="./showcase.html" class="btn-emerald-outline pricing-cta" data-i18n="btn_choose_showcase">اختر عرض الأعمال</a>
+            <a href="./showcase.html" class="pricing-cta-btn" data-i18n="btn_choose_showcase">اختر عرض الأعمال</a>
           </article>
 
           <!-- Card 2: E-Shop (Most Popular) -->
@@ -3732,7 +3843,7 @@
               <li data-i18n="es_f6">0% رسوم اشتراك شهرية / 0% عمولة على المبيعات</li>
               <li data-i18n="es_f7">دعم إطلاق لمدة 30 يوماً + إصلاح الأعطال الحرجة</li>
             </ul>
-            <button type="button" class="btn btn-primary pricing-cta" onclick="navigateToView('preview')" data-i18n="btn_choose_eshop">اختر المتجر الإلكتروني</button>
+            <button type="button" class="pricing-cta-btn" onclick="navigateToView('preview')" data-i18n="btn_choose_eshop">اختر المتجر الإلكتروني</button>
           </article>
 
           <!-- Card 3: Android App -->
@@ -3749,7 +3860,7 @@
               <li data-i18n="ap_f4">رابط مجاني .web.app + شهادة SSL تلقائية</li>
               <li data-i18n="ap_f5">دعم إطلاق لمدة 30 يوماً + إصلاح الأعطال الحرجة</li>
             </ul>
-            <a href="./custom-build.html?plan=android-app" class="btn-emerald-outline pricing-cta" data-i18n="btn_request_quote">اطلب عرض سعر</a>
+            <a href="./custom-build.html?plan=android-app" class="pricing-cta-btn" data-i18n="btn_request_quote">اطلب عرض سعر</a>
           </article>
         </div>
 
@@ -5012,6 +5123,211 @@
         btn_copied: 'Copied ✓',
         btn_whatsapp: 'Send WhatsApp',
         btn_telegram: 'Send Telegram'
+      },
+      fr: {
+        nav_packages: 'Boutiques Prêtes',
+        nav_view_all_pkg: 'Voir toutes les formules',
+        nav_apps: 'Apps Android',
+        nav_features: 'Fonctionnalités',
+        nav_workflow: 'Comment ça marche',
+        nav_faq: 'FAQ',
+        nav_contact: 'Contact',
+        nav_cta: 'Commander',
+        apk_storefront_title: 'Application Boutique Android (APK)',
+        apk_storefront_sub: 'Catalogue rapide, panier 1 clic & alertes promos',
+        apk_admin_title: 'Application Panneau Admin (APK)',
+        apk_admin_sub: 'Gérez produits, commandes & suivi COD',
+        apps_title: 'Deux applications incluses avec chaque boutique',
+        admin_showcase_kicker: 'Panneau Admin • App 2',
+        admin_showcase_title: 'Aperçu en direct du panneau admin sur tous les modèles',
+        search_ph: 'Rechercher un modèle : Black Code, Veloura, TechPulse, Bistro...',
+        hero_badge: 'NEXUS • Commerce Intelligent',
+        hero_title: 'Votre Boutique & App. Unifiées.',
+        hero_subtitle: 'Lancez votre marque avec une boutique web ultra-rapide et une application Android dédiée, prêtes pour la vente.',
+        btn_free_preview: 'Aperçu gratuit',
+        btn_get_started: 'Commencer',
+        btn_browse_templates: 'Voir les modèles',
+        launch_offer_badge: 'Offre de lancement · 5 premiers sites',
+        pricing_title: 'Des formules claires pour lancer votre marque rapidement',
+        tier_showcase_name: 'Vitrine',
+        tier_eshop_name: 'E-Shop',
+        tier_app_name: 'Application Android',
+        badge_most_popular: 'La plus populaire',
+        price_one_time: 'Paiement unique',
+        price_on_quote: 'Sur devis',
+        tier_showcase_time: '~3 à 5 jours après brief',
+        tier_eshop_time: '~5 à 7 jours après brief',
+        tier_app_time: 'Délai sur devis',
+        sc_f1: 'Lien .web.app gratuit + SSL automatique',
+        sc_f2: 'Chargement mobile rapide (WebP + CDN Google) optimisé pour les navigateurs Facebook, Instagram et TikTok',
+        sc_f3: 'Mise en page multilingue (EN / FR / AR RTL) adaptée à votre marque',
+        sc_f4: '0 % de frais mensuels SaaS / 0 % de commission sur les ventes',
+        sc_f5: '30 jours de support au lancement + corrections de bugs critiques',
+        es_f1: 'Lien .web.app gratuit + SSL automatique',
+        es_f2: 'Panneau Admin inclus (modifiez produits, prix, frais de livraison et suivez vos commandes sur téléphone ou PC)',
+        es_f3: 'Paiement à la livraison sur 69 wilayas (Domicile et Stop Desk)',
+        es_f4: 'Chargement mobile rapide (WebP + CDN Google) optimisé pour les navigateurs Facebook, Instagram et TikTok',
+        es_f5: 'Pixels Meta & TikTok + export CSV catalogue prêts',
+        es_f6: '0 % de frais mensuels SaaS / 0 % de commission sur les ventes',
+        es_f7: '30 jours de support au lancement + corrections de bugs critiques',
+        ap_f1: 'Application Android installable (APK) pour votre boutique et/ou Panneau Admin',
+        ap_f2: 'Synchronisation en direct avec votre boutique et tableau de bord',
+        ap_f3: 'Icône et écran de démarrage personnalisés',
+        ap_f4: 'Lien .web.app gratuit + SSL automatique',
+        ap_f5: '30 jours de support au lancement + corrections de bugs critiques',
+        btn_choose_showcase: 'Choisir Vitrine',
+        btn_choose_eshop: 'Choisir E-Shop',
+        btn_request_quote: 'Demander un devis',
+        upgrades_title: 'Options supplémentaires',
+        upg_1_title: 'Nom de domaine personnalisé',
+        upg_1_desc: 'Connectez votre propre domaine .com ou .dz (renouvellement annuel à la charge du client).',
+        upg_2_title: 'Paiement en ligne CIB / EDAHABIA',
+        upg_2_desc: 'Intégration via une passerelle algérienne compatible + couche serveur.',
+        upg_3_title: 'Publication Google Play Store',
+        upg_3_desc: 'Configuration et soumission de la fiche (frais uniques de 25 $ à la charge du client et respect des critères de validation).',
+        upg_4_title: 'Support & mises à jour prolongés',
+        upg_4_desc: 'Suivi mensuel ou annuel après les 30 jours inclus.',
+        btn_back_home: '← Retour',
+        btn_real_preview: 'Aperçu réel',
+        btn_exit_preview: '← Retour aux modèles',
+        btn_choose_template: 'Choisir',
+        hub_kicker: 'Aperçu en direct gratuit • 7 modèles + sur mesure',
+        hub_title: 'Choisissez un modèle pour l’aperçu en direct',
+        click_live_preview: 'Aperçu en direct ↗',
+        custom_card_title: 'Création sur mesure',
+        custom_card_badge: 'Adapté à votre marque',
+        custom_card_cta: 'Personnaliser ↗',
+        custom_modal_kicker: 'NEXUS STUDIO • SUR MESURE',
+        custom_modal_title: 'Commandez votre boutique ou app sur mesure',
+        custom_type_label: 'Type de projet',
+        custom_type_ecom: 'Boutique E-Commerce',
+        custom_type_app: 'Application Mobile (Android)',
+        custom_type_both: 'Boutique + Panneau Admin',
+        custom_type_idea: 'Projet personnalisé',
+        custom_style_label: 'Style / Couleurs préférées (Optionnel)',
+        custom_style_ph: 'ex. Luxe sombre, Crème & Espresso, Verre Émeraude...',
+        custom_name_ph: 'Votre Nom / Marque',
+        custom_phone_ph: 'Numéro WhatsApp / Téléphone',
+        custom_send_btn: 'Envoyer ↗',
+        coming_soon_title: 'Bientôt disponible',
+        coming_soon_desc: 'Nouveau modèle en préparation',
+        coming_soon_toast: 'Ce modèle arrive bientôt',
+        btn_live_preview: 'Aperçu',
+        btn_order_pkg: 'Commander',
+        stores_kicker: '4 Formules Boutique + App Clé en Main',
+        stores_title: 'Choisissez votre boutique et commencez à vendre',
+        stores_desc: 'Testez les modèles et applications Android directement dans notre studio d’aperçu.',
+        niche_fashion: 'Mode & Streetwear',
+        niche_beauty: 'Beauté & Soins',
+        niche_tech: 'Électronique & Gaming',
+        niche_food: 'Restauration & Livraison',
+        niche_home: 'Maison, Mobilier & Décoration',
+        niche_luxury: 'Luxe • Horlogerie & Joaillerie',
+        niche_perfume: 'Haute Parfumerie & Oud',
+        badge_cod_58: 'Paiement à la livraison 58 Wilayas',
+        why_kicker: 'Pourquoi NEXUS ?',
+        why_title: 'Tout ce dont vous avez besoin pour accélérer vos ventes',
+        f1_title: 'Boutique Rapide',
+        f1_desc: 'Chargement instantané et commande fluide sur une seule page.',
+        f2_title: 'App Android Dédiée',
+        f2_desc: 'Votre propre APK Android avec notifications en temps réel.',
+        f3_title: 'Panneau Admin Simple',
+        f3_desc: 'Ajoutez vos produits et gérez vos commandes depuis votre téléphone.',
+        f4_title: 'COD & Livraison Locale',
+        f4_desc: 'Paiement à la livraison, BaridiMob / CCP, Yalidine & ZR Express.',
+        f5_title: '05 · Catalogue Social Prêt pour la Pub (FB · IG · TikTok)',
+        f5_desc: 'Prêt pour les annonces Collection & Catalogue avec Pixels Meta/TikTok intégrés, liens produits directs et chargement rapide in-app sans filigrane.',
+        social_strip_title: 'Fonctionne sur Facebook, Instagram & TikTok',
+        social_strip_badge: 'Option / Sur Devis',
+        social_fb_desc: 'Pubs Collection & Catalogue → lien direct ?product=id → commande Nexus en 1 page avec Pixel Meta.',
+        social_ig_desc: 'Reels, Stories & liens → fiche produit instantanée dans le navigateur IG → commande COD directe.',
+        social_tt_desc: 'Pubs Catalogue ou lien en bio → même tunnel de commande rapide avec Pixel TikTok.',
+        social_funnel_note: 'Remarque : le site gère les commandes des trois plateformes (avec options lien en bio ou compte agence pour TikTok en Algérie).',
+        wf_kicker: 'Comment ça marche',
+        wf_title: 'Du modèle à votre boutique en ligne en 3 étapes',
+        wf_1_title: 'Choisissez votre formule',
+        wf_1_desc: 'Sélectionnez l’un de nos modèles prêts à déployer selon votre secteur.',
+        wf_2_title: 'Identité & Configuration',
+        wf_2_desc: 'Nous intégrons votre logo, vos couleurs, le paiement COD / BaridiMob et vos transporteurs.',
+        wf_3_title: 'Lancement rapide',
+        wf_3_desc: 'Recevez votre boutique en ligne, votre APK Android et votre panneau admin prêts à vendre.',
+        faq_kicker: 'FAQ',
+        faq_title: 'Réponses rapides avant de commencer',
+        faq_q1: 'Chaque formule inclut-elle le site web et l’application Android ?',
+        faq_a1: 'Oui, la formule E-Shop et nos packs dédiés incluent une boutique rapide et un panneau admin simple, avec APK Android en option ou inclus selon le pack.',
+        faq_q2: 'Combien de temps faut-il pour la mise en ligne ?',
+        faq_a2: 'Une boutique Vitrine est livrée en ~3 à 5 jours et un E-Shop en ~5 à 7 jours après réception du brief.',
+        faq_q3: 'Le paiement à la livraison et les transporteurs algériens sont-ils pris en charge ?',
+        faq_a3: 'Oui, le paiement à la livraison sur 69 wilayas (Domicile et Stop Desk), BaridiMob / CCP, Yalidine et ZR Express sont pris en charge.',
+        faq_ask_ph: 'Écrivez votre question ici...',
+        faq_ask_btn: 'Envoyer la question',
+        faq_ask_ok: '✓ Question reçue ! Notre équipe vous répondra rapidement.',
+        btn_add_logo: 'Ajouter le logo',
+        btn_choose_file: 'Importer une image',
+        contact_title: 'L’équipe NEXUS est prête à lancer votre projet',
+        pricing_note: 'Choisissez votre modèle préféré et envoyez votre commande en quelques clics.',
+        order_title: 'Commandez votre boutique maintenant',
+        order_sub: 'Vérifiez le modèle sélectionné et complétez vos informations.',
+        order_selected_tpl_lbl: 'Modèle sélectionné',
+        btn_change_tpl: 'Changer de modèle',
+        ord_lbl_brand: '1. Nom de la boutique / Marque *',
+        ord_lbl_type: '2. Type de produits',
+        ord_ph_other_type: 'Précisez votre catégorie de produits...',
+        ord_lbl_variants: '3. Préférences / Variantes produits',
+        ord_hint_variants: 'Sélectionnez tout ce qui s’applique',
+        ord_ph_custom_var: 'Variante personnalisée (ex. Stockage, Notes olfactives...)',
+        ord_lbl_cname: '4. Nom complet *',
+        ord_ph_cname: 'Votre nom complet',
+        ord_lbl_phone: '5. WhatsApp / Téléphone *',
+        ord_lbl_langs: '6. Langues de la boutique',
+        ord_lbl_logo: '7. Importer le logo',
+        ord_no_logo: 'Je n’ai pas encore de logo',
+        ord_lbl_colors: '8. Couleurs de la marque',
+        ord_keep_colors: 'Garder les couleurs du modèle',
+        ord_custom_colors: 'Utiliser mes couleurs',
+        ord_primary_col: 'Principale',
+        ord_accent_col: 'Accent',
+        ord_lbl_social: '9. Lien page sociale',
+        ord_ph_social: 'Lien Instagram, Facebook ou TikTok',
+        ord_optional: 'Optionnel',
+        ord_lbl_package: '10. Option de formule',
+        ord_lbl_notes: '11. Notes supplémentaires',
+        ord_ph_notes: 'Demandes particulières, codes promo ou délai...',
+        ord_sum_tpl: 'Modèle',
+        ord_sum_pkg: 'Formule',
+        ord_sum_var: 'Variantes',
+        btn_confirm_order: 'Confirmer la commande',
+        order_brand_ph: 'Nom de votre marque / boutique',
+        order_contact_ph: 'Numéro WhatsApp / Téléphone',
+        order_confirmed: 'Votre commande a bien été reçue ! Notre équipe vous contactera sous peu.',
+        nav_admin: 'Admin',
+        nav_admin_subtle: 'Tableau de bord Nexus',
+        opt_fashion: 'Mode',
+        opt_perfumes: 'Parfums',
+        opt_beauty: 'Beauté & Soins',
+        opt_electronics: 'Électronique',
+        opt_food: 'Restauration',
+        opt_home: 'Maison & Décoration',
+        opt_other: 'Autre',
+        var_colors: 'Couleurs',
+        var_size: 'Taille',
+        var_weight: 'Poids',
+        var_volume: 'Volume / ml',
+        var_flavor: 'Saveur',
+        var_material: 'Matière',
+        var_none: 'Aucune',
+        lang_ar: 'Arabe (AR)',
+        lang_fr: 'Français (FR)',
+        lang_en: 'Anglais (EN)',
+        pkg_web_only: 'Boutique Web uniquement',
+        pkg_web_admin: 'Boutique + Panneau Admin',
+        pkg_full_apk: 'Web + Admin + APK Android',
+        del_cod_58: 'Paiement à la livraison 58 Wilayas',
+        del_stop_desk: 'Tarifs Stop-Desk & Domicile',
+        btn_copy: 'Copier le message',
+        btn_copied: 'Copié ✓',
+        btn_whatsapp: 'Envoyer WhatsApp',
+        btn_telegram: 'Envoyer Telegram'
       }
     };
 
@@ -5202,10 +5518,12 @@
       }
 
       // Apply language & RTL/LTR before revealing Page 1 so layout never jumps
-      setLanguage(lang === 'en' ? 'en' : 'ar');
+      const safeLang = I18N[lang] ? lang : 'ar';
+      setLanguage(safeLang);
       try {
-        sessionStorage.setItem('nexus-lang', lang);
-        localStorage.setItem('nexus-lang', lang);
+        sessionStorage.setItem('nexus-lang', safeLang);
+        localStorage.setItem('nexus-lang', safeLang);
+        localStorage.setItem('nexus_lang', safeLang);
       } catch (e) {}
 
       // Prepare Page 1 (#view-home) as the incoming view
@@ -5218,10 +5536,8 @@
       const navbar = document.getElementById('mainNavbar');
       if (navbar) {
         navbar.style.setProperty('display', 'block', 'important');
-        navbar.classList.remove('nav-hidden');
       }
       try { history.replaceState({ viewId: 'home', opts: {} }, '', '#home'); } catch (e) {}
-      document.body.classList.remove('hide-main-nav');
 
       window.__cosmicWarpBoost = 1;
 
@@ -5270,14 +5586,19 @@
 
     // Language Switcher
     function setLanguage(lang) {
+      if (!I18N[lang]) lang = 'ar';
       currentLang = lang;
-      try { localStorage.setItem('nexus_lang', lang); } catch (_) {}
+      try {
+        localStorage.setItem('nexus_lang', lang);
+        localStorage.setItem('nexus-lang', lang);
+      } catch (_) {}
       const html = document.documentElement;
       html.lang = lang;
       html.dir = lang === 'ar' ? 'rtl' : 'ltr';
 
-      document.getElementById('pillAr').classList.toggle('active', lang === 'ar');
-      document.getElementById('pillEn').classList.toggle('active', lang === 'en');
+      document.getElementById('pillAr')?.classList.toggle('active', lang === 'ar');
+      document.getElementById('pillFr')?.classList.toggle('active', lang === 'fr');
+      document.getElementById('pillEn')?.classList.toggle('active', lang === 'en');
 
       const dict = I18N[lang];
       document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -5291,10 +5612,6 @@
 
       updateOrderMessage();
     }
-
-    document.getElementById('langToggle').addEventListener('click', () => {
-      setLanguage(currentLang === 'ar' ? 'en' : 'ar');
-    });
 
     // Theme Switcher (Cosmic Dark Mode Default on Initial Load)
     function applyTheme(theme) {
@@ -5433,14 +5750,18 @@
     };
 
     function scrollToPricing() {
-      const homeView = document.getElementById('view-home');
       const pricingEl = document.getElementById('pricing');
       if (currentView !== 'home') {
         navigateToView('home');
       }
       setTimeout(() => {
-        if (pricingEl) pricingEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        else if (homeView) homeView.scrollTo({ top: homeView.scrollHeight, behavior: 'smooth' });
+        if (!pricingEl) return;
+        if (window.__nexusLenis && typeof window.__nexusLenis.scrollTo === 'function') {
+          window.__nexusLenis.scrollTo(pricingEl, { offset: -76 });
+        } else {
+          const top = pricingEl.getBoundingClientRect().top + window.scrollY - 76;
+          window.scrollTo({ top: Math.max(0, top), behavior: 'auto' });
+        }
       }, currentView === 'home' ? 10 : 120);
     }
 
@@ -5581,17 +5902,12 @@
         selectTemplateByName(opts.template);
       }
 
-      // Hide main top navbar ONLY on Free Live Preview, Store Packages, and Android Apps
-      const HIDE_NAV_VIEWS = ['preview', 'packages', 'apps', 'admin-apps'];
-      const shouldHideNav = HIDE_NAV_VIEWS.includes(viewId);
-      document.body.classList.toggle('hide-main-nav', shouldHideNav);
-      const navEl = document.getElementById('mainNavbar');
-      if (navEl) {
-        navEl.style.setProperty('display', shouldHideNav ? 'none' : 'block', 'important');
-        navEl.classList.toggle('nav-hidden', shouldHideNav);
-      }
-
       const handlePostView = () => {
+        if (window.__nexusLenis && typeof window.__nexusLenis.scrollTo === 'function') {
+          window.__nexusLenis.scrollTo(0, { immediate: true });
+        } else {
+          window.scrollTo(0, 0);
+        }
         if (viewId === 'preview' && opts.store) {
           openFullscreenPreview(opts.store);
         }
@@ -5669,6 +5985,19 @@
       const qPlan = params.get('plan');
       const hashView = (window.location.hash || '').replace('#', '');
       const initial = (qView && VALID_VIEWS.includes(qView)) ? qView : (VALID_VIEWS.includes(hashView) ? hashView : 'home');
+      let savedLang = '';
+      try { savedLang = localStorage.getItem('nexus_lang') || localStorage.getItem('nexus-lang') || ''; } catch (_) {}
+      if (savedLang && I18N[savedLang]) {
+        setLanguage(savedLang);
+      }
+      if (qView || hashView) {
+        const p0 = document.getElementById('page-0');
+        if (p0) p0.style.display = 'none';
+        document.body.classList.add('site-entered');
+        document.getElementById('view-home')?.classList.add('active');
+        document.getElementById('view-home')?.setAttribute('aria-hidden', 'false');
+        if (page0RafId !== null) { cancelAnimationFrame(page0RafId); page0RafId = null; }
+      }
       currentView = 'home';
       if (qPlan) applySelectedPlan(qPlan);
       if (initial !== 'home') {
@@ -5943,6 +6272,7 @@
         source: 'template',
         plan: selectedPlan,
         template: selectedTemplate,
+        lang: currentLang,
         storeName: brand,
         productType,
         variants: variants.length ? variants : ['None'],
@@ -5963,14 +6293,16 @@
         submitBtn.disabled = true;
         submitBtn.style.pointerEvents = 'none';
         submitBtn.style.opacity = '0.65';
-        submitBtn.textContent = currentLang === 'ar' ? 'تم تأكيد الطلب ✓' : 'Order Confirmed ✓';
+        submitBtn.textContent = currentLang === 'ar'
+          ? 'تم تأكيد الطلب ✓'
+          : (currentLang === 'fr' ? 'Commande confirmée ✓' : 'Order Confirmed ✓');
       }
 
       const idBadge = document.getElementById('orderConfirmedIdBadge');
       if (idBadge) {
         idBadge.textContent = currentLang === 'ar'
           ? `رقم الطلب: ${saved.orderId}`
-          : `Order ID: ${saved.orderId}`;
+          : (currentLang === 'fr' ? `Commande : ${saved.orderId}` : `Order ID: ${saved.orderId}`);
       }
       triggerOrderCheckmark();
       document.getElementById('orderSuccessBanner')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -6375,8 +6707,21 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload@19.2.0/dist/lazyload.min.js"></script>
   <script>
-    new Lenis({ autoRaf: true, anchors: true, allowNestedScroll: true });
-    new LazyLoad({ elements_selector: ".lazy" });
+    (function initNexusLenis() {
+      if (typeof Lenis !== 'function') return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (window.__nexusLenis) return;
+      window.__nexusLenis = new Lenis({
+        autoRaf: true,
+        lerp: 0.09,
+        smoothWheel: true,
+        anchors: { offset: -76 },
+        allowNestedScroll: true
+      });
+    })();
+    if (typeof LazyLoad === 'function') {
+      new LazyLoad({ elements_selector: ".lazy" });
+    }
   </script>
 </body>
 </html>

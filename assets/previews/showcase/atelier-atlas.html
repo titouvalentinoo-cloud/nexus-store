@@ -17,13 +17,28 @@
       --sand: #D6BD98;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      overflow-x: clip;
+    }
     body {
       margin: 0;
       background: var(--bg);
       color: var(--text);
       font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif;
       line-height: 1.65;
+      overflow-x: clip;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar,
+    *::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
     }
     .nexus-preview-bar {
       position: sticky; top: 0; z-index: 50;
@@ -35,7 +50,9 @@
     }
     .nx-btn-back { color: #E2E8F0; text-decoration: none; font-size: 0.84rem; font-weight: 600; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(148,163,184,0.3); }
     .nx-bar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .nx-lang-btn { background: rgba(255,255,255,0.08); color: #E2E8F0; border: 1px solid rgba(148,163,184,0.3); border-radius: 999px; padding: 6px 12px; font-size: 0.78rem; font-weight: 700; cursor: pointer; font-family: inherit; }
+    .nx-lang-group { display: inline-flex; padding: 3px; border-radius: 999px; background: rgba(255,255,255,0.08); border: 1px solid rgba(148,163,184,0.3); gap: 2px; }
+    .nx-lang-btn { background: transparent; color: #CBD5E1; border: none; border-radius: 999px; padding: 5px 10px; font-size: 0.76rem; font-weight: 700; cursor: pointer; font-family: inherit; }
+    .nx-lang-btn.active { background: #10B981; color: #FFFFFF; }
     .nx-btn-choose { background: #10B981; color: #FFFFFF; text-decoration: none; font-size: 0.84rem; font-weight: 700; padding: 8px 18px; border-radius: 999px; }
 
     .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
@@ -62,7 +79,11 @@
   <div class="nexus-preview-bar">
     <a href="../../../showcase.html" class="nx-btn-back" data-i18n="nx_back">← العودة إلى عرض الأعمال</a>
     <div class="nx-bar-right">
-      <button type="button" class="nx-lang-btn" onclick="toggleLang()" id="langBtn">EN</button>
+      <div class="nx-lang-group" role="group" aria-label="Language">
+        <button type="button" class="nx-lang-btn" data-lang="en" onclick="applyLang('en')">EN</button>
+        <button type="button" class="nx-lang-btn" data-lang="fr" onclick="applyLang('fr')">FR</button>
+        <button type="button" class="nx-lang-btn active" data-lang="ar" onclick="applyLang('ar')">AR</button>
+      </div>
       <a href="../../../index.html?view=cart&plan=showcase&template=Atelier%20Atlas" class="nx-btn-choose" data-i18n="nx_choose">اختر هذا القالب</a>
     </div>
   </div>
@@ -133,9 +154,9 @@
 
   <script>
     const PROJECTS = [
-      { cat: 'residential', titleAr: 'فيلا الساحل — 340 م²', titleEn: 'Coastal Villa — 340 m²', locAr: 'الشراقة، الجزائر', locEn: 'Cheraga, Algiers' },
-      { cat: 'commercial', titleAr: 'مقر شركة حديث — 220 م²', titleEn: 'Modern HQ Office — 220 m²', locAr: 'حيدرة، الجزائر', locEn: 'Hydra, Algiers' },
-      { cat: 'interior', titleAr: 'شقة مودرن — 145 م²', titleEn: 'Minimalist Loft — 145 m²', locAr: 'وهران', locEn: 'Oran' }
+      { cat: 'residential', titleAr: 'فيلا الساحل — 340 م²', titleFr: 'Villa Côtière — 340 m²', titleEn: 'Coastal Villa — 340 m²', locAr: 'الشراقة، الجزائر', locFr: 'Chéraga, Alger', locEn: 'Cheraga, Algiers' },
+      { cat: 'commercial', titleAr: 'مقر شركة حديث — 220 م²', titleFr: 'Siège Social Moderne — 220 m²', titleEn: 'Modern HQ Office — 220 m²', locAr: 'حيدرة، الجزائر', locFr: 'Hydra, Alger', locEn: 'Hydra, Algiers' },
+      { cat: 'interior', titleAr: 'شقة مودرن — 145 م²', titleFr: 'Loft Minimaliste — 145 m²', titleEn: 'Minimalist Loft — 145 m²', locAr: 'وهران', locFr: 'Oran', locEn: 'Oran' }
     ];
     const I18N = {
       ar: {
@@ -165,6 +186,20 @@
         q_info_t: 'Atelier Atlas Studio', q_info_d: 'Algiers • Oran • Available for residential & commercial projects.',
         q_t: 'Request a Quote', ph_n: 'Full Name', ph_p: 'Phone Number', ph_m: 'Project type & approximate area', q_b: 'Send Request',
         q_ok: '✓ Demo quote request received. The studio will contact you shortly.'
+      },
+      fr: {
+        nx_back: '← Retour aux modèles Vitrine', nx_choose: 'Choisir ce modèle',
+        hero_k: 'Architecture & Rénovation • Alger & Oran', hero_t: 'Des espaces pensés pour l’usage et la clarté architecturale',
+        hero_d: 'Conception architecturale, rénovation intérieure complète et suivi de chantier clé en main pour projets résidentiels et commerciaux.',
+        hero_cta: 'Demander une étude ↓', srv_t: 'Nos Services',
+        s1_t: 'Conception Architecturale 3D', s1_d: 'Plans techniques et rendus 3D réalistes avant le démarrage des travaux.',
+        s2_t: 'Rénovation & Aménagement', s2_d: 'Transformation complète d’appartements et locaux avec finitions durables.',
+        s3_t: 'Suivi Clé en Main', s3_d: 'Coordination complète des corps d’état livrée dans les délais.',
+        prj_t: 'Projets Réalisés', f_all: 'Tous', f_res: 'Résidentiel', f_com: 'Commercial', f_int: 'Intérieur',
+        proc_t: 'Méthodologie en 4 Étapes', p1: 'Visite sur site & brief', p2: 'Concept & Plans 3D', p3: 'Exécution & Suivi', p4: 'Livraison finale',
+        q_info_t: 'Studio Atelier Atlas', q_info_d: 'Alger • Oran • Disponible pour projets résidentiels et commerciaux.',
+        q_t: 'Demander un devis', ph_n: 'Nom complet', ph_p: 'Numéro de téléphone', ph_m: 'Type de projet & surface approximative', q_b: 'Envoyer la demande',
+        q_ok: '✓ Demande de devis enregistrée. Le studio vous contactera rapidement.'
       }
     };
     let lang = 'ar';
@@ -173,8 +208,8 @@
       const list = currentCat === 'all' ? PROJECTS : PROJECTS.filter(p => p.cat === currentCat);
       document.getElementById('projGrid').innerHTML = list.map(p => `
         <article class="card">
-          <div class="proj-thumb">${lang === 'ar' ? p.titleAr : p.titleEn}</div>
-          <div style="color:var(--muted); font-size:0.85rem;">${lang === 'ar' ? p.locAr : p.locEn}</div>
+          <div class="proj-thumb">${lang === 'ar' ? p.titleAr : (lang === 'fr' ? p.titleFr : p.titleEn)}</div>
+          <div style="color:var(--muted); font-size:0.85rem;">${lang === 'ar' ? p.locAr : (lang === 'fr' ? p.locFr : p.locEn)}</div>
         </article>
       `).join('');
     }
@@ -185,18 +220,23 @@
       renderProjects();
     }
     function applyLang(l) {
+      if (!I18N[l]) l = 'ar';
       lang = l;
+      try { localStorage.setItem('nexus_lang', l); } catch (_) {}
       document.documentElement.lang = l;
       document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
       const d = I18N[l];
       document.querySelectorAll('[data-i18n]').forEach(el => { if (d[el.dataset.i18n]) el.textContent = d[el.dataset.i18n]; });
       document.querySelectorAll('[data-i18n-ph]').forEach(el => { if (d[el.dataset.i18nPh]) el.placeholder = d[el.dataset.i18nPh]; });
-      document.getElementById('langBtn').textContent = l === 'ar' ? 'EN' : 'AR';
+      document.querySelectorAll('.nx-lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === l));
       renderProjects();
     }
-    function toggleLang() { applyLang(lang === 'ar' ? 'en' : 'ar'); }
     function handleQuote(e) { e.preventDefault(); document.getElementById('confirmMsg').style.display = 'block'; e.target.reset(); }
-    applyLang('ar');
+    (function initLang() {
+      let saved = 'ar';
+      try { saved = localStorage.getItem('nexus_lang') || 'ar'; } catch (_) {}
+      applyLang(I18N[saved] ? saved : 'ar');
+    })();
   </script>
 </body>
 </html>
