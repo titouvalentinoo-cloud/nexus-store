@@ -78,8 +78,10 @@
       status: orderInput.status || 'Pending'
     };
     const extraFields = [
-      'plan', 'lang', 'wilaya', 'commune', 'deliveryType',
-      'bundleTier', 'promoCode', 'subtotal', 'discount', 'deliveryFee', 'total'
+      'plan', 'planLabel', 'entrySource', 'selectedTemplate', 'selectedAndroidTemplate',
+      'baseOnly', 'addOns', 'extraCampaigns', 'estimatedTotal', 'customerName',
+      'customerPhone', 'language', 'deviceIsWindows', 'lang', 'wilaya', 'commune',
+      'deliveryType', 'bundleTier', 'promoCode', 'subtotal', 'discount', 'deliveryFee', 'total'
     ];
     for (let i = 0; i < extraFields.length; i++) {
       const k = extraFields[i];

@@ -2283,20 +2283,20 @@
       padding: 13px 20px;
       border-radius: 12px;
       border: none;
-      background: var(--btn-gradient);
-      color: var(--btn-text);
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      color: #FFFFFF;
       font-size: 0.95rem;
       font-weight: 700;
       font-family: inherit;
       cursor: pointer;
       transition: all 0.22s ease;
-      box-shadow: var(--btn-glow);
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.28);
       margin-bottom: 10px;
     }
 
     .btn-confirm-order:hover {
-      background: var(--btn-gradient-hover);
-      box-shadow: 0 10px 28px rgba(56, 189, 248, 0.45);
+      background: linear-gradient(135deg, #34D399 0%, #10B981 100%);
+      box-shadow: 0 10px 28px rgba(16, 185, 129, 0.42);
       transform: translateY(-1px);
     }
 
@@ -3643,10 +3643,224 @@
 
     #view-packages,
     #view-apps,
-    #view-admin-apps {
+    #view-admin-apps,
+    #view-chooser,
+    #view-cod-templates,
+    #view-addons,
+    #view-android-templates {
       top: 0;
       padding-top: calc(var(--header-height, 76px) + 14px) !important;
-      padding-bottom: 20px;
+      padding-bottom: 32px;
+    }
+
+    /* New Flow Views: Template Type Chooser, Add-ons & Extra Campaigns, Android Templates */
+    .flow-shell {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 20px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .chooser-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .chooser-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 28px 24px;
+      border-radius: 20px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      text-align: start;
+      color: var(--text-primary);
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .chooser-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--card-border-featured);
+      box-shadow: var(--card-glow-featured);
+    }
+
+    .chooser-card h3 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .chooser-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .addons-summary-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: var(--card-bg-featured);
+      border: 1px solid var(--card-border-featured);
+    }
+
+    .addons-mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .addon-mode-card {
+      padding: 18px;
+      border-radius: 16px;
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-border);
+      cursor: pointer;
+      text-align: start;
+      color: var(--text-primary);
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .addon-mode-card.active {
+      border-color: var(--card-border-featured);
+      background: var(--card-bg-featured);
+      box-shadow: var(--card-glow-featured);
+    }
+
+    .addons-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .addon-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .addon-toggle-row.active {
+      border-color: var(--card-border-featured);
+      background: var(--card-bg-featured);
+    }
+
+    .stepper-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 16px;
+      border-radius: 14px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+    }
+
+    .stepper-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .stepper-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border-featured);
+      background: var(--badge-bg);
+      color: var(--text-primary);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .flow-footer-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .flow-footer-actions .pricing-cta-btn {
+      width: auto;
+      min-width: 200px;
+      margin-top: 0;
+    }
+
+    .android-nonwin-card {
+      padding: 24px;
+      border-radius: 18px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .android-static-thumbs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+    }
+
+    .android-static-thumbs img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+    }
+
+    @media (max-width: 720px) {
+      .chooser-grid,
+      .addons-mode-grid {
+        grid-template-columns: 1fr;
+      }
+      .android-static-thumbs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .flow-footer-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+      }
+      .flow-footer-actions .pricing-cta-btn,
+      .flow-footer-actions .btn-glass {
+        width: 100%;
+        justify-content: center;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -3848,7 +4062,7 @@
               <button type="button" class="hero-cta-btn hero-cta-btn--solid" onclick="scrollToPricing()">
                 <span data-i18n="btn_get_started">ابدأ الآن</span>
               </button>
-              <button type="button" class="hero-cta-btn hero-cta-btn--outline" onclick="navigateToView('preview')">
+              <button type="button" class="hero-cta-btn hero-cta-btn--outline" onclick="navigateToView('chooser')">
                 <span data-i18n="btn_browse_templates">تصفح القوالب</span>
               </button>
             </div>
@@ -3881,7 +4095,7 @@
               <li data-i18n="cod_f4">سجل طلبات أساسي في لوحة تحكم Nexus Admin</li>
               <li data-i18n="cod_f5">دعم إطلاق 30 يوماً + إصلاح الأعطال الحرجة · 0% رسوم SaaS شهرية</li>
             </ul>
-            <button type="button" class="pricing-cta-btn" onclick="navigateToView('cart', { plan: 'cod-landing', template: 'COD Landing Page' })" data-i18n="btn_choose_cod">اختر صفحة هبوط COD</button>
+            <button type="button" class="pricing-cta-btn" onclick="startPricingTier('cod-landing-page', 'pricing-cod')" data-i18n="btn_choose_cod">اختر صفحة هبوط COD</button>
           </article>
 
           <!-- Card 2: Full E-shop (Most Popular) -->
@@ -3903,7 +4117,7 @@
               <li data-i18n="es_f5">جاهز لبيكسل Meta و TikTok وتصدير كتالوج CSV</li>
               <li data-i18n="es_f6">دعم إطلاق 30 يوماً + إصلاح الأعطال الحرجة · 0% رسوم SaaS شهرية</li>
             </ul>
-            <button type="button" class="pricing-cta-btn" onclick="navigateToView('preview')" data-i18n="btn_choose_eshop">اختر المتجر المتكامل</button>
+            <button type="button" class="pricing-cta-btn" onclick="startPricingTier('full-eshop', 'pricing-eshop')" data-i18n="btn_choose_eshop">اختر المتجر المتكامل</button>
           </article>
 
           <!-- Card 3: E-shop + Android App -->
@@ -3920,7 +4134,7 @@
               <li data-i18n="ap_f3">أيقونة تطبيق وشاشة بداية بهوية علامتك التجارية</li>
               <li data-i18n="ap_f4">دعم إطلاق 30 يوماً + إصلاح الأعطال الحرجة · 0% رسوم SaaS شهرية</li>
             </ul>
-            <a href="./custom-build.html?plan=android-app" class="pricing-cta-btn" data-i18n="btn_request_quote">اطلب عرض سعر</a>
+            <button type="button" class="pricing-cta-btn" onclick="startPricingTier('eshop-android-app', 'pricing-android')" data-i18n="btn_request_quote">اطلب عرض سعر</button>
           </article>
         </div>
 
@@ -4073,50 +4287,135 @@
             </div>
           </button>
 
-          <button type="button" class="hub-card" data-pkg-key="cod-landing" onclick="openFullscreenPreview('cod-landing')">
-            <div class="glass-glare" aria-hidden="true"></div>
-            <div class="hub-card-thumb">
-              <img class="lazy" data-src="./assets/previews/cod-landing/images/ralph-noir.jpg" alt="COD Landing Page — Ralph Half Zipper" width="600" height="600" loading="lazy" decoding="async" style="object-fit: cover;" />
-            </div>
-            <div class="hub-card-meta">
-              <h3 class="hub-card-title" style="display: flex; align-items: center; gap: 6px;">
-                <span style="display: inline-block; width: 18px; height: 18px; border-radius: 4px; background: var(--btn-gradient); flex-shrink: 0;" aria-hidden="true"></span>
-                <span data-i18n="cod_card_title">COD Landing Page</span>
-              </h3>
-              <span data-i18n="cod_card_badge" style="display: inline-block; padding: 2px 10px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); border: 1px solid var(--badge-border); font-size: 0.75rem; font-weight: 600; width: fit-content;">1 Winning Product · 69-Wilaya COD</span>
-              <span class="hub-card-cue" data-i18n="click_live_preview">اضغط للمعاينة المباشرة ↗</span>
-            </div>
-          </button>
+        </div>
+      </div>
+    </section>
 
-          <button type="button" class="hub-card" data-pkg-key="custom-build" onclick="openCustomBuildPage()">
-            <div class="glass-glare" aria-hidden="true"></div>
-            <div class="hub-card-thumb custom-build-thumb">
-              <div class="custom-build-frame">
-                <div class="custom-wireframe" aria-hidden="true">
-                  <div class="custom-wire-bar"></div>
-                  <div class="custom-wire-row">
-                    <div class="custom-wire-box"></div>
-                    <div class="custom-wire-box"></div>
-                    <div class="custom-wire-box"></div>
-                  </div>
-                </div>
-                <div class="custom-build-icon" aria-hidden="true">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="12" y1="5" x2="12" y2="19"></line>
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                  </svg>
-                </div>
+    <!-- [1-2-2] Template Type Chooser Page -->
+    <section id="view-chooser" class="page-view" aria-hidden="true">
+      <div class="flow-shell">
+        <div>
+          <button type="button" class="btn btn-glass btn-sm" onclick="navigateToView('home')" data-i18n="btn_back_home">← الرئيسية</button>
+        </div>
+        <div class="hub-header">
+          <span class="section-kicker" data-i18n="chooser_kicker">اختر نوع القالب للمعاينة</span>
+          <h2 class="section-title" data-i18n="chooser_title">ماذا تريد أن تستعرض؟</h2>
+        </div>
+        <div class="chooser-grid">
+          <button type="button" class="chooser-card" onclick="openTemplateGalleryFromChooser('eshop')">
+            <span class="launch-offer-badge" style="margin-bottom:0;" data-i18n="chooser_eshop_badge">7 متاجر حية · مع لوحة تحكم</span>
+            <h3 data-i18n="chooser_eshop_title">قوالب المتاجر الإلكترونية (E-shop)</h3>
+            <p data-i18n="chooser_eshop_desc">استعرض 7 متاجر إلكترونية متكاملة متعددة المنتجات مع السلة، الدفع عند الاستلام 69 ولاية، ولوحة التحكم.</p>
+            <span class="hub-card-cue" data-i18n="chooser_cta">استعرض القوالب ↗</span>
+          </button>
+          <button type="button" class="chooser-card" onclick="openTemplateGalleryFromChooser('cod')">
+            <span class="launch-offer-badge" style="margin-bottom:0;" data-i18n="chooser_cod_badge">منتج واحد · تحويل عالي</span>
+            <h3 data-i18n="chooser_cod_title">قوالب صفحات الهبوط COD</h3>
+            <p data-i18n="chooser_cod_desc">صفحات بيع مخصصة لمنتج رابح واحد مع عروض الكميات، نموذج COD مدمج لـ 69 ولاية، ودليل المقاسات.</p>
+            <span class="hub-card-cue" data-i18n="chooser_cta">استعرض القوالب ↗</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- [1-2-1-1-1-1] & [1-2-2-2] COD Landing Page Templates Gallery -->
+    <section id="view-cod-templates" class="page-view" aria-hidden="true">
+      <div class="hub-wrap">
+        <button type="button" class="btn btn-glass btn-sm preview-back-float" onclick="handleCodGalleryBack()" data-i18n="btn_go_back">← رجوع</button>
+        <div class="hub-header">
+          <span class="section-kicker" data-i18n="cod_gal_kicker">صفحات الهبوط COD • منتج واحد رابح</span>
+          <h2 class="section-title" data-i18n="cod_gal_title">اختر قالب صفحة الهبوط COD</h2>
+        </div>
+        <div class="hub-grid" id="codTemplatesGrid"></div>
+      </div>
+    </section>
+
+    <!-- [1-2-1-1-*-1] Add-ons & Extra Campaign Selection Page -->
+    <section id="view-addons" class="page-view" aria-hidden="true">
+      <div class="flow-shell">
+        <div class="addons-summary-bar">
+          <div>
+            <div style="font-size:0.78rem; color:var(--text-muted);" data-i18n="addons_selected_lbl">الاختيار الحالي</div>
+            <strong id="addonsSummaryTitle" style="font-size:1.05rem;">Full E-shop — Black Code Store</strong>
+          </div>
+          <button type="button" class="btn btn-glass btn-sm" onclick="changeTemplateFromAddons()" data-i18n="btn_change_tpl">تغيير القالب</button>
+        </div>
+
+        <div class="hub-header" style="margin-bottom:4px;">
+          <h2 class="section-title" data-i18n="addons_title">تخصيص الإضافات والحملات</h2>
+        </div>
+
+        <div class="addons-mode-grid">
+          <button type="button" class="addon-mode-card active" id="modeBaseOnlyBtn" onclick="setAddonsMode(true)">
+            <strong id="modeBaseOnlyTitle">Full E-shop Only</strong>
+            <span style="font-size:0.84rem; color:var(--text-muted);" data-i18n="addons_base_desc">الباقة الأساسية فقط بدون إضافات أو صفحات حملات إضافية.</span>
+          </button>
+          <button type="button" class="addon-mode-card" id="modeCustomAddonsBtn" onclick="setAddonsMode(false)">
+            <strong data-i18n="addons_custom_title">تخصيص مع إضافات وصفحات حملات</strong>
+            <span style="font-size:0.84rem; color:var(--text-muted);" data-i18n="addons_custom_desc">أضف نطاقاً مخصصاً، الدفع الإلكتروني، أو صفحات منتجات إضافية.</span>
+          </button>
+        </div>
+
+        <div id="addonsCustomizeWrap" style="display:none; flex-direction:column; gap:12px;">
+          <div class="addons-list" id="addonsToggleList"></div>
+          <div class="stepper-row">
+            <div>
+              <strong data-i18n="extra_camp_title">صفحات حملات / منتجات إضافية</strong>
+              <div style="font-size:0.8rem; color:var(--text-muted);" id="extraCampSub">15,000 DA / page</div>
+            </div>
+            <div class="stepper-controls">
+              <button type="button" class="stepper-btn" onclick="stepExtraCampaigns(-1)" aria-label="Decrease">−</button>
+              <strong id="extraCampaignsVal" style="min-width:24px; text-align:center;">0</strong>
+              <button type="button" class="stepper-btn" onclick="stepExtraCampaigns(1)" aria-label="Increase">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="addons-summary-bar" style="justify-content:space-between;">
+          <span data-i18n="addons_est_total">التكلفة التقديرية</span>
+          <strong id="addonsTotalDisplay" style="font-size:1.25rem; color:var(--accent-ice);">80,000 DA</strong>
+        </div>
+
+        <div class="flow-footer-actions">
+          <button type="button" class="btn btn-glass" onclick="handleAddonsBack()" data-i18n="btn_go_back">← رجوع</button>
+          <button type="button" class="pricing-cta-btn" onclick="handleAddonsContinue()" data-i18n="btn_continue">متابعة ←</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- [1-2-1-1-3-1-1-1] Live Android App Templates Page (Windows Web Browser Only) -->
+    <section id="view-android-templates" class="page-view" aria-hidden="true">
+      <div class="flow-shell">
+        <div class="hub-header">
+          <span class="section-kicker" data-i18n="android_gal_kicker">الخطوة 3 • معاينة تطبيق الأندرويد</span>
+          <h2 class="section-title" data-i18n="android_gal_title">اختر تصميم تطبيق الأندرويد المرافق</h2>
+        </div>
+
+        <div id="androidWindowsShowcase" style="display:none; flex-direction:column; gap:16px;">
+          <div class="apps-phone-pills" id="androidTplPills" style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px;"></div>
+          <div class="apps-phone-showcase" style="margin:0 auto;">
+            <div class="studio-iframe-shell">
+              <div class="studio-phone-screen-wrap">
+                <iframe id="androidStepIframe" class="studio-iframe" src="about:blank" title="Android App Preview"></iframe>
               </div>
             </div>
-            <div class="hub-card-meta">
-              <h3 class="hub-card-title" style="display: flex; align-items: center; gap: 6px;">
-                <span style="display: inline-block; width: 18px; height: 18px; border-radius: 4px; background: linear-gradient(135deg, #38BDF8, #A855F7, #C5945E); border: 1px solid rgba(255,255,255,0.35); flex-shrink: 0;" aria-hidden="true"></span>
-                <span data-i18n="custom_card_title">تصميم مخصص</span>
-              </h3>
-              <span data-i18n="custom_card_badge" style="display: inline-block; padding: 2px 10px; border-radius: 999px; background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(168, 85, 247, 0.24), rgba(197, 148, 94, 0.22)); color: #E0F2FE; border: 1px solid rgba(125, 211, 252, 0.42); font-size: 0.75rem; font-weight: 600; width: fit-content;">مصمم لهوية علامتك</span>
-              <span class="hub-card-cue" data-i18n="custom_card_cta">ابدأ التخصيص ↗</span>
-            </div>
-          </button>
+          </div>
+        </div>
+
+        <div id="androidNonWindowsNotice" class="android-nonwin-card" style="display:none;">
+          <strong style="font-size:1.05rem;" data-i18n="android_nonwin_title">المعاينة التفاعلية المباشرة لتطبيق الأندرويد متاحة على متصفح الكمبيوتر (Windows) فقط</strong>
+          <p style="margin:0; color:var(--text-muted); font-size:0.9rem;" data-i18n="android_nonwin_desc">يمكنك متابعة طلبك الآن وسنقوم بتجهيز التطبيق المرافق مطابقاً لهوية متجرك المختار.</p>
+          <div class="android-static-thumbs">
+            <img class="lazy" data-src="./assets/thumbnails/black-code.jpg" alt="Black Code" width="320" height="200" />
+            <img class="lazy" data-src="./assets/thumbnails/veloura.jpg" alt="Veloura" width="320" height="200" />
+            <img class="lazy" data-src="./assets/thumbnails/techpulse.jpg" alt="TechPulse" width="320" height="200" />
+            <img class="lazy" data-src="./assets/thumbnails/bistro-express.jpg" alt="Bistro Express" width="320" height="200" />
+          </div>
+        </div>
+
+        <div class="flow-footer-actions">
+          <button type="button" class="btn btn-glass" onclick="navigateToView('addons')" data-i18n="btn_go_back">← رجوع</button>
+          <button type="button" class="pricing-cta-btn" onclick="continueFromAndroidTemplates()" data-i18n="btn_select_continue_order">اختيار والمتابعة للطلب</button>
         </div>
       </div>
     </section>
@@ -4162,8 +4461,8 @@
     <!-- Direct Device-Native Fullscreen Real Preview Overlay -->
     <div id="fullscreenPreviewOverlay" aria-hidden="true">
       <div class="preview-top-bar">
-        <button type="button" class="btn btn-glass btn-sm" id="exitFullscreenPreviewBtn" onclick="closeFullscreenPreview()" data-i18n="btn_exit_preview">← العودة للقوالب</button>
-        <button type="button" class="btn btn-sm" id="chooseTemplatePreviewBtn" onclick="chooseCurrentPreviewTemplate()" data-i18n="btn_choose_template">اختيار القالب</button>
+        <button type="button" class="btn btn-glass btn-sm" id="exitFullscreenPreviewBtn" onclick="handlePreviewShellBack()" data-i18n="btn_go_back">← رجوع</button>
+        <button type="button" class="btn btn-sm" id="chooseTemplatePreviewBtn" onclick="handlePreviewShellNext()" data-i18n="btn_next">التالي →</button>
       </div>
       <iframe id="fullscreenPreviewIframe" src="about:blank" title="Real Storefront Preview"></iframe>
     </div>
@@ -4538,6 +4837,19 @@
             </button>
           </div>
 
+          <div class="addons-summary-bar" id="cartFlowSummary" style="margin-bottom:14px;">
+            <div style="display:flex; flex-direction:column; gap:4px; font-size:0.84rem;">
+              <div><strong data-i18n="ord_lbl_plan">الباقة المطلوبة *</strong>: <span id="cfsPlan">—</span></div>
+              <div><strong data-i18n="ord_sum_tpl">القالب</strong>: <span id="cfsTemplate">—</span></div>
+              <div id="cfsAndroidRow" style="display:none;"><strong data-i18n="cfs_android_lbl">تطبيق الأندرويد</strong>: <span id="cfsAndroid">—</span></div>
+              <div><strong data-i18n="cfs_addons_lbl">الإضافات والحملات</strong>: <span id="cfsAddons">—</span></div>
+            </div>
+            <div style="text-align:end;">
+              <div style="font-size:0.74rem; color:var(--text-muted);" data-i18n="addons_est_total">التكلفة التقديرية</div>
+              <strong id="cfsTotal" style="font-size:1.1rem; color:var(--accent-ice);">80,000 DA</strong>
+            </div>
+          </div>
+
           <form id="orderStoreForm" onsubmit="submitOrderStoreForm(event)">
             <div class="order-form-grid">
               <!-- 0. Selected Plan -->
@@ -4722,12 +5034,13 @@
               </div>
             </div>
 
-            <div class="order-success-banner" id="orderSuccessBanner" role="status" aria-live="polite" style="flex-direction: column; align-items: flex-start; gap: 6px;">
+            <div class="order-success-banner" id="orderSuccessBanner" role="status" aria-live="polite" style="flex-direction: column; align-items: flex-start; gap: 10px;">
               <div style="display: flex; align-items: center; gap: 8px; font-weight: 700;">
                 <span>✓</span>
                 <span id="orderConfirmedIdBadge"></span>
               </div>
               <span data-i18n="order_confirmed">تم استلام طلبك بنجاح! سيتواصل معك فريقنا قريباً.</span>
+              <button type="button" class="btn btn-glass btn-sm" onclick="navigateToView('home')" data-i18n="btn_back_home">← الرئيسية</button>
             </div>
 
             <button type="submit" class="btn-confirm-order" data-i18n="btn_confirm_order">Confirm &amp; Order Store</button>
@@ -4737,6 +5050,7 @@
     </section>
   </div>
 
+  <script src="./src/data/pricing-config.js"></script>
   <script>
     const STORES = {
       'black-code': {
@@ -5014,6 +5328,34 @@
         pkg_full_apk: 'متجر ويب + لوحة تحكم + تطبيق أندرويد',
         del_cod_58: 'الدفع عند الاستلام في 58 ولاية',
         del_stop_desk: 'تسعيرة المكتب (Stop-Desk) والمنزل',
+        btn_go_back: '← رجوع',
+        btn_next: 'التالي →',
+        btn_continue: 'متابعة →',
+        btn_select_continue_order: 'اختيار والمتابعة للطلب',
+        chooser_kicker: 'اختر نوع القالب للمعاينة',
+        chooser_title: 'ماذا تريد أن تستعرض؟',
+        chooser_eshop_badge: '7 متاجر حية · مع لوحة تحكم',
+        chooser_eshop_title: 'قوالب المتاجر الإلكترونية (E-shop)',
+        chooser_eshop_desc: 'استعرض 7 متاجر إلكترونية متكاملة متعددة المنتجات مع السلة، الدفع عند الاستلام 69 ولاية، ولوحة التحكم.',
+        chooser_cod_badge: 'منتج واحد · تحويل عالي',
+        chooser_cod_title: 'قوالب صفحات الهبوط COD',
+        chooser_cod_desc: 'صفحات بيع مخصصة لمنتج رابح واحد مع عروض الكميات، نموذج COD مدمج لـ 69 ولاية، ودليل المقاسات.',
+        chooser_cta: 'استعرض القوالب ↗',
+        cod_gal_kicker: 'صفحات الهبوط COD • منتج واحد رابح',
+        cod_gal_title: 'اختر قالب صفحة الهبوط COD',
+        addons_selected_lbl: 'الاختيار الحالي',
+        addons_title: 'تخصيص الإضافات والحملات',
+        addons_base_desc: 'الباقة الأساسية فقط بدون إضافات أو صفحات حملات إضافية.',
+        addons_custom_title: 'تخصيص مع إضافات وصفحات حملات',
+        addons_custom_desc: 'أضف نطاقاً مخصصاً، الدفع الإلكتروني، أو صفحات منتجات إضافية.',
+        extra_camp_title: 'صفحات حملات / منتجات إضافية',
+        addons_est_total: 'التكلفة التقديرية',
+        android_gal_kicker: 'الخطوة 3 • معاينة تطبيق الأندرويد',
+        android_gal_title: 'اختر تصميم تطبيق الأندرويد المرافق',
+        android_nonwin_title: 'المعاينة التفاعلية المباشرة لتطبيق الأندرويد متاحة على متصفح الكمبيوتر (Windows) فقط',
+        android_nonwin_desc: 'يمكنك متابعة طلبك الآن وسنقوم بتجهيز التطبيق المرافق مطابقاً لهوية متجرك المختار.',
+        cfs_android_lbl: 'تطبيق الأندرويد',
+        cfs_addons_lbl: 'الإضافات والحملات',
         btn_copy: 'نسخ الرسالة',
         btn_copied: 'تم النسخ ✓',
         btn_whatsapp: 'إرسال واتساب',
@@ -5222,6 +5564,34 @@
         pkg_full_apk: 'Web + Admin + Android APK',
         del_cod_58: '58-Wilaya COD Checkout',
         del_stop_desk: 'Stop-Desk vs Home Pricing',
+        btn_go_back: '← Go Back',
+        btn_next: 'Next →',
+        btn_continue: 'Continue →',
+        btn_select_continue_order: 'Select & Continue to Order',
+        chooser_kicker: 'Choose Template Type',
+        chooser_title: 'What would you like to preview?',
+        chooser_eshop_badge: '7 Live Stores · Full Admin Panel',
+        chooser_eshop_title: 'Live E-shop Templates',
+        chooser_eshop_desc: 'Browse 7 multi-product e-commerce storefronts with cart, 69-wilaya COD, and full Nexus Admin panel.',
+        chooser_cod_badge: '1 Winning Product · High Conversion',
+        chooser_cod_title: 'COD Landing Page Templates',
+        chooser_cod_desc: 'Single-product landing pages with quantity bundles, inline 69-wilaya COD form, and size guide.',
+        chooser_cta: 'Browse Templates ↗',
+        cod_gal_kicker: 'COD Landing Pages • 1 Winning Product',
+        cod_gal_title: 'Choose a COD Landing Page Template',
+        addons_selected_lbl: 'Current Selection',
+        addons_title: 'Customize Add-ons & Extra Campaigns',
+        addons_base_desc: 'Base plan only without add-ons or extra campaign pages.',
+        addons_custom_title: 'Customize with Add-ons & Extra Campaigns',
+        addons_custom_desc: 'Add a custom domain, online payment, or extra single-product campaign pages.',
+        extra_camp_title: 'Extra Campaign / Product Pages',
+        addons_est_total: 'Estimated Total',
+        android_gal_kicker: 'Step 3 • Android App Preview',
+        android_gal_title: 'Choose Your Paired Android App Design',
+        android_nonwin_title: 'Interactive live Android app preview is only available on a Windows web browser',
+        android_nonwin_desc: 'You can continue to the order form now and we will build your paired Android app matching your chosen E-shop.',
+        cfs_android_lbl: 'Android App',
+        cfs_addons_lbl: 'Add-ons & Campaigns',
         btn_copy: 'Copy Message',
         btn_copied: 'Copied ✓',
         btn_whatsapp: 'Send WhatsApp',
@@ -5430,6 +5800,34 @@
         pkg_full_apk: 'Web + Admin + APK Android',
         del_cod_58: 'Paiement à la livraison 58 Wilayas',
         del_stop_desk: 'Tarifs Stop-Desk & Domicile',
+        btn_go_back: '← Retour',
+        btn_next: 'Suivant →',
+        btn_continue: 'Continuer →',
+        btn_select_continue_order: 'Sélectionner et commander',
+        chooser_kicker: 'Choisir le type de modèle',
+        chooser_title: 'Que souhaitez-vous prévisualiser ?',
+        chooser_eshop_badge: '7 Boutiques en direct · Panneau Admin',
+        chooser_eshop_title: 'Modèles E-commerce (Full E-shop)',
+        chooser_eshop_desc: 'Explorez 7 boutiques multi-produits avec panier, COD 69 wilayas et panneau Nexus Admin complet.',
+        chooser_cod_badge: '1 Produit Gagnant · Conversion',
+        chooser_cod_title: 'Modèles Page de vente COD',
+        chooser_cod_desc: 'Pages mono-produit avec offres par quantité, formulaire COD 69 wilayas intégré et guide des tailles.',
+        chooser_cta: 'Voir les modèles ↗',
+        cod_gal_kicker: 'Pages de vente COD • 1 Produit Gagnant',
+        cod_gal_title: 'Choisissez un modèle de page COD',
+        addons_selected_lbl: 'Sélection actuelle',
+        addons_title: 'Options & Pages de campagne',
+        addons_base_desc: 'Formule de base uniquement sans options ni pages supplémentaires.',
+        addons_custom_title: 'Personnaliser avec options & campagnes',
+        addons_custom_desc: 'Ajoutez un nom de domaine, paiement en ligne ou des pages produit supplémentaires.',
+        extra_camp_title: 'Pages de campagne / produit en plus',
+        addons_est_total: 'Total estimé',
+        android_gal_kicker: 'Étape 3 • Aperçu App Android',
+        android_gal_title: 'Choisissez le design de votre App Android',
+        android_nonwin_title: 'L’aperçu interactif en direct de l’application Android est disponible uniquement sur navigateur Windows',
+        android_nonwin_desc: 'Vous pouvez continuer vers le formulaire de commande et nous préparerons l’application Android assortie à votre boutique.',
+        cfs_android_lbl: 'App Android',
+        cfs_addons_lbl: 'Options & Campagnes',
         btn_copy: 'Copier le message',
         btn_copied: 'Copié ✓',
         btn_whatsapp: 'Envoyer WhatsApp',
@@ -5437,11 +5835,294 @@
       }
     };
 
-    const VALID_VIEWS = ['home', 'preview', 'packages', 'apps', 'admin-apps', 'features', 'workflow', 'faq', 'contact', 'cart'];
+    const VALID_VIEWS = ['home', 'chooser', 'preview', 'cod-templates', 'addons', 'android-templates', 'packages', 'apps', 'admin-apps', 'features', 'workflow', 'faq', 'contact', 'cart'];
     let currentLang = 'ar';
     let currentView = 'home';
     let currentPreviewKey = 'black-code';
     let studioDeviceMode = 'desktop';
+
+    const flowState = {
+      lang: 'ar',
+      entrySource: 'pricing-eshop',
+      plan: 'full-eshop',
+      selectedTemplate: 'Black Code Store',
+      selectedAndroidTemplate: null,
+      baseOnly: true,
+      addOns: [],
+      extraCampaigns: 0
+    };
+
+    function isWindowsDesktopBrowser() {
+      try {
+        const plat = navigator.userAgentData && navigator.userAgentData.platform;
+        const isWin = plat ? plat === 'Windows' : (/Windows/i.test(navigator.userAgent) && !/Mobile|Android|Phone/i.test(navigator.userAgent));
+        return Boolean(isWin && window.innerWidth >= 900);
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function getPricingCfg() {
+      return window.NEXUS_PRICING_CONFIG || { plans: {}, addOns: {}, extraCampaignUnitPrice: 15000, codTemplates: [], eshopTemplates: [] };
+    }
+
+    function getPlanObj(planId) {
+      const cfg = getPricingCfg();
+      return (cfg.plans && cfg.plans[planId]) || (cfg.plans && cfg.plans['full-eshop']) || { id: planId, basePrice: 80000, canonical: 'Full E-shop — 80,000 DA', title: { en: 'Full E-shop', fr: 'Boutique E-commerce', ar: 'متجر إلكتروني متكامل' }, onlyLabel: { en: 'Full E-shop Only', fr: 'Boutique E-commerce uniquement', ar: 'المتجر المتكامل فقط' } };
+    }
+
+    function calcFlowEstimate() {
+      const cfg = getPricingCfg();
+      const plan = getPlanObj(flowState.plan);
+      if (plan.basePrice === null || plan.basePrice === undefined) {
+        const extra = flowState.baseOnly ? 0 : (flowState.extraCampaigns * (cfg.extraCampaignUnitPrice || 0));
+        return { numeric: extra, label: extra > 0 ? `${plan.title[currentLang] || plan.title.en} (+${extra.toLocaleString('en-US')} DA)` : (I18N[currentLang]?.price_on_quote || 'On quote') };
+      }
+      let total = plan.basePrice;
+      if (!flowState.baseOnly) {
+        flowState.addOns.forEach(id => {
+          const a = cfg.addOns && cfg.addOns[id];
+          if (a && a.price) total += a.price;
+        });
+        total += flowState.extraCampaigns * (cfg.extraCampaignUnitPrice || 0);
+      }
+      return { numeric: total, label: `${total.toLocaleString('en-US')} DA` };
+    }
+
+    function startPricingTier(planId, entrySource) {
+      flowState.plan = planId;
+      flowState.entrySource = entrySource;
+      flowState.selectedAndroidTemplate = null;
+      applySelectedPlan(planId);
+      if (planId === 'cod-landing-page') {
+        navigateToView('cod-templates');
+      } else {
+        navigateToView('preview');
+      }
+    }
+
+    function openTemplateGalleryFromChooser(kind) {
+      if (kind === 'cod') {
+        flowState.entrySource = 'chooser-cod';
+        flowState.plan = 'cod-landing-page';
+        navigateToView('cod-templates');
+      } else {
+        flowState.entrySource = 'chooser-eshop';
+        flowState.plan = 'eshop-android-app';
+        navigateToView('preview');
+      }
+    }
+
+    function renderCodTemplatesGrid() {
+      const grid = document.getElementById('codTemplatesGrid');
+      if (!grid) return;
+      const list = getPricingCfg().codTemplates || [];
+      grid.innerHTML = list.map(item => `
+        <button type="button" class="hub-card" data-pkg-key="${item.key}" onclick="openFullscreenPreview('${item.key}')">
+          <div class="glass-glare" aria-hidden="true"></div>
+          <div class="hub-card-thumb">
+            <img src="${item.image}" alt="${item.name}" width="600" height="600" loading="lazy" style="object-fit: cover;" />
+          </div>
+          <div class="hub-card-meta">
+            <h3 class="hub-card-title">${item.name}</h3>
+            <span style="display:inline-block; padding:2px 10px; border-radius:999px; background:var(--badge-bg); color:var(--badge-text); border:1px solid var(--badge-border); font-size:0.75rem; font-weight:600; width:fit-content;">${item.category[currentLang] || item.category.en}</span>
+            <span class="hub-card-cue">${I18N[currentLang]?.click_live_preview || 'Click for Live Preview ↗'}</span>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function handleCodGalleryBack() {
+      if (flowState.entrySource === 'chooser-cod') navigateToView('chooser');
+      else {
+        navigateToView('home');
+        setTimeout(scrollToPricing, 120);
+      }
+    }
+
+    function handlePreviewShellBack() {
+      closeFullscreenPreview();
+      if (flowState.entrySource === 'chooser-eshop' || flowState.entrySource === 'chooser-cod') {
+        navigateToView('home');
+      } else if (flowState.entrySource === 'pricing-cod') {
+        navigateToView('cod-templates');
+      } else {
+        navigateToView('home');
+        setTimeout(scrollToPricing, 120);
+      }
+    }
+
+    function handlePreviewShellNext() {
+      const tplName = PREVIEW_TO_TEMPLATE_MAP[currentPreviewKey] || (STORES[currentPreviewKey] && STORES[currentPreviewKey].name) || flowState.selectedTemplate;
+      flowState.selectedTemplate = tplName;
+      if (flowState.entrySource === 'chooser-eshop') {
+        flowState.plan = 'eshop-android-app';
+      } else if (flowState.entrySource === 'chooser-cod') {
+        flowState.plan = 'cod-landing-page';
+      }
+      applySelectedPlan(flowState.plan);
+      selectTemplateByName(tplName);
+      closeFullscreenPreview();
+      navigateToView('addons');
+    }
+
+    function renderAddonsView() {
+      const cfg = getPricingCfg();
+      const plan = getPlanObj(flowState.plan);
+      const planTitle = plan.title[currentLang] || plan.title.en;
+      const sumTitle = document.getElementById('addonsSummaryTitle');
+      if (sumTitle) sumTitle.textContent = `${planTitle} — ${flowState.selectedTemplate}`;
+      const baseTitle = document.getElementById('modeBaseOnlyTitle');
+      if (baseTitle) baseTitle.textContent = plan.onlyLabel[currentLang] || plan.onlyLabel.en;
+
+      document.getElementById('modeBaseOnlyBtn')?.classList.toggle('active', flowState.baseOnly);
+      document.getElementById('modeCustomAddonsBtn')?.classList.toggle('active', !flowState.baseOnly);
+      const customWrap = document.getElementById('addonsCustomizeWrap');
+      if (customWrap) customWrap.style.display = flowState.baseOnly ? 'none' : 'flex';
+
+      const listEl = document.getElementById('addonsToggleList');
+      if (listEl) {
+        const addOnItems = Object.values(cfg.addOns || {}).filter(a => !a.tier3Only || flowState.plan === 'eshop-android-app');
+        listEl.innerHTML = addOnItems.map(a => {
+          const isOn = flowState.addOns.includes(a.id);
+          const lbl = a.label[currentLang] || a.label.en;
+          const note = a.note[currentLang] || a.note.en;
+          return `
+            <div class="addon-toggle-row ${isOn ? 'active' : ''}" onclick="toggleFlowAddon('${a.id}')">
+              <div>
+                <strong>${lbl}</strong>
+                <div style="font-size:0.78rem; color:var(--text-muted);">${note}</div>
+              </div>
+              <span class="launch-offer-badge" style="margin:0;">${isOn ? '✓' : '+'}</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const unitPrice = cfg.extraCampaignUnitPrice || 15000;
+      const subEl = document.getElementById('extraCampSub');
+      if (subEl) subEl.textContent = `${unitPrice.toLocaleString('en-US')} DA / page`;
+      const valEl = document.getElementById('extraCampaignsVal');
+      if (valEl) valEl.textContent = String(flowState.extraCampaigns);
+      const totEl = document.getElementById('addonsTotalDisplay');
+      if (totEl) totEl.textContent = calcFlowEstimate().label;
+    }
+
+    function setAddonsMode(baseOnly) {
+      flowState.baseOnly = Boolean(baseOnly);
+      if (flowState.baseOnly) {
+        flowState.addOns = [];
+        flowState.extraCampaigns = 0;
+      }
+      renderAddonsView();
+    }
+
+    function toggleFlowAddon(id) {
+      flowState.baseOnly = false;
+      const idx = flowState.addOns.indexOf(id);
+      if (idx === -1) flowState.addOns.push(id);
+      else flowState.addOns.splice(idx, 1);
+      renderAddonsView();
+    }
+
+    function stepExtraCampaigns(delta) {
+      flowState.baseOnly = false;
+      flowState.extraCampaigns = Math.max(0, flowState.extraCampaigns + delta);
+      renderAddonsView();
+    }
+
+    function changeTemplateFromAddons() {
+      if (flowState.plan === 'cod-landing-page') navigateToView('cod-templates');
+      else navigateToView('preview');
+    }
+
+    function handleAddonsBack() {
+      if (flowState.plan === 'cod-landing-page') navigateToView('cod-templates');
+      else navigateToView('preview');
+    }
+
+    function handleAddonsContinue() {
+      if (flowState.plan === 'eshop-android-app') {
+        navigateToView('android-templates');
+      } else {
+        flowState.selectedAndroidTemplate = null;
+        navigateToView('cart');
+      }
+    }
+
+    function renderAndroidTemplatesView() {
+      const isWin = isWindowsDesktopBrowser();
+      const winBox = document.getElementById('androidWindowsShowcase');
+      const nonWinBox = document.getElementById('androidNonWindowsNotice');
+      if (winBox) winBox.style.display = isWin ? 'flex' : 'none';
+      if (nonWinBox) nonWinBox.style.display = isWin ? 'none' : 'flex';
+
+      const stores = getPricingCfg().eshopTemplates || [];
+      if (!flowState.selectedAndroidTemplate) {
+        flowState.selectedAndroidTemplate = flowState.selectedTemplate || (stores[0] && stores[0].name) || 'Black Code Store';
+      }
+      if (!isWin) return;
+
+      const pillsEl = document.getElementById('androidTplPills');
+      const iframe = document.getElementById('androidStepIframe');
+      const currentMatch = stores.find(s => s.name === flowState.selectedAndroidTemplate) || stores[0];
+      if (pillsEl) {
+        pillsEl.innerHTML = stores.map(s => `
+          <button type="button" class="apps-phone-pill ${currentMatch && currentMatch.key === s.key ? 'active' : ''}" onclick="selectAndroidStepTemplate('${s.key}')">${s.name}</button>
+        `).join('');
+      }
+      if (iframe && currentMatch && iframe.getAttribute('src') !== currentMatch.previewUrl) {
+        iframe.src = currentMatch.previewUrl;
+      }
+    }
+
+    function selectAndroidStepTemplate(key) {
+      const stores = getPricingCfg().eshopTemplates || [];
+      const found = stores.find(s => s.key === key);
+      if (!found) return;
+      flowState.selectedAndroidTemplate = found.name;
+      renderAndroidTemplatesView();
+    }
+
+    function continueFromAndroidTemplates() {
+      if (!flowState.selectedAndroidTemplate) {
+        flowState.selectedAndroidTemplate = flowState.selectedTemplate || 'Black Code Store';
+      }
+      navigateToView('cart');
+    }
+
+    function updateCartFlowSummary() {
+      const plan = getPlanObj(flowState.plan);
+      const planTitle = plan.title[currentLang] || plan.title.en;
+      const planEl = document.getElementById('cfsPlan');
+      const tplEl = document.getElementById('cfsTemplate');
+      const andRow = document.getElementById('cfsAndroidRow');
+      const andEl = document.getElementById('cfsAndroid');
+      const addEl = document.getElementById('cfsAddons');
+      const totEl = document.getElementById('cfsTotal');
+
+      if (planEl) planEl.textContent = planTitle;
+      if (tplEl) tplEl.textContent = flowState.selectedTemplate || selectedTemplate;
+      if (andRow && andEl) {
+        if (flowState.plan === 'eshop-android-app' && flowState.selectedAndroidTemplate) {
+          andRow.style.display = 'block';
+          andEl.textContent = flowState.selectedAndroidTemplate;
+        } else {
+          andRow.style.display = 'none';
+        }
+      }
+      if (addEl) {
+        if (flowState.baseOnly) {
+          addEl.textContent = plan.onlyLabel[currentLang] || plan.onlyLabel.en;
+        } else {
+          const cfg = getPricingCfg();
+          const names = flowState.addOns.map(id => (cfg.addOns[id]?.label[currentLang] || id));
+          if (flowState.extraCampaigns > 0) names.push(`+${flowState.extraCampaigns} campaign(s)`);
+          addEl.textContent = names.length ? names.join(' · ') : (plan.onlyLabel[currentLang] || plan.onlyLabel.en);
+        }
+      }
+      if (totEl) totEl.textContent = calcFlowEstimate().label;
+    }
 
     let page0RafId = null;
     let page0ResizeHandler = null;
@@ -5694,6 +6375,7 @@
     function setLanguage(lang) {
       if (!I18N[lang]) lang = 'ar';
       currentLang = lang;
+      flowState.lang = lang;
       try {
         localStorage.setItem('nexus_lang', lang);
         localStorage.setItem('nexus-lang', lang);
@@ -5716,6 +6398,10 @@
         if (dict[key]) el.setAttribute('placeholder', dict[key]);
       });
 
+      if (currentView === 'cod-templates') renderCodTemplatesGrid();
+      if (currentView === 'addons') renderAddonsView();
+      if (currentView === 'android-templates') renderAndroidTemplatesView();
+      if (currentView === 'cart') updateCartFlowSummary();
       updateOrderMessage();
     }
 
@@ -6017,6 +6703,18 @@
         }
         if (viewId === 'preview' && opts.store) {
           openFullscreenPreview(opts.store);
+        }
+        if (viewId === 'cod-templates') {
+          renderCodTemplatesGrid();
+        }
+        if (viewId === 'addons') {
+          renderAddonsView();
+        }
+        if (viewId === 'android-templates') {
+          renderAndroidTemplatesView();
+        }
+        if (viewId === 'cart') {
+          updateCartFlowSummary();
         }
         if (viewId === 'apps') {
           const appsIframe = document.getElementById('appsPhoneIframe');
@@ -6374,11 +7072,26 @@
         .map(c => c.value);
       const notes = (document.getElementById('orderNotesInput')?.value || '').trim();
 
+      const planObj = getPlanObj(flowState.plan);
+      const est = calcFlowEstimate();
       const saved = await saveOrder({
         orderId,
-        source: 'template',
-        plan: selectedPlan,
-        template: selectedTemplate,
+        source: 'nexus-store',
+        plan: flowState.plan,
+        planLabel: planObj.canonical,
+        entrySource: flowState.entrySource,
+        selectedTemplate: flowState.selectedTemplate || selectedTemplate,
+        selectedAndroidTemplate: flowState.selectedAndroidTemplate || null,
+        baseOnly: flowState.baseOnly,
+        addOns: [...flowState.addOns],
+        extraCampaigns: flowState.extraCampaigns,
+        estimatedTotal: est.label,
+        customerName: contactName,
+        customerPhone: phone,
+        language: currentLang,
+        deviceIsWindows: isWindowsDesktopBrowser(),
+        timestamp: new Date().toISOString(),
+        template: flowState.selectedTemplate || selectedTemplate,
         lang: currentLang,
         storeName: brand,
         productType,
@@ -6393,7 +7106,7 @@
         package: pkg,
         deliveryOptions: deliveryOptions.length ? deliveryOptions : ['Standard'],
         notes,
-        status: 'Pending'
+        status: 'new'
       });
 
       if (submitBtn) {

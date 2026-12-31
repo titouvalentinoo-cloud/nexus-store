@@ -956,9 +956,12 @@
     }
 
     function formatPlanLabel(order) {
-      const raw = String((order && order.plan) || '').trim();
+      const raw = String((order && (order.planLabel || order.plan)) || '').trim();
       if (!raw) return normalizePlanCategory(order);
       if (/showcase/i.test(raw)) return raw.replace(/showcase/gi, 'COD Landing Page (Legacy Showcase)');
+      if (/^cod-landing-page$/i.test(raw)) return 'COD Landing Page';
+      if (/^full-eshop$/i.test(raw)) return 'Full E-shop';
+      if (/^eshop-android-app$/i.test(raw)) return 'E-shop + Android App';
       if (/^e-shop\s*[—-]/i.test(raw)) return raw.replace(/^e-shop/i, 'Full E-shop');
       if (/^android app\s*[—-]/i.test(raw)) return raw.replace(/^android app/i, 'E-shop + Android App');
       return raw;
@@ -1168,12 +1171,16 @@
               <strong>${esc(o.storeName || '—')}</strong>
               <div style="margin-top:4px;"><span class="source-badge ${isCustom ? 'custom' : ''}">${isCustom ? 'Custom Build' : 'Template'}</span></div>
             </td>
-            <td>${esc(o.template || '—')}</td>
+            <td>${esc(o.selectedTemplate || o.template || '—')}</td>
             <td>
-              <div>${esc(o.contactName || '—')}</div>
-              <div style="font-size:0.78rem; color: var(--text-secondary);" dir="ltr">${esc(o.phone || '—')}</div>
+              <div>${esc(o.customerName || o.contactName || '—')}</div>
+              <div style="font-size:0.78rem; color: var(--text-secondary);" dir="ltr">${esc(o.customerPhone || o.phone || '—')}</div>
             </td>
-            <td style="max-width:190px;">${esc(formatPlanLabel(o))}</td>
+            <td style="max-width:190px;">
+              <div>${esc(formatPlanLabel(o))}</div>
+              ${Array.isArray(o.addOns) && o.addOns.length ? `<div style="font-size:0.72rem; color:#7CC4FA; margin-top:2px;">+${o.addOns.length} add-on(s)</div>` : ''}
+              ${o.extraCampaigns ? `<div style="font-size:0.72rem; color:#94A3B8;">+${esc(String(o.extraCampaigns))} campaign(s)</div>` : ''}
+            </td>
             <td style="white-space:nowrap; font-size:0.78rem; color: var(--text-secondary);">${esc(formatDate(o.timestamp))}</td>
             <td>${buildStatusSelect(o)}</td>
             <td>
@@ -1436,6 +1443,26 @@
             <span class="spec-k">${t('lbl_product_type')}</span>
             <span class="spec-v">${esc(o.productType)}</span>
           </div>
+          ${o.selectedAndroidTemplate ? `
+          <div class="spec-item">
+            <span class="spec-k">Android App Template</span>
+            <span class="spec-v">${esc(o.selectedAndroidTemplate)}</span>
+          </div>` : ''}
+          ${o.entrySource ? `
+          <div class="spec-item">
+            <span class="spec-k">Entry Source</span>
+            <span class="spec-v">${esc(o.entrySource)}</span>
+          </div>` : ''}
+          ${(Array.isArray(o.addOns) && o.addOns.length) || o.extraCampaigns ? `
+          <div class="spec-item">
+            <span class="spec-k">Add-ons &amp; Campaigns</span>
+            <span class="spec-v">${esc((o.addOns || []).join(', ') || 'None')}${o.extraCampaigns ? ' · +' + esc(String(o.extraCampaigns)) + ' campaign(s)' : ''}</span>
+          </div>` : ''}
+          ${o.estimatedTotal ? `
+          <div class="spec-item">
+            <span class="spec-k">Estimated Total</span>
+            <span class="spec-v">${esc(String(o.estimatedTotal))}</span>
+          </div>` : ''}
           ${o.wilaya ? `
           <div class="spec-item">
             <span class="spec-k">Wilaya / Commune</span>
