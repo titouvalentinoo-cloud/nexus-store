@@ -13,15 +13,11 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <div class="nexus-preview-bar">
-    <a href="../../../index.html?view=preview" class="nx-btn-back" data-i18n="nx_back">← العودة للقوالب</a>
-    <div class="nx-bar-right">
-      <div class="nx-lang-group" role="group" aria-label="Language">
-        <button type="button" class="nx-lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
-        <button type="button" class="nx-lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
-        <button type="button" class="nx-lang-btn active" data-lang="ar" onclick="setLang('ar')">AR</button>
-      </div>
-      <a href="../../../index.html?view=cart&plan=cod-landing&template=COD%20Landing%20Page" class="nx-btn-choose" data-i18n="nx_choose">اختر صفحة الهبوط</a>
+  <div style="display:flex; justify-content:flex-end; padding:8px 12px; max-width:480px; margin:0 auto; background:var(--surface);">
+    <div class="nx-lang-group" role="group" aria-label="Language" style="background:var(--surface-alt); border-color:var(--border);">
+      <button type="button" class="nx-lang-btn" style="color:var(--muted);" data-lang="en" onclick="setLang('en')">EN</button>
+      <button type="button" class="nx-lang-btn" style="color:var(--muted);" data-lang="fr" onclick="setLang('fr')">FR</button>
+      <button type="button" class="nx-lang-btn active" style="background:var(--primary); color:#fff;" data-lang="ar" onclick="setLang('ar')">AR</button>
     </div>
   </div>
 

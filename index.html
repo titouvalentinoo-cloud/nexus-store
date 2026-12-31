@@ -4051,7 +4051,8 @@
             </div>
 
             <h1 class="hero-title">
-              <span class="accent" data-i18n="hero_title">متجرك وتطبيقك. في مكان واحد.</span>
+              <span data-i18n="hero_title_main">متجرك الإلكتروني وتطبيقك.</span>
+              <span class="accent" data-i18n="hero_title_accent">جاهزان للبيع.</span>
             </h1>
 
             <p class="hero-subtitle" data-i18n="hero_subtitle">
@@ -4165,7 +4166,10 @@
     <!-- VIEW 2: Immersive Live Preview Studio (Top Bar Auto-Hidden) -->
     <section id="view-preview" class="page-view" aria-hidden="true">
       <div class="hub-wrap">
-        <button type="button" class="btn btn-glass btn-sm preview-back-float" onclick="navigateToView('home')" data-i18n="btn_back_home">← الرئيسية</button>
+        <div style="display:flex; align-items:center; justify-content:space-between; width:100%; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-glass btn-sm preview-back-float" onclick="handlePreviewGalleryBack()" data-i18n="btn_go_back">← رجوع</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="openCustomizeDrawer('eshop')" data-i18n="btn_customize">تخصيص ✦</button>
+        </div>
         <div class="hub-header">
           <span class="section-kicker" data-i18n="hub_kicker">معاينة حية مجانية • 7 قوالب + تصميم مخصص</span>
           <h2 class="section-title" data-i18n="hub_title">اختر قالباً للمعاينة المباشرة</h2>
@@ -4302,7 +4306,7 @@
           <h2 class="section-title" data-i18n="chooser_title">ماذا تريد أن تستعرض؟</h2>
         </div>
         <div class="chooser-grid">
-          <button type="button" class="chooser-card" onclick="openTemplateGalleryFromChooser('eshop')">
+          <button type="button" class="chooser-card" onclick="navigateToView('chooser-eshop-plan')">
             <span class="launch-offer-badge" style="margin-bottom:0;" data-i18n="chooser_eshop_badge">7 متاجر حية · مع لوحة تحكم</span>
             <h3 data-i18n="chooser_eshop_title">قوالب المتاجر الإلكترونية (E-shop)</h3>
             <p data-i18n="chooser_eshop_desc">استعرض 7 متاجر إلكترونية متكاملة متعددة المنتجات مع السلة، الدفع عند الاستلام 69 ولاية، ولوحة التحكم.</p>
@@ -4318,10 +4322,40 @@
       </div>
     </section>
 
+    <!-- [1-2-2-1] Choose Full E-shop vs Full E-shop + Android App FIRST -->
+    <section id="view-chooser-eshop-plan" class="page-view" aria-hidden="true">
+      <div class="flow-shell">
+        <div>
+          <button type="button" class="btn btn-glass btn-sm" onclick="navigateToView('chooser')" data-i18n="btn_go_back">← رجوع</button>
+        </div>
+        <div class="hub-header">
+          <span class="section-kicker" data-i18n="chooser_eshop_plan_kicker">الخطوة 1 • اختر نوع الباقة</span>
+          <h2 class="section-title" data-i18n="chooser_eshop_plan_title">هل تريد المتجر فقط أم مع تطبيق أندرويد؟</h2>
+        </div>
+        <div class="chooser-grid">
+          <button type="button" class="chooser-card" onclick="selectChooserEshopPlan('full-eshop', 'chooser-eshop')">
+            <span class="launch-offer-badge" style="margin-bottom:0;">80,000 DA</span>
+            <h3 data-i18n="tier_eshop_name">متجر إلكتروني متكامل</h3>
+            <p data-i18n="tier_eshop_best">للبراندات والمتاجر التي تبيع عدة منتجات مع تحكم كامل في المخزون.</p>
+            <span class="hub-card-cue" data-i18n="chooser_cta">استعرض القوالب ↗</span>
+          </button>
+          <button type="button" class="chooser-card" onclick="selectChooserEshopPlan('eshop-android-app', 'chooser-android')">
+            <span class="launch-offer-badge" style="margin-bottom:0;" data-i18n="price_on_quote">حسب الطلب</span>
+            <h3 data-i18n="tier_app_name">متجر إلكتروني + تطبيق أندرويد</h3>
+            <p data-i18n="tier_app_best">للبراندات المتنامية التي تريد متجرها مع تطبيق Android APK متزامن.</p>
+            <span class="hub-card-cue" data-i18n="chooser_cta">استعرض القوالب ↗</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
     <!-- [1-2-1-1-1-1] & [1-2-2-2] COD Landing Page Templates Gallery -->
     <section id="view-cod-templates" class="page-view" aria-hidden="true">
       <div class="hub-wrap">
-        <button type="button" class="btn btn-glass btn-sm preview-back-float" onclick="handleCodGalleryBack()" data-i18n="btn_go_back">← رجوع</button>
+        <div style="display:flex; align-items:center; justify-content:space-between; width:100%; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-glass btn-sm preview-back-float" onclick="handleCodGalleryBack()" data-i18n="btn_go_back">← رجوع</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="openCustomizeDrawer('cod')" data-i18n="btn_customize">تخصيص ✦</button>
+        </div>
         <div class="hub-header">
           <span class="section-kicker" data-i18n="cod_gal_kicker">صفحات الهبوط COD • منتج واحد رابح</span>
           <h2 class="section-title" data-i18n="cod_gal_title">اختر قالب صفحة الهبوط COD</h2>
@@ -4420,6 +4454,28 @@
       </div>
     </section>
 
+    <!-- Customize Feature Checklist Drawer Modal -->
+    <div id="customizeDrawerModal" class="custom-modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" onclick="if(event.target===this) closeCustomizeDrawer()">
+      <div class="custom-modal-card" style="max-width:600px; max-height:88dvh; overflow-y:auto;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+          <div>
+            <span class="section-kicker" style="margin-bottom:4px; display:inline-block;" data-i18n="btn_customize">تخصيص ✦</span>
+            <h3 id="customizeModalTitle" style="margin:0; font-size:1.15rem;" data-i18n="cust_modal_title">خصّص مميزات متجرك</h3>
+          </div>
+          <button type="button" class="btn btn-glass btn-sm" onclick="closeCustomizeDrawer()" aria-label="Close">✕</button>
+        </div>
+        <div id="customizeChecklistBody" style="display:flex; flex-direction:column; gap:10px;"></div>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <label for="customizeNotesInput" style="font-size:0.8rem; font-weight:600; opacity:0.85;" data-i18n="cust_notes_lbl">ملاحظات أو طلبات مخصصة (اختياري)</label>
+          <input type="text" id="customizeNotesInput" class="custom-modal-input" data-i18n-placeholder="cust_notes_ph" placeholder="أضف أي تفاصيل خاصة بهويتك أو طلبك..." />
+        </div>
+        <div style="display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap;">
+          <button type="button" class="btn btn-glass btn-sm" onclick="closeCustomizeDrawer()" data-i18n="btn_go_back">← رجوع</button>
+          <button type="button" class="pricing-cta-btn" style="width:auto; min-width:190px; height:42px;" onclick="saveCustomizationsAndContinue()" data-i18n="cust_save_continue">حفظ والمتابعة ←</button>
+        </div>
+      </div>
+    </div>
+
     <!-- Nexus Customization / Custom Build Modal -->
     <div id="customBuildModal" class="custom-modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="customModalTitle" onclick="if(event.target===this) closeCustomBuildModal()">
       <div class="custom-modal-card">
@@ -4468,66 +4524,18 @@
     </div>
     <div id="hubToast" role="status" aria-live="polite"></div>
 
-    <!-- VIEW 3: Store Packages Grid -->
+    <!-- VIEW 3: Store Packages (3-Tier E-Commerce Lineup) -->
     <section id="view-packages" class="page-view" aria-hidden="true">
       <div class="view-inner">
         <div class="view-header">
           <div style="display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 6px;">
             <button type="button" class="btn btn-glass btn-sm" onclick="navigateToView('home')" data-i18n="btn_back_home">← الرئيسية</button>
-            <span class="section-kicker" data-i18n="stores_kicker" style="margin-bottom: 0;">4 باقات متكاملة جاهزة للتشغيل</span>
+            <span class="section-kicker" data-i18n="pkg_view_kicker" style="margin-bottom: 0;">باقات التجارة الإلكترونية COD</span>
           </div>
-          <h2 class="section-title" data-i18n="stores_title">اختر متجرك الجاهز وانطلق في البيع</h2>
+          <h2 class="section-title" data-i18n="pricing_title">باقات واضحة للبيع المباشر COD</h2>
+          <p class="section-desc" data-i18n="pkg_view_sub">دعم إطلاق 30 يوماً + إصلاح الأعطال الحرجة · 0% رسوم SaaS شهرية · إضافات مدفوعة اختيارية.</p>
         </div>
-
-        <div class="grid-4">
-          <article class="glass-card compact-card">
-            <div class="pkg-thumb">
-              <img class="lazy" data-src="./assets/thumbnails/black-code.jpg" alt="Black Code Store" width="640" height="400" loading="lazy" decoding="async" onerror="handleImgError(this, 'Black Code')" />
-            </div>
-            <h3 class="pkg-title">Black Code Store</h3>
-            <p class="pkg-desc" data-i18n="niche_fashion">أزياء & Streetwear</p>
-            <div class="pkg-actions">
-              <button type="button" class="btn btn-glass btn-sm" onclick="navigateToView('preview', { store: 'black-code' })" data-i18n="btn_live_preview">معاينة</button>
-              <button type="button" class="btn btn-primary btn-sm" onclick="navigateToView('cart', { template: 'Black Code Store' })" data-i18n="btn_order_pkg">اطلب</button>
-            </div>
-          </article>
-
-          <article class="glass-card compact-card">
-            <div class="pkg-thumb">
-              <img class="lazy" data-src="./assets/thumbnails/veloura.jpg" alt="Veloura" width="640" height="400" loading="lazy" decoding="async" onerror="handleImgError(this, 'Veloura')" />
-            </div>
-            <h3 class="pkg-title">Veloura</h3>
-            <p class="pkg-desc" data-i18n="niche_beauty">تجميل & Skincare</p>
-            <div class="pkg-actions">
-              <button type="button" class="btn btn-glass btn-sm" onclick="navigateToView('preview', { store: 'veloura' })" data-i18n="btn_live_preview">معاينة</button>
-              <button type="button" class="btn btn-primary btn-sm" onclick="navigateToView('cart', { template: 'Veloura' })" data-i18n="btn_order_pkg">اطلب</button>
-            </div>
-          </article>
-
-          <article class="glass-card compact-card">
-            <div class="pkg-thumb">
-              <img class="lazy" data-src="./assets/thumbnails/techpulse.jpg" alt="TechPulse Store" width="640" height="400" loading="lazy" decoding="async" onerror="handleImgError(this, 'TechPulse')" />
-            </div>
-            <h3 class="pkg-title">TechPulse Store</h3>
-            <p class="pkg-desc" data-i18n="niche_tech">إلكترونيات & Gaming</p>
-            <div class="pkg-actions">
-              <button type="button" class="btn btn-glass btn-sm" onclick="navigateToView('preview', { store: 'techpulse' })" data-i18n="btn_live_preview">معاينة</button>
-              <button type="button" class="btn btn-primary btn-sm" onclick="navigateToView('cart', { template: 'TechPulse' })" data-i18n="btn_order_pkg">اطلب</button>
-            </div>
-          </article>
-
-          <article class="glass-card compact-card">
-            <div class="pkg-thumb">
-              <img class="lazy" data-src="./assets/thumbnails/bistro-express.jpg" alt="Bistro Express" width="640" height="400" loading="lazy" decoding="async" onerror="handleImgError(this, 'Bistro Express')" />
-            </div>
-            <h3 class="pkg-title">Bistro Express</h3>
-            <p class="pkg-desc" data-i18n="niche_food">مطاعم & Fast Food</p>
-            <div class="pkg-actions">
-              <button type="button" class="btn btn-glass btn-sm" onclick="navigateToView('preview', { store: 'bistro' })" data-i18n="btn_live_preview">معاينة</button>
-              <button type="button" class="btn btn-primary btn-sm" onclick="navigateToView('cart', { template: 'Bistro Express' })" data-i18n="btn_order_pkg">اطلب</button>
-            </div>
-          </article>
-        </div>
+        <div class="pricing-grid" id="storePackagesGrid"></div>
       </div>
     </section>
 
@@ -4702,29 +4710,39 @@
       </div>
     </section>
 
-    <!-- VIEW 6: How It Works -->
+    <!-- VIEW 6: How It Works (5 Real Steps) -->
     <section id="view-workflow" class="page-view" aria-hidden="true">
       <div class="view-inner">
         <div class="view-header">
           <span class="section-kicker" data-i18n="wf_kicker">كيف يعمل NEXUS</span>
-          <h2 class="section-title" data-i18n="wf_title">من اختيار القالب إلى إطلاق متجرك في 3 خطوات</h2>
+          <h2 class="section-title" data-i18n="wf_title">من اختيار الباقة إلى الإطلاق في 5 خطوات</h2>
         </div>
 
-        <div class="grid-3">
+        <div class="grid-5" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:14px;">
           <div class="glass-card compact-card">
             <span class="section-kicker">01</span>
-            <h3 class="pkg-title" data-i18n="wf_1_title">اختر الباقة المناسبة</h3>
-            <p class="pkg-desc" data-i18n="wf_1_desc">حدد أحد القوالب الأربعة الجاهزة (Black Code، Veloura، TechPulse، أو Bistro Express).</p>
+            <h3 class="pkg-title" data-i18n="wf_1_title">اختر الباقة أو القوالب</h3>
+            <p class="pkg-desc" data-i18n="wf_1_desc">اختر صفحة هبوط COD أو متجر E-shop أو استعرض القوالب الحية مباشرة.</p>
           </div>
           <div class="glass-card compact-card">
             <span class="section-kicker">02</span>
-            <h3 class="pkg-title" data-i18n="wf_2_title">التخصيص والربط</h3>
-            <p class="pkg-desc" data-i18n="wf_2_desc">نضبط الشعار، الألوان، الدفع (BaridiMob / COD)، والربط مع Yalidine و ZR Express.</p>
+            <h3 class="pkg-title" data-i18n="wf_2_title">التصميم والتخصيص</h3>
+            <p class="pkg-desc" data-i18n="wf_2_desc">حدد التصميم وخصّص المميزات التي تريدها لعلامتك التجارية.</p>
           </div>
           <div class="glass-card compact-card">
             <span class="section-kicker">03</span>
-            <h3 class="pkg-title" data-i18n="wf_3_title">استلم متجرك + APK</h3>
-            <p class="pkg-desc" data-i18n="wf_3_desc">تستلم الموقع + تطبيق الأندرويد + لوحة التحكم جاهزة للبيع خلال 48 ساعة.</p>
+            <h3 class="pkg-title" data-i18n="wf_3_title">الباقة الأساسية أو الإضافات</h3>
+            <p class="pkg-desc" data-i18n="wf_3_desc">اختر الباقة الأساسية فقط أو أضف نطاقاً مخصصاً، الدفع الإلكتروني، Play Store أو صفحات حملات إضافية.</p>
+          </div>
+          <div class="glass-card compact-card">
+            <span class="section-kicker">04</span>
+            <h3 class="pkg-title" data-i18n="wf_4_title">أرسل معلوماتك ومنتجك</h3>
+            <p class="pkg-desc" data-i18n="wf_4_desc">أدخل اسم المنتج، ارفع صور المنتج، وحدد مواصفات متجرك ومعلومات الاتصال.</p>
+          </div>
+          <div class="glass-card compact-card">
+            <span class="section-kicker">05</span>
+            <h3 class="pkg-title" data-i18n="wf_5_title">انطلق مع Nexus Admin</h3>
+            <p class="pkg-desc" data-i18n="wf_5_desc">تحكم كامل بلوحة Nexus Admin، دعم COD لـ 69 ولاية، بيكسل الإعلانات، دعم 30 يوماً و0% رسوم شهرية.</p>
           </div>
         </div>
       </div>
@@ -4761,27 +4779,48 @@
       </div>
     </section>
 
-    <!-- VIEW 8: Contact -->
+    <!-- VIEW 8: Contact Us (Interactive Message Form -> /messages RTDB) -->
     <section id="view-contact" class="page-view" aria-hidden="true">
       <div class="view-inner">
         <div class="view-header">
           <span class="section-kicker" data-i18n="nav_contact">تواصل معنا</span>
-          <h2 class="section-title" data-i18n="contact_title">فريق NEXUS جاهز لإطلاق متجرك خلال 48 ساعة</h2>
-          <p class="section-desc">nexus-store.com • WhatsApp & Telegram</p>
+          <h2 class="section-title" data-i18n="contact_title">أرسل رسالة مباشرة إلى فريق NEXUS</h2>
+          <p class="section-desc" data-i18n="contact_sub">استفسر عن الباقات، التخصيص، أو التوصيل وسيرد عليك فريقنا قريباً.</p>
         </div>
 
-        <div class="grid-2" style="max-width: 720px; margin: 0 auto;">
-          <div class="glass-card compact-card">
-            <h3 class="pkg-title" data-i18n="order_title">اطلب متجرك + تطبيقك الآن</h3>
-            <p class="pkg-desc" data-i18n="pricing_note">اختر القالب المفضل لديك واحصل على عرض فوري عبر واتساب أو تيليغرام.</p>
-            <button type="button" class="btn btn-primary btn-sm" onclick="navigateToView('cart')" data-i18n="nav_cta">اطلب متجرك الآن</button>
-          </div>
-          <div class="glass-card compact-card">
-            <h3 class="pkg-title" data-i18n="btn_free_preview">المعاينة الحرة</h3>
-            <p class="pkg-desc" data-i18n="stores_desc">جرّب القوالب الأربعة وتطبيقات الأندرويد مباشرة في استوديو المعاينة.</p>
-            <button type="button" class="btn btn-glass btn-sm" onclick="navigateToView('preview')" data-i18n="btn_free_preview">المعاينة الحرة</button>
-          </div>
+        <div class="glass-card cart-card" style="max-width:640px; margin:0 auto;">
+          <form id="contactMessageForm" onsubmit="submitContactMessageForm(event)" style="display:flex; flex-direction:column; gap:12px;">
+            <div class="form-row">
+              <div class="order-field">
+                <label class="order-field-label" for="contactMsgName" data-i18n="msg_lbl_name">الاسم *</label>
+                <input type="text" id="contactMsgName" class="form-input" required data-i18n-placeholder="ord_ph_cname" placeholder="اسمك الكامل" />
+              </div>
+              <div class="order-field">
+                <label class="order-field-label" for="contactMsgContact" data-i18n="msg_lbl_contact">رقم الهاتف أو البريد *</label>
+                <input type="text" id="contactMsgContact" class="form-input" required data-i18n-placeholder="msg_ph_contact" placeholder="05/06/07... أو وسيلة التواصل" />
+              </div>
+            </div>
+            <div class="order-field">
+              <label class="order-field-label" for="contactMsgSubject">
+                <span data-i18n="msg_lbl_subject">الموضوع</span>
+                <span class="order-field-hint" data-i18n="ord_optional">اختياري</span>
+              </label>
+              <input type="text" id="contactMsgSubject" class="form-input" data-i18n-placeholder="msg_ph_subject" placeholder="استفسار حول الباقات أو التخصيص..." />
+            </div>
+            <div class="order-field">
+              <div class="order-field-label">
+                <label for="contactMsgBody" data-i18n="msg_lbl_body">الرسالة *</label>
+                <span class="order-field-hint" id="contactMsgCounter">0 / 1000</span>
+              </div>
+              <textarea id="contactMsgBody" class="form-textarea" rows="5" maxlength="1000" required data-i18n-placeholder="msg_ph_body" placeholder="اكتب رسالتك هنا..." oninput="updateContactCharCount()"></textarea>
+            </div>
+            <div class="order-success-banner" id="contactSuccessBanner" role="status" aria-live="polite" style="display:none;">
+              <span data-i18n="msg_sent_ok">✓ تم إرسال رسالتك بنجاح! سيتواصل معك فريق NEXUS قريباً.</span>
+            </div>
+            <button type="submit" class="btn-confirm-order" id="contactSendBtn" data-i18n="msg_btn_send">إرسال الرسالة</button>
+          </form>
         </div>
+
         <div style="text-align: center; margin-top: 22px;">
           <a href="./admin.html" style="font-size: 0.78rem; color: var(--text-muted); text-decoration: none; opacity: 0.75;" data-i18n="nav_admin_subtle">Nexus Admin • لوحة الإدارة</a>
         </div>
@@ -4797,71 +4836,54 @@
             <p class="section-desc" data-i18n="order_sub">اختر الباقة وأدخل معلوماتك لتوليد رسالة طلب مباشرة.</p>
           </div>
 
-          <!-- 1. Pre-Selected Template Banner -->
+          <!-- 1. Read-Only "What You Chose" Order Summary Card -->
           <div class="selected-tpl-banner" id="selectedTemplateBanner">
             <div class="selected-tpl-left">
               <img id="selectedTemplateThumb" class="selected-tpl-thumb lazy" data-src="./assets/thumbnails/black-code.jpg" alt="Selected Template" width="1440" height="900" />
               <div class="selected-tpl-meta">
                 <span class="selected-tpl-kicker" data-i18n="order_selected_tpl_lbl">Selected Template</span>
                 <span class="selected-tpl-name" id="selectedTemplateName">Black Code Store</span>
-                <span id="selectedPlanBadge" style="display:inline-block; margin-top:4px; font-size:0.75rem; font-weight:700; color:var(--badge-text); background:var(--badge-bg); border:1px solid var(--badge-border); border-radius:999px; padding:2px 10px; width:fit-content;">E-Shop — 80,000 DA</span>
+                <span id="selectedPlanBadge" style="display:inline-block; margin-top:4px; font-size:0.75rem; font-weight:700; color:var(--badge-text); background:var(--badge-bg); border:1px solid var(--badge-border); border-radius:999px; padding:2px 10px; width:fit-content;">Full E-shop — 80,000 DA</span>
               </div>
             </div>
-            <button type="button" class="btn btn-glass btn-sm" onclick="navigateToView('preview')" data-i18n="btn_change_tpl">Change Template</button>
-          </div>
-
-          <div class="template-selector" id="templateSelector">
-            <button type="button" class="template-option selected" data-tpl="Black Code Store" onclick="selectTemplate(this)">
-              <strong>Black Code</strong>
-            </button>
-            <button type="button" class="template-option" data-tpl="Veloura" onclick="selectTemplate(this)">
-              <strong>Veloura</strong>
-            </button>
-            <button type="button" class="template-option" data-tpl="TechPulse" onclick="selectTemplate(this)">
-              <strong>TechPulse</strong>
-            </button>
-            <button type="button" class="template-option" data-tpl="Bistro Express" onclick="selectTemplate(this)">
-              <strong>Bistro Express</strong>
-            </button>
-            <button type="button" class="template-option" data-tpl="Sora Rubi" onclick="selectTemplate(this)">
-              <strong>Sora Rubi</strong>
-            </button>
-            <button type="button" class="template-option" data-tpl="Vespera Lab" onclick="selectTemplate(this)">
-              <strong>Vespera Lab</strong>
-            </button>
-            <button type="button" class="template-option" data-tpl="Vérone" onclick="selectTemplate(this)">
-              <strong>Vérone</strong>
-            </button>
-            <button type="button" class="template-option" data-tpl="COD Landing Page" onclick="selectTemplate(this)">
-              <strong data-i18n="cod_card_title">COD Landing Page</strong>
-            </button>
+            <button type="button" class="btn btn-glass btn-sm" onclick="changeTemplateFromAddons()" data-i18n="btn_change_tpl">Change Template</button>
           </div>
 
           <div class="addons-summary-bar" id="cartFlowSummary" style="margin-bottom:14px;">
-            <div style="display:flex; flex-direction:column; gap:4px; font-size:0.84rem;">
-              <div><strong data-i18n="ord_lbl_plan">الباقة المطلوبة *</strong>: <span id="cfsPlan">—</span></div>
+            <div style="display:flex; flex-direction:column; gap:5px; font-size:0.84rem; width:100%;">
+              <div><strong data-i18n="ord_lbl_plan">الباقة المطلوبة</strong>: <span id="cfsPlan">—</span></div>
               <div><strong data-i18n="ord_sum_tpl">القالب</strong>: <span id="cfsTemplate">—</span></div>
               <div id="cfsAndroidRow" style="display:none;"><strong data-i18n="cfs_android_lbl">تطبيق الأندرويد</strong>: <span id="cfsAndroid">—</span></div>
+              <div id="cfsCustomRow" style="display:none;"><strong data-i18n="cfs_custom_lbl">التخصيصات</strong>: <span id="cfsCustom">—</span></div>
               <div><strong data-i18n="cfs_addons_lbl">الإضافات والحملات</strong>: <span id="cfsAddons">—</span></div>
-            </div>
-            <div style="text-align:end;">
-              <div style="font-size:0.74rem; color:var(--text-muted);" data-i18n="addons_est_total">التكلفة التقديرية</div>
-              <strong id="cfsTotal" style="font-size:1.1rem; color:var(--accent-ice);">80,000 DA</strong>
+              <div style="display:flex; justify-content:space-between; align-items:center; padding-top:8px; margin-top:4px; border-top:1px dashed var(--card-border);">
+                <strong data-i18n="addons_est_total">التكلفة التقديرية</strong>
+                <strong id="cfsTotal" style="font-size:1.12rem; color:var(--accent-ice);">80,000 DA</strong>
+              </div>
             </div>
           </div>
 
           <form id="orderStoreForm" onsubmit="submitOrderStoreForm(event)">
             <div class="order-form-grid">
-              <!-- 0. Selected Plan -->
-              <div class="order-field full">
-                <label class="order-field-label" for="orderPlanSelect">
-                  <span data-i18n="ord_lbl_plan">الباقة المطلوبة *</span>
+              <!-- Product Name -->
+              <div class="order-field">
+                <label class="order-field-label" for="orderProductNameInput">
+                  <span data-i18n="ord_lbl_prod_name">اسم المنتج الرئيسي *</span>
                 </label>
-                <select id="orderPlanSelect" class="form-select" onchange="applySelectedPlan(this.value); updateOrderMessage();">
-                  <option value="COD Landing Page" data-i18n="tier_cod_name">COD Landing Page</option>
-                  <option value="Full E-shop" data-i18n="tier_eshop_name" selected>Full E-shop</option>
-                  <option value="E-shop + Android App" data-i18n="tier_app_name">E-shop + Android App</option>
-                </select>
+                <input type="text" id="orderProductNameInput" class="form-input" required data-i18n-placeholder="ord_ph_prod_name" placeholder="مثال: سترة رياضية، عطر فاخر..." oninput="updateOrderMessage()" />
+              </div>
+
+              <!-- Upload Product Image -->
+              <div class="order-field">
+                <span class="order-field-label" data-i18n="ord_lbl_prod_upload">رفع صورة المنتج</span>
+                <label class="logo-upload-bar" id="orderProductUploadBar" for="productFileInput" style="margin-bottom: 0;">
+                  <div class="logo-upload-meta">
+                    <img id="productPreviewThumb" class="logo-preview-thumb" alt="" />
+                    <span id="productFileLabel" data-i18n="btn_upload_product">رفع صورة المنتج</span>
+                  </div>
+                  <span class="btn btn-glass btn-sm" style="pointer-events:none; flex-shrink:0;" data-i18n="btn_choose_file">اختيار ملف</span>
+                  <input type="file" id="productFileInput" accept="image/*" style="display:none;" onchange="handleProductUpload(this)" />
+                </label>
               </div>
 
               <!-- 1. Store / Brand Name -->
@@ -5143,7 +5165,8 @@
         admin_showcase_title: 'معاينة حقيقية للوحة إدارة المتاجر',
         search_ph: 'ابحث عن باقة: Black Code، Veloura، TechPulse، Bistro...',
         hero_badge: 'NEXUS • التجارة الإلكترونية COD في الجزائر',
-        hero_title: 'بيع بالدفع عند الاستلام. بسرعة واحترافية.',
+        hero_title_main: 'متجرك الإلكتروني وتطبيقك.',
+        hero_title_accent: 'جاهزان للبيع.',
         hero_subtitle: 'أطلق صفحة هبوط COD أو متجر إلكتروني متكامل + لوحة تحكم وتطبيق أندرويد جاهز لـ 69 ولاية وبيكسل الإعلانات — بدون أي اشتراك شهري.',
         btn_free_preview: 'المعاينة الحرة',
         btn_get_started: 'ابدأ الآن',
@@ -5248,13 +5271,17 @@
         social_tt_desc: 'إعلانات الكتالوج أو رابط البايو ← تحويل المشتري مباشرة إلى نفس سلة Nexus السريعة مع تتبع TikTok Pixel.',
         social_funnel_note: 'ملاحظة: صفحة الدفع على الموقع تعالج الطلبات من المنصات الثلاث معاً، مع دعم خيارات رابط البايو العضوي أو حسابات الوكالات لإعلانات TikTok في الجزائر.',
         wf_kicker: 'كيف يعمل NEXUS',
-        wf_title: 'من اختيار القالب إلى إطلاق متجرك في 3 خطوات',
-        wf_1_title: 'اختر الباقة المناسبة',
-        wf_1_desc: 'حدد أحد القوالب الأربعة الجاهزة (Black Code، Veloura، TechPulse، أو Bistro Express).',
-        wf_2_title: 'التخصيص والربط',
-        wf_2_desc: 'نضبط الشعار، الألوان، الدفع (BaridiMob / الدفع عند الاستلام)، والربط مع Yalidine و ZR Express.',
-        wf_3_title: 'استلم متجرك + APK',
-        wf_3_desc: 'تستلم الموقع + تطبيق الأندرويد + لوحة التحكم جاهزة للبيع خلال 48 ساعة.',
+        wf_title: 'من اختيار الباقة إلى الإطلاق في 5 خطوات',
+        wf_1_title: 'اختر الباقة أو القوالب',
+        wf_1_desc: 'اختر صفحة هبوط COD أو متجر E-shop أو استعرض القوالب الحية مباشرة.',
+        wf_2_title: 'التصميم والتخصيص',
+        wf_2_desc: 'حدد التصميم وخصّص المميزات التي تريدها لعلامتك التجارية.',
+        wf_3_title: 'الباقة الأساسية أو الإضافات',
+        wf_3_desc: 'اختر الباقة الأساسية فقط أو أضف نطاقاً مخصصاً، الدفع الإلكتروني، Play Store أو صفحات حملات إضافية.',
+        wf_4_title: 'أرسل معلوماتك ومنتجك',
+        wf_4_desc: 'أدخل اسم المنتج، ارفع صور المنتج، وحدد مواصفات متجرك ومعلومات الاتصال.',
+        wf_5_title: 'انطلق مع Nexus Admin',
+        wf_5_desc: 'تحكم كامل بلوحة Nexus Admin، دعم COD لـ 69 ولاية، بيكسل الإعلانات، دعم 30 يوماً و0% رسوم شهرية.',
         faq_kicker: 'الأسئلة الشائعة',
         faq_title: 'إجابات سريعة قبل أن تبدأ',
         faq_q1: 'هل يشمل العرض الموقع الإلكتروني وتطبيق الأندرويد معاً؟',
@@ -5268,7 +5295,8 @@
         faq_ask_ok: '✓ تم استلام سؤالك بنجاح، سيتواصل معك فريقنا قريباً.',
         btn_add_logo: 'إضافة الشعار',
         btn_choose_file: 'اختيار صورة',
-        contact_title: 'فريق NEXUS جاهز لإطلاق متجرك خلال 48 ساعة',
+        contact_title: 'أرسل رسالة مباشرة إلى فريق NEXUS',
+        contact_sub: 'استفسر عن الباقات، التخصيص، أو التوصيل وسيرد عليك فريقنا قريباً.',
         pricing_note: 'اختر القالب المفضل لديك واحصل على عرض فوري عبر واتساب أو تيليغرام.',
         order_title: 'اطلب متجرك + تطبيقك الآن',
         order_sub: 'اختر الباقة وأدخل معلوماتك لتوليد رسالة طلب مباشرة.',
@@ -5300,7 +5328,7 @@
         ord_sum_tpl: 'القالب',
         ord_sum_pkg: 'الباقة',
         ord_sum_var: 'المتغيرات',
-        btn_confirm_order: 'تأكيد وطلب المتجر',
+        btn_confirm_order: 'تأكيد الطلب',
         order_brand_ph: 'اسم متجرك / علامتك التجارية',
         order_contact_ph: 'رقم الواتساب أو الهاتف',
         order_confirmed: 'تم استلام طلبك بنجاح! سيتواصل معك فريقنا قريباً.',
@@ -5331,6 +5359,29 @@
         btn_go_back: '← رجوع',
         btn_next: 'التالي →',
         btn_continue: 'متابعة →',
+        btn_customize: 'تخصيص ✦',
+        chooser_eshop_plan_kicker: 'الخطوة 1 • اختر نوع الباقة',
+        chooser_eshop_plan_title: 'هل تريد المتجر فقط أم مع تطبيق أندرويد؟',
+        cust_modal_title: 'خصّص مميزات مشروعك',
+        cust_notes_lbl: 'ملاحظات أو طلبات مخصصة (اختياري)',
+        cust_notes_ph: 'أضف أي تفاصيل خاصة بهويتك أو طلبك...',
+        cust_save_continue: 'حفظ والمتابعة ←',
+        pkg_view_kicker: 'باقات التجارة الإلكترونية COD',
+        pkg_view_sub: 'دعم إطلاق 30 يوماً + إصلاح الأعطال الحرجة · 0% رسوم SaaS شهرية · إضافات مدفوعة اختيارية.',
+        cfs_custom_lbl: 'التخصيصات',
+        ord_lbl_prod_name: 'اسم المنتج الرئيسي *',
+        ord_ph_prod_name: 'مثال: سترة رياضية، عطر فاخر...',
+        ord_lbl_prod_upload: 'رفع صورة المنتج',
+        btn_upload_product: 'رفع صورة المنتج',
+        msg_lbl_name: 'الاسم *',
+        msg_lbl_contact: 'رقم الهاتف أو البريد *',
+        msg_ph_contact: '05/06/07... أو وسيلة التواصل',
+        msg_lbl_subject: 'الموضوع',
+        msg_ph_subject: 'استفسار حول الباقات أو التخصيص...',
+        msg_lbl_body: 'الرسالة *',
+        msg_ph_body: 'اكتب رسالتك هنا...',
+        msg_btn_send: 'إرسال الرسالة',
+        msg_sent_ok: '✓ تم إرسال رسالتك بنجاح! سيتواصل معك فريق NEXUS قريباً.',
         btn_select_continue_order: 'اختيار والمتابعة للطلب',
         chooser_kicker: 'اختر نوع القالب للمعاينة',
         chooser_title: 'ماذا تريد أن تستعرض؟',
@@ -5379,8 +5430,9 @@
         admin_showcase_title: 'Live Admin Panel Preview Across All Templates',
         search_ph: 'Search packages: Black Code, Veloura, TechPulse, Bistro...',
         hero_badge: 'NEXUS • Algerian COD E-Commerce',
-        hero_title: 'Sell COD Faster. Zero Monthly Fees.',
-        hero_subtitle: 'Launch a high-converting 1-product COD landing page or full e-shop + Nexus Admin & Android APK with 69-wilaya COD and Pixel readiness.',
+        hero_title_main: 'Your Online Store & App.',
+        hero_title_accent: 'Built to Sell.',
+        hero_subtitle: 'Launch a high-converting 1-product COD landing page or full e-shop + Nexus Admin & Android APK with 69-wilaya COD, Pixel readiness, and 0% monthly SaaS fees.',
         btn_free_preview: 'Free Live Preview',
         btn_get_started: 'Get started',
         btn_browse_templates: 'Browse templates',
@@ -5484,13 +5536,17 @@
         social_tt_desc: 'Catalog Ads or organic link-in-bio → same fast Nexus storefront checkout with TikTok Pixel events.',
         social_funnel_note: 'Note: Website checkout handles orders across all three platforms (with organic link-in-bio / agency account options noted for TikTok in Algeria).',
         wf_kicker: 'How It Works',
-        wf_title: 'From Template to Live Store in 3 Steps',
-        wf_1_title: 'Choose Your Package',
-        wf_1_desc: 'Pick one of our 4 ready-to-deploy templates (Black Code, Veloura, TechPulse, or Bistro Express).',
-        wf_2_title: 'Brand & API Setup',
-        wf_2_desc: 'We apply your logo, colors, BaridiMob / COD payments, and Yalidine / ZR Express integration.',
-        wf_3_title: 'Launch in 48 Hours',
-        wf_3_desc: 'Receive your live storefront website, branded Android APK, and admin dashboard ready to sell.',
+        wf_title: 'From Package to Launch in 5 Steps',
+        wf_1_title: 'Choose Package or Templates',
+        wf_1_desc: 'Pick COD Landing Page, Full E-shop, or browse live templates directly.',
+        wf_2_title: 'Pick Design & Customize',
+        wf_2_desc: 'Select your template and check the features you want included.',
+        wf_3_title: 'Base Plan or Add-ons',
+        wf_3_desc: 'Stay on base plan only or add Custom Domain, CIB/EDAHABIA, Play Store, or extra campaign pages.',
+        wf_4_title: 'Submit Info & Product',
+        wf_4_desc: 'Enter your product name, upload product photos, and share your store specifications.',
+        wf_5_title: 'Launch with Nexus Admin',
+        wf_5_desc: 'Full Nexus Admin control, 69-wilaya COD, Pixel/Catalog readiness, 30-day support & 0% monthly SaaS fees.',
         faq_kicker: 'FAQ',
         faq_title: 'Quick Answers Before You Launch',
         faq_q1: 'Does every package include both the website and Android app?',
@@ -5504,7 +5560,8 @@
         faq_ask_ok: '✓ Question received! Our team will reply shortly.',
         btn_add_logo: 'Add Logo',
         btn_choose_file: 'Upload Image',
-        contact_title: 'NEXUS Team is Ready to Launch Your Store in 48 Hours',
+        contact_title: 'Send a Message to the NEXUS Team',
+        contact_sub: 'Ask about packages, customization, or delivery and our team will get back to you shortly.',
         pricing_note: 'Select your preferred template and get an instant quote via WhatsApp or Telegram.',
         order_title: 'Order Your Store + App Now',
         order_sub: 'Choose your template and enter your details to generate a direct order message.',
@@ -5536,7 +5593,7 @@
         ord_sum_tpl: 'Template',
         ord_sum_pkg: 'Package',
         ord_sum_var: 'Variants',
-        btn_confirm_order: 'Confirm & Order Store',
+        btn_confirm_order: 'Confirm & Order',
         order_brand_ph: 'Your Brand / Store Name',
         order_contact_ph: 'WhatsApp / Phone Number',
         order_confirmed: 'Your order has been received! Our team will contact you shortly.',
@@ -5567,6 +5624,29 @@
         btn_go_back: '← Go Back',
         btn_next: 'Next →',
         btn_continue: 'Continue →',
+        btn_customize: 'Customize ✦',
+        chooser_eshop_plan_kicker: 'Step 1 • Choose Package Type',
+        chooser_eshop_plan_title: 'Do you want Full E-shop or E-shop + Android App?',
+        cust_modal_title: 'Customize Your Build Features',
+        cust_notes_lbl: 'Optional Custom Request Notes',
+        cust_notes_ph: 'Add any specific brand or feature requests...',
+        cust_save_continue: 'Save & Continue →',
+        pkg_view_kicker: 'COD E-Commerce Packages',
+        pkg_view_sub: '30 days launch support + critical bug fixes · 0% recurring SaaS fees · Optional paid add-ons.',
+        cfs_custom_lbl: 'Customizations',
+        ord_lbl_prod_name: 'Main Product Name *',
+        ord_ph_prod_name: 'e.g. Half-Zip Pullover, Luxury Perfume...',
+        ord_lbl_prod_upload: 'Upload Product Photo',
+        btn_upload_product: 'Upload Product Image',
+        msg_lbl_name: 'Name *',
+        msg_lbl_contact: 'Phone or Email *',
+        msg_ph_contact: 'Phone number or contact...',
+        msg_lbl_subject: 'Subject',
+        msg_ph_subject: 'Question about packages or customization...',
+        msg_lbl_body: 'Message *',
+        msg_ph_body: 'Write your message here...',
+        msg_btn_send: 'Send Message',
+        msg_sent_ok: '✓ Message sent! Our NEXUS team will reply shortly.',
         btn_select_continue_order: 'Select & Continue to Order',
         chooser_kicker: 'Choose Template Type',
         chooser_title: 'What would you like to preview?',
@@ -5615,8 +5695,9 @@
         admin_showcase_title: 'Aperçu en direct du panneau admin sur tous les modèles',
         search_ph: 'Rechercher un modèle : Black Code, Veloura, TechPulse, Bistro...',
         hero_badge: 'NEXUS • E-Commerce COD en Algérie',
-        hero_title: 'Vendez en COD. Sans frais mensuels.',
-        hero_subtitle: 'Lancez une page de vente COD mono-produit ou une boutique E-commerce complète + panneau Admin et APK Android prêts pour 69 wilayas et Pixels Meta/TikTok.',
+        hero_title_main: 'Votre Boutique & App.',
+        hero_title_accent: 'Prêtes à Vendre.',
+        hero_subtitle: 'Lancez une page de vente COD mono-produit ou une boutique E-commerce complète + panneau Admin et APK Android prêts pour 69 wilayas, Pixels Meta/TikTok et 0 % de frais SaaS.',
         btn_free_preview: 'Aperçu gratuit',
         btn_get_started: 'Commencer',
         btn_browse_templates: 'Voir les modèles',
@@ -5720,13 +5801,17 @@
         social_tt_desc: 'Pubs Catalogue ou lien en bio → même tunnel de commande rapide avec Pixel TikTok.',
         social_funnel_note: 'Remarque : le site gère les commandes des trois plateformes (avec options lien en bio ou compte agence pour TikTok en Algérie).',
         wf_kicker: 'Comment ça marche',
-        wf_title: 'Du modèle à votre boutique en ligne en 3 étapes',
-        wf_1_title: 'Choisissez votre formule',
-        wf_1_desc: 'Sélectionnez l’un de nos modèles prêts à déployer selon votre secteur.',
-        wf_2_title: 'Identité & Configuration',
-        wf_2_desc: 'Nous intégrons votre logo, vos couleurs, le paiement COD / BaridiMob et vos transporteurs.',
-        wf_3_title: 'Lancement rapide',
-        wf_3_desc: 'Recevez votre boutique en ligne, votre APK Android et votre panneau admin prêts à vendre.',
+        wf_title: 'De la formule au lancement en 5 étapes',
+        wf_1_title: 'Choisissez la formule ou les modèles',
+        wf_1_desc: 'Sélectionnez Page COD, Boutique E-commerce, ou explorez les modèles en direct.',
+        wf_2_title: 'Design & Personnalisation',
+        wf_2_desc: 'Choisissez votre design et cochez les fonctionnalités souhaitées.',
+        wf_3_title: 'Formule de base ou Options',
+        wf_3_desc: 'Restez sur la formule de base ou ajoutez Domaine, CIB/EDAHABIA, Play Store ou pages de campagne.',
+        wf_4_title: 'Infos, Produit & Spécifications',
+        wf_4_desc: 'Indiquez le nom du produit, importez sa photo et vos préférences boutique.',
+        wf_5_title: 'Lancement avec Nexus Admin',
+        wf_5_desc: 'Contrôle total via Nexus Admin, COD 69 wilayas, Pixels prêts, support 30 jours et 0 % de frais mensuels.',
         faq_kicker: 'FAQ',
         faq_title: 'Réponses rapides avant de commencer',
         faq_q1: 'Chaque formule inclut-elle le site web et l’application Android ?',
@@ -5740,7 +5825,8 @@
         faq_ask_ok: '✓ Question reçue ! Notre équipe vous répondra rapidement.',
         btn_add_logo: 'Ajouter le logo',
         btn_choose_file: 'Importer une image',
-        contact_title: 'L’équipe NEXUS est prête à lancer votre projet',
+        contact_title: 'Envoyez un message à l’équipe NEXUS',
+        contact_sub: 'Posez vos questions sur les formules, options ou délais, nous vous répondrons rapidement.',
         pricing_note: 'Choisissez votre modèle préféré et envoyez votre commande en quelques clics.',
         order_title: 'Commandez votre boutique maintenant',
         order_sub: 'Vérifiez le modèle sélectionné et complétez vos informations.',
@@ -5772,7 +5858,7 @@
         ord_sum_tpl: 'Modèle',
         ord_sum_pkg: 'Formule',
         ord_sum_var: 'Variantes',
-        btn_confirm_order: 'Confirmer la commande',
+        btn_confirm_order: 'Confirmer et commander',
         order_brand_ph: 'Nom de votre marque / boutique',
         order_contact_ph: 'Numéro WhatsApp / Téléphone',
         order_confirmed: 'Votre commande a bien été reçue ! Notre équipe vous contactera sous peu.',
@@ -5803,6 +5889,29 @@
         btn_go_back: '← Retour',
         btn_next: 'Suivant →',
         btn_continue: 'Continuer →',
+        btn_customize: 'Personnaliser ✦',
+        chooser_eshop_plan_kicker: 'Étape 1 • Choisir le type de formule',
+        chooser_eshop_plan_title: 'Boutique seule ou avec Application Android ?',
+        cust_modal_title: 'Personnalisez vos fonctionnalités',
+        cust_notes_lbl: 'Notes ou demandes personnalisées (Optionnel)',
+        cust_notes_ph: 'Ajoutez des précisions sur votre marque ou vos besoins...',
+        cust_save_continue: 'Enregistrer et continuer →',
+        pkg_view_kicker: 'Formules E-Commerce COD',
+        pkg_view_sub: '30 jours de support + bugs critiques · 0 % de frais SaaS récurrents · Options payantes au choix.',
+        cfs_custom_lbl: 'Personnalisations',
+        ord_lbl_prod_name: 'Nom du produit principal *',
+        ord_ph_prod_name: 'ex. Pull Half-Zip, Parfum de luxe...',
+        ord_lbl_prod_upload: 'Importer photo du produit',
+        btn_upload_product: 'Importer photo produit',
+        msg_lbl_name: 'Nom *',
+        msg_lbl_contact: 'Téléphone ou Email *',
+        msg_ph_contact: 'Numéro de téléphone ou contact...',
+        msg_lbl_subject: 'Sujet',
+        msg_ph_subject: 'Question sur les formules ou options...',
+        msg_lbl_body: 'Message *',
+        msg_ph_body: 'Écrivez votre message ici...',
+        msg_btn_send: 'Envoyer le message',
+        msg_sent_ok: '✓ Message envoyé ! L’équipe NEXUS vous répondra rapidement.',
         btn_select_continue_order: 'Sélectionner et commander',
         chooser_kicker: 'Choisir le type de modèle',
         chooser_title: 'Que souhaitez-vous prévisualiser ?',
@@ -5835,7 +5944,7 @@
       }
     };
 
-    const VALID_VIEWS = ['home', 'chooser', 'preview', 'cod-templates', 'addons', 'android-templates', 'packages', 'apps', 'admin-apps', 'features', 'workflow', 'faq', 'contact', 'cart'];
+    const VALID_VIEWS = ['home', 'chooser', 'chooser-eshop-plan', 'preview', 'cod-templates', 'addons', 'android-templates', 'packages', 'apps', 'admin-apps', 'features', 'workflow', 'faq', 'contact', 'cart'];
     let currentLang = 'ar';
     let currentView = 'home';
     let currentPreviewKey = 'black-code';
@@ -5849,8 +5958,31 @@
       selectedAndroidTemplate: null,
       baseOnly: true,
       addOns: [],
-      extraCampaigns: 0
+      extraCampaigns: 0,
+      customizations: {
+        eshop: [],
+        cod: [],
+        notes: ''
+      }
     };
+
+    const CUSTOMIZE_FEATURES = {
+      eshop: [
+        { id: 'brand_identity', en: 'Brand identity (Custom logo & color palette / Dark or Light default)', fr: 'Identité de marque (Logo & palette / Sombre ou Clair par défaut)', ar: 'هوية العلامة (شعار وألوان مخصصة / وضع داكن أو فاتح)' },
+        { id: 'store_langs', en: 'Store language setup (AR, FR, EN combinations)', fr: 'Langues de la boutique (AR, FR, EN)', ar: 'لغات المتجر (عربية، فرنسية، إنجليزية)' },
+        { id: 'checkout_style', en: 'Checkout style (Standard cart, Inline COD on product pages, or Both)', fr: 'Type de commande (Panier, COD intégré sur fiche produit, ou les deux)', ar: 'نمط الطلب (سلة تسوق، نموذج COD مدمج، أو كلاهما)' },
+        { id: 'merch_features', en: 'Merchandising (Categories, Quantity bundles, Promo codes, Size guide, Stock badges, Reviews)', fr: 'Merchandising (Catégories, Offres quantité, Codes promo, Guide tailles, Stock, Avis)', ar: 'مزايا العرض (تصنيفات، عروض كميات، أكواد خصم، دليل مقاسات، حالة المخزون، تقييمات)' },
+        { id: 'marketing_pixels', en: 'Marketing readiness (Meta Pixel, TikTok Pixel, Product Catalog feed)', fr: 'Marketing (Meta Pixel, TikTok Pixel, Flux Catalogue)', ar: 'جاهزية التسويق (Meta Pixel، TikTok Pixel، كتالوج المنتجات)' }
+      ],
+      cod: [
+        { id: 'cod_theme', en: 'Brand/color theme & hero style', fr: 'Thème couleurs de marque & style Hero', ar: 'ألوان العلامة وتصميم الواجهة الرئيسية' },
+        { id: 'cod_lang', en: 'Page language (AR, FR, EN)', fr: 'Langue de la page (AR, FR, EN)', ar: 'لغة الصفحة (عربية، فرنسية، إنجليزية)' },
+        { id: 'cod_media', en: 'Product media (Image carousel + video/GIF slot)', fr: 'Médias produit (Carrousel images + emplacement vidéo/GIF)', ar: 'وسائط المنتج (معرض صور + مكان فيديو/GIF)' },
+        { id: 'cod_blocks', en: 'Conversion blocks (1/2/3+ bundles with per-piece pickers, Size guide, Promo code, Trust & Scarcity)', fr: 'Blocs conversion (Offres 1/2/3+ par pièce, Guide tailles, Code promo, Confiance & Urgence)', ar: 'عناصر التحويل (عروض 1/2/3+ مع اختيار لكل قطعة، دليل مقاسات، كود خصم، شارات الثقة)' },
+        { id: 'cod_pixels', en: 'Marketing readiness (Meta/TikTok Pixel events: ViewContent, InitiateCheckout, Purchase)', fr: 'Pixels Meta/TikTok (ViewContent, InitiateCheckout, Purchase)', ar: 'أحداث البيكسل (ViewContent, InitiateCheckout, Purchase)' }
+      ]
+    };
+    let activeCustomizeKind = 'eshop';
 
     function isWindowsDesktopBrowser() {
       try {
@@ -5874,19 +6006,162 @@
     function calcFlowEstimate() {
       const cfg = getPricingCfg();
       const plan = getPlanObj(flowState.plan);
-      if (plan.basePrice === null || plan.basePrice === undefined) {
-        const extra = flowState.baseOnly ? 0 : (flowState.extraCampaigns * (cfg.extraCampaignUnitPrice || 0));
-        return { numeric: extra, label: extra > 0 ? `${plan.title[currentLang] || plan.title.en} (+${extra.toLocaleString('en-US')} DA)` : (I18N[currentLang]?.price_on_quote || 'On quote') };
-      }
-      let total = plan.basePrice;
+      const basePrice = (plan.basePrice === null || plan.basePrice === undefined) ? null : Number(plan.basePrice);
+      const unitPrice = Number(cfg.extraCampaignUnitPrice) || 15000;
+      const addOnDetails = [];
+      let addOnsTotal = 0;
+
       if (!flowState.baseOnly) {
-        flowState.addOns.forEach(id => {
+        (flowState.addOns || []).forEach(id => {
           const a = cfg.addOns && cfg.addOns[id];
-          if (a && a.price) total += a.price;
+          if (a) {
+            const p = Number(a.price) || 0;
+            addOnsTotal += p;
+            addOnDetails.push({
+              id: a.id,
+              label: (a.label && (a.label[currentLang] || a.label.en)) || a.id,
+              price: p
+            });
+          }
         });
-        total += flowState.extraCampaigns * (cfg.extraCampaignUnitPrice || 0);
       }
-      return { numeric: total, label: `${total.toLocaleString('en-US')} DA` };
+
+      const extraCount = flowState.baseOnly ? 0 : (Number(flowState.extraCampaigns) || 0);
+      const extraCampaignTotal = extraCount * unitPrice;
+      const extrasSum = addOnsTotal + extraCampaignTotal;
+
+      if (basePrice === null) {
+        const quoteLbl = I18N[currentLang]?.price_on_quote || 'On quote';
+        const label = extrasSum > 0 ? `${quoteLbl} + ${extrasSum.toLocaleString('en-US')} DA` : quoteLbl;
+        return {
+          basePrice: null,
+          addOnDetails,
+          addOnsTotal,
+          extraCampaigns: extraCount,
+          extraCampaignTotal,
+          totalPrice: extrasSum,
+          numeric: extrasSum,
+          label
+        };
+      }
+
+      const totalPrice = basePrice + extrasSum;
+      return {
+        basePrice,
+        addOnDetails,
+        addOnsTotal,
+        extraCampaigns: extraCount,
+        extraCampaignTotal,
+        totalPrice,
+        numeric: totalPrice,
+        label: `${totalPrice.toLocaleString('en-US')} DA`
+      };
+    }
+
+    function selectChooserEshopPlan(planId, entrySource) {
+      flowState.plan = planId;
+      flowState.entrySource = entrySource;
+      flowState.selectedAndroidTemplate = null;
+      applySelectedPlan(planId);
+      navigateToView('preview');
+    }
+
+    function handlePreviewGalleryBack() {
+      if (flowState.entrySource === 'chooser-eshop' || flowState.entrySource === 'chooser-android') {
+        navigateToView('chooser-eshop-plan');
+      } else {
+        navigateToView('home');
+        setTimeout(scrollToPricing, 120);
+      }
+    }
+
+    function openCustomizeDrawer(kind) {
+      activeCustomizeKind = kind === 'cod' ? 'cod' : 'eshop';
+      const body = document.getElementById('customizeChecklistBody');
+      const notesEl = document.getElementById('customizeNotesInput');
+      const modal = document.getElementById('customizeDrawerModal');
+      if (!body || !modal) return;
+
+      const list = CUSTOMIZE_FEATURES[activeCustomizeKind] || [];
+      const selectedIds = flowState.customizations[activeCustomizeKind] || [];
+      body.innerHTML = list.map(item => {
+        const checked = selectedIds.includes(item.id);
+        return `
+          <label class="addon-toggle-row ${checked ? 'active' : ''}" style="padding:10px 14px;">
+            <span style="font-size:0.86rem;">${item[currentLang] || item.en}</span>
+            <input type="checkbox" value="${item.id}" ${checked ? 'checked' : ''} onchange="this.closest('.addon-toggle-row').classList.toggle('active', this.checked)" style="width:18px; height:18px; accent-color:var(--cyan);" />
+          </label>
+        `;
+      }).join('');
+      if (notesEl) notesEl.value = flowState.customizations.notes || '';
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeCustomizeDrawer() {
+      const modal = document.getElementById('customizeDrawerModal');
+      if (!modal) return;
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    function saveCustomizationsAndContinue() {
+      const body = document.getElementById('customizeChecklistBody');
+      const notesEl = document.getElementById('customizeNotesInput');
+      if (body) {
+        flowState.customizations[activeCustomizeKind] = Array.from(body.querySelectorAll('input[type="checkbox"]:checked')).map(c => c.value);
+      }
+      if (notesEl) flowState.customizations.notes = (notesEl.value || '').trim();
+      if (!flowState.selectedTemplate || flowState.selectedTemplate === 'Black Code Store') {
+        flowState.selectedTemplate = activeCustomizeKind === 'cod' ? 'Custom COD Build' : 'Custom E-shop Build';
+      }
+      closeCustomizeDrawer();
+      if (activeCustomizeKind === 'cod') {
+        flowState.plan = 'cod-landing-page';
+      }
+      applySelectedPlan(flowState.plan);
+      navigateToView('addons');
+    }
+
+    function renderStorePackagesView() {
+      const grid = document.getElementById('storePackagesGrid');
+      if (!grid) return;
+      const cfg = getPricingCfg();
+      const tiers = [
+        {
+          id: 'cod-landing-page',
+          entry: 'pricing-cod',
+          featured: false,
+          bullets: [I18N[currentLang]?.cod_f1, I18N[currentLang]?.cod_f2, I18N[currentLang]?.cod_f3, I18N[currentLang]?.cod_f4, I18N[currentLang]?.cod_f5]
+        },
+        {
+          id: 'full-eshop',
+          entry: 'pricing-eshop',
+          featured: true,
+          bullets: [I18N[currentLang]?.es_f1, I18N[currentLang]?.es_f2, I18N[currentLang]?.es_f3, I18N[currentLang]?.es_f4, I18N[currentLang]?.es_f5, I18N[currentLang]?.es_f6]
+        },
+        {
+          id: 'eshop-android-app',
+          entry: 'pricing-android',
+          featured: false,
+          bullets: [I18N[currentLang]?.ap_f1, I18N[currentLang]?.ap_f2, I18N[currentLang]?.ap_f3, I18N[currentLang]?.ap_f4]
+        }
+      ];
+      grid.innerHTML = tiers.map(tr => {
+        const p = cfg.plans[tr.id];
+        const priceHtml = p.basePrice
+          ? `<span class="pricing-old">${p.compareAtPrice.toLocaleString('en-US')} DA</span><span class="pricing-new">${p.basePrice.toLocaleString('en-US')} DA</span>`
+          : `<span class="pricing-new">${I18N[currentLang]?.price_on_quote || 'On quote'}</span>`;
+        return `
+          <article class="pricing-card ${tr.featured ? 'featured' : ''}">
+            ${tr.featured ? `<span class="popular-pill">${I18N[currentLang]?.badge_most_popular || 'Most popular'}</span>` : ''}
+            <h3 class="pricing-tier-name">${p.title[currentLang] || p.title.en}</h3>
+            <div class="pricing-price-row">${priceHtml}</div>
+            <ul class="pricing-features">${tr.bullets.filter(Boolean).map(b => `<li>${b}</li>`).join('')}</ul>
+            <button type="button" class="pricing-cta-btn" onclick="startPricingTier('${tr.id}', '${tr.entry}')">${I18N[currentLang]?.btn_continue || 'Continue →'}</button>
+          </article>
+        `;
+      }).join('');
     }
 
     function startPricingTier(planId, entrySource) {
@@ -5942,7 +6217,7 @@
 
     function handlePreviewShellBack() {
       closeFullscreenPreview();
-      if (flowState.entrySource === 'chooser-eshop' || flowState.entrySource === 'chooser-cod') {
+      if (flowState.entrySource === 'chooser-eshop' || flowState.entrySource === 'chooser-android' || flowState.entrySource === 'chooser-cod') {
         navigateToView('home');
       } else if (flowState.entrySource === 'pricing-cod') {
         navigateToView('cod-templates');
@@ -5956,6 +6231,8 @@
       const tplName = PREVIEW_TO_TEMPLATE_MAP[currentPreviewKey] || (STORES[currentPreviewKey] && STORES[currentPreviewKey].name) || flowState.selectedTemplate;
       flowState.selectedTemplate = tplName;
       if (flowState.entrySource === 'chooser-eshop') {
+        flowState.plan = 'full-eshop';
+      } else if (flowState.entrySource === 'chooser-android') {
         flowState.plan = 'eshop-android-app';
       } else if (flowState.entrySource === 'chooser-cod') {
         flowState.plan = 'cod-landing-page';
@@ -5987,13 +6264,14 @@
           const isOn = flowState.addOns.includes(a.id);
           const lbl = a.label[currentLang] || a.label.en;
           const note = a.note[currentLang] || a.note.en;
+          const priceTxt = `+ ${(Number(a.price) || 0).toLocaleString('en-US')} DA`;
           return `
             <div class="addon-toggle-row ${isOn ? 'active' : ''}" onclick="toggleFlowAddon('${a.id}')">
               <div>
                 <strong>${lbl}</strong>
                 <div style="font-size:0.78rem; color:var(--text-muted);">${note}</div>
               </div>
-              <span class="launch-offer-badge" style="margin:0;">${isOn ? '✓' : '+'}</span>
+              <span class="launch-offer-badge" style="margin:0;">${isOn ? '✓ ' : '+ '}${priceTxt.replace(/^\+\s*/, '')}</span>
             </div>
           `;
         }).join('');
@@ -6094,14 +6372,17 @@
     function updateCartFlowSummary() {
       const plan = getPlanObj(flowState.plan);
       const planTitle = plan.title[currentLang] || plan.title.en;
+      const est = calcFlowEstimate();
       const planEl = document.getElementById('cfsPlan');
       const tplEl = document.getElementById('cfsTemplate');
       const andRow = document.getElementById('cfsAndroidRow');
       const andEl = document.getElementById('cfsAndroid');
+      const custRow = document.getElementById('cfsCustomRow');
+      const custEl = document.getElementById('cfsCustom');
       const addEl = document.getElementById('cfsAddons');
       const totEl = document.getElementById('cfsTotal');
 
-      if (planEl) planEl.textContent = planTitle;
+      if (planEl) planEl.textContent = est.basePrice !== null ? `${planTitle} (${est.basePrice.toLocaleString('en-US')} DA)` : planTitle;
       if (tplEl) tplEl.textContent = flowState.selectedTemplate || selectedTemplate;
       if (andRow && andEl) {
         if (flowState.plan === 'eshop-android-app' && flowState.selectedAndroidTemplate) {
@@ -6111,17 +6392,100 @@
           andRow.style.display = 'none';
         }
       }
+      const custKind = flowState.plan === 'cod-landing-page' ? 'cod' : 'eshop';
+      const custIds = (flowState.customizations && flowState.customizations[custKind]) || [];
+      if (custRow && custEl) {
+        if (custIds.length || (flowState.customizations && flowState.customizations.notes)) {
+          custRow.style.display = 'block';
+          const list = CUSTOMIZE_FEATURES[custKind] || [];
+          const names = custIds.map(id => (list.find(x => x.id === id)?.[currentLang] || id));
+          if (flowState.customizations.notes) names.push(flowState.customizations.notes);
+          custEl.textContent = names.join(' · ');
+        } else {
+          custRow.style.display = 'none';
+        }
+      }
       if (addEl) {
         if (flowState.baseOnly) {
           addEl.textContent = plan.onlyLabel[currentLang] || plan.onlyLabel.en;
         } else {
-          const cfg = getPricingCfg();
-          const names = flowState.addOns.map(id => (cfg.addOns[id]?.label[currentLang] || id));
-          if (flowState.extraCampaigns > 0) names.push(`+${flowState.extraCampaigns} campaign(s)`);
-          addEl.textContent = names.length ? names.join(' · ') : (plan.onlyLabel[currentLang] || plan.onlyLabel.en);
+          const parts = est.addOnDetails.map(a => `${a.label} (+${a.price.toLocaleString('en-US')} DA)`);
+          if (est.extraCampaigns > 0) parts.push(`+${est.extraCampaigns} campaign(s) (+${est.extraCampaignTotal.toLocaleString('en-US')} DA)`);
+          addEl.textContent = parts.length ? parts.join(' · ') : (plan.onlyLabel[currentLang] || plan.onlyLabel.en);
         }
       }
-      if (totEl) totEl.textContent = calcFlowEstimate().label;
+      if (totEl) totEl.textContent = est.label;
+    }
+
+    let uploadedProductName = '';
+    let uploadedProductPreview = '';
+    async function handleProductUpload(input) {
+      const file = input.files && input.files[0];
+      const thumb = document.getElementById('productPreviewThumb');
+      const label = document.getElementById('productFileLabel');
+      if (!file) {
+        uploadedProductName = '';
+        uploadedProductPreview = '';
+        if (thumb) thumb.style.display = 'none';
+        return;
+      }
+      uploadedProductName = file.name;
+      if (label) label.textContent = file.name;
+      if (file.type && file.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          if (thumb) {
+            thumb.src = ev.target.result;
+            thumb.style.display = 'block';
+          }
+        };
+        reader.readAsDataURL(file);
+        if (window.NexusFirebaseOrders && typeof window.NexusFirebaseOrders.fileToSmallBase64 === 'function') {
+          uploadedProductPreview = await window.NexusFirebaseOrders.fileToSmallBase64(file);
+        }
+      }
+    }
+
+    function updateContactCharCount() {
+      const ta = document.getElementById('contactMsgBody');
+      const counter = document.getElementById('contactMsgCounter');
+      if (ta && counter) counter.textContent = `${ta.value.length} / 1000`;
+    }
+
+    let isSendingContactMsg = false;
+    async function submitContactMessageForm(e) {
+      e.preventDefault();
+      if (isSendingContactMsg) return;
+      const nameEl = document.getElementById('contactMsgName');
+      const contactEl = document.getElementById('contactMsgContact');
+      const subjEl = document.getElementById('contactMsgSubject');
+      const bodyEl = document.getElementById('contactMsgBody');
+      const senderName = (nameEl?.value || '').trim();
+      const contact = (contactEl?.value || '').trim();
+      const subject = (subjEl?.value || '').trim();
+      const message = (bodyEl?.value || '').trim();
+      if (!senderName || !contact || !message) return;
+
+      isSendingContactMsg = true;
+      const btn = document.getElementById('contactSendBtn');
+      if (btn) btn.disabled = true;
+
+      if (window.NexusFirebaseOrders && typeof window.NexusFirebaseOrders.saveContactMessage === 'function') {
+        await window.NexusFirebaseOrders.saveContactMessage({
+          senderName,
+          contact,
+          subject,
+          message,
+          language: currentLang
+        });
+      }
+
+      isSendingContactMsg = false;
+      if (btn) btn.disabled = false;
+      const ok = document.getElementById('contactSuccessBanner');
+      if (ok) ok.style.display = 'flex';
+      e.target.reset();
+      updateContactCharCount();
     }
 
     let page0RafId = null;
@@ -6401,6 +6765,7 @@
       if (currentView === 'cod-templates') renderCodTemplatesGrid();
       if (currentView === 'addons') renderAddonsView();
       if (currentView === 'android-templates') renderAndroidTemplatesView();
+      if (currentView === 'packages') renderStorePackagesView();
       if (currentView === 'cart') updateCartFlowSummary();
       updateOrderMessage();
     }
@@ -6712,6 +7077,9 @@
         }
         if (viewId === 'android-templates') {
           renderAndroidTemplatesView();
+        }
+        if (viewId === 'packages') {
+          renderStorePackagesView();
         }
         if (viewId === 'cart') {
           updateCartFlowSummary();
@@ -7074,6 +7442,10 @@
 
       const planObj = getPlanObj(flowState.plan);
       const est = calcFlowEstimate();
+      const productNameVal = (document.getElementById('orderProductNameInput')?.value || '').trim();
+      const custKind = flowState.plan === 'cod-landing-page' ? 'cod' : 'eshop';
+      const custList = CUSTOMIZE_FEATURES[custKind] || [];
+      const custSelected = ((flowState.customizations && flowState.customizations[custKind]) || []).map(id => custList.find(x => x.id === id)?.en || id);
       const saved = await saveOrder({
         orderId,
         source: 'nexus-store',
@@ -7084,8 +7456,19 @@
         selectedAndroidTemplate: flowState.selectedAndroidTemplate || null,
         baseOnly: flowState.baseOnly,
         addOns: [...flowState.addOns],
-        extraCampaigns: flowState.extraCampaigns,
+        addOnDetails: est.addOnDetails,
+        basePrice: est.basePrice,
+        extraCampaigns: est.extraCampaigns,
+        extraCampaignTotal: est.extraCampaignTotal,
+        totalPrice: est.totalPrice,
         estimatedTotal: est.label,
+        customizations: {
+          features: custSelected,
+          notes: (flowState.customizations && flowState.customizations.notes) || ''
+        },
+        productName: productNameVal,
+        productImage: uploadedProductPreview || '',
+        productImageName: uploadedProductName || '',
         customerName: contactName,
         customerPhone: phone,
         language: currentLang,

@@ -79,7 +79,9 @@
     };
     const extraFields = [
       'plan', 'planLabel', 'entrySource', 'selectedTemplate', 'selectedAndroidTemplate',
-      'baseOnly', 'addOns', 'extraCampaigns', 'estimatedTotal', 'customerName',
+      'baseOnly', 'addOns', 'addOnDetails', 'basePrice', 'extraCampaigns',
+      'extraCampaignTotal', 'totalPrice', 'estimatedTotal', 'customizations',
+      'productName', 'productImage', 'productImageName', 'customerName',
       'customerPhone', 'language', 'deviceIsWindows', 'lang', 'wilaya', 'commune',
       'deliveryType', 'bundleTier', 'promoCode', 'subtotal', 'discount', 'deliveryFee', 'total'
     ];
@@ -246,6 +248,101 @@
     });
   }
 
+  const MESSAGES_URL = 'https://abderrahmane-bd-default-rtdb.firebaseio.com/messages';
+  const MESSAGES_STORAGE_KEY = 'nexus_messages';
+
+  function readLocalMessages() {
+    try {
+      const raw = localStorage.getItem(MESSAGES_STORAGE_KEY);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function writeLocalMessages(msgs) {
+    try {
+      localStorage.setItem(MESSAGES_STORAGE_KEY, JSON.stringify(msgs));
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  async function saveContactMessage(input) {
+    const msg = {
+      msgId: input.msgId || ('MSG-' + Date.now()),
+      senderName: (input.senderName || '').trim(),
+      contact: (input.contact || '').trim(),
+      subject: (input.subject || '').trim(),
+      message: (input.message || '').trim(),
+      language: input.language || 'ar',
+      timestamp: input.timestamp || new Date().toISOString(),
+      read: false
+    };
+    const local = readLocalMessages().filter(m => m && m.msgId !== msg.msgId);
+    local.unshift(msg);
+    writeLocalMessages(sortNewestFirst(local));
+
+    try {
+      const authQuery = await getAuthQuery();
+      const res = await fetch(`${MESSAGES_URL}/${encodeURIComponent(msg.msgId)}.json${authQuery}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(msg)
+      });
+      lastCloudConnected = res.ok;
+    } catch (_) {
+      lastCloudConnected = false;
+    }
+    return msg;
+  }
+
+  async function fetchContactMessages() {
+    try {
+      const authQuery = await getAuthQuery();
+      const res = await fetch(`${MESSAGES_URL}.json${authQuery}`, { cache: 'no-store' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      lastCloudConnected = true;
+      const list = data && typeof data === 'object'
+        ? Object.keys(data).map(k => ({ ...data[k], msgId: (data[k] && data[k].msgId) || k }))
+        : [];
+      const sorted = sortNewestFirst(list);
+      writeLocalMessages(sorted);
+      return sorted;
+    } catch (_) {
+      lastCloudConnected = false;
+      return sortNewestFirst(readLocalMessages());
+    }
+  }
+
+  async function markContactMessageRead(msgId, read) {
+    const local = readLocalMessages().map(m => m && m.msgId === msgId ? { ...m, read: Boolean(read) } : m);
+    writeLocalMessages(local);
+    try {
+      const authQuery = await getAuthQuery();
+      await fetch(`${MESSAGES_URL}/${encodeURIComponent(msgId)}.json${authQuery}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ read: Boolean(read) })
+      });
+    } catch (_) {}
+  }
+
+  async function deleteContactMessage(msgId) {
+    const local = readLocalMessages().filter(m => m && m.msgId !== msgId);
+    writeLocalMessages(local);
+    try {
+      const authQuery = await getAuthQuery();
+      await fetch(`${MESSAGES_URL}/${encodeURIComponent(msgId)}.json${authQuery}`, {
+        method: 'DELETE'
+      });
+    } catch (_) {}
+  }
+
   global.NexusFirebaseOrders = {
     BASE_URL,
     STORAGE_KEY,
@@ -257,6 +354,10 @@
     generateOrderId,
     fileToSmallBase64,
     getOrdersLocal: readLocalOrders,
+    saveContactMessage,
+    fetchContactMessages,
+    markContactMessageRead,
+    deleteContactMessage,
     isCloudConnected: () => lastCloudConnected
   };
 

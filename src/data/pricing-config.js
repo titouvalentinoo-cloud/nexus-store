@@ -57,12 +57,12 @@
       }
     },
 
-    extraCampaignUnitPrice: 15000,
+    extraCampaignUnitPrice: 15000, // TODO: confirm final DZD price
 
     addOns: {
       customDomain: {
         id: 'customDomain',
-        price: 0,
+        price: 5000, // TODO: confirm final DZD price
         tier3Only: false,
         note: {
           en: 'Yearly renewal paid by client',
@@ -77,12 +77,12 @@
       },
       cibEdahabia: {
         id: 'cibEdahabia',
-        price: 0,
+        price: 15000, // TODO: confirm final DZD price
         tier3Only: false,
         note: {
-          en: 'Algerian gateway + server layer (on quote)',
-          fr: 'Passerelle algérienne + couche serveur (sur devis)',
-          ar: 'بوابة دفع جزائرية + طبقة خادم (حسب الطلب)'
+          en: 'Algerian gateway + server layer',
+          fr: 'Passerelle algérienne + couche serveur',
+          ar: 'بوابة دفع جزائرية + طبقة خادم'
         },
         label: {
           en: 'CIB / EDAHABIA Online Payment',
@@ -92,7 +92,7 @@
       },
       googlePlay: {
         id: 'googlePlay',
-        price: 0,
+        price: 10000, // TODO: confirm final DZD price
         tier3Only: true,
         note: {
           en: 'Client covers $25 one-time Play fee',

@@ -3,8 +3,6 @@
 
   const I18N = {
     ar: {
-      nx_back: '← العودة للقوالب',
-      nx_choose: 'اختر صفحة الهبوط',
       thumb_size_guide: 'دليل المقاسات',
       lbl_color: 'اللون',
       lbl_size: 'المقاس',
@@ -49,8 +47,6 @@
       sg_col_weight: 'الوزن التقريبي (كغ)'
     },
     fr: {
-      nx_back: '← Retour aux modèles',
-      nx_choose: 'Choisir cette page',
       thumb_size_guide: 'Guide tailles',
       lbl_color: 'Couleur',
       lbl_size: 'Taille',
@@ -95,8 +91,6 @@
       sg_col_weight: 'Poids approx. (kg)'
     },
     en: {
-      nx_back: '← Back to Templates',
-      nx_choose: 'Choose This Page',
       thumb_size_guide: 'Size Guide',
       lbl_color: 'Color',
       lbl_size: 'Size',
@@ -178,7 +172,12 @@
     try { localStorage.setItem('nexus_lang', lang); } catch (_) {}
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    document.querySelectorAll('.nx-lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+    document.querySelectorAll('.nx-lang-btn').forEach(b => {
+      const isAct = b.dataset.lang === lang;
+      b.classList.toggle('active', isAct);
+      b.style.background = isAct ? 'var(--primary)' : 'transparent';
+      b.style.color = isAct ? '#FFFFFF' : 'var(--muted)';
+    });
 
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const k = el.getAttribute('data-i18n');

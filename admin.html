@@ -661,6 +661,13 @@
 
     <!-- Dashboard Content -->
     <main id="dashboardView" style="display:none;">
+      <!-- Admin Section Tabs: Orders | Messages -->
+      <div class="filter-pills" id="adminMainTabs" style="margin-bottom:16px;">
+        <button type="button" class="filter-pill active" id="tabBtnOrders" onclick="switchAdminSection('orders')">Orders</button>
+        <button type="button" class="filter-pill" id="tabBtnMessages" onclick="switchAdminSection('messages')">Messages <span id="unreadMsgBadge" style="display:none; margin-inline-start:6px; padding:1px 7px; border-radius:999px; background:#EF4444; color:#fff; font-size:0.72rem; font-weight:800;">0</span></button>
+      </div>
+
+      <div id="ordersSectionWrap">
       <!-- Stat Cards -->
       <section class="stats-grid">
         <div class="stat-card stat-total">
@@ -758,6 +765,21 @@
 
         <div id="mobileOrdersList" class="mobile-orders-list"></div>
         <div id="emptyOrdersState" class="empty-state" style="display:none;" data-i18n="empty_orders">لا توجد طلبات مطابقة حالياً.</div>
+      </section>
+      </div>
+
+      <!-- Messages Section -->
+      <section id="messagesView" style="display:none;">
+        <div class="glass-card controls-bar" style="margin-bottom:14px;">
+          <div class="filter-pills" id="msgFilters">
+            <button type="button" class="filter-pill active" data-mflt="all" onclick="setMsgFilter('all')">All</button>
+            <button type="button" class="filter-pill" data-mflt="unread" onclick="setMsgFilter('unread')">Unread</button>
+          </div>
+        </div>
+        <div id="messagesList" style="display:flex; flex-direction:column; gap:12px;"></div>
+        <div id="emptyMessagesState" class="glass-card empty-state" style="display:none;">
+          <strong>No messages yet</strong>
+        </div>
       </section>
     </main>
   </div>
@@ -1087,9 +1109,87 @@
         updateSyncBadge();
         updateStats();
         renderOrders();
+        if (window.NexusFirebaseOrders && window.NexusFirebaseOrders.fetchContactMessages) {
+          allMessages = await window.NexusFirebaseOrders.fetchContactMessages();
+          updateUnreadBadge();
+          renderMessages();
+        }
       } finally {
         isFetchingOrders = false;
       }
+    }
+
+    let activeAdminSection = 'orders';
+    let allMessages = [];
+    let msgFilter = 'all';
+
+    function switchAdminSection(sec) {
+      activeAdminSection = sec === 'messages' ? 'messages' : 'orders';
+      document.getElementById('ordersSectionWrap').style.display = activeAdminSection === 'orders' ? 'block' : 'none';
+      document.getElementById('messagesView').style.display = activeAdminSection === 'messages' ? 'block' : 'none';
+      document.getElementById('tabBtnOrders').classList.toggle('active', activeAdminSection === 'orders');
+      document.getElementById('tabBtnMessages').classList.toggle('active', activeAdminSection === 'messages');
+      if (activeAdminSection === 'messages') renderMessages();
+    }
+
+    function updateUnreadBadge() {
+      const unread = allMessages.filter(m => m && !m.read).length;
+      const badge = document.getElementById('unreadMsgBadge');
+      if (!badge) return;
+      badge.textContent = String(unread);
+      badge.style.display = unread > 0 ? 'inline-block' : 'none';
+    }
+
+    function setMsgFilter(f) {
+      msgFilter = f;
+      document.querySelectorAll('#msgFilters .filter-pill').forEach(p => p.classList.toggle('active', p.dataset.mflt === f));
+      renderMessages();
+    }
+
+    function renderMessages() {
+      const listEl = document.getElementById('messagesList');
+      const emptyEl = document.getElementById('emptyMessagesState');
+      if (!listEl || !emptyEl) return;
+      const filtered = msgFilter === 'unread' ? allMessages.filter(m => m && !m.read) : allMessages;
+      if (!filtered.length) {
+        listEl.innerHTML = '';
+        emptyEl.style.display = 'block';
+        return;
+      }
+      emptyEl.style.display = 'none';
+      listEl.innerHTML = filtered.map(m => `
+        <article class="glass-card" style="padding:16px; border-color:${m.read ? 'var(--glass-border)' : 'rgba(56,189,248,0.65)'};">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
+            <div>
+              <strong>${esc(m.senderName || '—')}</strong>
+              <span style="margin-inline-start:8px; font-size:0.82rem; color:var(--text-secondary);" dir="ltr">${esc(m.contact || '—')}</span>
+              <span style="margin-inline-start:8px; padding:2px 8px; border-radius:999px; background:rgba(56,189,248,0.14); color:#7CC4FA; font-size:0.7rem; font-weight:700;">${esc((m.language || 'ar').toUpperCase())}</span>
+            </div>
+            <span style="font-size:0.76rem; color:var(--text-secondary);">${esc(formatDate(m.timestamp))}</span>
+          </div>
+          ${m.subject ? `<div style="font-weight:700; font-size:0.9rem; margin-bottom:6px;">${esc(m.subject)}</div>` : ''}
+          <p style="margin:0 0 12px; font-size:0.88rem; white-space:pre-wrap; color:var(--text-primary);">${esc(m.message || '')}</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-cyan" style="padding:5px 12px; font-size:0.76rem;" onclick="toggleMsgRead('${esc(m.msgId)}', ${!m.read})">${m.read ? 'Mark Unread' : 'Mark Read'}</button>
+            <button type="button" class="btn btn-danger" style="padding:5px 12px; font-size:0.76rem;" onclick="removeMsg('${esc(m.msgId)}')">Delete</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    async function toggleMsgRead(msgId, nextRead) {
+      await window.NexusFirebaseOrders.markContactMessageRead(msgId, nextRead);
+      allMessages = allMessages.map(m => m && m.msgId === msgId ? { ...m, read: nextRead } : m);
+      updateUnreadBadge();
+      renderMessages();
+    }
+
+    async function removeMsg(msgId) {
+      if (!confirm('Delete this message?')) return;
+      await window.NexusFirebaseOrders.deleteContactMessage(msgId);
+      allMessages = allMessages.filter(m => m && m.msgId !== msgId);
+      updateUnreadBadge();
+      renderMessages();
     }
 
     function startRealtimeOrders() {
@@ -1443,6 +1543,16 @@
             <span class="spec-k">${t('lbl_product_type')}</span>
             <span class="spec-v">${esc(o.productType)}</span>
           </div>
+          ${o.productName ? `
+          <div class="spec-item">
+            <span class="spec-k">Product Name</span>
+            <span class="spec-v">${esc(o.productName)}</span>
+          </div>` : ''}
+          ${o.customizations && ((o.customizations.features && o.customizations.features.length) || o.customizations.notes) ? `
+          <div class="spec-item">
+            <span class="spec-k">Customizations</span>
+            <span class="spec-v">${esc((o.customizations.features || []).join(', '))}${o.customizations.notes ? ' · ' + esc(o.customizations.notes) : ''}</span>
+          </div>` : ''}
           ${o.selectedAndroidTemplate ? `
           <div class="spec-item">
             <span class="spec-k">Android App Template</span>
@@ -1501,7 +1611,12 @@
           <div class="spec-item ${o.referencePreview ? '' : 'full'}">
             <span class="spec-k">${t('lbl_logo')}</span>
             <span class="spec-v">${esc(o.logoStatus || '—')}</span>
-            ${o.logoPreview ? `<div><img class="preview-img" src="${esc(o.logoPreview)}" alt="Logo preview" /></div>` : ''}
+            ${o.productImage ? `
+            <div style="border-radius:12px; padding:10px; background:rgba(2,6,23,0.75); border:1px solid var(--glass-border);">
+              <span style="display:block; font-size:0.74rem; color:var(--text-secondary); margin-bottom:6px;">Product Photo</span>
+              <img src="${esc(o.productImage)}" alt="Product" style="max-height:110px; max-width:100%; object-fit:contain; border-radius:8px;" />
+            </div>` : ''}
+          ${o.logoPreview ? `<div><img class="preview-img" src="${esc(o.logoPreview)}" alt="Logo preview" /></div>` : ''}
           </div>
           ${o.referencePreview ? `
           <div class="spec-item">
