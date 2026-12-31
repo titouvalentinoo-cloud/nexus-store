@@ -44,10 +44,10 @@
       --badge-bg: rgba(30, 58, 108, 0.55);
       --badge-border: rgba(96, 165, 250, 0.45);
       --badge-text: #DBEAFE;
-      --btn-gradient: linear-gradient(90deg, #43A7F5 0%, #5878F5 52%, #7365EE 100%);
-      --btn-gradient-hover: linear-gradient(90deg, #56B4F8 0%, #6B88F7 52%, #8275F1 100%);
-      --btn-text: #FFFFFF;
-      --btn-glow: 0 6px 22px rgba(88, 120, 245, 0.34);
+      --btn-gradient: linear-gradient(135deg, #38BDF8 0%, #0EA5E9 52%, #0284C7 100%);
+      --btn-gradient-hover: linear-gradient(135deg, #7DD3FC 0%, #38BDF8 52%, #0EA5E9 100%);
+      --btn-text: #04101E;
+      --btn-glow: 0 8px 24px rgba(56, 189, 248, 0.34);
       --nav-bg-scrolled: rgba(8, 13, 24, 0.78);
       --text-primary: #FFFFFF;
       --text-secondary: rgba(255, 255, 255, 0.78);
@@ -511,7 +511,7 @@
 
     .btn-command:hover {
       background: var(--btn-gradient-hover);
-      box-shadow: 0 10px 28px rgba(88, 120, 245, 0.44);
+      box-shadow: 0 10px 28px rgba(56, 189, 248, 0.45);
       transform: translateY(-1px);
     }
 
@@ -1138,32 +1138,33 @@
     let socialAddonSelected = false;
 
     const PLAN_CONFIG = {
-      showcase: {
-        canonical: 'Showcase — 35,000 DA',
-        en: 'Selected Plan: Showcase — 35,000 DA',
-        fr: 'Formule choisie : Vitrine — 35 000 DA',
-        ar: 'الباقة المختارة: عرض الأعمال — 35,000 دج',
-        defaultTpl: 'Custom Showcase Build'
+      'cod-landing': {
+        canonical: 'COD Landing Page — 35,000 DA',
+        en: 'Selected Plan: COD Landing Page — 35,000 DA',
+        fr: 'Formule choisie : Page de vente COD — 35 000 DA',
+        ar: 'الباقة المختارة: صفحة هبوط COD — 35,000 دج',
+        defaultTpl: 'COD Landing Page'
       },
       eshop: {
-        canonical: 'E-Shop — 80,000 DA',
-        en: 'Selected Plan: E-Shop — 80,000 DA',
-        fr: 'Formule choisie : E-Shop — 80 000 DA',
-        ar: 'الباقة المختارة: المتجر الإلكتروني — 80,000 دج',
+        canonical: 'Full E-shop — 80,000 DA',
+        en: 'Selected Plan: Full E-shop — 80,000 DA',
+        fr: 'Formule choisie : Boutique E-commerce — 80 000 DA',
+        ar: 'الباقة المختارة: متجر إلكتروني متكامل — 80,000 دج',
         defaultTpl: 'Custom Build'
       },
       'android-app': {
-        canonical: 'Android App — On quote',
-        en: 'Selected Plan: Android App — On quote',
-        fr: 'Formule choisie : Application Android — Sur devis',
-        ar: 'الباقة المختارة: تطبيق أندرويد — حسب الطلب',
-        defaultTpl: 'Custom Android App'
+        canonical: 'E-shop + Android App — On quote',
+        en: 'Selected Plan: E-shop + Android App — On quote',
+        fr: 'Formule choisie : Boutique + App Android — Sur devis',
+        ar: 'الباقة المختارة: متجر إلكتروني + تطبيق أندرويد — حسب الطلب',
+        defaultTpl: 'Custom E-shop + Android App'
       }
     };
 
     const urlParams = new URLSearchParams(window.location.search);
     const rawPlanParam = (urlParams.get('plan') || 'eshop').toLowerCase().trim();
-    const activePlanKey = PLAN_CONFIG[rawPlanParam] ? rawPlanParam : 'eshop';
+    const mappedPlanParam = rawPlanParam === 'showcase' ? 'cod-landing' : rawPlanParam;
+    const activePlanKey = PLAN_CONFIG[mappedPlanParam] ? mappedPlanParam : 'eshop';
     const activePlanInfo = PLAN_CONFIG[activePlanKey];
     const activeTemplateName = (urlParams.get('template') || '').trim() || activePlanInfo.defaultTpl;
 

@@ -55,7 +55,7 @@
   }
 
   function normalizeOrder(orderInput) {
-    return {
+    const normalized = {
       orderId: orderInput.orderId || generateOrderId(),
       timestamp: orderInput.timestamp || new Date().toISOString(),
       source: orderInput.source || 'template',
@@ -77,6 +77,17 @@
       notes: (orderInput.notes || '').trim(),
       status: orderInput.status || 'Pending'
     };
+    const extraFields = [
+      'plan', 'lang', 'wilaya', 'commune', 'deliveryType',
+      'bundleTier', 'promoCode', 'subtotal', 'discount', 'deliveryFee', 'total'
+    ];
+    for (let i = 0; i < extraFields.length; i++) {
+      const k = extraFields[i];
+      if (orderInput[k] !== undefined && orderInput[k] !== null && orderInput[k] !== '') {
+        normalized[k] = orderInput[k];
+      }
+    }
+    return normalized;
   }
 
   async function saveOrder(orderInput) {

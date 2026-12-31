@@ -27,6 +27,7 @@
 
   <style>
     :root {
+      --header-height: 76px;
       --bg-base: #F4F7FC;
       --bg-html: var(--bg-base);
       --bg-page: var(--bg-base);
@@ -49,11 +50,11 @@
       --badge-bg: rgba(59, 130, 246, 0.10);
       --badge-border: rgba(59, 130, 246, 0.35);
       --badge-text: #1D4ED8;
-      --badge-popular-bg: linear-gradient(90deg, #2563EB 0%, #4F46E5 100%);
-      --btn-gradient: linear-gradient(90deg, #0284C7 0%, #2563EB 52%, #4F46E5 100%);
-      --btn-gradient-hover: linear-gradient(90deg, #0369A1 0%, #1D4ED8 52%, #4338CA 100%);
+      --badge-popular-bg: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+      --btn-gradient: linear-gradient(135deg, #0284C7 0%, #0EA5E9 52%, #0369A1 100%);
+      --btn-gradient-hover: linear-gradient(135deg, #0369A1 0%, #0284C7 52%, #075985 100%);
       --btn-text: #FFFFFF;
-      --btn-glow: 0 6px 22px rgba(37, 99, 235, 0.28);
+      --btn-glow: 0 8px 22px rgba(2, 132, 199, 0.28);
       --nav-bg-scrolled: rgba(248, 250, 252, 0.86);
       --text-primary: #0F172A;
       --text-secondary: #1e293b;
@@ -116,11 +117,11 @@
       --badge-bg: rgba(30, 58, 108, 0.55);
       --badge-border: rgba(96, 165, 250, 0.45);
       --badge-text: #DBEAFE;
-      --badge-popular-bg: linear-gradient(90deg, #3B82F6 0%, #6366F1 100%);
-      --btn-gradient: linear-gradient(90deg, #43A7F5 0%, #5878F5 52%, #7365EE 100%);
-      --btn-gradient-hover: linear-gradient(90deg, #56B4F8 0%, #6B88F7 52%, #8275F1 100%);
-      --btn-text: #FFFFFF;
-      --btn-glow: 0 6px 22px rgba(88, 120, 245, 0.34);
+      --badge-popular-bg: linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%);
+      --btn-gradient: linear-gradient(135deg, #38BDF8 0%, #0EA5E9 52%, #0284C7 100%);
+      --btn-gradient-hover: linear-gradient(135deg, #7DD3FC 0%, #38BDF8 52%, #0EA5E9 100%);
+      --btn-text: #04101E;
+      --btn-glow: 0 8px 24px rgba(56, 189, 248, 0.34);
       --nav-bg-scrolled: rgba(8, 13, 24, 0.78);
       --text-primary: #F8FAFC;
       --text-secondary: rgba(255, 255, 255, 0.78);
@@ -354,8 +355,10 @@
       right: 0;
       width: 100%;
       z-index: 1000;
-      background: transparent;
-      border-bottom: 1px solid transparent;
+      background: rgba(8, 13, 24, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(148, 184, 230, 0.12);
       box-shadow: none;
       transform: translateY(0);
       opacity: 1;
@@ -363,6 +366,11 @@
       will-change: transform, opacity;
       transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, background-color 0.28s ease;
       view-transition-name: navbar;
+    }
+
+    :root:not([data-theme="dark"]) .navbar {
+      background: rgba(248, 250, 252, 0.82);
+      border-bottom: 1px solid rgba(100, 116, 139, 0.14);
     }
 
     .navbar.nav-scrolled {
@@ -878,8 +886,8 @@
       filter: blur(14px);
       will-change: opacity, transform;
       view-transition-name: page-content;
-      padding-top: 76px;
-      scroll-margin-top: 76px;
+      padding-top: calc(var(--header-height, 76px) + 14px);
+      scroll-margin-top: calc(var(--header-height, 76px) + 12px);
     }
 
     .page-view.active {
@@ -959,7 +967,7 @@
     .hero-cta-btn--solid:hover {
       background: var(--btn-gradient-hover);
       transform: translateY(-2px);
-      box-shadow: 0 10px 28px rgba(88, 120, 245, 0.44);
+      box-shadow: 0 10px 28px rgba(56, 189, 248, 0.45);
     }
 
     .hero-cta-btn--outline {
@@ -1086,7 +1094,7 @@
       padding: 4px 12px;
       border-radius: 999px;
       background: var(--badge-popular-bg);
-      color: var(--btn-text);
+      color: #FFFFFF;
       font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.03em;
@@ -1189,7 +1197,7 @@
     .pricing-cta-btn:hover {
       background: var(--btn-gradient-hover);
       transform: translateY(-2px);
-      box-shadow: 0 10px 28px rgba(88, 120, 245, 0.44);
+      box-shadow: 0 10px 28px rgba(56, 189, 248, 0.45);
     }
 
     .upgrades-wrap {
@@ -1344,10 +1352,10 @@
     }
 
     .preview-back-float {
-      position: fixed;
-      top: 24px;
-      inset-inline-start: 28px;
-      z-index: 60;
+      position: static;
+      align-self: flex-start;
+      margin-bottom: 4px;
+      z-index: 2;
     }
 
     .studio-layout {
@@ -2288,7 +2296,7 @@
 
     .btn-confirm-order:hover {
       background: var(--btn-gradient-hover);
-      box-shadow: 0 10px 28px rgba(88, 120, 245, 0.44);
+      box-shadow: 0 10px 28px rgba(56, 189, 248, 0.45);
       transform: translateY(-1px);
     }
 
@@ -2418,19 +2426,19 @@
         height: auto;
         width: 100%;
         max-width: 100vw;
-        overflow-x: hidden;
+        overflow-x: clip;
         overflow-y: visible;
-        padding: 84px 0 32px;
+        padding: calc(var(--header-height, 76px) + 14px) 0 32px;
         align-items: flex-start;
       }
 
       .page-view#view-home {
         align-items: center;
-        padding-top: 88px;
+        padding-top: calc(var(--header-height, 76px) + 16px);
       }
 
       .page-view#view-preview {
-        padding-top: 64px;
+        padding-top: calc(var(--header-height, 76px) + 14px) !important;
       }
 
       .container {
@@ -2754,14 +2762,14 @@
     ========================================= */
     .page-view#view-preview {
       top: 0;
-      padding: 16px 0 !important;
+      padding: calc(var(--header-height, 76px) + 14px) 0 24px !important;
     }
 
     .hub-wrap {
       width: 100%;
       max-width: 1200px;
       margin: 0 auto;
-      padding: 28px 24px 8px;
+      padding: 8px 24px 8px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -3193,7 +3201,7 @@
 
     #chooseTemplatePreviewBtn:hover {
       background: var(--btn-gradient-hover);
-      box-shadow: 0 10px 28px rgba(88, 120, 245, 0.44);
+      box-shadow: 0 10px 28px rgba(56, 189, 248, 0.45);
       transform: translateY(-1px);
     }
 
@@ -3350,16 +3358,25 @@
 
       .page-view#view-preview {
         top: 0;
-        padding: 24px 0 20px !important;
+        padding: calc(var(--header-height, 76px) + 14px) 0 24px !important;
         align-items: flex-start;
         min-height: 100dvh;
         height: auto;
-        overflow-y: auto;
+        overflow-y: visible;
       }
 
       .hub-wrap {
-        padding: 36px 12px 0;
+        padding: 4px 12px 0;
         gap: 10px;
+      }
+
+      .hub-header .section-kicker {
+        font-size: 0.7rem;
+        letter-spacing: 0.04em;
+        line-height: 1.45;
+        max-width: 100%;
+        text-align: center;
+        white-space: normal;
       }
 
       .hub-header .section-title {
@@ -3495,7 +3512,8 @@
       text-align: center;
       gap: 24px;
       padding: 28px 20px;
-      max-width: 580px;
+      width: 100%;
+      max-width: 640px;
     }
 
     .page0-logo {
@@ -3515,17 +3533,23 @@
     }
 
     .page0-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 16px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      width: 100%;
+      max-width: 600px;
     }
 
     .page0-lang-btn {
-      min-width: 176px;
+      width: 100%;
+      min-width: 0;
       min-height: 52px;
-      padding: 14px 26px;
+      padding: 14px 20px;
       border-radius: 16px;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       background: rgba(10, 18, 36, 0.56);
       backdrop-filter: blur(16px) saturate(160%);
       -webkit-backdrop-filter: blur(16px) saturate(160%);
@@ -3589,9 +3613,24 @@
       display: block;
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 640px) {
       .page0-logo { height: 52px; }
-      .page0-lang-btn { min-width: 145px; min-height: 48px; padding: 12px 20px; font-size: 0.94rem; }
+      .page0-actions {
+        grid-template-columns: 1fr;
+        max-width: 300px;
+        margin: 0 auto;
+        gap: 12px;
+      }
+      .page0-lang-btn {
+        width: 100%;
+        min-width: 0;
+        min-height: 48px;
+        padding: 12px 20px;
+        font-size: 0.94rem;
+      }
+    }
+
+    @media (max-width: 768px) {
       .admin-frame { max-height: 44dvh; aspect-ratio: 16 / 10; }
     }
 
@@ -3606,7 +3645,7 @@
     #view-apps,
     #view-admin-apps {
       top: 0;
-      padding-top: 84px !important;
+      padding-top: calc(var(--header-height, 76px) + 14px) !important;
       padding-bottom: 20px;
     }
 
@@ -3825,29 +3864,31 @@
         </div>
 
         <div class="pricing-grid">
-          <!-- Card 1: Showcase -->
+          <!-- Card 1: COD Landing Page -->
           <article class="pricing-card">
-            <h3 class="pricing-tier-name" data-i18n="tier_showcase_name">عرض الأعمال (Showcase)</h3>
+            <h3 class="pricing-tier-name" data-i18n="tier_cod_name">صفحة هبوط COD</h3>
+            <p class="pricing-tier-best" style="margin:0; font-size:0.8rem; color:var(--text-muted);" data-i18n="tier_cod_best">مثالية لاختبار منتج رابح واحد عبر إعلانات فيسبوك، إنستغرام وتيك توك.</p>
             <div class="pricing-price-row">
               <span class="pricing-old">50,000 DA</span>
               <span class="pricing-new">35,000 DA</span>
               <span class="pricing-cadence" data-i18n="price_one_time">دفعة واحدة</span>
             </div>
-            <span class="pricing-timeline" data-i18n="tier_showcase_time">~3–5 أيام بعد استلام التفاصيل</span>
+            <span class="pricing-timeline" data-i18n="tier_cod_time">~3–5 أيام · منتج واحد فقط</span>
             <ul class="pricing-features">
-              <li data-i18n="sc_f1">رابط مجاني .web.app + شهادة SSL تلقائية</li>
-              <li data-i18n="sc_f2">تحميل فائق السرعة على الموبايل (WebP + Google CDN) لمتصفحات فيسبوك وإنستغرام وتيك توك</li>
-              <li data-i18n="sc_f3">تصميم ثنائي اللغة EN/AR متوافق مع RTL وهوية علامتك</li>
-              <li data-i18n="sc_f4">0% رسوم اشتراك شهرية / 0% عمولة على المبيعات</li>
-              <li data-i18n="sc_f5">دعم إطلاق لمدة 30 يوماً + إصلاح الأعطال الحرجة</li>
+              <li data-i18n="cod_f1">صفحة منتج واحدة مخصصة مع نموذج طلب COD مدمج لـ 69 ولاية (منتج واحد كحد أقصى؛ الصفحات الإضافية كإضافة)</li>
+              <li data-i18n="cod_f2">عروض الكميات (Bundles) + دليل المقاسات وكود الخصم اختياري</li>
+              <li data-i18n="cod_f3">جاهز لبيكسل Meta و TikTok</li>
+              <li data-i18n="cod_f4">سجل طلبات أساسي في لوحة تحكم Nexus Admin</li>
+              <li data-i18n="cod_f5">دعم إطلاق 30 يوماً + إصلاح الأعطال الحرجة · 0% رسوم SaaS شهرية</li>
             </ul>
-            <a href="./showcase.html" class="pricing-cta-btn" data-i18n="btn_choose_showcase">اختر عرض الأعمال</a>
+            <button type="button" class="pricing-cta-btn" onclick="navigateToView('cart', { plan: 'cod-landing', template: 'COD Landing Page' })" data-i18n="btn_choose_cod">اختر صفحة هبوط COD</button>
           </article>
 
-          <!-- Card 2: E-Shop (Most Popular) -->
+          <!-- Card 2: Full E-shop (Most Popular) -->
           <article class="pricing-card featured">
             <span class="popular-pill" data-i18n="badge_most_popular">الأكثر طلباً</span>
-            <h3 class="pricing-tier-name" data-i18n="tier_eshop_name">المتجر الإلكتروني (E-Shop)</h3>
+            <h3 class="pricing-tier-name" data-i18n="tier_eshop_name">متجر إلكتروني متكامل</h3>
+            <p class="pricing-tier-best" style="margin:0; font-size:0.8rem; color:var(--text-muted);" data-i18n="tier_eshop_best">للبراندات والمتاجر التي تبيع عدة منتجات مع تحكم كامل في المخزون.</p>
             <div class="pricing-price-row">
               <span class="pricing-old">120,000 DA</span>
               <span class="pricing-new">80,000 DA</span>
@@ -3855,30 +3896,29 @@
             </div>
             <span class="pricing-timeline" data-i18n="tier_eshop_time">~5–7 أيام بعد استلام التفاصيل</span>
             <ul class="pricing-features">
-              <li data-i18n="es_f1">رابط مجاني .web.app + شهادة SSL تلقائية</li>
-              <li data-i18n="es_f2">لوحة تحكم مدمجة (تعديل المنتجات، الأسعار، رسوم التوصيل ومتابعة الطلبات من الهاتف أو الحاسوب)</li>
-              <li data-i18n="es_f3">دفع عند الاستلام (COD) لـ 69 ولاية (التوصيل للمنزل والمكتب Stop Desk)</li>
-              <li data-i18n="es_f4">تحميل فائق السرعة على الموبايل (WebP + Google CDN) لمتصفحات فيسبوك وإنستغرام وتيك توك</li>
+              <li data-i18n="es_f1">كتالوج متعدد المنتجات وتصنيفات منظمة</li>
+              <li data-i18n="es_f2">سلة تسوق + نموذج COD مدمج قابل للتفعيل لكل منتج</li>
+              <li data-i18n="es_f3">لوحة تحكم Nexus Admin كاملة للمخزون والطلبات والأسعار والتوصيل</li>
+              <li data-i18n="es_f4">دفع عند الاستلام (COD) لـ 69 ولاية (التوصيل للمنزل والمكتب Stop Desk)</li>
               <li data-i18n="es_f5">جاهز لبيكسل Meta و TikTok وتصدير كتالوج CSV</li>
-              <li data-i18n="es_f6">0% رسوم اشتراك شهرية / 0% عمولة على المبيعات</li>
-              <li data-i18n="es_f7">دعم إطلاق لمدة 30 يوماً + إصلاح الأعطال الحرجة</li>
+              <li data-i18n="es_f6">دعم إطلاق 30 يوماً + إصلاح الأعطال الحرجة · 0% رسوم SaaS شهرية</li>
             </ul>
-            <button type="button" class="pricing-cta-btn" onclick="navigateToView('preview')" data-i18n="btn_choose_eshop">اختر المتجر الإلكتروني</button>
+            <button type="button" class="pricing-cta-btn" onclick="navigateToView('preview')" data-i18n="btn_choose_eshop">اختر المتجر المتكامل</button>
           </article>
 
-          <!-- Card 3: Android App -->
+          <!-- Card 3: E-shop + Android App -->
           <article class="pricing-card">
-            <h3 class="pricing-tier-name" data-i18n="tier_app_name">تطبيق أندرويد (Android App)</h3>
+            <h3 class="pricing-tier-name" data-i18n="tier_app_name">متجر إلكتروني + تطبيق أندرويد</h3>
+            <p class="pricing-tier-best" style="margin:0; font-size:0.8rem; color:var(--text-muted);" data-i18n="tier_app_best">للبراندات المتنامية التي تريد متجرها مع تطبيق Android APK متزامن.</p>
             <div class="pricing-price-row">
               <span class="pricing-new" data-i18n="price_on_quote">حسب الطلب</span>
             </div>
             <span class="pricing-timeline" data-i18n="tier_app_time">المدة حسب الطلب</span>
             <ul class="pricing-features">
-              <li data-i18n="ap_f1">تطبيق أندرويد قابل للتثبيت (APK) لمتجرك و/أو لوحة التحكم</li>
-              <li data-i18n="ap_f2">مزامنة فورية مع متجر الويب ولوحة إدارة الطلبات</li>
+              <li data-i18n="ap_f1">كل مميزات باقة المتجر الإلكتروني المتكامل</li>
+              <li data-i18n="ap_f2">تطبيق أندرويد قابل للتثبيت (APK) متزامن مباشرة مع متجرك</li>
               <li data-i18n="ap_f3">أيقونة تطبيق وشاشة بداية بهوية علامتك التجارية</li>
-              <li data-i18n="ap_f4">رابط مجاني .web.app + شهادة SSL تلقائية</li>
-              <li data-i18n="ap_f5">دعم إطلاق لمدة 30 يوماً + إصلاح الأعطال الحرجة</li>
+              <li data-i18n="ap_f4">دعم إطلاق 30 يوماً + إصلاح الأعطال الحرجة · 0% رسوم SaaS شهرية</li>
             </ul>
             <a href="./custom-build.html?plan=android-app" class="pricing-cta-btn" data-i18n="btn_request_quote">اطلب عرض سعر</a>
           </article>
@@ -3910,9 +3950,8 @@
 
     <!-- VIEW 2: Immersive Live Preview Studio (Top Bar Auto-Hidden) -->
     <section id="view-preview" class="page-view" aria-hidden="true">
-      <button type="button" class="btn btn-glass btn-sm preview-back-float" onclick="navigateToView('home')" data-i18n="btn_back_home">← الرئيسية</button>
-
       <div class="hub-wrap">
+        <button type="button" class="btn btn-glass btn-sm preview-back-float" onclick="navigateToView('home')" data-i18n="btn_back_home">← الرئيسية</button>
         <div class="hub-header">
           <span class="section-kicker" data-i18n="hub_kicker">معاينة حية مجانية • 7 قوالب + تصميم مخصص</span>
           <h2 class="section-title" data-i18n="hub_title">اختر قالباً للمعاينة المباشرة</h2>
@@ -4030,6 +4069,21 @@
                 <span title="#2A1A12" style="width: 12px; height: 12px; border-radius: 50%; background: #2A1A12; border: 1px solid rgba(255,255,255,0.35); display: inline-block;"></span>
                 <span title="#C5945E" style="width: 12px; height: 12px; border-radius: 50%; background: #C5945E; border: 1px solid rgba(255,255,255,0.35); display: inline-block;"></span>
               </div>
+              <span class="hub-card-cue" data-i18n="click_live_preview">اضغط للمعاينة المباشرة ↗</span>
+            </div>
+          </button>
+
+          <button type="button" class="hub-card" data-pkg-key="cod-landing" onclick="openFullscreenPreview('cod-landing')">
+            <div class="glass-glare" aria-hidden="true"></div>
+            <div class="hub-card-thumb">
+              <img class="lazy" data-src="./assets/previews/cod-landing/images/ralph-noir.jpg" alt="COD Landing Page — Ralph Half Zipper" width="600" height="600" loading="lazy" decoding="async" style="object-fit: cover;" />
+            </div>
+            <div class="hub-card-meta">
+              <h3 class="hub-card-title" style="display: flex; align-items: center; gap: 6px;">
+                <span style="display: inline-block; width: 18px; height: 18px; border-radius: 4px; background: var(--btn-gradient); flex-shrink: 0;" aria-hidden="true"></span>
+                <span data-i18n="cod_card_title">COD Landing Page</span>
+              </h3>
+              <span data-i18n="cod_card_badge" style="display: inline-block; padding: 2px 10px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); border: 1px solid var(--badge-border); font-size: 0.75rem; font-weight: 600; width: fit-content;">1 Winning Product · 69-Wilaya COD</span>
               <span class="hub-card-cue" data-i18n="click_live_preview">اضغط للمعاينة المباشرة ↗</span>
             </div>
           </button>
@@ -4479,10 +4533,25 @@
             <button type="button" class="template-option" data-tpl="Vérone" onclick="selectTemplate(this)">
               <strong>Vérone</strong>
             </button>
+            <button type="button" class="template-option" data-tpl="COD Landing Page" onclick="selectTemplate(this)">
+              <strong data-i18n="cod_card_title">COD Landing Page</strong>
+            </button>
           </div>
 
           <form id="orderStoreForm" onsubmit="submitOrderStoreForm(event)">
             <div class="order-form-grid">
+              <!-- 0. Selected Plan -->
+              <div class="order-field full">
+                <label class="order-field-label" for="orderPlanSelect">
+                  <span data-i18n="ord_lbl_plan">الباقة المطلوبة *</span>
+                </label>
+                <select id="orderPlanSelect" class="form-select" onchange="applySelectedPlan(this.value); updateOrderMessage();">
+                  <option value="COD Landing Page" data-i18n="tier_cod_name">COD Landing Page</option>
+                  <option value="Full E-shop" data-i18n="tier_eshop_name" selected>Full E-shop</option>
+                  <option value="E-shop + Android App" data-i18n="tier_app_name">E-shop + Android App</option>
+                </select>
+              </div>
+
               <!-- 1. Store / Brand Name -->
               <div class="order-field">
                 <label class="order-field-label" for="brandNameInput">
@@ -4730,6 +4799,14 @@
         logo: './assets/verone-logo.png',
         previewUrl: './assets/previews/verone-parfum/app1-storefront/index.html',
         template: './assets/previews/verone-parfum/app1-storefront/index.html'
+      },
+      'cod-landing': {
+        id: 'cod-landing',
+        name: 'COD Landing Page',
+        category: '1 Winning Product · 69-Wilaya COD',
+        image: './assets/previews/cod-landing/images/ralph-noir.jpg',
+        previewUrl: './assets/previews/cod-landing/index.html',
+        template: './assets/previews/cod-landing/index.html'
       }
     };
 
@@ -4751,43 +4828,44 @@
         admin_showcase_kicker: 'لوحة التحكم • التطبيق الثاني',
         admin_showcase_title: 'معاينة حقيقية للوحة إدارة المتاجر',
         search_ph: 'ابحث عن باقة: Black Code، Veloura، TechPulse، Bistro...',
-        hero_badge: 'NEXUS • التجارة الذكية',
-        hero_title: 'متجرك وتطبيقك. في مكان واحد.',
-        hero_subtitle: 'أطلق علامتك التجارية بتجربة تسوق فائقة السرعة على الويب والأندرويد، جاهزة للبيع والدفع الفوري.',
+        hero_badge: 'NEXUS • التجارة الإلكترونية COD في الجزائر',
+        hero_title: 'بيع بالدفع عند الاستلام. بسرعة واحترافية.',
+        hero_subtitle: 'أطلق صفحة هبوط COD أو متجر إلكتروني متكامل + لوحة تحكم وتطبيق أندرويد جاهز لـ 69 ولاية وبيكسل الإعلانات — بدون أي اشتراك شهري.',
         btn_free_preview: 'المعاينة الحرة',
         btn_get_started: 'ابدأ الآن',
         btn_browse_templates: 'تصفح القوالب',
         launch_offer_badge: 'عرض الإطلاق · أول 5 متاجر',
-        pricing_title: 'باقات واضحة لإطلاق علامتك بسرعة',
-        pricing_subtitle: 'دفعة واحدة. بدون رسوم شهرية.',
-        tier_showcase_name: 'عرض الأعمال (Showcase)',
-        tier_eshop_name: 'المتجر الإلكتروني (E-Shop)',
-        tier_app_name: 'تطبيق أندرويد (Android App)',
+        pricing_title: 'باقات واضحة للبيع المباشر COD',
+        pricing_subtitle: 'دفعة واحدة. بدون رسوم اشتراك شهرية.',
+        tier_cod_name: 'صفحة هبوط COD',
+        tier_cod_best: 'مثالية لاختبار منتج رابح واحد عبر إعلانات فيسبوك، إنستغرام وتيك توك.',
+        tier_eshop_name: 'متجر إلكتروني متكامل',
+        tier_eshop_best: 'للبراندات والمتاجر التي تبيع عدة منتجات مع تحكم كامل في المخزون.',
+        tier_app_name: 'متجر إلكتروني + تطبيق أندرويد',
+        tier_app_best: 'للبراندات المتنامية التي تريد متجرها مع تطبيق Android APK متزامن.',
         badge_most_popular: 'الأكثر طلباً',
         price_one_time: 'دفعة واحدة',
         price_on_quote: 'حسب الطلب',
-        tier_showcase_time: '~3–5 أيام بعد استلام التفاصيل',
+        tier_cod_time: '~3–5 أيام · منتج واحد فقط',
         tier_eshop_time: '~5–7 أيام بعد استلام التفاصيل',
         tier_app_time: 'المدة حسب الطلب',
-        sc_f1: 'رابط مجاني .web.app + شهادة SSL تلقائية',
-        sc_f2: 'تحميل فائق السرعة على الموبايل (WebP + Google CDN) لمتصفحات فيسبوك وإنستغرام وتيك توك',
-        sc_f3: 'تصميم ثنائي اللغة EN/AR متوافق مع RTL وهوية علامتك',
-        sc_f4: '0% رسوم اشتراك شهرية / 0% عمولة على المبيعات',
-        sc_f5: 'دعم إطلاق لمدة 30 يوماً + إصلاح الأعطال الحرجة',
-        es_f1: 'رابط مجاني .web.app + شهادة SSL تلقائية',
-        es_f2: 'لوحة تحكم مدمجة (تعديل المنتجات، الأسعار، رسوم التوصيل ومتابعة الطلبات من الهاتف أو الحاسوب)',
-        es_f3: 'دفع عند الاستلام (COD) لـ 69 ولاية (التوصيل للمنزل والمكتب Stop Desk)',
-        es_f4: 'تحميل فائق السرعة على الموبايل (WebP + Google CDN) لمتصفحات فيسبوك وإنستغرام وتيك توك',
+        cod_f1: 'صفحة منتج واحدة مخصصة مع نموذج طلب COD مدمج لـ 69 ولاية (منتج واحد كحد أقصى؛ الصفحات الإضافية كإضافة)',
+        cod_f2: 'عروض الكميات (Bundles) + دليل المقاسات وكود الخصم اختياري',
+        cod_f3: 'جاهز لبيكسل Meta و TikTok',
+        cod_f4: 'سجل طلبات أساسي في لوحة تحكم Nexus Admin',
+        cod_f5: 'دعم إطلاق 30 يوماً + إصلاح الأعطال الحرجة · 0% رسوم SaaS شهرية',
+        es_f1: 'كتالوج متعدد المنتجات وتصنيفات منظمة',
+        es_f2: 'سلة تسوق + نموذج COD مدمج قابل للتفعيل لكل منتج',
+        es_f3: 'لوحة تحكم Nexus Admin كاملة للمخزون والطلبات والأسعار والتوصيل',
+        es_f4: 'دفع عند الاستلام (COD) لـ 69 ولاية (التوصيل للمنزل والمكتب Stop Desk)',
         es_f5: 'جاهز لبيكسل Meta و TikTok وتصدير كتالوج CSV',
-        es_f6: '0% رسوم اشتراك شهرية / 0% عمولة على المبيعات',
-        es_f7: 'دعم إطلاق لمدة 30 يوماً + إصلاح الأعطال الحرجة',
-        ap_f1: 'تطبيق أندرويد قابل للتثبيت (APK) لمتجرك و/أو لوحة التحكم',
-        ap_f2: 'مزامنة فورية مع متجر الويب ولوحة إدارة الطلبات',
+        es_f6: 'دعم إطلاق 30 يوماً + إصلاح الأعطال الحرجة · 0% رسوم SaaS شهرية',
+        ap_f1: 'كل مميزات باقة المتجر الإلكتروني المتكامل',
+        ap_f2: 'تطبيق أندرويد قابل للتثبيت (APK) متزامن مباشرة مع متجرك',
         ap_f3: 'أيقونة تطبيق وشاشة بداية بهوية علامتك التجارية',
-        ap_f4: 'رابط مجاني .web.app + شهادة SSL تلقائية',
-        ap_f5: 'دعم إطلاق لمدة 30 يوماً + إصلاح الأعطال الحرجة',
-        btn_choose_showcase: 'اختر عرض الأعمال',
-        btn_choose_eshop: 'اختر المتجر الإلكتروني',
+        ap_f4: 'دعم إطلاق 30 يوماً + إصلاح الأعطال الحرجة · 0% رسوم SaaS شهرية',
+        btn_choose_cod: 'اختر صفحة هبوط COD',
+        btn_choose_eshop: 'اختر المتجر المتكامل',
         btn_request_quote: 'اطلب عرض سعر',
         upgrades_title: 'إضافات اختيارية',
         upg_1_title: 'ربط نطاق مخصص (.com / .dz)',
@@ -4820,9 +4898,10 @@
         custom_name_ph: 'الاسم / العلامة التجارية',
         custom_phone_ph: 'رقم الواتساب / الهاتف',
         custom_send_btn: 'إرسال عبر واتساب ↗',
-        coming_soon_title: 'قالب قريباً',
-        coming_soon_desc: 'قالب جديد قيد التجهيز',
-        coming_soon_toast: 'هذا القالب قيد التجهيز وسيُضاف قريباً',
+        cod_card_title: 'صفحة هبوط COD',
+        cod_card_badge: 'منتج رابح واحد · 69 ولاية COD',
+        cod_card_cta: 'اطلب صفحة الهبوط ↗',
+        ord_lbl_plan: 'الباقة المطلوبة *',
         btn_live_preview: 'معاينة',
         btn_order_pkg: 'اطلب',
         stores_kicker: '4 باقات متكاملة جاهزة للتشغيل',
@@ -4957,43 +5036,44 @@
         admin_showcase_kicker: 'Admin Dashboard • App 2',
         admin_showcase_title: 'Live Admin Panel Preview Across All Templates',
         search_ph: 'Search packages: Black Code, Veloura, TechPulse, Bistro...',
-        hero_badge: 'NEXUS • Smart Commerce',
-        hero_title: 'Your Store & App. Unified.',
-        hero_subtitle: 'Launch your brand with a lightning-fast web storefront and native Android app, ready for instant sales.',
+        hero_badge: 'NEXUS • Algerian COD E-Commerce',
+        hero_title: 'Sell COD Faster. Zero Monthly Fees.',
+        hero_subtitle: 'Launch a high-converting 1-product COD landing page or full e-shop + Nexus Admin & Android APK with 69-wilaya COD and Pixel readiness.',
         btn_free_preview: 'Free Live Preview',
         btn_get_started: 'Get started',
         btn_browse_templates: 'Browse templates',
         launch_offer_badge: 'Launch offer · First 5 stores',
         pricing_title: 'Simple pricing for every stage',
-        pricing_subtitle: 'One-time payment. No monthly fees.',
-        tier_showcase_name: 'Showcase',
-        tier_eshop_name: 'E-Shop',
-        tier_app_name: 'Android App',
+        pricing_subtitle: 'One-time payment. No monthly SaaS fees.',
+        tier_cod_name: 'COD Landing Page',
+        tier_cod_best: 'Best for sellers testing 1 winning product via Facebook, Instagram, or TikTok ads.',
+        tier_eshop_name: 'Full E-shop',
+        tier_eshop_best: 'For growing brands selling multiple products with full inventory & order control.',
+        tier_app_name: 'E-shop + Android App',
+        tier_app_best: 'Everything in Full E-shop plus a paired branded Android APK synced live.',
         badge_most_popular: 'Most popular',
         price_one_time: 'One-time payment',
         price_on_quote: 'On quote',
-        tier_showcase_time: '~3–5 days after brief',
+        tier_cod_time: '~3–5 days · Strictly 1 product',
         tier_eshop_time: '~5–7 days after brief',
         tier_app_time: 'Timeline on quote',
-        sc_f1: 'Free .web.app link + automatic SSL',
-        sc_f2: 'Fast mobile loading (WebP + Google CDN) built for Facebook, Instagram & TikTok in-app browsers',
-        sc_f3: 'Bilingual EN/AR RTL-ready layout styled to your brand',
-        sc_f4: '0% monthly SaaS fees / 0% sales commission',
-        sc_f5: '30 days launch support + critical bug fixes',
-        es_f1: 'Free .web.app link + automatic SSL',
-        es_f2: 'Paired Admin Panel included (edit products, prices, delivery fees & track orders from phone or PC)',
-        es_f3: '69-wilaya Cash on Delivery (COD) checkout (Home & Stop Desk)',
-        es_f4: 'Fast mobile loading (WebP + Google CDN) built for Facebook, Instagram & TikTok in-app browsers',
+        cod_f1: '1 dedicated product page with inline 69-wilaya COD form (strictly 1 product; extra campaign pages as add-on)',
+        cod_f2: 'Quantity bundle offers + optional size guide & promo code',
+        cod_f3: 'Meta & TikTok Pixel readiness',
+        cod_f4: 'Basic order feed in Nexus Admin',
+        cod_f5: '30 days launch support + critical bug fixes · 0% recurring SaaS fees',
+        es_f1: 'Multi-product catalog & categories',
+        es_f2: 'Shopping cart + toggleable inline COD form per product',
+        es_f3: 'Full Nexus Admin inventory & order panel',
+        es_f4: '69-wilaya Cash on Delivery (Home & Stop Desk)',
         es_f5: 'Meta & TikTok Pixel + Catalog CSV ready',
-        es_f6: '0% monthly SaaS fees / 0% sales commission',
-        es_f7: '30 days launch support + critical bug fixes',
-        ap_f1: 'Installable Android App (APK) for your store and/or Admin Panel',
-        ap_f2: 'Live sync with your storefront & order dashboard',
+        es_f6: '30 days launch support + critical bug fixes · 0% recurring SaaS fees',
+        ap_f1: 'Everything in Full E-shop included',
+        ap_f2: 'Paired installable Android App (APK) synced with your store',
         ap_f3: 'Branded app icon & splash screen',
-        ap_f4: 'Free .web.app link + automatic SSL',
-        ap_f5: '30 days launch support + critical bug fixes',
-        btn_choose_showcase: 'Choose Showcase',
-        btn_choose_eshop: 'Choose E-Shop',
+        ap_f4: '30 days launch support + critical bug fixes · 0% recurring SaaS fees',
+        btn_choose_cod: 'Choose COD Landing Page',
+        btn_choose_eshop: 'Choose Full E-shop',
         btn_request_quote: 'Request a Quote',
         upgrades_title: 'Optional Upgrades',
         upg_1_title: 'Custom Domain Setup',
@@ -5026,9 +5106,10 @@
         custom_name_ph: 'Your Name / Brand',
         custom_phone_ph: 'WhatsApp / Phone Number',
         custom_send_btn: 'Send via WhatsApp ↗',
-        coming_soon_title: 'Coming Soon',
-        coming_soon_desc: 'New Template in Progress',
-        coming_soon_toast: 'This template is coming soon',
+        cod_card_title: 'COD Landing Page',
+        cod_card_badge: '1 Winning Product · 69-Wilaya COD',
+        cod_card_cta: 'Order Landing Page ↗',
+        ord_lbl_plan: 'Selected Plan *',
         btn_live_preview: 'Preview',
         btn_order_pkg: 'Order',
         stores_kicker: '4 Turnkey Store + App Packages',
@@ -5163,43 +5244,44 @@
         admin_showcase_kicker: 'Panneau Admin • App 2',
         admin_showcase_title: 'Aperçu en direct du panneau admin sur tous les modèles',
         search_ph: 'Rechercher un modèle : Black Code, Veloura, TechPulse, Bistro...',
-        hero_badge: 'NEXUS • Commerce Intelligent',
-        hero_title: 'Votre Boutique & App. Unifiées.',
-        hero_subtitle: 'Lancez votre marque avec une boutique web ultra-rapide et une application Android dédiée, prêtes pour la vente.',
+        hero_badge: 'NEXUS • E-Commerce COD en Algérie',
+        hero_title: 'Vendez en COD. Sans frais mensuels.',
+        hero_subtitle: 'Lancez une page de vente COD mono-produit ou une boutique E-commerce complète + panneau Admin et APK Android prêts pour 69 wilayas et Pixels Meta/TikTok.',
         btn_free_preview: 'Aperçu gratuit',
         btn_get_started: 'Commencer',
         btn_browse_templates: 'Voir les modèles',
         launch_offer_badge: 'Offre de lancement · 5 premiers sites',
         pricing_title: 'Des tarifs simples pour chaque étape',
-        pricing_subtitle: 'Paiement unique. Sans frais mensuels.',
-        tier_showcase_name: 'Vitrine',
-        tier_eshop_name: 'E-Shop',
-        tier_app_name: 'Application Android',
+        pricing_subtitle: 'Paiement unique. Sans frais SaaS mensuels.',
+        tier_cod_name: 'Page de vente COD',
+        tier_cod_best: 'Idéale pour tester 1 produit gagnant via les pubs Facebook, Instagram ou TikTok.',
+        tier_eshop_name: 'Boutique E-commerce',
+        tier_eshop_best: 'Pour les marques vendant plusieurs produits avec gestion complète du stock.',
+        tier_app_name: 'Boutique + App Android',
+        tier_app_best: 'Tout le pack Boutique E-commerce + votre application Android APK synchronisée.',
         badge_most_popular: 'La plus populaire',
         price_one_time: 'Paiement unique',
         price_on_quote: 'Sur devis',
-        tier_showcase_time: '~3 à 5 jours après brief',
+        tier_cod_time: '~3 à 5 jours · 1 seul produit',
         tier_eshop_time: '~5 à 7 jours après brief',
         tier_app_time: 'Délai sur devis',
-        sc_f1: 'Lien .web.app gratuit + SSL automatique',
-        sc_f2: 'Chargement mobile rapide (WebP + CDN Google) optimisé pour les navigateurs Facebook, Instagram et TikTok',
-        sc_f3: 'Mise en page multilingue (EN / FR / AR RTL) adaptée à votre marque',
-        sc_f4: '0 % de frais mensuels SaaS / 0 % de commission sur les ventes',
-        sc_f5: '30 jours de support au lancement + corrections de bugs critiques',
-        es_f1: 'Lien .web.app gratuit + SSL automatique',
-        es_f2: 'Panneau Admin inclus (modifiez produits, prix, frais de livraison et suivez vos commandes sur téléphone ou PC)',
-        es_f3: 'Paiement à la livraison sur 69 wilayas (Domicile et Stop Desk)',
-        es_f4: 'Chargement mobile rapide (WebP + CDN Google) optimisé pour les navigateurs Facebook, Instagram et TikTok',
+        cod_f1: '1 page produit dédiée avec formulaire COD 69 wilayas intégré (strictement 1 produit ; pages en plus en option)',
+        cod_f2: 'Offres par quantité (bundles) + guide des tailles et code promo optionnels',
+        cod_f3: 'Pixels Meta & TikTok prêts',
+        cod_f4: 'Suivi de commandes de base dans Nexus Admin',
+        cod_f5: '30 jours de support + bugs critiques · 0 % de frais SaaS récurrents',
+        es_f1: 'Catalogue multi-produits et catégories',
+        es_f2: 'Panier + formulaire COD intégré activable par produit',
+        es_f3: 'Panneau Nexus Admin complet pour stocks, prix, livraison et commandes',
+        es_f4: 'Paiement à la livraison sur 69 wilayas (Domicile et Stop Desk)',
         es_f5: 'Pixels Meta & TikTok + export CSV catalogue prêts',
-        es_f6: '0 % de frais mensuels SaaS / 0 % de commission sur les ventes',
-        es_f7: '30 jours de support au lancement + corrections de bugs critiques',
-        ap_f1: 'Application Android installable (APK) pour votre boutique et/ou Panneau Admin',
-        ap_f2: 'Synchronisation en direct avec votre boutique et tableau de bord',
+        es_f6: '30 jours de support + bugs critiques · 0 % de frais SaaS récurrents',
+        ap_f1: 'Tout ce qui est inclus dans Boutique E-commerce',
+        ap_f2: 'Application Android installable (APK) synchronisée en direct avec la boutique',
         ap_f3: 'Icône et écran de démarrage personnalisés',
-        ap_f4: 'Lien .web.app gratuit + SSL automatique',
-        ap_f5: '30 jours de support au lancement + corrections de bugs critiques',
-        btn_choose_showcase: 'Choisir Vitrine',
-        btn_choose_eshop: 'Choisir E-Shop',
+        ap_f4: '30 jours de support + bugs critiques · 0 % de frais SaaS récurrents',
+        btn_choose_cod: 'Choisir Page COD',
+        btn_choose_eshop: 'Choisir Boutique E-commerce',
         btn_request_quote: 'Demander un devis',
         upgrades_title: 'Options supplémentaires',
         upg_1_title: 'Nom de domaine personnalisé',
@@ -5232,9 +5314,10 @@
         custom_name_ph: 'Votre Nom / Marque',
         custom_phone_ph: 'Numéro WhatsApp / Téléphone',
         custom_send_btn: 'Envoyer ↗',
-        coming_soon_title: 'Bientôt disponible',
-        coming_soon_desc: 'Nouveau modèle en préparation',
-        coming_soon_toast: 'Ce modèle arrive bientôt',
+        cod_card_title: 'Page de vente COD',
+        cod_card_badge: '1 Produit Gagnant · COD 69 Wilayas',
+        cod_card_cta: 'Commander la page ↗',
+        ord_lbl_plan: 'Formule choisie *',
         btn_live_preview: 'Aperçu',
         btn_order_pkg: 'Commander',
         stores_kicker: '4 Formules Boutique + App Clé en Main',
@@ -5279,7 +5362,7 @@
         faq_q1: 'Chaque formule inclut-elle le site web et l’application Android ?',
         faq_a1: 'Oui, la formule E-Shop et nos packs dédiés incluent une boutique rapide et un panneau admin simple, avec APK Android en option ou inclus selon le pack.',
         faq_q2: 'Combien de temps faut-il pour la mise en ligne ?',
-        faq_a2: 'Une boutique Vitrine est livrée en ~3 à 5 jours et un E-Shop en ~5 à 7 jours après réception du brief.',
+        faq_a2: 'Une Page de vente COD est livrée en ~3 à 5 jours et une Boutique E-commerce en ~5 à 7 jours après réception du brief.',
         faq_q3: 'Le paiement à la livraison et les transporteurs algériens sont-ils pris en charge ?',
         faq_a3: 'Oui, le paiement à la livraison sur 69 wilayas (Domicile et Stop Desk), BaridiMob / CCP, Yalidine et ZR Express sont pris en charge.',
         faq_ask_ph: 'Écrivez votre question ici...',
@@ -5735,17 +5818,6 @@
       });
     });
 
-    let hubToastTimer = null;
-    function showComingSoonToast() {
-      const toast = document.getElementById('hubToast');
-      if (!toast) return;
-      const msg = (I18N[currentLang] && I18N[currentLang].coming_soon_toast) || 'هذا القالب قيد التجهيز وسيُضاف قريباً';
-      toast.textContent = msg;
-      toast.classList.add('visible');
-      clearTimeout(hubToastTimer);
-      hubToastTimer = setTimeout(() => toast.classList.remove('visible'), 2600);
-    }
-
     function openFullscreenPreview(storeKey) {
       const store = STORES[storeKey];
       if (!store) return;
@@ -5769,7 +5841,8 @@
       'bistro': 'Bistro Express',
       'sora-rubi': 'Sora Rubi',
       'vespera-lab': 'Vespera Lab',
-      'verone-parfum': 'Vérone'
+      'verone-parfum': 'Vérone',
+      'cod-landing': 'COD Landing Page'
     };
 
     function scrollToPricing() {
@@ -5788,24 +5861,35 @@
       }, currentView === 'home' ? 10 : 120);
     }
 
-    let selectedPlan = 'E-Shop — 80,000 DA';
+    let selectedPlan = 'Full E-shop — 80,000 DA';
     const PLAN_MAP = {
-      showcase: 'Showcase — 35,000 DA',
-      eshop: 'E-Shop — 80,000 DA',
-      'android-app': 'Android App — On quote'
+      'cod-landing': 'COD Landing Page — 35,000 DA',
+      'cod landing page': 'COD Landing Page — 35,000 DA',
+      showcase: 'COD Landing Page — 35,000 DA',
+      eshop: 'Full E-shop — 80,000 DA',
+      'full e-shop': 'Full E-shop — 80,000 DA',
+      'android-app': 'E-shop + Android App — On quote',
+      'e-shop + android app': 'E-shop + Android App — On quote'
     };
 
     function applySelectedPlan(planKeyOrLabel) {
       const key = String(planKeyOrLabel || '').toLowerCase().trim();
-      selectedPlan = PLAN_MAP[key] || (planKeyOrLabel || 'E-Shop — 80,000 DA');
+      selectedPlan = PLAN_MAP[key] || (planKeyOrLabel || 'Full E-shop — 80,000 DA');
       const badge = document.getElementById('selectedPlanBadge');
       if (badge) badge.textContent = selectedPlan;
+      const sel = document.getElementById('orderPlanSelect');
+      if (sel) {
+        if (selectedPlan.startsWith('COD Landing Page')) sel.value = 'COD Landing Page';
+        else if (selectedPlan.startsWith('E-shop + Android App')) sel.value = 'E-shop + Android App';
+        else sel.value = 'Full E-shop';
+      }
     }
 
     function chooseCurrentPreviewTemplate() {
       const tplName = PREVIEW_TO_TEMPLATE_MAP[currentPreviewKey] || (STORES[currentPreviewKey] && STORES[currentPreviewKey].name) || 'Black Code Store';
+      const targetPlan = currentPreviewKey === 'cod-landing' ? 'cod-landing' : 'eshop';
       closeFullscreenPreview();
-      navigateToView('cart', { template: tplName, plan: 'eshop' });
+      navigateToView('cart', { template: tplName, plan: targetPlan });
     }
 
     function openCustomBuildPage() {
@@ -6742,6 +6826,20 @@
         allowNestedScroll: true
       });
     })();
+    (function syncDynamicHeaderHeight(navEl) {
+      if (!navEl) return;
+      function setH() {
+        const h = Math.ceil(navEl.getBoundingClientRect().height || navEl.offsetHeight || 76);
+        if (h > 0) document.documentElement.style.setProperty('--header-height', h + 'px');
+      }
+      setH();
+      if (typeof ResizeObserver === 'function') {
+        new ResizeObserver(setH).observe(navEl);
+      }
+      window.addEventListener('resize', setH, { passive: true });
+      window.addEventListener('DOMContentLoaded', setH);
+    })(document.getElementById('mainNavbar'));
+
     (function initScrollHideNav(navEl) {
       if (!navEl) return;
       let lastY = window.scrollY || 0;

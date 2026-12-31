@@ -724,6 +724,13 @@
           <button type="button" class="filter-pill" data-status="Cancelled" onclick="setStatusFilter('Cancelled')" data-i18n="st_cancelled">Cancelled</button>
         </div>
 
+        <div class="filter-pills" id="planFilters">
+          <button type="button" class="filter-pill active" data-plan="All" onclick="setPlanFilter('All')">All Plans</button>
+          <button type="button" class="filter-pill" data-plan="COD Landing Page" onclick="setPlanFilter('COD Landing Page')">COD Landing Page</button>
+          <button type="button" class="filter-pill" data-plan="Full E-shop" onclick="setPlanFilter('Full E-shop')">Full E-shop</button>
+          <button type="button" class="filter-pill" data-plan="E-shop + Android App" onclick="setPlanFilter('E-shop + Android App')">E-shop + Android App</button>
+        </div>
+
         <div class="search-box">
           <input type="search" id="searchInput" class="search-input" data-i18n-ph="search_ph" placeholder="ابحث برقم الطلب، اسم المتجر أو الهاتف..." oninput="renderOrders()" />
         </div>
@@ -937,7 +944,25 @@
 
     let currentLang = 'ar';
     let currentFilter = 'All';
+    let currentPlanFilter = 'All';
     let allOrders = [];
+
+    function normalizePlanCategory(order) {
+      const raw = String((order && (order.plan || order.package)) || '').toLowerCase();
+      if (raw.includes('cod landing') || raw.includes('showcase') || raw.includes('vitrine')) return 'COD Landing Page';
+      if (raw.includes('android') || raw.includes('apk')) return 'E-shop + Android App';
+      if (raw.includes('e-shop') || raw.includes('eshop') || raw.includes('storefront')) return 'Full E-shop';
+      return 'Full E-shop';
+    }
+
+    function formatPlanLabel(order) {
+      const raw = String((order && order.plan) || '').trim();
+      if (!raw) return normalizePlanCategory(order);
+      if (/showcase/i.test(raw)) return raw.replace(/showcase/gi, 'COD Landing Page (Legacy Showcase)');
+      if (/^e-shop\s*[—-]/i.test(raw)) return raw.replace(/^e-shop/i, 'Full E-shop');
+      if (/^android app\s*[—-]/i.test(raw)) return raw.replace(/^android app/i, 'E-shop + Android App');
+      return raw;
+    }
     let pollTimerId = null;
     let isFetchingOrders = false;
 
@@ -1090,10 +1115,19 @@
       renderOrders();
     }
 
+    function setPlanFilter(plan) {
+      currentPlanFilter = plan;
+      document.querySelectorAll('#planFilters .filter-pill').forEach(p => {
+        p.classList.toggle('active', p.getAttribute('data-plan') === plan);
+      });
+      renderOrders();
+    }
+
     function getFilteredOrders() {
       const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
       return allOrders.filter(o => {
         if (currentFilter !== 'All' && o.status !== currentFilter) return false;
+        if (currentPlanFilter !== 'All' && normalizePlanCategory(o) !== currentPlanFilter) return false;
         if (!q) return true;
         return (
           (o.orderId || '').toLowerCase().includes(q) ||
@@ -1139,7 +1173,7 @@
               <div>${esc(o.contactName || '—')}</div>
               <div style="font-size:0.78rem; color: var(--text-secondary);" dir="ltr">${esc(o.phone || '—')}</div>
             </td>
-            <td style="max-width:190px;">${esc(o.package || '—')}</td>
+            <td style="max-width:190px;">${esc(formatPlanLabel(o))}</td>
             <td style="white-space:nowrap; font-size:0.78rem; color: var(--text-secondary);">${esc(formatDate(o.timestamp))}</td>
             <td>${buildStatusSelect(o)}</td>
             <td>
@@ -1365,7 +1399,9 @@
       document.getElementById('modalOrderId').textContent = o.orderId;
       document.getElementById('modalOrderDate').textContent = formatDate(o.timestamp);
 
-      const variants = Array.isArray(o.variants) ? o.variants.join(', ') : (o.variants || '—');
+      const variants = Array.isArray(o.variants)
+        ? o.variants.map(v => (typeof v === 'object' && v ? `#${v.piece || ''} ${v.color || ''} (${v.size || ''})`.trim() : v)).join(', ')
+        : (o.variants || '—');
       const langs = Array.isArray(o.languages) ? o.languages.join(', ') : (o.languages || '—');
       const delivery = Array.isArray(o.deliveryOptions) && o.deliveryOptions.length ? o.deliveryOptions.join(' + ') : '—';
 
@@ -1394,12 +1430,22 @@
           ${o.plan ? `
           <div class="spec-item">
             <span class="spec-k">${currentLang === 'ar' ? 'الباقة المختارة' : 'Plan'}</span>
-            <span class="spec-v">${esc(o.plan)}</span>
+            <span class="spec-v">${esc(formatPlanLabel(o))}</span>
           </div>` : ''}
           <div class="spec-item">
             <span class="spec-k">${t('lbl_product_type')}</span>
             <span class="spec-v">${esc(o.productType)}</span>
           </div>
+          ${o.wilaya ? `
+          <div class="spec-item">
+            <span class="spec-k">Wilaya / Commune</span>
+            <span class="spec-v">${esc(o.wilaya)}${o.commune ? ' — ' + esc(o.commune) : ''} (${esc(o.deliveryType || 'Home')})</span>
+          </div>` : ''}
+          ${o.total ? `
+          <div class="spec-item">
+            <span class="spec-k">Total COD</span>
+            <span class="spec-v">${esc(String(o.total))} DA${o.promoCode ? ' · Promo: ' + esc(o.promoCode) : ''}</span>
+          </div>` : ''}
           <div class="spec-item">
             <span class="spec-k">${t('lbl_variants')}</span>
             <span class="spec-v">${esc(variants || '—')}</span>

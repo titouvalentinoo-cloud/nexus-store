@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ralph- Half Zipper — COD Landing Page</title>
+  <meta name="description" content="Ralph- Half Zipper — High-converting 1-product COD landing page with 69-wilaya Cash on Delivery." />
+  <link rel="icon" type="image/png" href="../../nexus-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="nexus-preview-bar">
+    <a href="../../../index.html?view=preview" class="nx-btn-back" data-i18n="nx_back">← العودة للقوالب</a>
+    <div class="nx-bar-right">
+      <div class="nx-lang-group" role="group" aria-label="Language">
+        <button type="button" class="nx-lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+        <button type="button" class="nx-lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
+        <button type="button" class="nx-lang-btn active" data-lang="ar" onclick="setLang('ar')">AR</button>
+      </div>
+      <a href="../../../index.html?view=cart&plan=cod-landing&template=COD%20Landing%20Page" class="nx-btn-choose" data-i18n="nx_choose">اختر صفحة الهبوط</a>
+    </div>
+  </div>
+
+  <main class="page-col">
+    <!-- 1. Swipeable Product Gallery -->
+    <section class="gallery-wrap" aria-label="Product Gallery">
+      <span class="discount-badge-float">-17%</span>
+      <button type="button" class="carousel-arrow prev" onclick="stepSlide(-1)" aria-label="Previous image">‹</button>
+      <button type="button" class="carousel-arrow next" onclick="stepSlide(1)" aria-label="Next image">›</button>
+      <div class="carousel-track" id="carouselTrack">
+        <div class="carousel-slide"><img src="./images/ralph-noir.jpg" alt="Ralph- Half Zipper Noir" width="600" height="600" fetchpriority="high" /></div>
+        <div class="carousel-slide"><img src="./images/ralph-blanc.jpg" alt="Ralph- Half Zipper Blanc" width="600" height="600" loading="lazy" /></div>
+        <div class="carousel-slide"><img src="./images/ralph-bleunuit.jpg" alt="Ralph- Half Zipper Bleu Nuit" width="600" height="600" loading="lazy" /></div>
+      </div>
+      <div class="thumb-strip" id="thumbStrip">
+        <button type="button" class="thumb-btn active" onclick="selectColor('noir')" aria-label="Noir">
+          <img src="./images/ralph-noir.jpg" alt="Noir" width="60" height="60" />
+        </button>
+        <button type="button" class="thumb-btn" onclick="selectColor('blanc')" aria-label="Blanc">
+          <img src="./images/ralph-blanc.jpg" alt="Blanc" width="60" height="60" />
+        </button>
+        <button type="button" class="thumb-btn" onclick="selectColor('bleunuit')" aria-label="Bleu Nuit">
+          <img src="./images/ralph-bleunuit.jpg" alt="Bleu Nuit" width="60" height="60" />
+        </button>
+        <button type="button" class="thumb-btn size-thumb" id="sizeGuideThumbBtn" onclick="scrollToSizeGuide()">
+          <span>📏</span>
+          <span data-i18n="thumb_size_guide">دليل المقاسات</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. Product Title, Pricing & Top Variant Controls -->
+    <section class="section-pad">
+      <h1 class="product-title">Ralph- Half Zipper</h1>
+      <div class="price-row">
+        <span class="price-now" id="heroPriceNow">2900 دج</span>
+        <span class="price-old" id="heroPriceOld">3500 دج</span>
+        <span class="price-badge">-17%</span>
+      </div>
+
+      <div class="control-group">
+        <div class="control-label">
+          <span data-i18n="lbl_color">اللون</span>
+          <span class="control-val" id="activeColorLabel">أسود (Noir)</span>
+        </div>
+        <div class="swatch-row" id="swatchRow">
+          <button type="button" class="swatch-btn active" data-color="noir" style="background:#111111;" onclick="selectColor('noir')" aria-label="Noir"></button>
+          <button type="button" class="swatch-btn" data-color="blanc" style="background:#F5F5F5;" onclick="selectColor('blanc')" aria-label="Blanc"></button>
+          <button type="button" class="swatch-btn" data-color="bleunuit" style="background:#14213D;" onclick="selectColor('bleunuit')" aria-label="Bleu Nuit"></button>
+        </div>
+      </div>
+
+      <div class="control-group" style="margin-bottom:0;">
+        <div class="control-label">
+          <span data-i18n="lbl_size">المقاس</span>
+          <span class="control-val" id="activeSizeLabel">M</span>
+        </div>
+        <div class="size-row" id="sizeRow">
+          <button type="button" class="size-btn" data-size="S" onclick="selectSize('S')">S</button>
+          <button type="button" class="size-btn active" data-size="M" onclick="selectSize('M')">M</button>
+          <button type="button" class="size-btn" data-size="L" onclick="selectSize('L')">L</button>
+          <button type="button" class="size-btn" data-size="XL" onclick="selectSize('XL')">XL</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Quantity Bundle Offers + Per-Piece Pickers -->
+    <section class="bundles-section" id="bundlesSection">
+      <h2 class="section-heading" data-i18n="bundles_heading">اختر العرض</h2>
+      <div class="bundle-list" id="bundleList">
+        <div class="bundle-card active" data-qty="1" onclick="selectBundle(1)">
+          <div class="bundle-left">
+            <span class="bundle-radio"></span>
+            <span class="bundle-title" data-i18n="bundle_1">اشري واحد</span>
+          </div>
+          <div class="bundle-prices">
+            <span class="bundle-price-now">2900 <span data-i18n="cur_da">دج</span></span>
+          </div>
+        </div>
+
+        <div class="bundle-card" data-qty="2" onclick="selectBundle(2)">
+          <div class="bundle-left">
+            <span class="bundle-radio"></span>
+            <span class="bundle-title" data-i18n="bundle_2">اشري زوج</span>
+          </div>
+          <div class="bundle-prices">
+            <span class="bundle-price-old">5800 <span data-i18n="cur_da">دج</span></span>
+            <span class="bundle-price-now">5200 <span data-i18n="cur_da">دج</span></span>
+          </div>
+        </div>
+
+        <div class="bundle-card" data-qty="3" onclick="selectBundle(3)">
+          <span class="bundle-badge" data-i18n="badge_best">أفضل عرض</span>
+          <div class="bundle-left">
+            <span class="bundle-radio"></span>
+            <span class="bundle-title" data-i18n="bundle_3">اشري ثلاثة</span>
+          </div>
+          <div class="bundle-prices">
+            <span class="bundle-price-old">8700 <span data-i18n="cur_da">دج</span></span>
+            <span class="bundle-price-now">7500 <span data-i18n="cur_da">دج</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pieces-wrap" id="piecesWrap"></div>
+    </section>
+
+    <!-- 4. Inline 69-Wilaya COD Checkout Form -->
+    <section class="checkout-section" id="checkoutSection">
+      <h2 class="section-heading" data-i18n="form_heading">املأ الاستمارة للطلب</h2>
+      <form id="codOrderForm" class="form-grid" onsubmit="submitCodOrder(event)" novalidate>
+        <div class="field-wrap">
+          <label class="field-label" for="custName" data-i18n="lbl_name">الاسم واللقب</label>
+          <input type="text" id="custName" class="field-input" required data-i18n-ph="ph_name" placeholder="أدخل اسمك الكامل" onfocus="onFormFocus()" />
+          <span class="field-error" id="errName" data-i18n="err_name">يرجى إدخال الاسم واللقب</span>
+        </div>
+
+        <div class="field-wrap">
+          <label class="field-label" for="custPhone" data-i18n="lbl_phone">رقم الهاتف</label>
+          <input type="tel" id="custPhone" class="field-input" dir="ltr" required inputmode="numeric" maxlength="10" placeholder="05 / 06 / 07 ..." onfocus="onFormFocus()" />
+          <span class="field-error" id="errPhone" data-i18n="err_phone">رقم هاتف جزائري غير صالح (10 أرقام تبدأ بـ 05/06/07)</span>
+        </div>
+
+        <div class="field-wrap">
+          <label class="field-label" for="wilayaSelect" data-i18n="lbl_wilaya">اختر ولايتك</label>
+          <select id="wilayaSelect" class="field-select" required onchange="onWilayaChange()" onfocus="onFormFocus()">
+            <option value="" data-i18n="opt_choose_wilaya">اختر الولاية...</option>
+          </select>
+          <span class="field-error" id="errWilaya" data-i18n="err_wilaya">يرجى اختيار الولاية</span>
+        </div>
+
+        <div class="field-wrap">
+          <label class="field-label" for="communeSelect" data-i18n="lbl_commune">اختر البلدية</label>
+          <select id="communeSelect" class="field-select" required onfocus="onFormFocus()">
+            <option value="" data-i18n="opt_choose_commune">اختر البلدية...</option>
+          </select>
+          <span class="field-error" id="errCommune" data-i18n="err_commune">يرجى اختيار البلدية</span>
+        </div>
+
+        <div class="field-wrap">
+          <span class="field-label" data-i18n="lbl_delivery_type">نوع التوصيل</span>
+          <div class="delivery-grid">
+            <label class="delivery-option active" id="delOptHome">
+              <input type="radio" name="deliveryType" value="home" checked onchange="selectDelivery('home')" style="display:none;" />
+              <span data-i18n="del_home">للمنزل</span>
+            </label>
+            <label class="delivery-option" id="delOptDesk">
+              <input type="radio" name="deliveryType" value="desk" onchange="selectDelivery('desk')" style="display:none;" />
+              <span data-i18n="del_desk">لمكتب التوصيل</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Subtle Collapsible Promo Code Toggle -->
+        <div class="promo-wrap" id="promoWrap">
+          <button type="button" class="promo-toggle-link" onclick="togglePromoBox()" data-i18n="promo_toggle">استخدام رمز ترويجي</button>
+          <div class="promo-box" id="promoBox">
+            <input type="text" id="promoInput" class="field-input" dir="ltr" placeholder="NEXUS10" style="height:42px;" />
+            <button type="button" class="promo-apply-btn" onclick="applyPromoCode()" data-i18n="promo_apply">تطبيق</button>
+          </div>
+          <div class="promo-msg" id="promoMsg"></div>
+        </div>
+
+        <!-- Live Price Breakdown -->
+        <div class="breakdown-card">
+          <div class="breakdown-row">
+            <span data-i18n="bd_products">سعر المنتجات</span>
+            <strong id="bdProducts">2900 دج</strong>
+          </div>
+          <div class="breakdown-row">
+            <span data-i18n="bd_delivery">سعر التوصيل</span>
+            <strong id="bdDelivery" data-i18n="bd_choose_wilaya">اختر الولاية</strong>
+          </div>
+          <div class="breakdown-row discount" id="bdDiscountRow" style="display:none;">
+            <span data-i18n="bd_discount">الخصم</span>
+            <strong id="bdDiscount">-0 دج</strong>
+          </div>
+          <div class="breakdown-row total">
+            <span data-i18n="bd_total">التكلفة الإجمالية</span>
+            <strong id="bdTotal">2900 دج</strong>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitOrderBtn">
+          <span class="spinner" aria-hidden="true"></span>
+          <span id="submitBtnText" data-i18n="btn_order_now">اطلب الآن</span>
+        </button>
+      </form>
+
+      <div class="confirm-modal" id="confirmModal" role="status" aria-live="polite">
+        <h3 data-i18n="confirm_title">✓ تم استلام طلبك بنجاح!</h3>
+        <p id="confirmBody"></p>
+      </div>
+    </section>
+
+    <!-- 5. Dark-Contrast Size Guide -->
+    <section class="size-guide-section" id="sizeGuideSection">
+      <h2 class="size-guide-title" data-i18n="sg_title">دليل المقاسات</h2>
+      <div class="size-table-wrap">
+        <table class="size-table">
+          <thead>
+            <tr>
+              <th data-i18n="sg_col_size">المقاس</th>
+              <th data-i18n="sg_col_height">الطول التقريبي (سم)</th>
+              <th data-i18n="sg_col_weight">الوزن التقريبي (كغ)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="size-pill">S</span></td>
+              <td><span dir="ltr">160–170 cm</span></td>
+              <td><span dir="ltr">55–65 kg</span></td>
+            </tr>
+            <tr>
+              <td><span class="size-pill">M</span></td>
+              <td><span dir="ltr">168–178 cm</span></td>
+              <td><span dir="ltr">64–74 kg</span></td>
+            </tr>
+            <tr>
+              <td><span class="size-pill">L</span></td>
+              <td><span dir="ltr">175–185 cm</span></td>
+              <td><span dir="ltr">73–85 kg</span></td>
+            </tr>
+            <tr>
+              <td><span class="size-pill">XL</span></td>
+              <td><span dir="ltr">182–193 cm</span></td>
+              <td><span dir="ltr">84–98 kg</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="../../../firebase-orders.js"></script>
+  <script src="../../nexus-social-pixel.js"></script>
+  <script src="./config.js"></script>
+  <script src="./wilayas.js"></script>
+  <script src="./app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload@19.2.0/dist/lazyload.min.js"></script>
+  <script>
+    (function initLenis() {
+      if (typeof Lenis !== 'function') return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      window.__codLenis = new Lenis({ autoRaf: true, lerp: 0.09, smoothWheel: true, allowNestedScroll: true });
+    })();
+    if (typeof LazyLoad === 'function') {
+      new LazyLoad({ elements_selector: '.lazy' });
+    }
+  </script>
+</body>
+</html>
