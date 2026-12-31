@@ -24,15 +24,31 @@
 
   <style>
     :root {
-      --bg-page: #050814;
-      --glass-bg: rgba(8, 15, 32, 0.72);
-      --glass-bg-strong: rgba(10, 18, 38, 0.90);
-      --glass-border: rgba(56, 189, 248, 0.24);
-      --glass-border-hover: rgba(56, 189, 248, 0.62);
+      --bg-base: #04070D;
+      --bg-page: var(--bg-base);
+      --bg-glow-cyan: rgba(56, 189, 248, 0.14);
+      --bg-glow-indigo: rgba(99, 102, 241, 0.14);
+      --card-bg: rgba(14, 22, 40, 0.62);
+      --card-bg-featured: rgba(18, 30, 56, 0.76);
+      --card-border: rgba(148, 184, 230, 0.18);
+      --card-border-featured: rgba(96, 165, 250, 0.68);
+      --card-glow-featured: 0 0 32px rgba(56, 189, 248, 0.22), 0 0 14px rgba(129, 140, 248, 0.24);
+      --glass-bg: rgba(14, 22, 40, 0.62);
+      --glass-bg-strong: rgba(14, 22, 40, 0.88);
+      --glass-border: rgba(148, 184, 230, 0.20);
+      --glass-border-hover: rgba(96, 165, 250, 0.68);
       --glass-shadow: 0 18px 42px rgba(0, 0, 0, 0.52);
       --cyan: #38BDF8;
       --cyan-deep: #0284C7;
-      --emerald: #34D399;
+      --accent-ice: #7CC4FA;
+      --badge-bg: rgba(30, 58, 108, 0.55);
+      --badge-border: rgba(96, 165, 250, 0.45);
+      --badge-text: #DBEAFE;
+      --btn-gradient: linear-gradient(90deg, #43A7F5 0%, #5878F5 52%, #7365EE 100%);
+      --btn-gradient-hover: linear-gradient(90deg, #56B4F8 0%, #6B88F7 52%, #8275F1 100%);
+      --btn-text: #FFFFFF;
+      --btn-glow: 0 6px 22px rgba(88, 120, 245, 0.34);
+      --nav-bg-scrolled: rgba(8, 13, 24, 0.78);
       --text-primary: #FFFFFF;
       --text-secondary: rgba(255, 255, 255, 0.78);
       --text-muted: rgba(255, 255, 255, 0.54);
@@ -87,9 +103,9 @@
       z-index: 0;
       pointer-events: none;
       background:
-        radial-gradient(circle at 18% 20%, rgba(56, 189, 248, 0.16), transparent 45%),
-        radial-gradient(circle at 82% 75%, rgba(168, 85, 247, 0.14), transparent 48%),
-        radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.08), transparent 60%);
+        radial-gradient(circle at 18% 20%, var(--bg-glow-cyan), transparent 45%),
+        radial-gradient(circle at 82% 75%, var(--bg-glow-indigo), transparent 48%),
+        radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.08), transparent 60%);
     }
 
     .cosmic-backdrop::before {
@@ -116,10 +132,30 @@
       right: 0;
       width: 100%;
       z-index: 1000;
-      background: rgba(5, 8, 20, 0.86);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(56, 189, 248, 0.18);
+      background: transparent;
+      border-bottom: 1px solid transparent;
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+      will-change: transform, opacity;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, background-color 0.28s ease;
+    }
+
+    .top-bar.nav-scrolled {
+      background: var(--nav-bg-scrolled);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .top-bar.nav-hidden {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .top-bar { transition: none !important; }
     }
 
     .top-bar-inner {
@@ -169,7 +205,7 @@
     }
 
     .lang-btn {
-      border: none;
+      border: 1px solid transparent;
       background: transparent;
       color: var(--text-secondary);
       padding: 6px 12px;
@@ -182,9 +218,9 @@
     }
 
     .lang-btn.active {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(2, 132, 199, 0.45));
-      color: #FFFFFF;
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.28);
+      background: var(--badge-bg);
+      border-color: var(--badge-border);
+      color: var(--badge-text);
     }
 
     .builder-header {
@@ -294,8 +330,8 @@
     .glass-input:focus,
     .glass-select:focus,
     textarea:focus {
-      border-color: var(--cyan);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+      border-color: var(--card-border-featured);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
     }
 
     .upload-box {
@@ -439,10 +475,10 @@
     }
 
     .variant-chip.active {
-      background: rgba(56, 189, 248, 0.2);
-      border-color: var(--cyan);
-      color: #E0F2FE;
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.22);
+      background: var(--badge-bg);
+      border-color: var(--card-border-featured);
+      color: var(--badge-text);
+      box-shadow: var(--card-glow-featured);
     }
 
     .submit-row {
@@ -461,21 +497,21 @@
       gap: 10px;
       padding: 13px 28px;
       border-radius: 999px;
-      border: 1px solid rgba(16, 185, 129, 0.7);
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.28) 0%, rgba(5, 150, 105, 0.45) 100%);
-      color: #ECFDF5;
+      border: none;
+      background: var(--btn-gradient);
+      color: var(--btn-text);
       font-size: 0.96rem;
       font-weight: 700;
       font-family: inherit;
       cursor: pointer;
       backdrop-filter: blur(12px);
-      box-shadow: 0 8px 26px rgba(16, 185, 129, 0.25);
+      box-shadow: var(--btn-glow);
       transition: all 0.22s ease;
     }
 
     .btn-command:hover {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.42) 0%, rgba(5, 150, 105, 0.62) 100%);
-      box-shadow: 0 0 28px rgba(16, 185, 129, 0.45);
+      background: var(--btn-gradient-hover);
+      box-shadow: 0 10px 28px rgba(88, 120, 245, 0.44);
       transform: translateY(-1px);
     }
 
@@ -484,8 +520,9 @@
       display: none;
       padding: 20px;
       border-radius: var(--radius-md);
-      background: rgba(6, 78, 59, 0.22);
-      border: 1px solid rgba(52, 211, 153, 0.45);
+      background: var(--card-bg-featured);
+      border: 1px solid var(--card-border-featured);
+      box-shadow: var(--card-glow-featured);
     }
 
     .summary-card.open {
@@ -496,7 +533,7 @@
       margin: 0 0 10px;
       font-size: 1.05rem;
       font-weight: 700;
-      color: #6EE7B7;
+      color: var(--accent-ice);
     }
 
     .summary-pre {
@@ -531,13 +568,13 @@
     }
 
     .addon-card:hover {
-      border-color: rgba(16, 185, 129, 0.45);
+      border-color: var(--card-border-featured);
     }
 
     .addon-card.active {
-      background: rgba(6, 78, 59, 0.28);
-      border-color: rgba(52, 211, 153, 0.7);
-      box-shadow: 0 0 24px rgba(16, 185, 129, 0.16);
+      background: var(--card-bg-featured);
+      border-color: var(--card-border-featured);
+      box-shadow: var(--card-glow-featured);
     }
 
     .addon-header {
@@ -571,8 +608,9 @@
     }
 
     .addon-card.active .addon-checkbox {
-      background: #34D399;
-      border-color: #34D399;
+      background: var(--btn-gradient);
+      border-color: var(--card-border-featured);
+      color: var(--btn-text);
     }
 
     .addon-name {
@@ -586,9 +624,9 @@
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(16, 185, 129, 0.15);
-      border: 1px solid rgba(16, 185, 129, 0.4);
-      color: #6EE7B7;
+      background: var(--badge-bg);
+      border: 1px solid var(--badge-border);
+      color: var(--badge-text);
     }
 
     .addon-checklist {
@@ -610,7 +648,7 @@
 
     .addon-checklist li::before {
       content: "✓";
-      color: #34D399;
+      color: var(--accent-ice);
       font-weight: 700;
     }
 
@@ -621,8 +659,8 @@
       margin-top: 20px;
       padding: 14px 18px;
       border-radius: var(--radius-md);
-      background: rgba(7, 13, 28, 0.88);
-      border: 1px solid rgba(52, 211, 153, 0.35);
+      background: var(--nav-bg-scrolled);
+      border: 1px solid var(--card-border-featured);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
@@ -654,9 +692,9 @@
     }
 
     .live-sum-badge.active {
-      background: rgba(16, 185, 129, 0.18);
-      border-color: rgba(52, 211, 153, 0.5);
-      color: #6EE7B7;
+      background: var(--badge-bg);
+      border-color: var(--badge-border);
+      color: var(--badge-text);
     }
 
     @media (max-width: 720px) {
@@ -699,7 +737,7 @@
 
     <header class="builder-header">
       <span class="kicker" data-i18n="kicker">NEXUS STUDIO • CUSTOM STORE BUILDER</span>
-      <div id="customPlanBadge" style="display:inline-flex; align-items:center; gap:6px; margin-top:8px; padding:5px 14px; border-radius:999px; background:rgba(16,185,129,0.16); border:1px solid rgba(52,211,153,0.5); color:#6EE7B7; font-size:0.82rem; font-weight:700;">E-Shop — 80,000 DA</div>
+      <div id="customPlanBadge" style="display:inline-flex; align-items:center; gap:6px; margin-top:8px; padding:5px 14px; border-radius:999px; background:var(--badge-bg); border:1px solid var(--badge-border); color:var(--badge-text); font-size:0.82rem; font-weight:700;">E-Shop — 80,000 DA</div>
       <h1 class="builder-title" data-i18n="title">Build Your Custom Store</h1>
       <p class="builder-subtitle" data-i18n="subtitle">
         Share your brand identity, colors, reference inspiration, and product variants. We will craft your custom web store + Android app in 48 hours.
@@ -1284,6 +1322,32 @@
         allowNestedScroll: true
       });
     })();
+    (function initScrollHideNav(navEl) {
+      if (!navEl) return;
+      let lastY = window.scrollY || 0;
+      const THRESHOLD = 8;
+      function update(y) {
+        if (y <= 40) {
+          navEl.classList.remove('nav-hidden', 'nav-scrolled');
+          lastY = y;
+          return;
+        }
+        const delta = y - lastY;
+        if (Math.abs(delta) < THRESHOLD) return;
+        if (y > 60 && delta > 0) {
+          navEl.classList.add('nav-hidden');
+        } else if (delta < 0) {
+          navEl.classList.remove('nav-hidden');
+          navEl.classList.add('nav-scrolled');
+        }
+        lastY = y;
+      }
+      if (window.__nexusLenis && typeof window.__nexusLenis.on === 'function') {
+        window.__nexusLenis.on('scroll', (e) => update(e && typeof e.scroll === 'number' ? e.scroll : (window.scrollY || 0)));
+      }
+      window.addEventListener('scroll', () => update(window.scrollY || window.pageYOffset || 0), { passive: true });
+      update(lastY);
+    })(document.querySelector('header.top-bar'));
     if (typeof LazyLoad === 'function') {
       new LazyLoad({ elements_selector: ".lazy" });
     }
